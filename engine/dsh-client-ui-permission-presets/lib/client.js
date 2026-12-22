@@ -214,6 +214,8 @@ window.__ModuleLoader__.load({
 		* @returns the title-cased conventional key, or a non-kebab label unchanged.
 		*/
 		function displayPresetName(name) {
+			const fa = { "read-only": "فقط خواندن", "workspace-write": "نوشتن در فضای‌کاری", "danger-full-access": "دسترسی کامل" };
+			if (fa[name]) return fa[name];
 			if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(name)) return name;
 			return name.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
 		}
