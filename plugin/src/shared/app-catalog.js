@@ -115,5 +115,5 @@ const BY_CATEGORY = {
   ],
 }
 
-export const APP_CATALOG = Object.freeze(APP_CATEGORIES.flatMap(category => BY_CATEGORY[category].map(entry => Object.freeze({ ...entry, category }))))
+export const APP_CATALOG = Object.freeze(APP_CATEGORIES.flatMap(category => (BY_CATEGORY[category] ?? []).map(entry => Object.freeze({ ...entry, category }))))
 export const catalogApp = id => APP_CATALOG.find(entry => entry.id === id)
