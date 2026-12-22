@@ -17,7 +17,7 @@ const capitalize = word => word[0].toUpperCase() + word.slice(1)
 // Uploaded avatars are center-cropped to a small square so state.json stays light.
 export async function avatarImage(file) {
   if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) throw new Error(t('Choose a PNG, JPEG, WebP, or GIF image'))
-  if (file.size > 25 * 1024 * 1024) throw new Error(t('Choose an image smaller than 25 MB'))
+  if (file.size > 25 * 1024 * 1024) throw new Error(t('تصویری کوچک‌تر از ۲۵ مگابایت انتخاب کنید'))
   const bitmap = await createImageBitmap(file)
   const side = 160
   const canvas = document.createElement('canvas')
@@ -34,7 +34,7 @@ export async function avatarImage(file) {
   }
   const png = canvas.toDataURL('image/png')
   if (png.length < 150000) return png
-  throw new Error(t('That image is too large'))
+  throw new Error(t('آن تصویر بیش از حد بزرگ است'))
 }
 
 // Settings save on blur or Enter, with no Save button; Escape puts the
@@ -85,10 +85,10 @@ export function SwitchRow({ label, hint, on, disabled, onChange, setting }) {
 
 function modelHint(bot, roster) {
   const shown = modelOf(bot, roster)
-  if (shown === undefined) return t('Pick the model this Bot runs on.')
-  if (!shown.served && (roster.models ?? []).length > 0) return t('This model is not available now. Pick another one.')
-  if (bot.appliedModel && bot.appliedModel === bot.model) return t('Every message of this Bot runs on it.')
-  return t('Applies from the next message.')
+  if (shown === undefined) return t('مدلی که این بات رویش اجرا می‌شود را انتخاب کنید.')
+  if (!shown.served && (roster.models ?? []).length > 0) return t('این مدل الان در دسترس نیست. مدل دیگری انتخاب کنید.')
+  if (bot.appliedModel && bot.appliedModel === bot.model) return t('هر پیام این بات روی آن اجرا می‌شود.')
+  return t('از پیام بعدی اعمال می‌شود.')
 }
 
 // The selection ring of a picker cell follows the shape: a 1px line 3px outside it.
@@ -108,11 +108,11 @@ export function CharacterGrid({ look, hasPhoto = false, onShape, onColor }) {
   const rows = []
   for (let index = 0; index < shapes.length; index += PICKER_COLUMNS) rows.push(shapes.slice(index, index + PICKER_COLUMNS))
   return h(Fragment, null,
-    h('div', { className: 'bt-shapes', role: 'group', 'aria-label': t('Character shape') }, rows.map((row, index) => h('div', { key: index, className: 'bt-shape-row' }, row.map(id => h('button', {
+    h('div', { className: 'bt-shapes', role: 'group', 'aria-label': t('شکل شخصیت') }, rows.map((row, index) => h('div', { key: index, className: 'bt-shape-row' }, row.map(id => h('button', {
       key: id, type: 'button', className: 'bt-shape', 'aria-label': t(shapeOf(id).label), title: t(shapeOf(id).label), 'aria-pressed': !hasPhoto && look.shape === id,
       onClick: () => onShape(id),
     }, h(ShapeRing, { shape: id, size: 36 }), h(BotMark, { look: { shape: id, color: look.color }, size: 36 })))))),
-    h('div', { className: 'bt-colors', role: 'group', 'aria-label': t('Character color') }, CHARACTER_COLORS.map(color => h('button', {
+    h('div', { className: 'bt-colors', role: 'group', 'aria-label': t('رنگ شخصیت') }, CHARACTER_COLORS.map(color => h('button', {
       key: color, type: 'button', className: 'bt-color', 'aria-label': t(capitalize(color)), title: t(capitalize(color)), 'aria-pressed': look.color === color,
       onClick: () => onColor(color),
     }, h('span', { style: { background: paintCss(color) } })))))
@@ -150,15 +150,15 @@ function AvatarEditor({ bot, actions, run, onClose }) {
   }, [tab, bot])
   const hasPhoto = Boolean(look.image)
   const glide = useGlide(tab)
-  return h('div', { ref, className: 'bt-avedit', role: 'dialog', 'aria-label': t('Avatar editor') },
+  return h('div', { ref, className: 'bt-avedit', role: 'dialog', 'aria-label': t('ویرایشگر آواتار') },
     h('div', { className: 'bt-avedit-top' },
-      h('div', { ref: glide.box, role: 'tablist', 'aria-label': t('Avatar source'), className: 'bt-avedit-tabs' },
+      h('div', { ref: glide.box, role: 'tablist', 'aria-label': t('منبع آواتار'), className: 'bt-avedit-tabs' },
         h('span', { ref: glide.thumb, className: 'bt-thumb', 'aria-hidden': true }),
-        [['bot', 'Bot'], ['upload', 'Upload']].map(([id, label]) => h('button', { key: id, type: 'button', role: 'tab', className: 'bt-avedit-tab', 'aria-selected': tab === id, onClick: () => setTab(id) }, t(label)))),
+        [['bot', 'بات'], ['upload', 'بارگذاری']].map(([id, label]) => h('button', { key: id, type: 'button', role: 'tab', className: 'bt-avedit-tab', 'aria-selected': tab === id, onClick: () => setTab(id) }, t(label)))),
       h('button', {
-        type: 'button', className: 'bt-avedit-tab bt-avedit-reset', title: t('Reset character to default'),
+        type: 'button', className: 'bt-avedit-tab bt-avedit-reset', title: t('بازگرداندن شخصیت به پیش‌فرض'),
         onClick: () => run(actions.updateBot(bot.id, { avatar: null, color: null })),
-      }, t('Reset'))),
+      }, t('بازنشانی'))),
     tab === 'bot' ? h(CharacterGrid, {
       look, hasPhoto,
       onShape: shape => run(actions.updateBot(bot.id, { avatar: { shape } })),
@@ -173,18 +173,18 @@ function AvatarEditor({ bot, actions, run, onClose }) {
     hasPhoto ? h('img', { src: look.image, alt: '' }) : null,
     h('div', null, t('Drag, drop, or paste an image')),
     h('div', { className: 'bt-actions', style: { justifyContent: 'center' } },
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => fileRef.current?.click() }, hasPhoto ? t('Replace') : t('Browse files')),
-      hasPhoto ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => run(actions.updateBot(bot.id, { avatar: hasShape(bot.avatar?.shape) ? { shape: bot.avatar.shape } : null })) }, t('Remove photo')) : null),
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => fileRef.current?.click() }, hasPhoto ? t('جایگزینی') : t('مرور فایل‌ها')),
+      hasPhoto ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => run(actions.updateBot(bot.id, { avatar: hasShape(bot.avatar?.shape) ? { shape: bot.avatar.shape } : null })) }, t('حذف عکس')) : null),
     h('input', { ref: fileRef, type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif', hidden: true, onChange: (event) => { const file = event.target.files?.[0]; event.target.value = ''; upload(file) } })) : null)
 }
 
 function MemoryCard({ bot, actions }) {
   const count = useMemoryCount(bot.id, actions)
-  const label = count === null ? t('Loading…') : count === 0 ? t('Nothing saved yet') : count === 1 ? t('1 entry') : t('{count} entries', { count })
-  return h(Card, { title: t('Memory') },
+  const label = count === null ? t('Loading…') : count === 0 ? t('هنوز چیزی ذخیره نشده') : count === 1 ? t('1 entry') : t('{count} entries', { count })
+  return h(Card, { title: t('حافظه') },
     h('button', { type: 'button', className: 'bt-set-row bt-bs-row', 'aria-label': t("Manage {name}'s memory", { name: bot.name }), onClick: () => actions.openMemory(bot.id) },
       h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, label)),
-      h('span', { className: 'bt-mem-row-go' }, t('Manage'), h(ChevronRightIcon))))
+      h('span', { className: 'bt-mem-row-go' }, t('مدیریت'), h(ChevronRightIcon))))
 }
 
 // A Bot's settings as grouped cards: who it is (avatar, name, label), what it runs on
@@ -209,51 +209,51 @@ export function BotSettingsForm({ bot, roster, actions, run }) {
   useEffect(() => { void actions.refreshModels?.() }, [bot.id])
   return h('div', { className: 'bt-bs' },
     h('div', { className: 'bt-bs-hero' },
-      h('div', { className: 'bt-avatar-anchor', 'data-setting': 'Edit Bot avatar' },
-        h('button', { type: 'button', className: 'bt-avatar-trigger', 'aria-label': t('Edit Bot avatar'), 'aria-expanded': editing, onClick: () => setEditing(value => !value) },
+      h('div', { className: 'bt-avatar-anchor', 'data-setting': 'ویرایش آواتار بات' },
+        h('button', { type: 'button', className: 'bt-avatar-trigger', 'aria-label': t('ویرایش آواتار بات'), 'aria-expanded': editing, onClick: () => setEditing(value => !value) },
           h(BotMark, { bot, size: 64, live: true }),
           h('span', { className: 'bt-avatar-pencil', 'aria-hidden': true }, h(PencilIcon))),
         editing ? h(AvatarEditor, { bot, actions, run, onClose: closeEditor }) : null),
       h('div', { className: 'bt-bs-who' },
         h('span', { className: 'bt-bs-name' }, bot.name),
-        h('span', { className: 'bt-bs-sub' }, [bot.role, isMainBot ? t('Main Bot') : ''].filter(Boolean).join(' · ') || t('Bot')))),
-    h(Card, { title: t('Profile') },
-      h(Row, { label: t('Name') }, h(InlineText, { label: t('Name'), value: bot.name, placeholder: 'Bob', required: true, maxLength: 40, onSave: name => save({ name }) })),
-      h(Row, { label: t('Label'), hint: t('Optional. Shown under the name.') }, h(InlineText, { label: t('Label'), value: bot.role, placeholder: t('Research, admin…'), maxLength: 24, onSave: role => save({ role }) }))),
-    h(Card, { title: t('Model') },
+        h('span', { className: 'bt-bs-sub' }, [bot.role, isMainBot ? t('بات اصلی') : ''].filter(Boolean).join(' · ') || t('بات')))),
+    h(Card, { title: t('پروفایل') },
+      h(Row, { label: t('نام') }, h(InlineText, { label: t('نام'), value: bot.name, placeholder: 'Bob', required: true, maxLength: 40, onSave: name => save({ name }) })),
+      h(Row, { label: t('برچسب'), hint: t('اختیاری. زیر نام نشان داده می‌شود.') }, h(InlineText, { label: t('برچسب'), value: bot.role, placeholder: t('Research, admin…'), maxLength: 24, onSave: role => save({ role }) }))),
+    h(Card, { title: t('مدل') },
       h('div', { className: 'bt-set-row bt-bs-row' },
-        h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('Model')), h('span', { className: 'bt-set-hint' }, modelHint(bot, roster))),
+        h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('مدل')), h('span', { className: 'bt-set-hint' }, modelHint(bot, roster))),
         h(ModelMenu, { bot, roster, actions, run }))),
-    h(Card, { title: t('Working folder') },
+    h(Card, { title: t('پوشهٔ کاری') },
       h('div', { className: 'bt-set-row bt-bs-row' },
-        h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('Folder'))),
+        h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('پوشه'))),
         h(FolderMenu, { value: bot.workDir, actions, run, onPick: workDir => save({ workDir }) }))),
-    h(Card, { title: t('Instructions') },
-      h(Row, { label: t('What this Bot does'), hint: t('Its job on the team. Part of the Bot\'s system prompt.'), stack: true },
-        h(InlineText, { label: t('Instructions'), value: bot.instructions, multiline: true, placeholder: t('What this Bot is responsible for…'), onSave: instructions => save({ instructions }) }))),
+    h(Card, { title: t('دستورالعمل‌ها') },
+      h(Row, { label: t('این بات چه می‌کند'), hint: t('Its job on the team. Part of the Bot\'s system prompt.'), stack: true },
+        h(InlineText, { label: t('دستورالعمل‌ها'), value: bot.instructions, multiline: true, placeholder: t('What this Bot is responsible for…'), onSave: instructions => save({ instructions }) }))),
     h(BotCapabilitiesCard, { bot, roster, actions, run, Card, SwitchRow }),
     roster.memory === false ? null : h(MemoryCard, { bot, actions }),
     h(BotSchedules, { bot, roster, actions }),
-    h(Card, { title: t('Main Bot') },
+    h(Card, { title: t('بات اصلی') },
       onlyMain
         ? h('div', { className: 'bt-set-row bt-bs-row' },
             h('span', { className: 'bt-set-copy' },
-              h('span', { className: 'bt-bs-label' }, t('Main Bot')),
+              h('span', { className: 'bt-bs-label' }, t('بات اصلی')),
               h('span', { className: 'bt-set-hint' }, t('The only Main Bot. To hand the role to another Bot, use Main Bot on the Bots page.'))),
-            h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => actions.openSettings('bots') }, t('Change')))
-        : h(SwitchRow, { label: t('Main Bot'), hint: t('Can create and change Bots, and runs every group chat.'), on: isMainBot, onChange: on => run(actions.setMain(bot.id, on)) })),
+            h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => actions.openSettings('bots') }, t('تغییر')))
+        : h(SwitchRow, { label: t('بات اصلی'), hint: t('Can create and change Bots, and runs every group chat.'), on: isMainBot, onChange: on => run(actions.setMain(bot.id, on)) })),
     // The Main Bot tile is always first and always shown, like in the context menu.
-    isTile ? null : h(Card, { title: t('Sidebar') },
-      h(SwitchRow, { setting: 'Pin', label: t('Pin'), hint: t('Kept above the other chats.'), on: bot.pinned === true, onChange: pinned => run(actions.setFlags(bot.id, { pinned })) }),
-      isMainBot ? null : h(SwitchRow, { setting: 'Hide from sidebar', label: t('Hide from sidebar'), hint: t('Search still finds it.'), on: bot.hidden === true, onChange: hidden => run(actions.setFlags(bot.id, { hidden })) })),
-    h(Card, { title: t('Manage') },
-      h('button', { type: 'button', className: 'bt-set-row bt-bs-row', 'data-setting': 'Duplicate', onClick: duplicate },
-        h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('Duplicate')), h('span', { className: 'bt-set-hint' }, t('A copy with the same job and model, and fresh memory.'))),
+    isTile ? null : h(Card, { title: t('نوار کناری') },
+      h(SwitchRow, { setting: 'سنجاق', label: t('سنجاق'), hint: t('بالای بقیهٔ گفتگوها نگه داشته می‌شود.'), on: bot.pinned === true, onChange: pinned => run(actions.setFlags(bot.id, { pinned })) }),
+      isMainBot ? null : h(SwitchRow, { setting: 'پنهان از نوار کناری', label: t('پنهان از نوار کناری'), hint: t('جست‌وجو هنوز پیدایش می‌کند.'), on: bot.hidden === true, onChange: hidden => run(actions.setFlags(bot.id, { hidden })) })),
+    h(Card, { title: t('مدیریت') },
+      h('button', { type: 'button', className: 'bt-set-row bt-bs-row', 'data-setting': 'تکثیر', onClick: duplicate },
+        h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('تکثیر')), h('span', { className: 'bt-set-hint' }, t('A copy with the same job and model, and fresh memory.'))),
         h('span', { className: 'bt-chevron' }, h(ChevronRightIcon))),
-      isMainBot ? null : h('button', { type: 'button', className: 'bt-set-row bt-bs-row bt-bs-danger', 'data-setting': 'Delete Bot', 'data-confirm': confirming || undefined, onClick: remove },
+      isMainBot ? null : h('button', { type: 'button', className: 'bt-set-row bt-bs-row bt-bs-danger', 'data-setting': 'حذف بات', 'data-confirm': confirming || undefined, onClick: remove },
         h('span', { className: 'bt-set-copy' },
-          h('span', { className: 'bt-bs-label' }, confirming ? t('Delete {name}?', { name: bot.name }) : t('Delete Bot')),
-          h('span', { className: 'bt-set-hint' }, confirming ? t('Click again to delete. Its chats are archived.') : t('Removes the Bot from the team.'))),
+          h('span', { className: 'bt-bs-label' }, confirming ? t('Delete {name}?', { name: bot.name }) : t('حذف بات')),
+          h('span', { className: 'bt-set-hint' }, confirming ? t('برای حذف دوباره کلیک کنید. گفتگوهایش بایگانی می‌شود.') : t('بات را از تیم حذف می‌کند.'))),
         h('span', { className: 'bt-chevron' }, h(ChevronRightIcon)))))
 }
 

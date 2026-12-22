@@ -209,9 +209,9 @@ export function install(rt) {
   /** Start reinstalling the newest version; the answer comes back through `check`. */
   function start() {
     if (status.phase === 'installing') return view()
-    if (target === null) throw new Error('No ApmixBot update is available')
+    if (target === null) throw new Error('به‌روزرسانی‌ای برای اپ‌میکسبات موجود نیست')
     const service = manager()
-    if (typeof service?.installBundle !== 'function') throw new Error('The engine plugin manager is not available in this profile')
+    if (typeof service?.installBundle !== 'function') throw new Error('مدیر افزونهٔ موتور در این پروفایل در دسترس نیست')
     const chosen = target
     Object.assign(status, { phase: 'installing', error: null })
     void Promise.resolve(service.installBundle(chosen.spec, chosen.registry ? { registry: chosen.registry } : {}))

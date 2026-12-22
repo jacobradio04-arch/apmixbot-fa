@@ -64,7 +64,7 @@ export function createRuntime(ctx, config = {}) {
     statePath: join(home, 'state.json'),
     defaults: {
       mainName: config.mainName ?? 'Chief',
-      mainRole: config.mainRole ?? 'Chief of Staff',
+      mainRole: config.mainRole ?? 'رئیس ستاد',
     },
   }
   for (const module of MODULES) module.install(rt)

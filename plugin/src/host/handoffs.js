@@ -10,7 +10,7 @@ import { headOf } from './text.js'
 
 const minutes = since => {
   const count = Math.floor((Date.now() - since) / 60_000)
-  return count < 1 ? 'for less than a minute' : `for ${count} min`
+  return count < 1 ? 'کمتر از یک دقیقه' : `for ${count} min`
 }
 
 export function install(rt) {
@@ -93,7 +93,7 @@ export function install(rt) {
     heldText.delete(workId)
     if (text.length > TEXT_KEPT) {
       heldText.set(workId, text)
-      void rt.attachLong(text, 'Pending answer.txt', TEXT_KEPT).then((long) => {
+      void rt.attachLong(text, 'answer.txt در انتظار', TEXT_KEPT).then((long) => {
         if (!long || works()[workId] !== work || heldText.get(workId) !== text) return
         work.heldFile = long.files[0]
         save()
@@ -175,7 +175,7 @@ export function install(rt) {
     const sessions = [...new Set([chat, ...(rt.groupSessionsOf?.(botId) ?? [])])]
     const place = sessionId => {
       const room = rt.roomOf(rt.groupOwners.get(sessionId)?.roomId)
-      return room ? `in group "${room.name}"` : 'in its own chat'
+      return room ? `in group "${room.name}"` : 'در گفتگوی خصوصی‌اش'
     }
     const forWhom = (sessionId, info) => {
       if (rt.groupOwners.has(sessionId)) return info?.askedBy && nameOf(info.askedBy) ? `, for ${nameOf(info.askedBy)}` : ''
@@ -193,7 +193,7 @@ export function install(rt) {
     const switching = [...(rt.switchJobs?.() ?? [])].find(job => job.botId === botId)
     const running = sessions.filter(sessionId => rt.live.get(sessionId)?.turn !== undefined)
     if (approval !== undefined) lines.push(`waiting for the user's approval to run ${approval.tool || 'a tool'} ${place(approval.sessionId)} (${minutes(approval.at)})`)
-    else if (switching !== undefined) lines.push(`moving on to a fresh part of its ${switching.roomId ? `conversation in group "${rt.roomOf(switching.roomId)?.name ?? '?'}"` : 'own chat'}`)
+    else if (switching !== undefined) lines.push(`moving on to a fresh part of its ${switching.roomId ? `conversation in group "${rt.roomOf(switching.roomId)?.name ?? '?'}"` : 'گفتگوی خصوصی'}`)
     for (const sessionId of approval === undefined && switching === undefined ? running : []) {
       const entry = rt.live.get(sessionId)
       lines.push(`working ${place(sessionId)} ${minutes(entry.since ?? Date.now())}${forWhom(sessionId, entry.info)}${doing(entry)}`)
@@ -201,7 +201,7 @@ export function install(rt) {
     for (const { work, out } of held(busyWith(running))) {
       if (work.to !== botId) continue
       const forName = nameOf(work.from) ? `, for ${nameOf(work.from)}` : ''
-      const on = [...new Set(out.map(child => (child.room ? `group "${rt.roomOf(child.room)?.name ?? 'a group'}"` : nameOf(child.to) ?? 'a teammate')))]
+      const on = [...new Set(out.map(child => (child.room ? `group "${rt.roomOf(child.room)?.name ?? 'یک گروه'}"` : nameOf(child.to) ?? 'یک هم‌تیمی')))]
       lines.push(on.length > 0 ? `waiting for ${on.join(' and ')} to hand back work${forName}` : `about to go on with work${forName}, whose results came back`)
     }
     if (lines.length === 0) lines.push('idle')

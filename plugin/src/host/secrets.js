@@ -206,9 +206,9 @@ export function install(rt) {
   }
 
   const scopeText = (scope) => {
-    if (scope === 'all') return 'every Bot'
+    if (scope === 'all') return 'هر بات'
     const names = scope.map(id => rt.botOf(id)?.name).filter(Boolean)
-    return names.length === 0 ? 'no Bot' : names.join(', ')
+    return names.length === 0 ? 'باتی نیست' : names.join(', ')
   }
   const usage = name => `$${envName(name)} in bash, or $env:${envName(name)} in PowerShell`
 
@@ -253,7 +253,7 @@ export function install(rt) {
   }
 
   const cleanValue = (raw) => {
-    if (typeof raw !== 'string') throw new Error('Type the key first')
+    if (typeof raw !== 'string') throw new Error('ابتدا کلید را بنویسید')
     const value = raw.trim()
     if (value.length < MIN_VALUE) throw new Error(`A key must have at least ${MIN_VALUE} characters`)
     if (value.length > MAX_VALUE) throw new Error(`A key can have at most ${MAX_VALUE} characters`)
@@ -261,13 +261,13 @@ export function install(rt) {
   }
   const cleanScope = (raw) => {
     if (raw === 'all') return 'all'
-    if (!Array.isArray(raw)) throw new Error('Choose every Bot or a list of Bots')
+    if (!Array.isArray(raw)) throw new Error('همهٔ بات‌ها یا فهرستی از بات‌ها را انتخاب کنید')
     return [...new Set(raw.filter(id => typeof id === 'string' && rt.botOf(id) !== undefined))]
   }
   const pendingRequest = (id) => {
     const found = findRequest(String(id ?? ''))
-    if (found === undefined) throw new Error('This request is gone')
-    if (found.request.status !== 'pending') throw new Error('This request was already answered')
+    if (found === undefined) throw new Error('این درخواست از بین رفته است')
+    if (found.request.status !== 'pending') throw new Error('این درخواست قبلاً پاسخ داده شده')
     return found
   }
 
@@ -348,7 +348,7 @@ export function install(rt) {
     },
     async 'secret-update'(body) {
       const secret = secrets.get(normalizeName(body.name))
-      if (secret === undefined) throw new Error('No such key')
+      if (secret === undefined) throw new Error('چنین کلیدی نیست')
       secret.scope = cleanScope(body.scope)
       secret.updatedAt = Date.now()
       const notes = []
@@ -358,7 +358,7 @@ export function install(rt) {
     },
     async 'secret-delete'(body) {
       const name = normalizeName(body.name)
-      if (!secrets.delete(name)) throw new Error('No such key')
+      if (!secrets.delete(name)) throw new Error('چنین کلیدی نیست')
       const notes = []
       reconcile(name, notes)
       await commit(notes)
@@ -409,7 +409,7 @@ export function install(rt) {
       const secret = secrets.get(name)
       if (canUse(secret, bot.id)) return `${name} is already saved and you may use it: ${usage(name)}. You cannot see the value; never print it.`
       if (rt.groupOwners.has(id)) return 'Secret cards only work in your own chat. Tell the group you will ask the user in your own chat, and call request_secret there.'
-      if (!rt.chatOwners.has(id)) return 'Secret cards only work in your current own chat.'
+      if (!rt.chatOwners.has(id)) return 'کارت‌های راز فقط در گفتگوی خصوصی جاری شما کار می‌کنند.'
       const readOnly = rt.readOnly()
       if (readOnly !== undefined) return `No card can be shown now. ${readOnly}`
       const list = requestsOf(bot.id)

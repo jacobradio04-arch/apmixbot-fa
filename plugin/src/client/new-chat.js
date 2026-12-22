@@ -96,14 +96,14 @@ export function NewChat({ mode, roster, actions }) {
   })
   const options = []
   if (!group && picked.length === 0 && mode !== 'search' && wanted === '') {
-    options.push({ key: 'new', icon: h(PlusIcon), label: t('Create new Bot'), run: createBot })
-    options.push({ key: 'group', icon: h(PeopleIcon), label: t('Create group chat'), run: () => { setGroup(true); setCursor(0); inputRef.current?.focus() } })
+    options.push({ key: 'new', icon: h(PlusIcon), label: t('ایجاد بات جدید'), run: createBot })
+    options.push({ key: 'group', icon: h(PeopleIcon), label: t('ایجاد گروه‌چت'), run: () => { setGroup(true); setCursor(0); inputRef.current?.focus() } })
     if ((roster.agents ?? []).length === 0 && actions.addAgent) {
-      options.push({ key: 'agent', icon: h(AgentIcon, { size: 16 }), label: t('Add Engine Agent'), run: () => run(async () => { await actions.addAgent(); close() }) })
+      options.push({ key: 'agent', icon: h(AgentIcon, { size: 16 }), label: t('افزودن ایجنت موتور'), run: () => run(async () => { await actions.addAgent(); close() }) })
     }
   }
   for (const bot of matches) {
-    options.push({ key: bot.id, bot, label: bot.name, hint: choosingAdmin ? t('Make admin') : group || picked.length > 0 ? t('Add to group chat') : undefined, run: () => openBot(bot) })
+    options.push({ key: bot.id, bot, label: bot.name, hint: choosingAdmin ? t('مدیر کن') : group || picked.length > 0 ? t('افزودن به گروه‌چت') : undefined, run: () => openBot(bot) })
   }
   if (wanted !== '' && !exact && mode !== 'search') options.push({ key: 'create', icon: h(PlusIcon), label: t('Create new Bot “{name}”', { name: query.trim() }), run: createBot })
   const active = Math.min(cursor, Math.max(options.length - 1, 0))
@@ -122,17 +122,17 @@ export function NewChat({ mode, roster, actions }) {
   }
   const adminBot = admin === null ? undefined : roster.byId[admin]
   const recipients = adminBot ? [adminBot, ...pickedBots] : pickedBots
-  const placeholder = recipients.length > 0 ? t('Message {name}', { name: recipients.map(bot => bot.name).join(t(' and ')) }) : t('Message Bot')
+  const placeholder = recipients.length > 0 ? t('Message {name}', { name: recipients.map(bot => bot.name).join(t(' and ')) }) : t('پیام به بات')
   const unpick = () => {
     if (picked.length > 0) setPicked(current => current.slice(0, -1))
     else if (admin !== null) setAdmin(null)
   }
   return h('div', { className: 'bt-pane', style: { left: paneLeft } },
-    h('div', { className: 'bt-newchat', role: 'dialog', 'aria-label': mode === 'search' ? t('Search') : t('New chat') },
+    h('div', { className: 'bt-newchat', role: 'dialog', 'aria-label': mode === 'search' ? t('جست‌وجو') : t('گفتگوی جدید') },
       h('div', { className: 'bt-to' },
         h('span', { className: 'bt-to-label' }, t('To:')),
         adminBot
-          ? h('span', { key: adminBot.id, className: 'bt-token bt-token-admin', title: t('Admin') },
+          ? h('span', { key: adminBot.id, className: 'bt-token bt-token-admin', title: t('مدیر') },
               h(BotMark, { bot: adminBot, size: 16 }), adminBot.name, h(AdminStar),
               h('button', { type: 'button', 'aria-label': t('Remove {name}', { name: adminBot.name }), onClick: () => setAdmin(null) }, '×'))
           : null,
@@ -141,8 +141,8 @@ export function NewChat({ mode, roster, actions }) {
           h(BotMark, { bot, size: 16 }), bot.name,
           h('button', { type: 'button', 'aria-label': t('Remove {name}', { name: bot.name }), onClick: () => setPicked(current => current.filter(id => id !== bot.id)) }, '×'))),
         h('input', {
-          ref: inputRef, autoFocus: true, value: query, 'aria-label': t('Recipient'),
-          placeholder: mode === 'search' ? t('Search Bots…') : choosingAdmin ? t('Choose the group admin') : group ? t('Who to chat with…') : t('Start a chat with…'),
+          ref: inputRef, autoFocus: true, value: query, 'aria-label': t('گیرنده'),
+          placeholder: mode === 'search' ? t('Search Bots…') : choosingAdmin ? t('مدیر گروه را انتخاب کنید') : group ? t('Who to chat with…') : t('Start a chat with…'),
           onChange: (event) => { setQuery(event.target.value); setCursor(0) },
           onKeyDown: (event) => {
             if (event.nativeEvent.isComposing) return
@@ -155,15 +155,15 @@ export function NewChat({ mode, roster, actions }) {
         group && admin !== null
           ? h('button', {
               type: 'button', className: 'bt-send bt-to-create', disabled: busy || picked.length === 0,
-              title: picked.length === 0 ? t('Add at least one more Bot') : undefined, onClick: createGroup,
-            }, t('Create group chat'))
+              title: picked.length === 0 ? t('دست‌کم یک بات دیگر اضافه کنید') : undefined, onClick: createGroup,
+            }, t('ایجاد گروه‌چت'))
           : null,
-        h('button', { type: 'button', className: 'bt-x', 'aria-label': t('Close new chat'), onClick: close }, '×')),
+        h('button', { type: 'button', className: 'bt-x', 'aria-label': t('بستن گفتگوی جدید'), onClick: close }, '×')),
       h('div', { ref: drop, className: 'bt-drop' },
-        h('div', { ref: glide.box, role: 'listbox', 'aria-label': t('Recipients'), className: 'bt-drop-list' },
+        h('div', { ref: glide.box, role: 'listbox', 'aria-label': t('گیرنده‌ها'), className: 'bt-drop-list' },
           h('span', { ref: glide.thumb, className: 'bt-thumb', 'aria-hidden': true }),
           options.length === 0
-            ? h('div', { className: 'bt-hint' }, mode === 'search' ? t('No Bots match') : t('Type a name to create a Bot'))
+            ? h('div', { className: 'bt-hint' }, mode === 'search' ? t('هیچ باتی مطابقت ندارد') : t('برای ساخت بات نامی بنویسید'))
             : options.map((option, index) => h('button', {
                 key: option.key, type: 'button', role: 'option', className: 'bt-option', 'aria-selected': index === active, 'data-flip': option.key,
                 onMouseEnter: () => setCursor(index), onClick: option.run,
@@ -183,5 +183,5 @@ export function NewChat({ mode, roster, actions }) {
               if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); sendMessage() }
             },
           }),
-          h('button', { type: 'button', className: 'bt-nc-send', 'aria-label': t('Send message'), disabled: busy || message.trim() === '' || picked.length === 0, onClick: sendMessage }, h(ArrowUpIcon))))))
+          h('button', { type: 'button', className: 'bt-nc-send', 'aria-label': t('ارسال پیام'), disabled: busy || message.trim() === '' || picked.length === 0, onClick: sendMessage }, h(ArrowUpIcon))))))
 }

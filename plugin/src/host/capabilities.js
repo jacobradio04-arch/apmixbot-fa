@@ -38,7 +38,7 @@ export function expandCapabilityNames(capabilities, library) {
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const strings = value => {
   if (value === undefined) return []
-  if (!Array.isArray(value) || value.some(item => typeof item !== 'string')) throw new Error('Arguments must be a list of text values.')
+  if (!Array.isArray(value) || value.some(item => typeof item !== 'string')) throw new Error('آرگومان‌ها باید فهرستی از مقادیر متنی باشند.')
   return [...value]
 }
 const stringMap = (value, label) => {
@@ -93,7 +93,7 @@ export function install(rt) {
     // A connected app's MCP server is mounted under this name already (apps.js).
     if (!previous && rt.appServerNames?.().includes(name)) throw new Error(`The app ${name} already uses that name. Pick another name for the capability.`)
     if (previous && !ui) editCheck(previous, botId, 'change')
-    if (previous && previous.kind !== kind) throw new Error('A capability cannot change its kind. Delete it and save a new one.')
+    if (previous && previous.kind !== kind) throw new Error('یک قابلیت نمی‌تواند نوعش را عوض کند. حذفش کنید و یکی جدید ذخیره کنید.')
     const now = Date.now()
     const item = {
       name,
@@ -107,9 +107,9 @@ export function install(rt) {
       const transport = body.transport === 'streamable-http' ? 'streamable-http' : 'stdio'
       if (transport === 'stdio') {
         const command = String(body.command ?? '').trim()
-        if (command === '') throw new Error('Enter a command for the MCP server.')
+        if (command === '') throw new Error('فرمانی برای سرور MCP وارد کنید.')
         const args = strings(body.args)
-        const env = stringMap(body.env, 'Environment variables')
+        const env = stringMap(body.env, 'متغیرهای محیطی')
         const changed = !previous || previous.kind !== 'mcp' || previous.transport !== 'stdio'
           || previous.command !== command || !same(previous.args ?? [], args) || !same(previous.env ?? {}, env)
         Object.assign(item, { transport, command, args, env, approved: ui ? true : changed ? false : previous.approved === true })
@@ -118,8 +118,8 @@ export function install(rt) {
         try {
           const parsed = new URL(url)
           if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') throw new Error()
-        } catch { throw new Error('Enter a valid HTTP or HTTPS URL.') }
-        Object.assign(item, { transport, url, headers: stringMap(body.headers, 'Headers'), approved: true })
+        } catch { throw new Error('نشانی معتبر HTTP یا HTTPS وارد کنید.') }
+        Object.assign(item, { transport, url, headers: stringMap(body.headers, 'سرصفحه‌ها'), approved: true })
       }
     } else if (kind === 'skill') {
       item.content = String(body.content ?? '').trim()
@@ -158,7 +158,7 @@ export function install(rt) {
     await rt.load()
     writeCheck()
     const caller = rt.botOf(callerId)
-    if (!caller) throw new Error('Only Bots on the team can change capabilities.')
+    if (!caller) throw new Error('فقط بات‌های تیم می‌توانند قابلیت‌ها را تغییر دهند.')
     const target = targetRef ? rt.findBot(targetRef) : caller
     if (!target) throw new Error(`No Bot named ${targetRef}.`)
     if (target.id !== caller.id && !rt.isMain(callerId)) throw new Error('Only a Main Bot can change another Bot’s capabilities.')
@@ -245,7 +245,7 @@ export function install(rt) {
     if (!pluginPromise) {
       pluginPromise = (async () => {
         const loader = ctx.get?.('loader')
-        if (typeof loader?.import !== 'function') throw new Error('This engine cannot load MCP servers.')
+        if (typeof loader?.import !== 'function') throw new Error('این موتور نمی‌تواند سرورهای MCP را بارگذاری کند.')
         const exports = await loader.import(MCP_CLIENT)
         return loader.unwrapExports?.(exports) ?? exports?.default ?? exports
       // A failed import is tried again by the next mount.
@@ -317,7 +317,7 @@ export function install(rt) {
       statusSet(bot.id, name, sessionId, { state: 'ready' })
     } catch (error) {
       await drop()
-      const message = rt.redactSecrets([error, error?.cause].filter(Boolean).map(part => String(part?.message ?? part)).join(': ') || 'Connection failed').slice(0, 300)
+      const message = rt.redactSecrets([error, error?.cause].filter(Boolean).map(part => String(part?.message ?? part)).join(': ') || 'اتصال ناموفق بود').slice(0, 300)
       statusSet(bot.id, name, sessionId, { state: 'error', error: message })
     }
   }
@@ -476,12 +476,12 @@ export function install(rt) {
       await rt.load()
       writeCheck()
       const bot = rt.botOf(String(body.botId ?? ''))
-      if (!bot) throw new Error('Unknown Bot')
+      if (!bot) throw new Error('بات ناشناخته')
       const name = String(body.name ?? '')
       if (!own(library(), name)) throw new Error(`No capability named ${name}.`)
       return setAttached(bot, name, body.attached === true)
     }
-    throw new Error('Unknown capability operation.')
+    throw new Error('عملیات قابلیت ناشناخته.')
   }
   const secretsChanged = rt.secretsChanged
   rt.secretsChanged = () => {

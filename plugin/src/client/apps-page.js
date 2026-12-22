@@ -24,19 +24,19 @@ export function tileOf(id, name) {
 
 export function statusLine(app) {
   if (app.signingIn) return t('Finish signing in in your browser…')
-  if (app.enabled === false || app.state === 'off') return t('Switched off')
+  if (app.enabled === false || app.state === 'off') return t('خاموش شد')
   if (app.state === 'connecting') return t('Connecting…')
   if (app.state === 'ready') {
-    if (!(app.tools > 0)) return t('Ready')
+    if (!(app.tools > 0)) return t('آماده')
     return app.lookedUp ? t('Ready · {count} tools, found by your Bots as they need them', { count: app.tools }) : t('Ready · {count} tools', { count: app.tools })
   }
-  if (app.state === 'sign-in') return app.error || t('Sign in to finish connecting')
-  return app.error || t('Could not connect')
+  if (app.state === 'sign-in') return app.error || t('برای تکمیل اتصال وارد شوید')
+  return app.error || t('اتصال ناموفق بود')
 }
 
 // The tools Bots use without asking, by app: "Vercel: list_deployments, get_project · GitHub: get_me".
 export function allowedLine(allowed = []) {
-  if (allowed.length === 0) return t('None. A Bot asks before it uses a tool of an app, and "Always allow" on its card puts the tool here.')
+  if (allowed.length === 0) return t('None. A Bot asks before it uses a tool of an app, and "همیشه اجازه بده" on its card puts the tool here.')
   const byApp = new Map()
   for (const entry of allowed) byApp.set(entry.app, [...(byApp.get(entry.app) ?? []), entry.tool])
   return [...byApp].map(([app, tools]) => `${app}: ${tools.join(', ')}`).join(' · ')
@@ -56,15 +56,15 @@ export function searchCatalog(query = '') {
 // ApmixBot itself.
 export function connectFields(entry) {
   if (entry.auth === 'oauth') return { key: false, client: entry.needsClient ? 'required' : 'optional', button: t('Sign in with {name}', { name: entry.name }), signsIn: true }
-  if (entry.auth === 'bearer' || entry.auth === 'header') return { key: true, client: 'none', button: t('Connect'), signsIn: false }
-  return { key: false, client: 'none', button: t('Connect'), signsIn: false }
+  if (entry.auth === 'bearer' || entry.auth === 'header') return { key: true, client: 'none', button: t('اتصال'), signsIn: false }
+  return { key: false, client: 'none', button: t('اتصال'), signsIn: false }
 }
 
 export const SIGN_INS = [
-  ['auto', 'Find out for me', 'Signs in when the app asks'],
-  ['bearer', 'An API key or token', 'Sent as Authorization: Bearer'],
-  ['header', 'A key in a header of its own', 'Sent in the header you name'],
-  ['none', 'No sign-in', 'The app needs no account'],
+  ['auto', 'برای من بررسی کن', 'وقتی اپ می‌خواهد وارد می‌شود'],
+  ['bearer', 'کلید API یا توکن', 'Sent as Authorization: Bearer'],
+  ['header', 'کلیدی در سرصفحه‌ای جداگانه', 'در سرصفحه‌ای که نام می‌برید ارسال می‌شود'],
+  ['none', 'No sign-in', 'این اپ به حساب نیاز ندارد'],
 ]
 // The fields the form of an app added by its address shows for a way to sign in.
 export function addFields(auth) {
@@ -169,16 +169,16 @@ function RedirectAddress({ redirect }) {
   }, [copied])
   if (!redirect) return null
   return h('div', { className: 'bt-secret-edit-block' },
-    h('div', { className: 'bt-secret-edit-label' }, t('Redirect address')),
+    h('div', { className: 'bt-secret-edit-label' }, t('نشانی بازگردانی')),
     h('div', { className: 'bt-secret-inline' },
       h('code', { className: 'bt-app-code' }, redirect),
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => { void copyText(redirect).then(setCopied) } }, copied ? t('Copied') : t('Copy'))))
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => { void copyText(redirect).then(setCopied) } }, copied ? t('کپی شد') : t('کپی'))))
 }
 
 function ClientFields({ form, set, redirect }) {
   return [
     h(RedirectAddress, { key: 'redirect', redirect }),
-    h('input', { key: 'id', className: 'bt-input', 'aria-label': t('Client ID'), placeholder: t('Client ID'), value: form.clientId, spellCheck: false, autoComplete: 'off', onChange: event => set({ clientId: event.target.value }) }),
+    h('input', { key: 'id', className: 'bt-input', 'aria-label': t('شناسهٔ کلاینت'), placeholder: t('شناسهٔ کلاینت'), value: form.clientId, spellCheck: false, autoComplete: 'off', onChange: event => set({ clientId: event.target.value }) }),
     h('label', { key: 'secret', className: 'bt-q-field bt-secret-field' }, h(KeyIcon), h(MaskedInput, { value: form.clientSecret, onChange: clientSecret => set({ clientSecret }), label: t('Client secret (if it has one)') })),
   ]
 }
@@ -203,18 +203,18 @@ function CatalogForm({ entry, redirect, actions, onDone }) {
     void task.start(run, (url) => { if (url) setBlocked(url); else onDone() })
   }
   return h('div', { className: 'bt-connector-form' },
-    entry.note ? h('div', { className: 'bt-app-note' }, entry.note, entry.docs ? [' ', h('a', { key: 'docs', href: entry.docs, target: '_blank', rel: 'noopener noreferrer' }, t('How to set it up'))] : null) : null,
+    entry.note ? h('div', { className: 'bt-app-note' }, entry.note, entry.docs ? [' ', h('a', { key: 'docs', href: entry.docs, target: '_blank', rel: 'noopener noreferrer' }, t('نحوهٔ راه‌اندازی'))] : null) : null,
     entry.auth === 'none' ? h('div', { className: 'bt-app-note' }, t('{name} needs no account.', { name: entry.name })) : null,
     fields.key ? h('label', { className: 'bt-q-field bt-secret-field' }, h(KeyIcon), h(MaskedInput, { value: form.key, onChange: key => set({ key }), onEnter: connect, label: entry.keyLabel ?? t('API key'), autoFocus: true })) : null,
     own ? h(ClientFields, { form, set, redirect }) : null,
     fields.signsIn ? h('div', { className: 'bt-app-note' }, t('ApmixBot opens {name}\'s own sign-in page in your browser. You sign in there and choose what to allow; ApmixBot never sees your password.', { name: entry.name })) : null,
     h('div', { className: 'bt-connector-form-row' },
       fields.key && entry.keyUrl
-        ? h('a', { className: 'bt-connector-link', href: entry.keyUrl, target: '_blank', rel: 'noopener noreferrer' }, t('Get one'))
+        ? h('a', { className: 'bt-connector-link', href: entry.keyUrl, target: '_blank', rel: 'noopener noreferrer' }, t('بگیرید'))
         : fields.client === 'optional'
-          ? h('button', { type: 'button', className: 'bt-connector-link bt-app-linkish', 'aria-expanded': own, onClick: () => setOwn(!own) }, t('Use my own OAuth client'))
+          ? h('button', { type: 'button', className: 'bt-connector-link bt-app-linkish', 'aria-expanded': own, onClick: () => setOwn(!own) }, t('استفاده از کلاینت OAuth خودم'))
           : h('span', { className: 'bt-connector-link' }),
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: task.busy, onClick: onDone }, t('Cancel')),
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: task.busy, onClick: onDone }, t('لغو')),
       h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: !ready, onClick: connect }, task.busy ? t('Connecting…') : fields.button)),
     h(BlockedLink, { url: blocked }),
     task.error ? h('div', { className: 'bt-app-error', role: 'alert' }, task.error) : null)
@@ -228,7 +228,7 @@ function CatalogRow({ entry, connected, open, onToggle, redirect, actions }) {
         h('span', { className: 'bt-connector-name' }, entry.name),
         h('span', { className: 'bt-connector-status bt-app-about' }, entry.about)),
       connected
-        ? h('span', { className: 'bt-set-hint bt-app-done' }, h(CheckIcon), t('Connected'))
+        ? h('span', { className: 'bt-set-hint bt-app-done' }, h(CheckIcon), t('متصل شد'))
         : h('span', { className: 'bt-chevron', 'data-open': open || undefined, 'aria-hidden': true }, h(ChevronRightIcon))),
     open && !connected ? h(CatalogForm, { entry, redirect, actions, onDone: onToggle }) : null)
 }
@@ -240,8 +240,8 @@ function Catalog({ view, actions }) {
   const groups = searchCatalog(query)
   return h(Fragment, null,
     h('div', { className: 'bt-app-search' },
-      h('input', { className: 'bt-input', role: 'searchbox', 'aria-label': t('Search apps'), placeholder: t('Search {count} apps', { count: APP_CATALOG.length }), value: query, onChange: event => setQuery(event.target.value) })),
-    groups.length === 0 ? h('div', { className: 'bt-set-row' }, h('span', { className: 'bt-set-hint' }, t('No app by that name. Add it by its address below.'))) : null,
+      h('input', { className: 'bt-input', role: 'searchbox', 'aria-label': t('جست‌وجوی اپ‌ها'), placeholder: t('Search {count} apps', { count: APP_CATALOG.length }), value: query, onChange: event => setQuery(event.target.value) })),
+    groups.length === 0 ? h('div', { className: 'bt-set-row' }, h('span', { className: 'bt-set-hint' }, t('اپی با این نام نیست. آن را با نشانی زیر اضافه کنید.'))) : null,
     groups.map(group => h('div', { key: group.category, className: 'bt-app-group', role: 'group', 'aria-label': t(group.category) },
       h('div', { className: 'bt-app-cat' }, t(group.category)),
       group.entries.map(entry => h(CatalogRow, {
@@ -281,11 +281,11 @@ function ConnectedRow({ app, actions, run, open, onToggle }) {
       app.url ? h('div', { className: 'bt-set-hint bt-app-url' }, app.url) : null,
       h('div', { className: 'bt-connector-form-row' },
         h('span', { className: 'bt-connector-link' }),
-        app.state === 'error' ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: task.busy, onClick: () => run(actions.appRetry(app.id)) }, t('Try again')) : null,
+        app.state === 'error' ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: task.busy, onClick: () => run(actions.appRetry(app.id)) }, t('دوباره تلاش کنید')) : null,
         app.auth === 'oauth' || app.state === 'sign-in'
-          ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: task.busy, onClick: signIn }, app.state === 'sign-in' ? t('Sign in') : t('Sign in again'))
+          ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: task.busy, onClick: signIn }, app.state === 'sign-in' ? t('ورود') : t('ورود دوباره'))
           : null,
-        h('button', { type: 'button', className: 'bt-soft bt-soft-sm bt-secret-danger', 'data-confirm': confirm || undefined, onClick: remove }, h(TrashIcon), confirm ? t('Click again to remove') : t('Remove'))),
+        h('button', { type: 'button', className: 'bt-soft bt-soft-sm bt-secret-danger', 'data-confirm': confirm || undefined, onClick: remove }, h(TrashIcon), confirm ? t('برای حذف دوباره کلیک کنید') : t('حذف'))),
       h(BlockedLink, { url: blocked }),
       task.error ? h('div', { className: 'bt-app-error', role: 'alert' }, task.error) : null) : null)
 }
@@ -303,30 +303,30 @@ function AddByAddress({ redirect, actions, onDone }) {
   const add = () => {
     if (!ready) return
     const body = addBody(own ? form : { ...form, clientId: '', clientSecret: '' })
-    // Only "Find out for me" can end in a sign-in page.
+    // Only "برای من بررسی کن" can end in a sign-in page.
     const run = fields.client ? followSignIn(signInWindow(), actions.appAdd(body)) : Promise.resolve(actions.appAdd(body)).then(() => null)
     void task.start(run, (url) => { if (url) setBlocked(url); else onDone() })
   }
   const hint = SIGN_INS.find(([id]) => id === form.auth)[2]
   return h('div', { className: 'bt-set-row bt-set-paste bt-secret-add' },
-    h('input', { className: 'bt-input', 'aria-label': t('Name'), placeholder: t('Name, e.g. My app'), maxLength: 40, value: form.name, autoComplete: 'off', autoFocus: true, onChange: event => set({ name: event.target.value }) }),
-    h('input', { className: 'bt-input', 'aria-label': t('Address'), placeholder: t('Address, e.g. https://mcp.example.com/mcp'), value: form.url, spellCheck: false, autoComplete: 'off', 'aria-invalid': problem !== '' || undefined, onChange: event => set({ url: event.target.value }) }),
+    h('input', { className: 'bt-input', 'aria-label': t('نام'), placeholder: t('Name, e.g. My app'), maxLength: 40, value: form.name, autoComplete: 'off', autoFocus: true, onChange: event => set({ name: event.target.value }) }),
+    h('input', { className: 'bt-input', 'aria-label': t('نشانی'), placeholder: t('Address, e.g. https://mcp.example.com/mcp'), value: form.url, spellCheck: false, autoComplete: 'off', 'aria-invalid': problem !== '' || undefined, onChange: event => set({ url: event.target.value }) }),
     problem ? h('div', { className: 'bt-app-error', role: 'alert' }, problem) : null,
     h('div', { className: 'bt-secret-edit-block' },
-      h('div', { className: 'bt-secret-edit-label' }, t('How it signs in')),
-      h('select', { className: 'bt-select', 'aria-label': t('How it signs in'), value: form.auth, onChange: event => set({ auth: event.target.value }) },
+      h('div', { className: 'bt-secret-edit-label' }, t('نحوهٔ ورود')),
+      h('select', { className: 'bt-select', 'aria-label': t('نحوهٔ ورود'), value: form.auth, onChange: event => set({ auth: event.target.value }) },
         SIGN_INS.map(([id, label]) => h('option', { key: id, value: id }, t(label)))),
       h('div', { className: 'bt-set-hint' }, t(hint))),
-    fields.header ? h('input', { className: 'bt-input', 'aria-label': t('Header'), placeholder: t('Header, e.g. X-API-Key'), value: form.header, spellCheck: false, autoComplete: 'off', onChange: event => set({ header: event.target.value }) }) : null,
-    fields.key ? h('label', { className: 'bt-q-field bt-secret-field' }, h(KeyIcon), h(MaskedInput, { value: form.key, onChange: key => set({ key }), onEnter: add, label: t('Key') })) : null,
+    fields.header ? h('input', { className: 'bt-input', 'aria-label': t('سرصفحه'), placeholder: t('Header, e.g. X-API-Key'), value: form.header, spellCheck: false, autoComplete: 'off', onChange: event => set({ header: event.target.value }) }) : null,
+    fields.key ? h('label', { className: 'bt-q-field bt-secret-field' }, h(KeyIcon), h(MaskedInput, { value: form.key, onChange: key => set({ key }), onEnter: add, label: t('کلید') })) : null,
     fields.client && own ? h(ClientFields, { form, set, redirect }) : null,
-    fields.client && own ? h('div', { className: 'bt-set-hint' }, t('For an app that does not register apps itself. Register a client on its developer site with the redirect address above.')) : null,
+    fields.client && own ? h('div', { className: 'bt-set-hint' }, t('برای اپی که خودش اپ ثبت نمی‌کند. روی سایت توسعه‌دهندهٔ آن، کلاینتی با نشانی بازگردانی بالا ثبت کنید.')) : null,
     h('div', { className: 'bt-secret-row-actions' },
       fields.client
-        ? h('button', { type: 'button', className: 'bt-set-hint bt-app-linkish', 'aria-expanded': own, onClick: () => setOwn(!own) }, t('Use my own OAuth client'))
+        ? h('button', { type: 'button', className: 'bt-set-hint bt-app-linkish', 'aria-expanded': own, onClick: () => setOwn(!own) }, t('استفاده از کلاینت OAuth خودم'))
         : h('span', { className: 'bt-set-hint' }),
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: task.busy, onClick: onDone }, t('Cancel')),
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: !ready, onClick: add }, task.busy ? t('Connecting…') : t('Add the app'))),
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: task.busy, onClick: onDone }, t('لغو')),
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: !ready, onClick: add }, task.busy ? t('Connecting…') : t('افزودن اپ'))),
     h(BlockedLink, { url: blocked }),
     task.error ? h('div', { className: 'bt-app-error', role: 'alert' }, task.error) : null)
 }
@@ -337,28 +337,28 @@ export function AppsPage({ roster, actions, run, Section }) {
   const view = appsOf(roster)
   const allowed = Array.isArray(roster?.allowedTools) ? roster.allowedTools : []
   const intro = h('p', { key: 'about', className: 'bt-secret-about bt-app-intro' }, t('Connect the apps you use, and your Bots work in them as you: your email, calendar, files, code and payments.'))
-  if (!view.available) return [intro, h('p', { key: 'off', className: 'bt-set-hint' }, t('This engine cannot connect apps.'))]
+  if (!view.available) return [intro, h('p', { key: 'off', className: 'bt-set-hint' }, t('این موتور نمی‌تواند اپ وصل کند.'))]
   return [
     intro,
     h(Section, { key: 'connected', title: t('Connected · {count}', { count: view.apps.length }) },
-      view.apps.length === 0 ? h('div', { className: 'bt-set-row' }, h('span', { className: 'bt-set-hint' }, t('No apps yet. Pick one below.'))) : null,
+      view.apps.length === 0 ? h('div', { className: 'bt-set-row' }, h('span', { className: 'bt-set-hint' }, t('هنوز اپی نیست. یکی را از پایین انتخاب کنید.'))) : null,
       view.apps.map(app => h(ConnectedRow, { key: app.id, app, actions, run, open: open === app.id, onToggle: () => setOpen(open === app.id ? null : app.id) }))),
-    h(Section, { key: 'asking', title: t('Approvals') },
+    h(Section, { key: 'asking', title: t('تأییدها') },
       h('div', { className: 'bt-set-row' },
         h('div', { className: 'bt-set-copy' },
-          h('span', null, t('Tools your Bots use without asking')),
+          h('span', null, t('ابزارهایی که بات‌های شما بدون پرسش استفاده می‌کنند')),
           h('span', { className: 'bt-set-hint bt-app-url' }, allowedLine(allowed))),
         allowed.length > 0
-          ? h('div', { className: 'bt-set-control' }, h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => run(actions.resetAllowedTools()) }, t('Ask again')))
+          ? h('div', { className: 'bt-set-control' }, h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => run(actions.resetAllowedTools()) }, t('دوباره بپرسید')))
           : null)),
-    h(Section, { key: 'catalog', title: t('Add an app') }, h(Catalog, { view, actions })),
-    h(Section, { key: 'other', title: t('Another app') },
+    h(Section, { key: 'catalog', title: t('افزودن اپ') }, h(Catalog, { view, actions })),
+    h(Section, { key: 'other', title: t('اپ دیگر') },
       adding
         ? h(AddByAddress, { redirect: view.redirect, actions, onDone: () => setAdding(false) })
         : h('button', { type: 'button', className: 'bt-set-row bt-secret-summary', onClick: () => setAdding(true) },
             h('span', { className: 'bt-set-copy' },
-              h('span', null, t('Add an app by its address')),
-              h('span', { className: 'bt-set-hint' }, t('Any MCP server that answers at an https address'))),
+              h('span', null, t('افزودن اپ با نشانی آن')),
+              h('span', { className: 'bt-set-hint' }, t('هر سرور MCP که در نشانی https پاسخ دهد'))),
             h('span', { className: 'bt-chevron', 'aria-hidden': true }, h(ChevronRightIcon)))),
   ]
 }

@@ -223,7 +223,7 @@ export function callbackCode(params, pending) {
   if (pending.iss && iss === null) throw fail('The sign-in server did not say who it is.')
   if (iss !== null && plain(iss) !== plain(pending.issuer)) throw fail('The sign-in came back from another server.')
   const error = params.get('error')
-  if (error !== null) throw fail(error === 'access_denied' ? 'You did not allow ApmixBot in.' : params.get('error_description') || error)
+  if (error !== null) throw fail(error === 'access_denied' ? 'اجازهٔ ورود به اپ‌میکسبات را ندادید.' : params.get('error_description') || error)
   const code = params.get('code')
   if (!code) throw fail('The sign-in came back without a code.')
   return code

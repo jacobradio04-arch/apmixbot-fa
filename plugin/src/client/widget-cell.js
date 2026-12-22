@@ -14,7 +14,7 @@ import { checkShownView, normalizeView } from '../shared/views.js'
 // components below. A card that awaits a reply lives in state.views like an
 // ask_user question; a display-only blueprint renders from the call's arguments.
 
-const mdLabels = () => ({ code: { copyLabel: t('Copy'), copiedLabel: t('Copied') }, footnotes: t('Footnotes') })
+const mdLabels = () => ({ code: { copyLabel: t('کپی'), copiedLabel: t('کپی شد') }, footnotes: t('پانوشت‌ها') })
 
 const optionsOf = node => (Array.isArray(node?.options) ? node.options : [])
   .map(option => (typeof option === 'string' ? { label: option } : option))
@@ -59,37 +59,37 @@ function OptionsInput({ node, onSubmit, keys }) {
       h('span', { className: 'bt-q-body' },
         h('span', { className: 'bt-q-label' }, option.label),
         option.description ? h('span', { className: 'bt-q-desc' }, option.description) : null),
-      selected ? h('span', { className: 'bt-q-check', title: t('Selected') }, h(CheckIcon)) : null)
+      selected ? h('span', { className: 'bt-q-check', title: t('انتخاب‌شده') }, h(CheckIcon)) : null)
     })),
     multi ? h('div', { className: 'bt-q-foot' },
-      h('button', { type: 'button', className: 'bt-q-submit', disabled: picked.length === 0, onClick: submit }, t('Submit'))) : null)
+      h('button', { type: 'button', className: 'bt-q-submit', disabled: picked.length === 0, onClick: submit }, t('ارسال'))) : null)
 }
 
 function SettledOptions({ node, answer }) {
   const selected = answerValues(answer, node)?.selected
   const chosen = Array.isArray(selected) ? selected : []
-  return h('div', { className: 'bt-q-list', role: 'group', 'aria-label': t('Your answer') },
+  return h('div', { className: 'bt-q-list', role: 'group', 'aria-label': t('پاسخ شما') },
     optionsOf(node).map(option => h('div', { key: option.label, className: 'bt-q-opt' },
       h('span', { className: 'bt-q-body' },
         h('span', { className: 'bt-q-label' }, option.label),
         option.description ? h('span', { className: 'bt-q-desc' }, option.description) : null),
-      chosen.includes(option.label) ? h('span', { className: 'bt-q-check', title: t('Selected') }, h(CheckIcon)) : null)))
+      chosen.includes(option.label) ? h('span', { className: 'bt-q-check', title: t('انتخاب‌شده') }, h(CheckIcon)) : null)))
 }
 
 function ConfirmInput({ node, onSubmit }) {
   return h('div', { className: 'bt-q-foot' },
-    h('button', { type: 'button', className: 'bt-q-btn', onClick: () => onSubmit?.(node.id, { confirmed: false }) }, node.cancelLabel ?? t('Cancel')),
-    h('button', { type: 'button', className: 'bt-q-submit', onClick: () => onSubmit?.(node.id, { confirmed: true }) }, node.confirmLabel ?? t('Confirm')))
+    h('button', { type: 'button', className: 'bt-q-btn', onClick: () => onSubmit?.(node.id, { confirmed: false }) }, node.cancelLabel ?? t('لغو')),
+    h('button', { type: 'button', className: 'bt-q-submit', onClick: () => onSubmit?.(node.id, { confirmed: true }) }, node.confirmLabel ?? t('تأیید')))
 }
 
 function SettledConfirm({ node, answer }) {
   const confirmed = answerValues(answer, node)?.confirmed
   if (confirmed !== true && confirmed !== false) {
     return h('div', { className: 'bt-q-foot' },
-      h('button', { type: 'button', className: 'bt-q-btn', disabled: true }, node.cancelLabel ?? t('Cancel')),
-      h('button', { type: 'button', className: 'bt-q-submit', disabled: true }, node.confirmLabel ?? t('Confirm')))
+      h('button', { type: 'button', className: 'bt-q-btn', disabled: true }, node.cancelLabel ?? t('لغو')),
+      h('button', { type: 'button', className: 'bt-q-submit', disabled: true }, node.confirmLabel ?? t('تأیید')))
   }
-  const label = confirmed ? (node.confirmLabel ?? t('Confirm')) : (node.cancelLabel ?? t('Cancel'))
+  const label = confirmed ? (node.confirmLabel ?? t('تأیید')) : (node.cancelLabel ?? t('لغو'))
   return h('span', { className: 'bt-q-badge' }, label)
 }
 
@@ -115,7 +115,7 @@ function FormInput({ node, onSubmit }) {
           submit()
         },
       })))),
-  h('div', { className: 'bt-q-foot' }, h('button', { type: 'submit', className: 'bt-q-submit' }, node.submitLabel ?? t('Submit'))))
+  h('div', { className: 'bt-q-foot' }, h('button', { type: 'submit', className: 'bt-q-submit' }, node.submitLabel ?? t('ارسال'))))
 }
 
 function SettledForm({ node, answer }) {
@@ -144,7 +144,7 @@ function WidgetProgress({ node }) {
     h('span', { className: 'bt-widget-progress-label' }, h('span', null, node.label), h('span', null, `${Math.round(percent)}%`)),
     h('div', {
       className: 'bt-widget-progress-track', role: 'progressbar',
-      'aria-valuenow': percent, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': node.label ?? t('Progress'),
+      'aria-valuenow': percent, 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-label': node.label ?? t('پیشرفت'),
     }, h('div', { className: 'bt-widget-progress-fill', style: { width: `${percent}%` } })))
 }
 
@@ -183,7 +183,7 @@ export function WidgetView({ view, onSubmit, settled = false, answer = null }) {
 }
 
 // The card chrome every view wears, pending or settled: a title bar with a small
-// "View" tag, and a dismiss button while the card still waits for an answer.
+// "نما" tag, and a dismiss button while the card still waits for an answer.
 function WidgetCard({ title, view, onSubmit, onDismiss, raised = false, settled = false, answer = null }) {
   const titleId = useId()
   return h('div', {
@@ -192,8 +192,8 @@ function WidgetCard({ title, view, onSubmit, onDismiss, raised = false, settled 
   },
   h('div', { className: 'bt-q-head' },
     h('div', { className: 'bt-q-text' }, h('p', { className: 'bt-q-title', id: titleId }, title)),
-    h('span', { className: 'bt-q-badge' }, t('View')),
-    onDismiss ? h('button', { type: 'button', className: 'bt-q-x', 'aria-label': t('Dismiss view'), title: t('Dismiss'), onClick: onDismiss }, h(CloseIcon)) : null),
+    h('span', { className: 'bt-q-badge' }, t('نما')),
+    onDismiss ? h('button', { type: 'button', className: 'bt-q-x', 'aria-label': t('بستن نما'), title: t('Dismiss'), onClick: onDismiss }, h(CloseIcon)) : null),
   h(WidgetView, { view, onSubmit, settled, answer }))
 }
 

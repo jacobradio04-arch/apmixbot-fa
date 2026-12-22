@@ -209,7 +209,7 @@ export function install(rt) {
   const STEWARD_TIMEOUT_MS = 120_000
   const STEWARD_LINES = 40
   const FOLDER_RETRY_MS = 300_000
-  const PAUSE_NOTE = 'ApmixBot paused your turn for a context check. Go on with it now from where you stopped.'
+  const PAUSE_NOTE = 'اپ‌میکسبات نوبت شما را برای بررسی زمینه متوقف کرد. از همان‌جا که مانده بودید ادامه دهید.'
 
   // A broken provider adapter must not crash every turn; estimate from the
   // derived messages instead, with one warning.
@@ -361,7 +361,7 @@ export function install(rt) {
     try {
       for await (const line of partLines(sessionId, AbortSignal.timeout(HANDOFF_READ_MS), { group, pages: Infinity })) {
         if (!full) {
-          const text = clip(line.text, RECENT_LINE_MAX, group ? 'the full text is in the saved record' : `read_own_chat around "part ${number} #${line.seq}" shows all of it`)
+          const text = clip(line.text, RECENT_LINE_MAX, group ? 'متن کامل در رکورد ذخیره‌شده است' : `read_own_chat around "part ${number} #${line.seq}" shows all of it`)
           const cost = estimateTokens(text)
           if (recent.length === 0 || used + cost <= budget) {
             recent.push(`${stamp(line)} ${text}`)
@@ -393,14 +393,14 @@ export function install(rt) {
 
   // The note's sections, in order. A note without all of them is not used.
   const NOTE_SECTIONS = [
-    ['Goals', 'the user\'s goals as they stand now, the first ones and the later ones; quote the user\'s exact words where they matter'],
-    ['Constraints and preferences', 'rules, limits, preferences, and corrections the user gave, faithfully; quote every "always" or "never" rule word for word'],
-    ['Progress', 'three bullets: "Done:" what is finished and its result; "In progress:" what is under way and how far it got; "Blocked:" what waits, and on whom or what'],
-    ['Decisions', 'what was decided and why; also what was rejected and why, so that nobody proposes it again'],
-    ['Facts to keep', 'exact names, numbers, dates, links, paths, commands, and identifiers still needed; error messages word for word'],
-    ['Open threads', 'promises you made, questions waiting for an answer, messages sent to or expected from other Bots'],
-    ['Next step', 'the single next action, with the words of the request it follows quoted exactly; "(none)" when nothing is pending'],
-    ['Where to look', 'details this note leaves out that you may need again, each with a few words copied exactly from the message that holds it, for read_own_chat to search'],
+    ['اهداف', 'the user\'s goals as they stand now, the first ones and the later ones; quote the user\'s exact words where they matter'],
+    ['محدودیت‌ها و ترجیحات', 'rules, limits, preferences, and corrections the user gave, faithfully; quote every "always" or "never" rule word for word'],
+    ['پیشرفت', 'three bullets: "Done:" what is finished and its result; "In progress:" what is under way and how far it got; "Blocked:" what waits, and on whom or what'],
+    ['تصمیم‌ها', 'what was decided and why; also what was rejected and why, so that nobody proposes it again'],
+    ['حقایقی که نگه داشته می‌شوند', 'exact names, numbers, dates, links, paths, commands, and identifiers still needed; error messages word for word'],
+    ['باز کردن رشته‌ها', 'promises you made, questions waiting for an answer, messages sent to or expected from other Bots'],
+    ['گام بعدی', 'the single next action, with the words of the request it follows quoted exactly; "(none)" when nothing is pending'],
+    ['کجا را بگردد', 'details this note leaves out that you may need again, each with a few words copied exactly from the message that holds it, for read_own_chat to search'],
   ]
   const handoffPrompt = why => [
     `You are now writing a handoff note to yourself. This request comes from ApmixBot, not from the user: do not answer or continue the messages above. ${why}, so it moves on to a fresh conversation now. The fresh one starts with this note and your latest messages word for word; everything else leaves your working context. The full record stays saved, and you can search it later with read_own_chat. Write the note that lets you carry on as the same Bot without losing anything that matters.`,
@@ -417,8 +417,8 @@ export function install(rt) {
     '- Do NOT mention this request or the move to a fresh conversation.',
     '- Output only the note, in at most about 2,000 words: no preface, and no tool calls.',
   ].join('\n')
-  const HANDOFF_PROMPT = handoffPrompt('Your conversation is long')
-  const FOLDER_PROMPT = handoffPrompt('Your working folder changed')
+  const HANDOFF_PROMPT = handoffPrompt('گفتگوی شما طولانی است')
+  const FOLDER_PROMPT = handoffPrompt('پوشهٔ کاری شما تغییر کرد')
   const NOTE_RETRY_SHORTER = 'Your last note was cut off at the output limit, so it was not used. Write the whole note again, shorter: at most about 1,000 words. Keep every heading; drop detail before you drop facts.'
   const noteRetryMissing = missing => `Your last note lacked these headings, so it was not used: ${missing.map(name => `"## ${name}"`).join(', ')}. Write the whole note again with every heading exactly as given, in English.`
   const missingSections = note => NOTE_SECTIONS.map(([name]) => name)
@@ -457,10 +457,10 @@ export function install(rt) {
       const note = missingSections(text).length > 0 ? canonicalHeadings(text, NOTE_SECTIONS.map(([name]) => name)) : text
       const missing = missingSections(note)
       if (finish.kind === 'max-tokens') {
-        problem = 'it was cut off at the output limit'
+        problem = 'در سقف خروجی قطع شد'
         retry = NOTE_RETRY_SHORTER
       } else if (note === '') {
-        problem = 'it was empty'
+        problem = 'خالی بود'
         retry = undefined
       } else if (missing.length > 0) {
         problem = `it lacked ${missing.join(', ')}`
@@ -522,10 +522,10 @@ export function install(rt) {
     })) assembler.push(chunk)
     const finish = assembler.finish
     if (finish.kind === 'error' || finish.kind === 'aborted') throw new Error(finish.failure?.message ?? finish.kind)
-    if (finish.kind === 'max-tokens') throw new Error('the checkpoint was cut off at the output limit')
+    if (finish.kind === 'max-tokens') throw new Error('چک‌پوینت در سقف خروجی قطع شد')
     const rawOutput = assembler.blocks()
     const summary = rawOutput.filter(block => block.type === 'text').map(block => block.text).join('\n').trim()
-    if (summary === '') throw new Error('the checkpoint was empty')
+    if (summary === '') throw new Error('چک‌پوینت خالی بود')
     const place = placeOf(session.id)
     const lines = await contextLines(session).catch(() => undefined)
     const { kept, more } = await keptMessages(session.id, {
@@ -633,7 +633,7 @@ export function install(rt) {
     }
     const why = segment.fallback === 'overflow' ? 'the part overflowed the model\'s window'
       : segment.fallback === 'failure' ? 'a request in the previous part kept failing'
-        : 'the model did not write a usable note'
+        : 'مدل یادداشت قابل استفاده‌ای ننوشت'
     const head = `(ApmixBot put this note together without the model, because ${why}.`
     return segment.note === undefined
       ? `${head} There was no earlier note to carry over. Go by the messages below, and look up anything else.)`
@@ -641,7 +641,7 @@ export function install(rt) {
   }
 
   function handoffPackage({ room, segment, lines, number, resume, overflow, failed, bare, folder }) {
-    const where = room ? `your conversation in the group chat "${room.name}"` : 'your own chat with the user'
+    const where = room ? `your conversation in the group chat "${room.name}"` : 'گفتگوی خصوصی شما با کاربر'
     const lookup = room
       ? 'read_group_chat shows the group\'s latest messages, and read_own_chat your own chat.'
       : 'read_own_chat searches every part, reads around an anchor such as [part 2 #1234 · …], and shows the note that closed any earlier part.'
@@ -678,8 +678,8 @@ export function install(rt) {
         : failed !== undefined ? room
           ? 'Your last turn could not finish because the model request kept failing. Go on with it now from the messages above, and first tell the group in one short sentence that the last message could not be sent as it was and you moved on to a fresh conversation, and write your reply to the group.'
           : 'Your last turn could not finish because the model request kept failing. Go on with it now from the messages above, and first tell the user in one short sentence that the last message could not be sent as it was and you moved on to a fresh conversation.'
-          : room ? 'You were in the middle of your turn in the group. Go on with it now and write your reply to the group.'
-            : 'You were in the middle of a turn. Go on with it now from where you stopped.',
+          : room ? 'در میانهٔ نوبت‌تان در گروه بودید. ادامه دهید و پاسخ‌تان را برای گروه بنویسید.'
+            : 'در میانهٔ یک نوبت بودید. از همان‌جا که مانده بودید ادامه دهید.',
     ].join('\n')
   }
 
@@ -1302,7 +1302,7 @@ export function install(rt) {
   // ones, for a window that draws the conversation itself.
   async function chatPage(botId, cursor) {
     const parts = partsOf(botId)
-    if (parts.length === 0) throw Object.assign(new Error('Unknown Bot'), { code: 'bot/not-found' })
+    if (parts.length === 0) throw Object.assign(new Error('بات ناشناخته'), { code: 'bot/not-found' })
     const index = Number.isInteger(cursor?.part) ? cursor.part : parts.length - 1
     if (index < 0 || index >= parts.length) return { sessionId: parts.at(-1).sessionId, items: [], cursor: null }
     return { sessionId: parts.at(-1).sessionId, ...(await partPage(parts, index, cursor)) }

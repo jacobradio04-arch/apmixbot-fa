@@ -20,7 +20,7 @@ export { clockLabel }
 // -------------------------------------------------------------------------
 // Chat cells
 
-const mdLabels = () => ({ code: { copyLabel: t('Copy'), copiedLabel: t('Copied') }, footnotes: t('Footnotes') })
+const mdLabels = () => ({ code: { copyLabel: t('کپی'), copiedLabel: t('کپی شد') }, footnotes: t('پانوشت‌ها') })
 
 // `lead` (a sender avatar in group chats) sits beside the last bubble, in the same
 // row, so it lines up with the bubble whether or not reactions hang below it.
@@ -58,7 +58,7 @@ function Bubble({ text, index, roster, selfId, actions, sessionId, msgKey, menti
       h('div', { className: 'bt-bubble', 'data-folded': folded || undefined },
         control ? h('div', { className: 'bt-fold-body' }, body) : body,
         control),
-      live ? null : h(MessageTools, { text: folded ? text : shown, name: roster.byId[selfId]?.name ?? t('Bot'), sessionId, react: key ? emoji => actions.toggleReaction(msgKey, index, emoji) : undefined, actions })),
+      live ? null : h(MessageTools, { text: folded ? text : shown, name: roster.byId[selfId]?.name ?? t('بات'), sessionId, react: key ? emoji => actions.toggleReaction(msgKey, index, emoji) : undefined, actions })),
     picked.length ? h('div', { className: 'bt-reacts' }, picked.map(emoji => h('button', {
       key: emoji, type: 'button', className: 'bt-react', 'aria-label': t('Remove reaction {emoji}', { emoji }), onClick: () => actions.toggleReaction(msgKey, index, emoji),
     }, emoji))) : null)
@@ -110,13 +110,13 @@ function MessageTools({ text, name, sessionId, react, actions }) {
   }
   const item = (label, Icon, run) => h('button', { key: label, type: 'button', role: 'menuitem', onClick: () => { close(); run() } }, h(Icon), label)
   return h('div', { ref: tools, className: 'bt-tools', 'data-open': panel !== null || undefined },
-    react ? h('button', { type: 'button', className: 'bt-tool', 'aria-label': t('Add reaction'), title: t('Add reaction'), 'aria-expanded': panel === 'react', onClick: event => open('react', event) }, h(SmileIcon)) : null,
-    sessionId ? h('button', { type: 'button', className: 'bt-tool', 'aria-label': t('Reply'), title: t('Reply'), onClick: () => actions.quote(sessionId, text) }, h(ReplyIcon)) : null,
-    h('button', { type: 'button', className: 'bt-tool', 'aria-label': t('More message actions'), title: t('More'), 'aria-haspopup': 'menu', 'aria-expanded': panel === 'more', onClick: event => open('more', event) }, copied ? h(CheckIcon) : h(DotsIcon)),
-    panel === 'react' ? createPortal(h('div', { ref: pop, className: 'bt-react-strip', role: 'menu', 'aria-label': t('Reactions'), style: place },
+    react ? h('button', { type: 'button', className: 'bt-tool', 'aria-label': t('افزودن واکنش'), title: t('افزودن واکنش'), 'aria-expanded': panel === 'react', onClick: event => open('react', event) }, h(SmileIcon)) : null,
+    sessionId ? h('button', { type: 'button', className: 'bt-tool', 'aria-label': t('پاسخ'), title: t('پاسخ'), onClick: () => actions.quote(sessionId, text) }, h(ReplyIcon)) : null,
+    h('button', { type: 'button', className: 'bt-tool', 'aria-label': t('عملیات بیشتر پیام'), title: t('بیشتر'), 'aria-haspopup': 'menu', 'aria-expanded': panel === 'more', onClick: event => open('more', event) }, copied ? h(CheckIcon) : h(DotsIcon)),
+    panel === 'react' ? createPortal(h('div', { ref: pop, className: 'bt-react-strip', role: 'menu', 'aria-label': t('واکنش‌ها'), style: place },
       REACTIONS.map(emoji => h('button', { key: emoji, type: 'button', role: 'menuitem', 'aria-label': emoji, onClick: () => { close(); react(emoji) } }, emoji))), document.body) : null,
-    panel === 'more' ? createPortal(h('div', { ref: pop, className: 'bt-menu', role: 'menu', 'aria-label': t('Message actions'), style: place },
-      item(t('Copy'), CopyIcon, copy), item(t('Download'), DownloadIcon, download)), document.body) : null)
+    panel === 'more' ? createPortal(h('div', { ref: pop, className: 'bt-menu', role: 'menu', 'aria-label': t('عملیات پیام'), style: place },
+      item(t('کپی'), CopyIcon, copy), item(t('دانلود'), DownloadIcon, download)), document.body) : null)
 }
 
 // A Turn's settled thinking time, fetched per count of settled steps: while a turn
@@ -173,7 +173,7 @@ export function ThinkingRow({ text, live, at, ms, viewKey }) {
     else if (restore?.top !== undefined) el.scrollTop = restore.top
     measure()
   }, [text, open])
-  const title = live ? t('Thinking') : t('Thought it through')
+  const title = live ? t('فکر کردن') : t('خوب فکرش کرد')
   return h('details', { className: 'bt-think', open, onToggle: toggle },
     h('summary', null, title,
       live && at !== undefined ? h(Elapsed, { at, className: 'bt-think-time' }) : null,
@@ -222,10 +222,10 @@ export function AssistantCell({ node, groupPart, sessionId, openFile, fileMentio
   return h(Fragment, null,
     relays.map(relay => {
       const source = relay.source
-      const sender = roster.byId[source.senderSessionId] ?? { id: source.senderSessionId, name: source.senderName ?? t('a Bot'), color: 'gray' }
+      const sender = roster.byId[source.senderSessionId] ?? { id: source.senderSessionId, name: source.senderName ?? t('یک بات'), color: 'gray' }
       return h(EventLine, {
         key: relay.seq,
-        prefix: source.role === 'stopped' ? t('Stopped by') : source.role === 'reply' ? t('Reply from') : t('Message from'),
+        prefix: source.role === 'stopped' ? t('متوقف‌شده توسط') : source.role === 'reply' ? t('پاسخ از') : t('پیام از'),
         bots: [sender],
         onOpen: () => { if (sender.id) actions.openExchange(selfId, sender.id) },
         whole: true,
@@ -264,7 +264,7 @@ function GroupMessage({ bot, text, texts = [text], room, roster, actions, msgKey
   const took = Number.isFinite(duration) ? elapsedLabel(duration) : undefined
   return h('div', { className: 'bt-group-msg' },
     h('span', { className: 'bt-group-name', style: { color: inkText(colorOf(bot)) } }, bot.name,
-      room?.admin === bot.id ? h('span', { className: 'bt-group-role' }, t('Admin')) : null,
+      room?.admin === bot.id ? h('span', { className: 'bt-group-role' }, t('مدیر')) : null,
       Number.isFinite(time) ? h('span', { className: 'bt-group-time', title: clockLabel(time) }, messageClock(time)) : null,
       took ? h('span', { className: 'bt-group-took', title: t('Ran for {duration}', { duration: took }) }, took) : null),
     h(Bubbles, { texts, roster, selfId: bot.id, actions, sessionId: room?.id, msgKey, useUi, lead, whole }))
@@ -302,7 +302,7 @@ function MemoryEvent({ sessionId, scope, result, roster, actions, findBot }) {
   const other = team || !scope ? undefined : findBot(scope)
   const target = other && other.id !== self?.id ? other : self
   if (!target) return null
-  const label = team ? t('Team memory updated') : target === self ? t('Memory updated') : t("Updated {name}'s memory", { name: target.name })
+  const label = team ? t('حافظهٔ تیم به‌روزرسانی شد') : target === self ? t('حافظه به‌روزرسانی شد') : t("Updated {name}'s memory", { name: target.name })
   return h('div', { className: 'bt-event' },
     h('button', { type: 'button', title: result, onClick: () => actions.openMemory(target.id) }, h(MemoryIcon), label))
 }
@@ -324,7 +324,7 @@ function EarlierUser({ row }) {
   return h('div', { className: 'bt-urow' }, h('div', { className: 'bt-ububble', 'data-folded': folded || undefined },
     control ? h('div', { className: 'bt-fold-body' }, body) : body,
     control,
-    row.images ? h('span', { className: 'bt-uimages' }, row.images === 1 ? t('1 image') : t('{count} images', { count: row.images })) : null))
+    row.images ? h('span', { className: 'bt-uimages' }, row.images === 1 ? t('۱ تصویر') : t('{count} images', { count: row.images })) : null))
 }
 
 // The earlier parts of a Bot's own chat, above its current part as one conversation.
@@ -372,11 +372,11 @@ function EarlierParts({ sessionId, roster, actions }) {
     observer.observe(node)
     return () => observer.disconnect()
   }, [view.cursor, view.loading, view.failed])
-  return h('div', { className: 'bt-earlier', role: 'feed', 'aria-label': t('Earlier messages'), 'aria-busy': view.loading },
+  return h('div', { className: 'bt-earlier', role: 'feed', 'aria-label': t('پیام‌های پیشین'), 'aria-busy': view.loading },
     h('div', { ref: top, className: 'bt-earlier-top' },
       view.loading ? h(Shimmer, null, t('Loading earlier messages…'))
         : view.failed ? h('button', { type: 'button', className: 'bt-soft', onClick: () => load(view.cursor) }, t('Couldn’t load earlier messages · Retry'))
-          : view.cursor ? h('button', { type: 'button', className: 'bt-soft', onClick: () => load(view.cursor) }, t('Load earlier')) : null),
+          : view.cursor ? h('button', { type: 'button', className: 'bt-soft', onClick: () => load(view.cursor) }, t('بارگذاری پیشین‌ها')) : null),
     h(ChatRows, { items: view.items, sessionId, roster, actions }),
     h(PartLine, { time: view.startedAt }))
 }
@@ -419,9 +419,9 @@ function chatRow(row, key, { sessionId, selfId, roster, actions, useUi }) {
     case 'answer': return h(AnsweredReply, { key, node: { data: row } })
     case 'bot': return h(Bubbles, { key, texts: row.texts, roster, selfId, actions, sessionId: useUi ? sessionId : undefined, msgKey: useUi ? `${sessionId}:${row.time}` : undefined, useUi, fold: FOLD_HUGE })
     case 'event': {
-      if (row.role === 'report') return h(GroupEvent, { key, prefix: t('Replies from'), room: roster.roomsById[row.roomId], name: t('a group chat'), roster, actions })
-      const other = roster.byId[row.botId] ?? { id: row.botId, name: row.name ?? t('a Bot'), color: 'gray' }
-      const prefix = { stopped: t('Stopped by'), reply: t('Reply from') }[row.role] ?? t('Message from')
+      if (row.role === 'report') return h(GroupEvent, { key, prefix: t('پاسخ‌ها از'), room: roster.roomsById[row.roomId], name: t('یک گروه‌چت'), roster, actions })
+      const other = roster.byId[row.botId] ?? { id: row.botId, name: row.name ?? t('یک بات'), color: 'gray' }
+      const prefix = { stopped: t('متوقف‌شده توسط'), reply: t('پاسخ از') }[row.role] ?? t('پیام از')
       return h(EventLine, { key, prefix, bots: [other], onOpen: () => { if (selfId && other.id) actions.openExchange(selfId, other.id) }, whole: true })
     }
     default: return null
@@ -481,7 +481,7 @@ export function TriggerCell({ node, sessionId, useRoster, useSessions, useTurnCl
         // stopped, or the end of its work shows as an event of the round it opens.
         if (source.failed !== undefined || source.resumed === true || source.stopped === true || source.done === true) return null
         const room = roster.roomsById[sessionId]
-        const poster = roster.byId[source.senderSessionId] ?? { id: source.senderSessionId, name: source.senderName ?? t('a Bot'), color: 'gray' }
+        const poster = roster.byId[source.senderSessionId] ?? { id: source.senderSessionId, name: source.senderName ?? t('یک بات'), color: 'gray' }
         // A post past what a message holds came as a file, with its start only.
         const file = source.length === undefined ? undefined : (data.content ?? []).find(block => block?.type === 'file')?.attachment
         const text = stripHeader(contentText(data.content))
@@ -492,11 +492,11 @@ export function TriggerCell({ node, sessionId, useRoster, useSessions, useTurnCl
         })
       }
       if (source.role === 'report') {
-        return h(GroupEvent, { prefix: t('Replies from'), room: roster.roomsById[source.roomId], name: t('a group chat'), roster, actions })
+        return h(GroupEvent, { prefix: t('پاسخ‌ها از'), room: roster.roomsById[source.roomId], name: t('یک گروه‌چت'), roster, actions })
       }
       // A request carried on keeps its role, but its message line was shown already.
-      if (source.role === 'resume' || source.resumed === true) return h('div', { className: 'bt-event' }, t('Picked up its work after a restart'))
-      if (source.role === 'retry' || source.retried === true) return h('div', { className: 'bt-event' }, t('Asked to make the tool call it wrote as text'))
+      if (source.role === 'resume' || source.resumed === true) return h('div', { className: 'bt-event' }, t('کارش را پس از ری‌استارت دوباره گرفت'))
+      if (source.role === 'retry' || source.retried === true) return h('div', { className: 'bt-event' }, t('خواسته شد فراخوانی ابزاری را که به‌صورت متن نوشته بود اجرا کند'))
       const run = relayed ? commRunOf(
         order.split(',').filter(Boolean).map(Number),
         Object.fromEntries(peers.split(',').filter(Boolean).map(pair => [Number(pair.slice(0, pair.indexOf(':'))), pair.slice(pair.indexOf(':') + 1)])),
@@ -504,7 +504,7 @@ export function TriggerCell({ node, sessionId, useRoster, useSessions, useTurnCl
         hiddenTurns,
       ) : null
       if (run === 'folded') return null
-      const sender = roster.byId[source.senderSessionId] ?? { id: source.senderSessionId, name: source.senderName ?? t('a Bot'), color: 'gray' }
+      const sender = roster.byId[source.senderSessionId] ?? { id: source.senderSessionId, name: source.senderName ?? t('یک بات'), color: 'gray' }
       const count = run?.count ?? (isHiddenTurn(roster, sessionId, turn) ? 2 : 1)
       // Peers may be named by any part of their chat, so they are matched by Bot.
       const bots = [sender]
@@ -512,7 +512,7 @@ export function TriggerCell({ node, sessionId, useRoster, useSessions, useTurnCl
         if (!bots.some(bot => bot.id === peer.id)) bots.push(peer)
       }
       return h(EventLine, {
-        prefix: source.role === 'stopped' ? t('Stopped by') : count > 1 ? t('{count} messages with', { count }) : t('Message from'),
+        prefix: source.role === 'stopped' ? t('متوقف‌شده توسط') : count > 1 ? t('{count} messages with', { count }) : t('پیام از'),
         bots,
         onOpen: bot => actions.openExchange(selfId, bot.id),
         whole: true,
@@ -520,15 +520,15 @@ export function TriggerCell({ node, sessionId, useRoster, useSessions, useTurnCl
     }
     if (source.kind === 'schedule') {
       const prompts = reminderPrompts(contentText(data.content))
-      return h('div', { className: 'bt-event' }, prompts.length > 0 ? t('Scheduled task: {text}', { text: prompts.join(' · ').slice(0, 80) }) : t('Routine started'))
+      return h('div', { className: 'bt-event' }, prompts.length > 0 ? t('Scheduled task: {text}', { text: prompts.join(' · ').slice(0, 80) }) : t('روتین آغاز شد'))
     }
     if (source.kind === 'user-question-reply' || source.kind === 'goal') return null
-    return h('div', { className: 'bt-event' }, contentText(data.content).slice(0, 80) || t('Update'))
+    return h('div', { className: 'bt-event' }, contentText(data.content).slice(0, 80) || t('به‌روزرسانی'))
   }
 }
 
 function NewDivider() {
-  return h('div', { className: 'bt-new-sep', role: 'separator', 'aria-label': t('New messages') }, h('span', null, t('New')))
+  return h('div', { className: 'bt-new-sep', role: 'separator', 'aria-label': t('پیام‌های جدید') }, h('span', null, t('New')))
 }
 
 export function TurnProcessCell({ node, sessionId, turnProcess, useRoster, useUi, useTurnClock, actions }) {
@@ -630,45 +630,45 @@ export function Elapsed({ at, className }) {
 // Status phrases. A running tool names what it does; otherwise one
 // phrase is drawn from the pool each time the activity changes.
 export const PHRASES = {
-  thinking: ['Thinking about it', 'Weighing the options', 'Working out a plan', 'Sorting out the details'],
-  working: ['On it', 'Busy with it', 'Moving ahead', 'Taking care of it', 'Making headway'],
+  thinking: ['در حال فکر کردن', 'وزن کردن گزینه‌ها', 'در حال طراحی نقشه', 'مرتب کردن جزئیات'],
+  working: ['On it', 'مشغول انجام آن است', 'در حال پیش رفتن', 'رسیدگی می‌کند', 'پیشرفت می‌کند'],
 }
 const TOOL_PHRASES = [
-  [/web_?search|search_?web/i, 'Searching online'],
-  [/fetch|browse|browser|web/i, 'Reading a page'],
-  [/shell|bash|pwsh|powershell|exec|command|terminal/i, 'Running shell commands'],
-  [/^(read|view|cat)\b|read_/i, 'Opening a file'],
-  [/grep|glob|list_dir|^ls$|find|search/i, 'Looking through files'],
-  [/write|edit|patch|apply|replace/i, 'Writing changes'],
-  [/image|photo|draw/i, 'Working on an image'],
+  [/web_?search|search_?web/i, 'جست‌وجوی آنلاین'],
+  [/fetch|browse|browser|web/i, 'در حال خواندن صفحه'],
+  [/shell|bash|pwsh|powershell|exec|command|terminal/i, 'اجرای فرمان‌های شل'],
+  [/^(read|view|cat)\b|read_/i, 'در حال باز کردن فایل'],
+  [/grep|glob|list_dir|^ls$|find|search/i, 'در حال بررسی فایل‌ها'],
+  [/write|edit|patch|apply|replace/i, 'در حال نوشتن تغییرات'],
+  [/image|photo|draw/i, 'در حال کار روی تصویر'],
 ]
-const GROUP_PHRASES = { create_group: 'Creating a group', update_group: 'Updating the group', delete_group: 'Deleting the group', post_to_group: 'Posting in the group' }
+const GROUP_PHRASES = { create_group: 'در حال ایجاد گروه', update_group: 'در حال به‌روزرسانی گروه', delete_group: 'در حال حذف گروه', post_to_group: 'در حال ارسال در گروه' }
 function toolActivity(name, arg, findBot, self) {
   switch (name) {
     case 'ask_user': return null
     case 'request_secret': return null
-    case 'list_secrets': return { label: t('Checking the keys'), state: 'searching' }
-    case 'ask_user_question': return { label: t('Waiting for your answer'), state: 'alert' }
+    case 'list_secrets': return { label: t('بررسی کلیدها'), state: 'searching' }
+    case 'ask_user_question': return { label: t('در انتظار پاسخ شما'), state: 'alert' }
     case 'group_relay': return { relay: true, state: 'orbit' }
     case 'message_bot': {
       const target = findBot(arg('to'))
-      return { label: target ? t('Asking {name}', { name: target.name }) : t('Asking another Bot'), state: 'sending' }
+      return { label: target ? t('Asking {name}', { name: target.name }) : t('از بات دیگری می‌پرسد'), state: 'sending' }
     }
     case 'stop_bot': {
       const target = findBot(arg('bot'))
-      return { label: target ? t('Stopping {name}', { name: target.name }) : t('Stopping another Bot'), state: 'sending' }
+      return { label: target ? t('Stopping {name}', { name: target.name }) : t('توقف بات دیگر'), state: 'sending' }
     }
-    case 'create_bot': return { label: t('Creating {name}', { name: arg('name') ?? t('a Bot') }), state: 'sending' }
+    case 'create_bot': return { label: t('Creating {name}', { name: arg('name') ?? t('یک بات') }), state: 'sending' }
     case 'update_bot': {
       const target = findBot(arg('name')) ?? findBot(arg('bot')) ?? (arg('bot') ? undefined : self)
-      return { label: t('Updating {name}', { name: target?.name ?? t('a Bot') }), state: 'sending' }
+      return { label: t('Updating {name}', { name: target?.name ?? t('یک بات') }), state: 'sending' }
     }
-    case 'list_bots': return { label: t('Checking the team'), state: 'searching' }
-    case 'read_group_chat': return { label: t('Reading {name}', { name: arg('group') ?? t('a group chat') }), state: 'searching' }
-    case 'read_own_chat': return { label: t('Looking back through the chat'), state: 'searching' }
-    case 'remember': return { label: t('Saving to memory'), state: 'working' }
-    case 'forget': return { label: t('Updating memory'), state: 'working' }
-    case 'recall': return { label: t('Checking memory'), state: 'searching' }
+    case 'list_bots': return { label: t('بررسی تیم'), state: 'searching' }
+    case 'read_group_chat': return { label: t('Reading {name}', { name: arg('group') ?? t('یک گروه‌چت') }), state: 'searching' }
+    case 'read_own_chat': return { label: t('در حال مرور گفتگو'), state: 'searching' }
+    case 'remember': return { label: t('ذخیره در حافظه'), state: 'working' }
+    case 'forget': return { label: t('به‌روزرسانی حافظه'), state: 'working' }
+    case 'recall': return { label: t('در حال بررسی حافظه'), state: 'searching' }
     default:
       if (GROUP_PHRASES[name]) return { label: t(GROUP_PHRASES[name]), state: 'sending' }
       const phrase = TOOL_PHRASES.find(([pattern]) => pattern.test(name))?.[1]
@@ -681,10 +681,10 @@ function toolActivity(name, arg, findBot, self) {
 // entry, or just a tool name.
 export function workPhrase(doing) {
   const { tool, said, note, target, switching } = typeof doing === 'string' ? { tool: doing } : doing ?? {}
-  if (switching) return t('Moving to a fresh conversation')
+  if (switching) return t('رفتن به گفتگوی تازه')
   const own = (said || note)?.replace(/[\s.…]+$/u, '')
   if (own) return own
-  if (!tool) return t('Thinking about it')
+  if (!tool) return t('در حال فکر کردن')
   const label = toolActivity(tool, () => undefined, () => undefined)?.label ?? t('On it')
   return target ? `${label} · ${target}` : label
 }
@@ -816,21 +816,21 @@ function renderCall(call, { sessionId, roster, actions, useUi, useWork, findBot,
     case 'message_bot': {
       const target = findBot(arg('to')) ?? { name: arg('to') ?? '…', color: 'gray' }
       if (done && call.isError) return h('div', { className: 'bt-event' }, t("Couldn't message {name}", { name: target.name }))
-      return h(EventLine, { prefix: t('Messaged'), bots: [target], onOpen: bot => bot.id && actions.openExchange(self?.id ?? sessionId, bot.id), whole: true })
+      return h(EventLine, { prefix: t('پیام داد'), bots: [target], onOpen: bot => bot.id && actions.openExchange(self?.id ?? sessionId, bot.id), whole: true })
     }
     case 'stop_bot': {
       const target = findBot(arg('bot')) ?? { name: arg('bot') ?? '…', color: 'gray' }
       if (done && call.isError) return h('div', { className: 'bt-event' }, t("Couldn't stop {name}", { name: target.name }))
-      return h(EventLine, { prefix: t('Stopped'), bots: [target], onOpen: bot => bot.id && actions.openExchange(self?.id ?? sessionId, bot.id), whole: true })
+      return h(EventLine, { prefix: t('متوقف شد'), bots: [target], onOpen: bot => bot.id && actions.openExchange(self?.id ?? sessionId, bot.id), whole: true })
     }
     case 'create_bot': {
       const created = findBot(arg('name'))
       if (!done || created === undefined) return null
-      return h(EventLine, { prefix: t('Created'), bots: [created], onOpen: bot => actions.openSession(bot.id) })
+      return h(EventLine, { prefix: t('ایجاد شد'), bots: [created], onOpen: bot => actions.openSession(bot.id) })
     }
     case 'update_bot': {
       const target = findBot(arg('name')) ?? findBot(arg('bot')) ?? (arg('bot') ? undefined : self)
-      return done && target ? h(EventLine, { prefix: t('Updated'), bots: [target], onOpen: bot => actions.openSession(bot.id) }) : null
+      return done && target ? h(EventLine, { prefix: t('به‌روزرسانی شد'), bots: [target], onOpen: bot => actions.openSession(bot.id) }) : null
     }
     case 'group_relay':
       return h(GroupReplies, { sessionId, callId: call.callId, done, content: call.content, roster, actions, useUi, useWork })
@@ -839,10 +839,10 @@ function renderCall(call, { sessionId, roster, actions, useUi, useWork, findBot,
     case 'delete_group':
     case 'post_to_group': {
       const verbs = {
-        create_group: ['Created group', "Couldn't create the group"],
-        update_group: ['Updated group', "Couldn't update the group"],
-        delete_group: ['Deleted group', "Couldn't delete the group"],
-        post_to_group: ['Posted in', "Couldn't post in the group"],
+        create_group: ['گروه ایجاد شد', "ایجاد گروه ناموفق بود"],
+        update_group: ['گروه به‌روزرسانی شد', "به‌روزرسانی گروه ناموفق بود"],
+        delete_group: ['گروه حذف شد', "حذف گروه ناموفق بود"],
+        post_to_group: ['ارسال‌شده در', "ارسال در گروه ناموفق بود"],
       }[tool]
       if (!done) return null
       // Tool results quote the group's name; anything else is a refusal.
@@ -876,7 +876,7 @@ function renderCall(call, { sessionId, roster, actions, useUi, useWork, findBot,
     case 'read_group_chat': {
       if (!done) return null
       const room = roster.rooms.find(entry => entry.name === arg('group'))
-      return room ? h(GroupEvent, { prefix: t('Read'), room, roster, actions }) : null
+      return room ? h(GroupEvent, { prefix: t('خواندن'), room, roster, actions }) : null
     }
     case 'remember':
     case 'forget':

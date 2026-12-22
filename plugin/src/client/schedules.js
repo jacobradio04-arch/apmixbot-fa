@@ -44,8 +44,8 @@ function weekdayNames(days) {
   return names.join(', ')
 }
 function everyText(seconds) {
-  if (seconds % 86400 === 0) return seconds === 86400 ? t('Every day') : t('Every {count} days', { count: seconds / 86400 })
-  if (seconds % 3600 === 0) return seconds === 3600 ? t('Every hour') : t('Every {count} hours', { count: seconds / 3600 })
+  if (seconds % 86400 === 0) return seconds === 86400 ? t('هر روز') : t('Every {count} days', { count: seconds / 86400 })
+  if (seconds % 3600 === 0) return seconds === 3600 ? t('هر ساعت') : t('Every {count} hours', { count: seconds / 3600 })
   return t('Every {count} minutes', { count: Math.round(seconds / 60) })
 }
 
@@ -69,7 +69,7 @@ export function timingText(task) {
     default: return ''
   }
 }
-const nextText = task => (task.status === 'active' ? t('Next: {time}', { time: dayAndTime(Date.parse(task.scheduledAt)) }) : t('Finished'))
+const nextText = task => (task.status === 'active' ? t('Next: {time}', { time: dayAndTime(Date.parse(task.scheduledAt)) }) : t('تمام شد'))
 
 function TaskRow({ task, actions, onView, showBot, roster }) {
   const [confirming, setConfirming] = useState(false)
@@ -94,8 +94,8 @@ function TaskRow({ task, actions, onView, showBot, roster }) {
     h('span', { className: 'bt-task-next' }, nextText(task)),
     h('button', {
       type: 'button', className: 'bt-mini bt-task-remove', 'data-confirm': confirming || undefined, disabled: busy,
-      'aria-label': confirming ? t('Click again to delete') : t('Delete task'), title: confirming ? undefined : t('Delete task'), onClick: remove,
-    }, confirming ? t('Delete') : h(TrashIcon)))
+      'aria-label': confirming ? t('برای حذف دوباره کلیک کنید') : t('حذف وظیفه'), title: confirming ? undefined : t('حذف وظیفه'), onClick: remove,
+    }, confirming ? t('حذف') : h(TrashIcon)))
 }
 
 const pad = number => String(number).padStart(2, '0')
@@ -104,7 +104,7 @@ function inAnHour() {
   date.setMinutes(0, 0, 0)
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:00`
 }
-const KINDS = [['at', 'Once'], ['daily', 'Every day'], ['weekly', 'Every week'], ['every', 'Repeat']]
+const KINDS = [['at', 'یک بار'], ['daily', 'هر روز'], ['weekly', 'هر هفته'], ['every', 'تکرار']]
 const UNITS = [['minutes', 1, 'minutes'], ['hours', 60, 'hours'], ['days', 1440, 'days']]
 
 function TaskForm({ roster, actions, start, onDone, onCancel }) {
@@ -131,50 +131,50 @@ function TaskForm({ roster, actions, start, onDone, onCancel }) {
     setBusy(true)
     setError('')
     let when
-    try { when = timing() } catch { setError(t('Pick a date and time')); setBusy(false); return }
+    try { when = timing() } catch { setError(t('تاریخ و ساعت انتخاب کنید')); setBusy(false); return }
     void actions.scheduleCreate({ target, title, prompt, when })
       .then(onDone, (failure) => { setError(hostText(failure?.message ?? String(failure))); setBusy(false) })
   }
   const toggleDay = day => setWeekdays(days => (days.includes(day) ? days.filter(item => item !== day) : [...days, day].sort()))
-  return h('form', { className: 'bt-set-card bt-task-form', 'data-setting': 'New task', onSubmit: submit },
+  return h('form', { className: 'bt-set-card bt-task-form', 'data-setting': 'وظیفهٔ جدید', onSubmit: submit },
     h('label', { className: 'bt-set-row bt-bs-row' },
-      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('Send to'))),
+      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('ارسال به'))),
       h('select', { className: 'bt-select bt-task-bot', value: target, onChange: event => setTarget(event.target.value) },
-        h('optgroup', { label: t('Bots') }, roster.bots.map(bot => h('option', { key: bot.id, value: bot.id }, bot.name))),
-        roster.rooms.length > 0 ? h('optgroup', { label: t('Group chats') }, roster.rooms.map(room => h('option', { key: room.id, value: room.id }, room.name))) : null)),
+        h('optgroup', { label: t('بات‌ها') }, roster.bots.map(bot => h('option', { key: bot.id, value: bot.id }, bot.name))),
+        roster.rooms.length > 0 ? h('optgroup', { label: t('گروه‌چت‌ها') }, roster.rooms.map(room => h('option', { key: room.id, value: room.id }, room.name))) : null)),
     h('label', { className: 'bt-set-row bt-bs-row' },
-      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('Name'))),
-      h('input', { className: 'bt-bs-input', value: title, maxLength: 120, placeholder: t('Morning briefing'), autoFocus: true, onChange: event => setTitle(event.target.value) })),
+      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('نام'))),
+      h('input', { className: 'bt-bs-input', value: title, maxLength: 120, placeholder: t('بریفینگ صبحگاهی'), autoFocus: true, onChange: event => setTitle(event.target.value) })),
     h('label', { className: 'bt-set-row bt-bs-row bt-bs-stack' },
-      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('What to do'))),
-      h('textarea', { className: 'bt-bs-input bt-bs-area', value: prompt, rows: 3, placeholder: t('Sum up what changed since yesterday and what needs me today.'), onChange: event => setPrompt(event.target.value) })),
+      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('چه باید کرد'))),
+      h('textarea', { className: 'bt-bs-input bt-bs-area', value: prompt, rows: 3, placeholder: t('خلاصه کن چه از دیروز تغییر کرده و امروز چه به من نیاز دارد.'), onChange: event => setPrompt(event.target.value) })),
     h('div', { className: 'bt-set-row bt-bs-row bt-bs-stack' },
-      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('When'))),
-      h(Segmented, { label: t('When'), value: kind }, KINDS.map(([id, label]) => h('button', { key: id, type: 'button', 'aria-pressed': kind === id, onClick: () => setKind(id) }, t(label)))),
+      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('چه زمانی'))),
+      h(Segmented, { label: t('چه زمانی'), value: kind }, KINDS.map(([id, label]) => h('button', { key: id, type: 'button', 'aria-pressed': kind === id, onClick: () => setKind(id) }, t(label)))),
       h('div', { key: kind, className: 'bt-task-when bt-veil' },
-        kind === 'at' ? h('input', { className: 'bt-input', type: 'datetime-local', value: at, 'aria-label': t('Date and time'), onChange: event => setAt(event.target.value) }) : null,
-        kind === 'weekly' ? h('div', { className: 'bt-task-days', role: 'group', 'aria-label': t('Days') }, [1, 2, 3, 4, 5, 6, 7].map(day => h('button', {
+        kind === 'at' ? h('input', { className: 'bt-input', type: 'datetime-local', value: at, 'aria-label': t('تاریخ و زمان'), onChange: event => setAt(event.target.value) }) : null,
+        kind === 'weekly' ? h('div', { className: 'bt-task-days', role: 'group', 'aria-label': t('روزها') }, [1, 2, 3, 4, 5, 6, 7].map(day => h('button', {
           key: day, type: 'button', className: 'bt-task-day', 'aria-pressed': weekdays.includes(day), onClick: () => toggleDay(day),
         }, when(Date.UTC(2024, 0, day), { weekday: 'narrow', timeZone: 'UTC' })))) : null,
-        kind === 'daily' || kind === 'weekly' ? h('input', { className: 'bt-input bt-task-time', type: 'time', value: time, 'aria-label': t('Time'), onChange: event => setTime(event.target.value) }) : null,
+        kind === 'daily' || kind === 'weekly' ? h('input', { className: 'bt-input bt-task-time', type: 'time', value: time, 'aria-label': t('زمان'), onChange: event => setTime(event.target.value) }) : null,
         kind === 'every' ? h(Fragment, null,
-          h('span', { className: 'bt-task-every' }, t('Every')),
-          h('input', { className: 'bt-input bt-task-count', type: 'number', min: 1, value: count, 'aria-label': t('How many'), onChange: event => setCount(event.target.value) }),
-          h('select', { className: 'bt-select bt-task-unit', value: unit, 'aria-label': t('Unit'), onChange: event => setUnit(event.target.value) },
+          h('span', { className: 'bt-task-every' }, t('هر')),
+          h('input', { className: 'bt-input bt-task-count', type: 'number', min: 1, value: count, 'aria-label': t('چه تعداد'), onChange: event => setCount(event.target.value) }),
+          h('select', { className: 'bt-select bt-task-unit', value: unit, 'aria-label': t('واحد'), onChange: event => setUnit(event.target.value) },
             UNITS.map(([id, , label]) => h('option', { key: id, value: id }, t(label))))) : null)),
     error ? h('div', { className: 'bt-set-row' }, h('span', { className: 'bt-danger bt-set-hint' }, error)) : null,
     h('div', { className: 'bt-set-row bt-task-foot' },
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onCancel }, t('Cancel')),
-      h('button', { type: 'submit', className: 'bt-send bt-soft-sm', disabled: busy || !target || title.trim() === '' || prompt.trim() === '' }, busy ? t('Creating…') : t('Create task'))))
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onCancel }, t('لغو')),
+      h('button', { type: 'submit', className: 'bt-send bt-soft-sm', disabled: busy || !target || title.trim() === '' || prompt.trim() === '' }, busy ? t('Creating…') : t('ایجاد وظیفه'))))
 }
 
 // Settings has no schedule service to show: Automation tasks are off in the engine.
 function AutomationOff({ actions }) {
   return h('div', { className: 'bt-set-card bt-task-off' },
     h('span', { className: 'bt-task-off-mark' }, h(ClockIcon)),
-    h('span', { className: 'bt-task-off-title' }, t('Turn on Automation tasks in the engine settings')),
-    h('span', { className: 'bt-set-hint' }, t('Switch on Automation tasks on the Plugins page in Engine settings.')),
-    actions.openEngineSettings ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: actions.openEngineSettings }, t('Open Engine settings')) : null)
+    h('span', { className: 'bt-task-off-title' }, t('وظایف خودکار را در تنظیمات موتور روشن کنید')),
+    h('span', { className: 'bt-set-hint' }, t('وظایف خودکار را در صفحهٔ افزونه‌های تنظیمات موتور روشن کنید.')),
+    actions.openEngineSettings ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: actions.openEngineSettings }, t('باز کردن تنظیمات موتور')) : null)
 }
 
 export function SchedulesPage({ roster, actions, start, onAvailable }) {
@@ -191,9 +191,9 @@ export function SchedulesPage({ roster, actions, start, onAvailable }) {
   return [
     adding
       ? h(TaskForm, { key: 'form', roster, actions, start, onDone: shown, onCancel: () => setAdding(false) })
-      : h('div', { key: 'add', className: 'bt-actions', 'data-setting': 'New task' }, h('button', { type: 'button', className: 'bt-soft bt-soft-sm bt-with-icon', onClick: () => setAdding(true) }, h(PlusIcon), t('New task'))),
+      : h('div', { key: 'add', className: 'bt-actions', 'data-setting': 'وظیفهٔ جدید' }, h('button', { type: 'button', className: 'bt-soft bt-soft-sm bt-with-icon', onClick: () => setAdding(true) }, h(PlusIcon), t('وظیفهٔ جدید'))),
     byChat.length === 0 && !adding
-      ? h('div', { key: 'none', className: 'bt-set-card' }, h('div', { className: 'bt-set-row' }, h('span', { className: 'bt-set-hint' }, t('No scheduled tasks yet.'))))
+      ? h('div', { key: 'none', className: 'bt-set-card' }, h('div', { className: 'bt-set-row' }, h('span', { className: 'bt-set-hint' }, t('هنوز وظیفهٔ زمان‌بندی‌شده‌ای نیست.'))))
       : byChat.map(([id, avatar, name, tasks]) => h('section', { key: id, className: 'bt-set-section' },
           h('h3', { className: 'bt-task-head' }, avatar, name),
           h('div', { className: 'bt-set-card' }, tasks.map(task => h(TaskRow, { key: task.id, task, actions, roster, onView: publish }))))),
@@ -205,16 +205,16 @@ export function BotSchedules({ bot, roster, actions }) {
   const view = useSchedules(actions)
   if (view === null) return null
   const tasks = view.available ? view.tasks.filter(task => task.botId === bot.id) : []
-  return h('section', { className: 'bt-set-section', 'data-setting': 'Scheduled tasks' },
-    h('h3', null, t('Scheduled tasks')),
+  return h('section', { className: 'bt-set-section', 'data-setting': 'وظایف زمان‌بندی‌شده' },
+    h('h3', null, t('وظایف زمان‌بندی‌شده')),
     h('div', { className: 'bt-set-card' },
       !view.available
         ? h('div', { className: 'bt-set-row bt-bs-row' },
-            h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-set-hint' }, t('Switch on Automation tasks on the Plugins page in Engine settings.'))),
-            actions.openEngineSettings ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: actions.openEngineSettings }, t('Open Engine settings')) : null)
+            h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-set-hint' }, t('وظایف خودکار را در صفحهٔ افزونه‌های تنظیمات موتور روشن کنید.'))),
+            actions.openEngineSettings ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: actions.openEngineSettings }, t('باز کردن تنظیمات موتور')) : null)
         : [
             ...tasks.map(task => h(TaskRow, { key: task.id, task, actions, roster, onView: publish })),
-            h('button', { key: 'new', type: 'button', className: 'bt-set-row bt-bs-row bt-gs-add', onClick: () => actions.openSettings('schedules', bot.id) }, h(PlusIcon), t('New task')),
+            h('button', { key: 'new', type: 'button', className: 'bt-set-row bt-bs-row bt-gs-add', onClick: () => actions.openSettings('schedules', bot.id) }, h(PlusIcon), t('وظیفهٔ جدید')),
           ]))
 }
 
@@ -223,9 +223,9 @@ export function ScheduleSummary({ bot, actions }) {
   const view = useSchedules(actions)
   const tasks = view?.available ? view.tasks.filter(task => task.botId === bot.id && task.status === 'active') : []
   return h('div', null,
-    h('div', { className: 'bt-section-title' }, t('Scheduled tasks')),
+    h('div', { className: 'bt-section-title' }, t('وظایف زمان‌بندی‌شده')),
     tasks.length === 0
-      ? h('button', { type: 'button', className: 'bt-more', onClick: () => actions.openSettings('schedules', bot.id) }, view?.available === false ? t('Switch on Automation tasks on the Plugins page in Engine settings.') : t('No scheduled tasks yet. Add one'))
+      ? h('button', { type: 'button', className: 'bt-more', onClick: () => actions.openSettings('schedules', bot.id) }, view?.available === false ? t('وظایف خودکار را در صفحهٔ افزونه‌های تنظیمات موتور روشن کنید.') : t('هنوز وظیفهٔ زمان‌بندی‌شده‌ای نیست. یکی اضافه کنید'))
       : h('div', { className: 'bt-task-list' }, tasks.slice(0, 3).map(task => h('button', { key: task.id, type: 'button', className: 'bt-task-line', onClick: () => actions.openSettings('schedules') },
           h(ClockIcon), h('span', { className: 'bt-task-line-title' }, task.title), h('span', { className: 'bt-task-line-when' }, timingText(task))))))
 }

@@ -41,20 +41,20 @@ export const clientErrors = () => entries.map(entry => (entry.count > 1 ? { ...e
 
 // Short words for the provider-neutral failure codes of the engine's LLM layer.
 const FAILURES = {
-  AUTH: 'The API key was rejected',
-  QUOTA: 'The account is out of quota',
-  ACCOUNT_QUOTA: 'The account is out of quota',
-  RATE_LIMIT: 'Too many requests to the model',
-  CONTEXT_WINDOW_EXCEEDED: 'The conversation is too long for the model',
-  INVALID_REQUEST: 'The model service refused the request',
-  SERVER: 'The model service failed',
-  TIMEOUT: 'The model took too long to answer',
-  TRANSPORT: 'Could not reach the model service',
-  SESSION: 'Its group conversation could not open',
+  AUTH: 'کلید API رد شد',
+  QUOTA: 'سهمیهٔ حساب تمام شده است',
+  ACCOUNT_QUOTA: 'سهمیهٔ حساب تمام شده است',
+  RATE_LIMIT: 'درخواست‌های بیش از حد به مدل',
+  CONTEXT_WINDOW_EXCEEDED: 'گفتگو برای این مدل بیش از حد طولانی است',
+  INVALID_REQUEST: 'سرویس مدل درخواست را رد کرد',
+  SERVER: 'سرویس مدل خطا داد',
+  TIMEOUT: 'پاسخ مدل بیش از حد طول کشید',
+  TRANSPORT: 'سرویس مدل در دسترس نبود',
+  SESSION: 'گفتگوی گروهی‌اش باز نشد',
   SESSION_RESET: 'Its group conversation could not open, so it starts a new one next time',
 }
 
 export function failureLabel(code, message) {
   if (FAILURES[code]) return t(FAILURES[code])
-  return message || code || t('Unknown error')
+  return message || code || t('خطای ناشناخته')
 }

@@ -86,7 +86,7 @@ export function install(rt) {
       await mkdir(home, { recursive: true })
       const temp = `${file}.${process.pid}.tmp`
       const check = () => {
-        if (!rt.ownsTeam()) throw new Error('Lost the team lock while saving pending deliveries')
+        if (!rt.ownsTeam()) throw new Error('قفل تیم هنگام ذخیرهٔ تحویل‌های در انتظار از دست رفت')
       }
       try {
         await writeFile(temp, snapshot, { encoding: 'utf8', flush: true })

@@ -226,12 +226,12 @@ export function install(rt) {
       }
       case 'folder-pick': {
         const native = picker()
-        if (native?.kind !== 'native') throw new Error('This engine has no folder chooser')
+        if (native?.kind !== 'native') throw new Error('این موتور انتخاب‌گر پوشه ندارد')
         return await native.pick(AbortSignal.any([signal, AbortSignal.timeout(PICK_TIMEOUT_MS)].filter(Boolean)))
       }
       case 'folder-list': {
         const browse = picker()
-        if (browse?.kind !== 'browse') throw new Error('This engine cannot list folders')
+        if (browse?.kind !== 'browse') throw new Error('این موتور نمی‌تواند پوشه‌ها را فهرست کند')
         const listing = await browse.list(typeof body.path === 'string' && body.path !== '' ? body.path : undefined, signal)
         return { path: listing.path, home: listing.home, crumbs: listing.crumbs, entries: listing.entries, truncated: listing.truncated }
       }

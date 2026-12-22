@@ -200,7 +200,7 @@ export function looksLikeKey(text) {
 
 // "password … is x": a password word (or PIN, passcode…), a few words naming whose or where ("for
 // root", "of the staging box"), then the verb that gives its value.
-// "Password manager" and "password policy" give none.
+// "مدیر رمز عبور" and "password policy" give none.
 const PASSWORD_GIVEN = /(?:\bpassw(?:or)?d\b(?!\s*(?:managers?|polic(?:y|ies)|rules?|resets?|strength|less)\b)|\bpwd\b|\bpin(?: code)?\b|\bpass(?:code|phrase)\b|\b(?:otp|cvv|cvc)\b|\b(?:security|verification) code\b)[^\n.;,]{0,40}?(?::|=|\b(?:is|are|was|remains|stays|becomes)\b|\b(?:set|changed) to\b)\s*\S/i
 // The value first, perhaps several words: "uses correct horse battery staple as the
 // root password".
@@ -386,7 +386,7 @@ const reviewSystem = ({ teamWrites = false, group = false } = {}) => [
   '- keys, passwords, tokens, ID or card numbers, even when the user gives them.',
   '- what an entry already says, and what the user\'s project files (such as AGENTS.md) already say: every Session reads those files again.',
   'Change an entry with edit when the user says it changed or is no longer true, and remove one that the messages show was wrong or was only for one task. Never add an entry that contradicts another.',
-  'Each change is one of',
+  'هر تغییر یکی از این‌هاست',
   '  {"op": "add", "text": "…"}',
   ...(teamWrites ? ['  {"op": "add", "text": "…", "team": true}  for what every Bot on the team needs, such as how the user wants all work delivered'] : []),
   '  {"op": "add", "text": "…", "topic": "travel"}  for a detail only some conversations need, or when MEMORY.md is nearly full; a short topic name, in the user\'s language',
@@ -436,7 +436,7 @@ export function install(rt) {
       renewMemory: () => {},
       archiveBotMemory: async () => {},
       archiveGroupMemory: async () => {},
-      memoryEndpoint: async () => { throw new Error('Memory is turned off on this host') },
+      memoryEndpoint: async () => { throw new Error('حافظه روی این میزبان خاموش است') },
       memoryNews: () => ({}),
       memoryReviews: () => 0,
     })
@@ -514,8 +514,8 @@ export function install(rt) {
     if (readOnly !== undefined) throw new Error(`Memory cannot change now: ${readOnly}`)
     const botActor = actor?.id === 'user' ? undefined : actor?.id
     const gone = [scope.kind === 'bot' ? scope.botId : undefined, botActor].some(id => id !== undefined && rt.botOf(id) === undefined)
-    if (gone) throw Object.assign(new Error('That Bot has been deleted'), { code: GONE })
-    if (scope.kind === 'group' && rt.roomOf(scope.roomId) === undefined) throw Object.assign(new Error('That group chat has been deleted'), { code: GONE })
+    if (gone) throw Object.assign(new Error('آن بات حذف شده است'), { code: GONE })
+    if (scope.kind === 'group' && rt.roomOf(scope.roomId) === undefined) throw Object.assign(new Error('آن گروه‌چت حذف شده است'), { code: GONE })
     const denied = botActor === undefined ? undefined : writeDenied(scope, botActor)
     if (denied !== undefined) throw Object.assign(new Error(denied), { code: DENIED })
   }
@@ -545,16 +545,16 @@ export function install(rt) {
   }
   function writeDenied(scope, botId) {
     if (scope.kind === 'team') return writesTeam(botId) ? undefined : 'Only Main Bots and group admins write the team memory. Tell a Main Bot with message_bot what the team should know.'
-    if (scope.kind === 'group') return rt.roomOf(scope.roomId)?.members.includes(botId) ? undefined : 'Only the members of a group chat write its memory.'
+    if (scope.kind === 'group') return rt.roomOf(scope.roomId)?.members.includes(botId) ? undefined : 'فقط اعضای یک گروه‌چت حافظه‌اش را می‌نویسند.'
     if (scope.botId !== botId && !rt.isMain(botId)) return 'Only a Main Bot can change another Bot\'s memory. Use message_bot to tell that Bot instead.'
     return undefined
   }
-  const labelOf = (scope, botId) => (scope.kind === 'team' ? 'the team memory' : scope.kind === 'group' ? 'the group memory' : scope.botId === botId ? 'your memory' : `${rt.botOf(scope.botId)?.name ?? 'that Bot'}'s memory`)
+  const labelOf = (scope, botId) => (scope.kind === 'team' ? 'حافظهٔ تیم' : scope.kind === 'group' ? 'حافظهٔ گروه' : scope.botId === botId ? 'حافظهٔ شما' : `${rt.botOf(scope.botId)?.name ?? 'آن بات'}'s memory`)
 
   // The words an entry may not hold.
   const secretEntry = text => (rt.redactSecrets?.(text) ?? text) !== text || looksSecret(text)
   function entryProblem(text) {
-    if (text === '') return 'Write the entry to save.'
+    if (text === '') return 'مدخلی برای ذخیره بنویسید.'
     if (text.length > MEMORY_LIMITS.entry) return `An entry holds at most ${MEMORY_LIMITS.entry} characters; this one has ${text.length}. Keep one fact per entry, or save the details as several entries in a topic.`
     if (secretEntry(text)) return 'This looks like a key, token, password, or ID number, which memory never keeps. Keys go to request_secret.'
     return undefined
@@ -838,7 +838,7 @@ export function install(rt) {
   // unless the Bot names another.
   function writeContext(args, exec) {
     const caller = callerOf(exec)
-    if (caller === undefined) return { error: 'Only Bots on the team keep a memory.' }
+    if (caller === undefined) return { error: 'فقط بات‌های تیم حافظه دارند.' }
     const { scope = caller.roomId === undefined ? ownScope(caller.bot.id) : groupScope(caller.roomId), error } = namedScope(args.scope, caller.bot.id, caller.roomId)
     if (error) return { error }
     const denied = writeDenied(scope, caller.bot.id)
@@ -877,7 +877,7 @@ export function install(rt) {
         const result = replace === ''
           ? await addEntry({ ...context, topic, text, meta })
           : await replaceEntry({ ...context, topic, match: replace, text, meta })
-        const shows = context.scope.kind === 'group' ? 'Every member sees it in its next conversation in this group' : 'It shows in your memory from your next conversation'
+        const shows = context.scope.kind === 'group' ? 'هر عضو آن را در گفتگوی بعدی‌اش در این گروه می‌بیند' : 'از گفتگوی بعدی شما در حافظه‌تان نشان داده می‌شود'
         return result.changed ? `${result.message} ${shows}; recall finds it now.` : result.message
       } catch (failure) {
         return failure.message
@@ -932,7 +932,7 @@ export function install(rt) {
     async execute(args, exec) {
       await rt.load()
       const caller = callerOf(exec)
-      if (caller === undefined) return 'Only Bots on the team keep a memory.'
+      if (caller === undefined) return 'فقط بات‌های تیم حافظه دارند.'
       const self = caller.bot.id
       const { scopes, error } = readScopes(args.scope, self, caller.roomId)
       if (error) return error
@@ -981,7 +981,7 @@ export function install(rt) {
   // call whose changes go through the same path as the tools.
 
   const USER = { id: 'user', name: 'user' }
-  const languageNow = () => rt.uiLanguage?.() ?? 'the language most entries are written in'
+  const languageNow = () => rt.uiLanguage?.() ?? 'زبانی که بیشتر مدخل‌ها به آن نوشته شده‌اند'
   const panelEntries = (files, scope) => allEntries(files).map(entry => ({
     scope, topic: entry.file.topic ?? null, text: entry.text,
     added: entry.meta.added ?? null, by: entry.meta.by ?? null, source: entry.meta.source ?? null,
@@ -989,7 +989,7 @@ export function install(rt) {
 
   async function modelFor(bot) {
     const route = splitRef(await rt.desiredModel(bot) ?? await rt.defaultModel())
-    if (route === undefined) throw new Error('No model is available. Add one in Engine settings.')
+    if (route === undefined) throw new Error('مدلی در دسترس نیست. در تنظیمات موتور یکی اضافه کنید.')
     return route
   }
   // The panel's model calls belong to the Bot or group whose memory they serve;
@@ -1020,7 +1020,7 @@ export function install(rt) {
       if (finish.kind !== 'max-tokens' && reply !== '') return reply
       // A reply cut off at the limit — all of it thinking, or a half-written
       // answer — is dropped, never used; the retry gives it room once.
-      if (finish.kind !== 'max-tokens' && maxTokens === SUMMARY_MAX_TOKENS) throw new Error('The model wrote nothing')
+      if (finish.kind !== 'max-tokens' && maxTokens === SUMMARY_MAX_TOKENS) throw new Error('مدل چیزی ننوشت')
     }
     throw new Error(`The model's reasoning used up the output budget (${SUMMARY_MAX_TOKENS} and ${SUMMARY_RETRY_MAX_TOKENS} tokens); no complete answer was written`)
   }
@@ -1068,15 +1068,15 @@ export function install(rt) {
   function panelOf(body) {
     if (body.roomId !== undefined && body.roomId !== null) {
       const room = rt.roomOf(String(body.roomId))
-      if (room === undefined) throw new Error('Unknown group chat')
+      if (room === undefined) throw new Error('گروه‌چت ناشناخته')
       return { id: room.id, name: room.name, group: true, keeper: keeperOf(room), tag: { sessionId: room.id, kind: 'memory' }, scopes: { group: groupScope(room.id) } }
     }
     const bot = rt.botOf(String(body.botId ?? ''))
-    if (bot === undefined) throw new Error('Unknown Bot')
+    if (bot === undefined) throw new Error('بات ناشناخته')
     return { id: bot.id, name: bot.name, group: false, keeper: bot, tag: { sessionId: rt.chatOf(bot.id), kind: 'memory' }, scopes: { own: ownScope(bot.id), team: TEAM } }
   }
   const panelBody = panel => (panel.group ? { roomId: panel.id } : { botId: panel.id })
-  const panelLabel = (panel, scope) => (scope.kind === 'team' ? 'the team memory' : panel.group ? 'the group memory' : `${panel.name}'s memory`)
+  const panelLabel = (panel, scope) => (scope.kind === 'team' ? 'حافظهٔ تیم' : panel.group ? 'حافظهٔ گروه' : `${panel.name}'s memory`)
 
   function startSummary(panel, loaded, language, hash) {
     const { keeper } = panel
@@ -1125,9 +1125,9 @@ export function install(rt) {
 
   async function memoryAsk(body) {
     const panel = panelOf(body)
-    if (panel.keeper === undefined) throw new Error('No Bot is left in this group chat')
+    if (panel.keeper === undefined) throw new Error('باتی در این گروه‌چت نمانده است')
     const text = String(body.text ?? '').trim().slice(0, ASK_TEXT_MAX)
-    if (text === '') throw new Error('Type a question or a change first')
+    if (text === '') throw new Error('ابتدا پرسش یا تغییری بنویسید')
     const numbered = Object.entries(panel.scopes).flatMap(([tag, scope]) => allEntries(loadScope(scope)).map(entry => ({ ...entry, scope: tag })))
     const answer = parseAsk(await botShot(panel.keeper, askSystem(panel.group), askRequest({ name: panel.name, group: panel.group, numbered, language: languageNow(), text }), panel.tag))
     const meta = { source: 'memory panel', by: 'user', added: today() }
@@ -1218,7 +1218,7 @@ export function install(rt) {
       through,
       fresh: fresh.reverse(),
       earlier: earlier.reverse(),
-      where: 'its own chat with the user',
+      where: 'گفتگوی خصوصی‌اش با کاربر',
       // The user's latest line among those the review read.
       source: (lines) => {
         const said = lines.findLast(line => line.who === 'user')

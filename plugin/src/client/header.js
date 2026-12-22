@@ -13,7 +13,7 @@ import { t } from './i18n.js'
 // The pill's tail: a → that springs in on hover, flipping to ← while details are open.
 const GoArrow = () => h('svg', { width: 14, height: 14, viewBox: '-12 -12 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true }, h('path', { d: 'M-7 0H7M2 -5L7 0L2 5' }))
 
-// How long the pill says "Memory updated" after the change reaches this window.
+// How long the pill says "حافظه به‌روزرسانی شد" after the change reaches this window.
 const MEMORY_NOTICE_MS = 3_200
 const noNews = select => select({})
 
@@ -36,7 +36,7 @@ function useMemoryNotice(ids, useMemoryNews) {
 function MemoryNotice({ shown }) {
   const inner = useRef(null)
   const [width, setWidth] = useState(0)
-  const label = t('Memory updated')
+  const label = t('حافظه به‌روزرسانی شد')
   useLayoutEffect(() => { if (shown) setWidth(inner.current?.scrollWidth ?? 0) }, [label, shown])
   return h('span', { className: 'bt-pill-mem', 'aria-hidden': true, style: { '--bt-mem-w': `${width}px` } },
     h('span', { className: 'bt-pill-mem-in', ref: inner }, h('span', { className: 'bt-pill-mem-ico' }, h(MemoryIcon)), label))
@@ -79,8 +79,8 @@ export function HeaderPill({ sessionId, useRoster, useSessions, useSessionStatus
   const changed = useNews(map => latestMemoryChange(map, memoryIds))
   // The composer placeholder is not localizable per Session, so CSS reads it from here.
   useEffect(() => {
-    document.body.style.setProperty('--bt-placeholder', JSON.stringify(name ? t('Message {name}', { name }) : t('Message')))
-  }, [name, t('Message')])
+    document.body.style.setProperty('--bt-placeholder', JSON.stringify(name ? t('Message {name}', { name }) : t('پیام')))
+  }, [name, t('پیام')])
   // Not before the team is there: what was seen is kept by Bot, which only the team tells.
   const ready = roster.ready === true
   useEffect(() => {
@@ -92,21 +92,21 @@ export function HeaderPill({ sessionId, useRoster, useSessions, useSessionStatus
   return h('div', { className: 'bt-head' },
     h('button', {
       type: 'button', className: 'bt-pill', 'aria-expanded': away ? undefined : detailsOpen, 'data-memory': memoryNotice ? 'updated' : undefined,
-      'aria-label': away ? t('Back to chat') : memoryNotice ? t('Memory updated. Open {name}\'s memory', { name: roster.byId[changed]?.name ?? name }) : t('View conversation details'),
+      'aria-label': away ? t('بازگشت به گفتگو') : memoryNotice ? t('Memory updated. Open {name}\'s memory', { name: roster.byId[changed]?.name ?? name }) : t('مشاهدهٔ جزئیات گفتگو'),
       title: away ? name : undefined,
       onClick: () => (away ? selectView('chat') : memoryNotice ? actions.openMemory(changed) : actions.toggleDetails(sessionId)),
     },
     bot ? h(BotAvatar, { bot, size: 24, state: botState(running, doing, roster.questions?.[currentPart(bot)] !== undefined), badge: false })
       : room ? h(RoomAvatar, { room, roster, size: 24 }) : null,
-    h('span', { className: 'bt-pill-name' }, away ? t('Back to chat') : bot?.name ?? room?.name ?? (title || t('New chat'))),
+    h('span', { className: 'bt-pill-name' }, away ? t('بازگشت به گفتگو') : bot?.name ?? room?.name ?? (title || t('گفتگوی جدید'))),
     h(MemoryNotice, { shown: memoryNotice }),
     h('span', { className: 'bt-pill-go', 'aria-hidden': true }, h(GoArrow))),
-    h('span', { className: 'bt-sr', role: 'status' }, memoryNotice ? t('Memory updated') : ''),
+    h('span', { className: 'bt-sr', role: 'status' }, memoryNotice ? t('حافظه به‌روزرسانی شد') : ''),
     h(NewMessagePills, { key: sessionId, sessionId, useSessions, useUi, useTurnClock }),
     h(ActivityIndicator, { key: `activity:${sessionId}`, sessionId, useRoster, useSessionStatus, useSession, useLive, useWork, actions }),
     // The engine's way into its right sidebar sits in the session header this pill replaces.
     actions.hasRightSidebar?.()
-      ? h('button', { type: 'button', className: 'bt-icon-btn bt-head-side', 'data-bt-right-sidebar': '', 'aria-label': t('Show or hide the right sidebar'), title: t('Right sidebar'), onClick: () => actions.toggleRightSidebar() }, h(SidePanelIcon))
+      ? h('button', { type: 'button', className: 'bt-icon-btn bt-head-side', 'data-bt-right-sidebar': '', 'aria-label': t('نمایش یا پنهان کردن نوار کناری راست'), title: t('نوار کناری راست'), onClick: () => actions.toggleRightSidebar() }, h(SidePanelIcon))
       : null)
 }
 
@@ -191,12 +191,12 @@ function NewMessagePills({ sessionId, useSessions, useUi, useTurnClock }) {
     return () => scroller.removeAttribute('data-bt-news')
   }, [showDown])
   if (!view || (!showDown && !showUp)) return null
-  const label = count => (count === 1 ? t('1 new message') : count > 0 ? t('{count} new messages', { count }) : t('New messages'))
+  const label = count => (count === 1 ? t('۱ پیام جدید') : count > 0 ? t('{count} new messages', { count }) : t('پیام‌های جدید'))
   const pill = (direction, count, style, onJump, onDismiss) => h('div', { className: 'bt-news', 'data-direction': direction, style },
     h('button', { type: 'button', className: 'bt-news-jump', onClick: onJump },
       h('span', { className: 'bt-news-ico' }, h(direction === 'up' ? ArrowUpIcon : ArrowDownIcon)), label(count)),
     h('button', {
-      type: 'button', className: 'bt-news-x', 'aria-label': t('Dismiss new messages'),
+      type: 'button', className: 'bt-news-x', 'aria-label': t('رد کردن پیام‌های جدید'),
       onClick: (event) => { event.stopPropagation(); onDismiss() },
     }, h(CloseIcon)))
   const toLatest = () => {

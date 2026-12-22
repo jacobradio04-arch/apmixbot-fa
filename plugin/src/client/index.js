@@ -197,7 +197,7 @@ export function apply(ctx) {
   }, 'apmixbot: roster poll')
 
   // Failures that no handler caught. The ResizeObserver notice is the browser's, not a failure,
-  // and "Script error." from another origin carries nothing to act on.
+  // and "خطای اسکریپت." from another origin carries nothing to act on.
   ctx.effect(() => {
     const onError = (event) => {
       if (!event.error && /^(?:Script error|ResizeObserver loop)/u.test(event.message ?? '')) return

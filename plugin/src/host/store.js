@@ -12,7 +12,7 @@ import { headOf, normalize, unquote } from './text.js'
 
 // A table read that sees only the keys the table holds itself. Ids that come from
 // outside (a request body, a tool argument, a name a model gives) go through this, so
-// "__proto__" and other inherited names read as "not there" instead of returning
+// "__proto__" and other inherited names read as "اینجا نیست" instead of returning
 // Object.prototype.
 export const own = (table, key) => (table != null && Object.hasOwn(table, key) ? table[key] : undefined)
 
@@ -273,7 +273,7 @@ export function install(rt) {
         const ensureLock = () => {
           if (lockBroken) return
           if (!lock.owns()) {
-            const error = new Error('apmixbot lost the state lock to another ApmixBot')
+            const error = new Error('اپ‌میکسبات قفل وضعیت را به اپ‌میکسبات دیگری باخت')
             error.code = 'ELOCKLOST'
             throw error
           }
@@ -355,7 +355,7 @@ export function install(rt) {
     delete state.switching[sessionId]
     // Its turn's end is no longer told to the round once the Session is not the Bot's,
     // and the round would wait for it until the reply timeout.
-    rt.failRoomTurn?.(sessionId, { code: 'LEFT', message: 'left the group' })
+    rt.failRoomTurn?.(sessionId, { code: 'LEFT', message: 'گروه را ترک کرد' })
     groupOwners.delete(sessionId)
     rt.cancelApprovals?.(sessionId)
     // A plain archive refuses a running Session, which would go on working for a group

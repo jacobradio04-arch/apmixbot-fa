@@ -67,7 +67,7 @@ export function install(rt) {
       ...(keeps && info.audience ? { audience: info.audience } : {}),
       ...(keeps && info.askedBy ? { askedBy: info.askedBy } : {}),
       ...(keeps && info.senderRoomId ? { fromRoomId: info.senderRoomId } : {}),
-      note: 'your tool call did not run',
+      note: 'فراخوانی ابزار شما اجرا نشد',
       retried: true,
       text: RETRY_TEXT,
     })
@@ -213,7 +213,7 @@ export function install(rt) {
   async function finishDelegation(id, workId, { reply = '', failure, stopped, verify, current }) {
     if (!rt.ownsWork(rt.selfOf(id), workId) || settling.has(workId)) return
     const work = state.works[workId]
-    const name = rt.botOf(work.to)?.name ?? 'The other Bot'
+    const name = rt.botOf(work.to)?.name ?? 'بات دیگر'
     const source = rt.workAsker(workId)
     const valid = () => state.works[workId] === work && (!current || current())
     if (!valid()) return
@@ -237,7 +237,7 @@ export function install(rt) {
   // now. Every Bot still waiting for its reply hears that it was deleted: the turn's
   // trigger, requests that joined the turn, and requests it has not read yet.
   async function releaseBot(botId, sessionIds) {
-    const text = `${rt.botOf(botId)?.name ?? 'The other Bot'} was deleted before it could answer your message.`
+    const text = `${rt.botOf(botId)?.name ?? 'بات دیگر'} was deleted before it could answer your message.`
     const waiting = new Map()
     for (const id of sessionIds) {
       const entry = live.get(id)
@@ -368,16 +368,16 @@ export function install(rt) {
   // Where a Session speaks, for the diagnostics log.
   const placeOf = (id) => {
     const room = rt.roomOf(rt.groupOwners.get(id)?.roomId) ?? rt.roomOf(id)
-    return room ? `group "${room.name}"` : 'own chat'
+    return room ? `group "${room.name}"` : 'گفتگوی خصوصی'
   }
   const noteTurnFailure = (id, failure) => {
     rt.noteFailure({
       source: 'turn',
-      text: failure.message || 'the model call failed',
+      text: failure.message || 'فراخوانی مدل خطا داد',
       code: failure.code,
       status: failure.status,
       requestId: failure.requestId,
-      bot: rt.botOf(rt.selfOf(id))?.name ?? (rt.roomOf(id) ? undefined : 'unknown Bot'),
+      bot: rt.botOf(rt.selfOf(id))?.name ?? (rt.roomOf(id) ? undefined : 'بات ناشناخته'),
       where: placeOf(id),
       sessionId: id,
     })
@@ -608,7 +608,7 @@ export function install(rt) {
         const groupReply = () => rt.withRoomSteps?.(held, replyText()) ?? replyText()
         // Whoever the turn answers gets the same three-way rule: a failure notice,
         // the turn's text (or a stopped-before-answer line), or nothing.
-        const name = rt.botOf(rt.selfOf(id))?.name ?? 'The other Bot'
+        const name = rt.botOf(rt.selfOf(id))?.name ?? 'بات دیگر'
         const answer = (source, reply) => {
           if (!expectsReply(source) || answersUser(source)) return
           if (failure !== undefined) {

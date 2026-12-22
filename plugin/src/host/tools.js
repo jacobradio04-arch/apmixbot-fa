@@ -16,7 +16,7 @@ const BLOCKING_QUESTION_TOOL = 'ask_user_question'
 // ApmixBot carries no goal across conversation parts, so Bot Sessions do not run the engine goals.
 const GOAL_TOOLS = ['create_goal', 'update_goal', 'get_goal']
 const HIDDEN_TOOLS = [BLOCKING_QUESTION_TOOL, ...GOAL_TOOLS]
-const GOAL_REFUSAL = 'ApmixBot does not run goals. Ask the Bot in a message instead.'
+const GOAL_REFUSAL = 'اپ‌میکسبات هدف اجرا نمی‌کند. پیام را برای بات بفرستید.'
 const MODE_PARAM = {
   type: 'string',
   enum: ROOM_MODES,
@@ -43,7 +43,7 @@ export function install(rt) {
       .map(bot => `${bot.name}${bot.id === room.admin ? ' (admin)' : ''}${bot.id === self ? ' (you)' : ''}`)
     const parts = [
       `members: ${members.join(', ')}`,
-      room.mode === 'admin' && room.admin ? 'plain messages go to the admin first' : 'every member replies in turn',
+      room.mode === 'admin' && room.admin ? 'پیام‌های ساده اول به مدیر می‌روند' : 'هر عضو به نوبت پاسخ می‌دهد',
       room.notice ? `notice: ${room.notice.split('\n')[0].slice(0, 100)}` : '',
       room.workDir ? `members work in ${room.workDir} here` : '',
       room.permission ? `members work with the ${room.permission} permissions here` : '',
@@ -63,12 +63,12 @@ export function install(rt) {
       const self = rt.selfOf(exec.agent?.id)
       const lines = Object.values(state.bots).map(bot => {
         const model = bot.appliedModel ?? bot.model
-        const tags = [bot.role, model ? `model ${model}` : '', bot.workDir ? `works in ${bot.workDir}` : '', rt.isMain(bot.id) ? 'Main Bot' : '', bot.id === self ? 'you' : ''].filter(Boolean).join(', ')
+        const tags = [bot.role, model ? `model ${model}` : '', bot.workDir ? `works in ${bot.workDir}` : '', rt.isMain(bot.id) ? 'بات اصلی' : '', bot.id === self ? 'you' : ''].filter(Boolean).join(', ')
         const job = bot.instructions ? ` — ${bot.instructions.split('\n')[0].slice(0, 120)}` : ''
         const now = bot.id === self ? '' : `\n  now: ${rt.statusOf(bot.id)}`
         return `- ${bot.name}${tags ? ` (${tags})` : ''}${job}${now}`
       })
-      if (lines.length === 0) return 'No Bots yet.'
+      if (lines.length === 0) return 'هنوز باتی نیست.'
       const rooms = visibleRooms(self)
       return [
         'Bots:',
@@ -89,7 +89,7 @@ export function install(rt) {
   }
   const whereOf = (sessionId) => {
     const room = rt.roomOf(rt.groupOwners.get(sessionId)?.roomId)
-    return room ? `group "${room.name}"` : 'its own chat'
+    return room ? `group "${room.name}"` : 'گفتگوی خصوصی‌اش'
   }
   // A Bot request still in the inbox: no step or turn has taken it out yet.
   const unreadRequest = (agent, senderId, toUser) => {
@@ -159,8 +159,8 @@ export function install(rt) {
       if (sender === undefined) return 'Only Bots on the team can use message_bot.'
       const target = rt.findBot(args.to)
       if (target === undefined) return `No Bot named ${args.to}. Team: ${Object.values(state.bots).map(bot => bot.name).join(', ')}`
-      if (target.id === sender.id) return 'You cannot message yourself.'
-      if (String(args.message ?? '').trim() === '') return 'Write a message to send.'
+      if (target.id === sender.id) return 'نمی‌توانید به خودتان پیام بدهید.'
+      if (String(args.message ?? '').trim() === '') return 'پیامی برای ارسال بنویسید.'
       const text = absoluteLinks(String(args.message), rt.sessionFolder?.(exec.agent?.session ?? exec.agent))
       const room = rt.roomOf(rt.groupOwners.get(exec.agent?.id)?.roomId)
       if (room !== undefined) return callInGroup(exec, room, sender, target, text.trim())
@@ -231,10 +231,10 @@ export function install(rt) {
     async execute(args, exec) {
       await rt.load()
       const sender = callerBot(exec)
-      if (sender === undefined || !rt.isMain(sender.id)) refuse('Only a Main Bot can stop other Bots.')
+      if (sender === undefined || !rt.isMain(sender.id)) refuse('فقط بات اصلی می‌تواند بات‌های دیگر را متوقف کند.')
       const target = rt.findBot(args.bot)
       if (target === undefined) refuse(`No Bot named ${args.bot}. Team: ${Object.values(state.bots).map(bot => bot.name).join(', ')}`)
-      if (target.id === sender.id) refuse('You cannot stop yourself.')
+      if (target.id === sender.id) refuse('نمی‌توانید خودتان را متوقف کنید.')
       const { running } = activeSessions(target.id)
       if (running.length === 0) refuse(`${target.name} is not running right now, so there is nothing to stop. Use message_bot to reach it.`)
       for (const sessionId of running) {
@@ -252,8 +252,8 @@ export function install(rt) {
     description: 'Main Bot only. Create a new Bot on the user\'s team. It appears in the sidebar and greets the user.',
     parameters: {
       name: { type: 'string', required: true, description: 'Short display name, e.g. "Researcher" or "Editor"' },
-      role: { type: 'string', required: true, description: 'Two-to-four character role label shown under the name' },
-      instructions: { type: 'string', required: true, description: 'What this Bot is responsible for and how it should work' },
+      role: { type: 'string', required: true, description: 'برچسب نقش دو تا چهار نویسه‌ای که زیر نام نشان داده می‌شود' },
+      instructions: { type: 'string', required: true, description: 'این بات چه مسئولیتی دارد و چگونه باید کار کند' },
       brief: { type: 'string', description: 'Why the user wants it, passed to the new Bot as its first context' },
       model: { type: 'string', description: 'Model the Bot runs on, as provider/model or a model id. Only when the user names one; otherwise the model you run on.' },
       effort: { type: 'string', description: 'Thinking level for the model, as list_models shows it. Only when the user names one.' },
@@ -263,7 +263,7 @@ export function install(rt) {
     output,
     async execute(args, exec) {
       await rt.load()
-      if (!rt.isMain(rt.selfOf(exec.agent?.id))) return 'Only the Main Bot can create Bots. Ask the Main Bot instead.'
+      if (!rt.isMain(rt.selfOf(exec.agent?.id))) return 'فقط بات اصلی می‌تواند بات بسازد. از بات اصلی بخواهید.'
       try {
         const avatar = args.avatar ? await readAvatar(String(args.avatar), { baseDir: rt.sessionFolder?.(exec.agent?.session ?? exec.agent), isData: rt.inData }) : undefined
         const workDir = args.work_dir ? await rt.cleanWorkDir(args.work_dir) : undefined
@@ -292,9 +292,9 @@ export function install(rt) {
     description: 'Change a Bot\'s name, role, color, profile picture, model, thinking level, working folder, or instructions. Every Bot may change itself; only a Main Bot may change another Bot.',
     parameters: {
       bot: { type: 'string', description: 'Current name of the Bot to change; leave out to change yourself' },
-      name: { type: 'string', description: 'New name' },
-      role: { type: 'string', description: 'New role label' },
-      instructions: { type: 'string', description: 'Replacement instructions' },
+      name: { type: 'string', description: 'نام جدید' },
+      role: { type: 'string', description: 'برچسب نقش جدید' },
+      instructions: { type: 'string', description: 'دستورالعمل جایگزینی' },
       color: { type: 'string', description: `One of ${[...COLORS, ...EXTRA_COLORS].join(', ')}` },
       avatar: { ...AVATAR_PARAM, description: `${AVATAR_PARAM.description} An empty string removes the photo and shows the Bot's character again.` },
       model: { type: 'string', description: 'Move the Bot to another model, as provider/model or a model id' },
@@ -326,7 +326,7 @@ export function install(rt) {
         const avatar = image === undefined ? undefined : { ...rt.botOf(bot.id)?.avatar, image }
         const next = await rt.updateBot(bot.id, { name: newName, role, instructions, color, ...(avatar !== undefined ? { avatar } : {}), ...(model ? { model } : {}), ...(effort === undefined ? {} : { effort }), ...(moving ? { workDir: workDir ?? '' } : {}) })
         if (!moving) return `Updated ${next.name}.`
-        const folder = workDir ?? 'the team workspace'
+        const folder = workDir ?? 'فضای کاری تیم'
         return bot.id === caller.id ? `Updated ${next.name}. From your next step on, you work in ${folder}.` : `Updated ${next.name}. It now works in ${folder}.`
       } catch (error) {
         return `Could not update the Bot: ${error.message}`
@@ -407,11 +407,11 @@ export function install(rt) {
 
   ctx.tools.register(defineTool({
     name: 'create_group',
-    description: 'Main Bot only. Create a group chat with the user and some Bots. You join it as its admin unless you name another member.',
+    description: 'فقط بات اصلی. یک گروه‌چت با کاربر و چند بات بسازید. خودتان به‌عنوان مدیر واردش می‌شوید مگر آنکه عضو دیگری نام ببرید.',
     parameters: {
       members: { type: 'array', required: true, items: { type: 'string' }, description: 'Exact names of the other Bots to add; you are added automatically' },
       name: { type: 'string', description: 'Group name; defaults to the member names' },
-      notice: { type: 'string', description: 'Shared instructions every member reads before speaking in this group' },
+      notice: { type: 'string', description: 'دستورالعمل‌های مشترکی که هر عضو پیش از صحبت در این گروه می‌خواند' },
       admin: { type: 'string', description: 'Member who leads the group; defaults to you' },
       mode: MODE_PARAM,
     },
@@ -419,7 +419,7 @@ export function install(rt) {
     async execute(args, exec) {
       await rt.load()
       const self = rt.selfOf(exec.agent?.id)
-      if (!rt.isMain(self)) return 'Only a Main Bot can create group chats. Ask a Main Bot instead.'
+      if (!rt.isMain(self)) return 'فقط بات اصلی می‌تواند گروه‌چت بسازد. از بات اصلی بخواهید.'
       const { bots, unknown } = resolveBots(args.members)
       if (unknown.length > 0) return `No Bot named ${unknown.join(', ')}. Team: ${teamNames()}`
       const admin = args.admin ? rt.findBot(args.admin) : rt.botOf(self)
@@ -441,8 +441,8 @@ export function install(rt) {
       group: GROUP_REF,
       name: { type: 'string', description: 'New group name; an empty string names it after its members again' },
       notice: { type: 'string', description: 'Replacement notice, the shared instructions every member reads; an empty string clears it' },
-      add_members: { type: 'array', items: { type: 'string' }, description: 'Exact names of Bots to add' },
-      remove_members: { type: 'array', items: { type: 'string' }, description: 'Exact names of Bots to remove' },
+      add_members: { type: 'array', items: { type: 'string' }, description: 'نام دقیق بات‌هایی که اضافه می‌شوند' },
+      remove_members: { type: 'array', items: { type: 'string' }, description: 'نام دقیق بات‌هایی که حذف می‌شوند' },
       admin: { type: 'string', description: 'Member to make the admin; "none" leaves the group without one (Main Bots only)' },
       mode: MODE_PARAM,
       work_dir: { ...WORK_DIR_PARAM, description: `${WORK_DIR_PARAM.description}. Every member works there in this group; an empty string lets each member work in its own folder again (Main Bots only)` },
@@ -503,7 +503,7 @@ export function install(rt) {
     async execute(args, exec) {
       await rt.load()
       const self = rt.selfOf(exec.agent?.id)
-      if (!rt.isMain(self)) return 'Only a Main Bot can delete group chats.'
+      if (!rt.isMain(self)) return 'فقط بات اصلی می‌تواند گروه‌چت‌ها را حذف کند.'
       const { room, error } = pickRoom(args.group, self)
       if (error) return error
       if (rt.roomBusy(room.id)) return `"${room.name}" is in the middle of a round. Delete it after the round ends.`
@@ -533,7 +533,7 @@ export function install(rt) {
       const info = rt.live.get(exec.agent?.id)?.info
       if (info?.role === 'room' && info.roomId === room.id) return `You are speaking in "${room.name}" right now. Write your message as your reply instead.`
       const text = absoluteLinks(String(args.message ?? '').trim(), rt.sessionFolder?.(exec.agent?.session ?? exec.agent))
-      if (text === '') return 'Write a message to post.'
+      if (text === '') return 'پیامی برای ارسال بنویسید.'
       const named = mentionSpans(text, room.members.map(rt.botOf).filter(Boolean)).flatMap(span => (span.bot && span.bot.id !== self ? [span.bot.id] : []))
       const reportBack = args.report_back === true
       if (member && reportBack && named.length === 0) {
@@ -570,22 +570,22 @@ export function install(rt) {
     name: 'ask_user',
     description: 'Show the user a short multiple-choice question card in the chat (the user can also type their own answer). Calling it ends your turn; the chosen answer arrives later as the user\'s next message.',
     parameters: {
-      question: { type: 'string', required: true, description: 'One short question' },
+      question: { type: 'string', required: true, description: 'یک پرسش کوتاه' },
       options: {
         type: 'array',
         required: true,
-        description: 'Two to four answers',
+        description: 'دو تا چهار پاسخ',
         items: {
           type: 'object',
           additionalProperties: false,
           properties: {
-            label: { type: 'string', required: true, description: 'Short answer shown on the option' },
+            label: { type: 'string', required: true, description: 'پاسخ کوتاه که روی گزینه نشان داده می‌شود' },
             description: { type: 'string', description: 'Optional one-line explanation under the label' },
           },
         },
       },
       detail: { type: 'string', description: 'Optional one-line context shown under the question' },
-      multiSelect: { type: 'boolean', description: 'Allow choosing several options' },
+      multiSelect: { type: 'boolean', description: 'اجازهٔ انتخاب چند گزینه' },
       allowCustom: { type: 'boolean', description: 'Also offer a field for an answer in the user\'s own words' },
     },
     output,
@@ -602,7 +602,7 @@ export function install(rt) {
         }))
         .filter(option => option.label !== '')
         .slice(0, 6)
-      if (options.length === 0) return 'Give at least one option.'
+      if (options.length === 0) return 'دست‌کم یک گزینه بدهید.'
       // A hidden Bot-to-Bot turn shows none of its calls, so its card goes to the
       // composer dock, which takes questions without a call.
       const turn = rt.live.get(id)?.turn
@@ -627,7 +627,7 @@ export function install(rt) {
     name: 'show_view',
     description: 'Show the user a view card in your own chat: text, metrics, a table, progress, choices, a confirmation, or a short form. An interactive card (options, confirm, or form) ends your turn; the answer arrives as the user\'s next message. Keep the view under 8 KB. Never collect a key, token, or password in a form.',
     parameters: {
-      title: { type: 'string', required: true, description: 'One short title for the card' },
+      title: { type: 'string', required: true, description: 'یک عنوان کوتاه برای کارت' },
       view: {
         type: 'object',
         required: true,
@@ -649,7 +649,7 @@ export function install(rt) {
       if (!checked.interactive && args.await_reply === true) return 'This view has nothing to submit; call show_view with await_reply: false.'
       if (checked.interactive && args.await_reply === false) return 'This view has controls to submit, so it waits for the user\'s answer; call show_view without await_reply: false.'
       const awaitReply = args.await_reply ?? checked.interactive
-      if (!awaitReply) return 'The view is on screen.'
+      if (!awaitReply) return 'این نما روی صفحه است.'
       // A hidden Bot-to-Bot turn shows none of its calls, so its card goes to the
       // composer dock, which takes a card without a call.
       const turn = rt.live.get(id)?.turn
@@ -743,7 +743,7 @@ export function install(rt) {
       const bot = rt.botOf(self)
       if (!bot) return 'Only Bots on the team can use list_capabilities.'
       const items = Object.values(state.capabilities?.items ?? {})
-      if (items.length === 0) return 'No shared capabilities are saved yet.'
+      if (items.length === 0) return 'هنوز قابلیت مشترکی ذخیره نشده است.'
       const statuses = rt.capabilityStatusesView()[bot.id] ?? {}
       const lines = items.map(item => {
         const extra = item.kind === 'pack' ? `; includes ${(item.items ?? []).join(', ') || 'nothing'}`
@@ -762,15 +762,15 @@ export function install(rt) {
     parameters: {
       name: { type: 'string', required: true, description: 'Lowercase letters, digits, and single hyphens, up to 32 characters; "github" is reserved' },
       kind: { type: 'string', required: true, enum: ['mcp', 'skill', 'pack'] },
-      description: { type: 'string', description: 'What this capability provides' },
+      description: { type: 'string', description: 'این قابلیت چه فراهم می‌کند' },
       transport: { type: 'string', enum: ['stdio', 'streamable-http'], description: 'How to reach an MCP server: a local command or an HTTP URL' },
-      command: { type: 'string', description: 'Program that starts a local MCP server' },
-      args: { type: 'array', items: { type: 'string' }, description: 'Arguments for command' },
+      command: { type: 'string', description: 'برنامه‌ای که سرور MCP محلی را اجرا می‌کند' },
+      args: { type: 'array', items: { type: 'string' }, description: 'آرگومان‌های فرمان' },
       env: { type: 'object', additionalProperties: true, description: 'Environment variables for command; write $DSH_SECRET_<NAME> to insert a saved secret instead of the value' },
       url: { type: 'string', description: 'MCP server URL; write $DSH_SECRET_<NAME> in the path or query to insert a saved secret, URL-encoded. Prefer headers for keys' },
       headers: { type: 'object', additionalProperties: true, description: 'HTTP headers; write $DSH_SECRET_<NAME> to insert a saved secret instead of the value' },
-      content: { type: 'string', description: 'Skill instructions' },
-      items: { type: 'array', items: { type: 'string' }, description: 'MCP server and skill names in the pack' },
+      content: { type: 'string', description: 'دستورالعمل‌های مهارت' },
+      items: { type: 'array', items: { type: 'string' }, description: 'نام سرورها و مهارت‌های MCP در بسته' },
     },
     output,
     async execute(args, exec) {
@@ -788,7 +788,7 @@ export function install(rt) {
   }))
   ctx.tools.register(defineTool({
     name: 'delete_capability',
-    description: 'Remove a shared capability and detach it from every Bot and pack.',
+    description: 'حذف یک قابلیت مشترک و جدا کردنش از همهٔ بات‌ها و بسته‌ها.',
     parameters: { name: { type: 'string', required: true } },
     output,
     async execute(args, exec) {
@@ -801,7 +801,7 @@ export function install(rt) {
       } catch (error) { return error.message }
     },
   }))
-  for (const [name, endpoint, verb] of [['attach_capability', 'attach', 'Attached'], ['detach_capability', 'detach', 'Detached']]) {
+  for (const [name, endpoint, verb] of [['attach_capability', 'attach', 'پیوست شد'], ['detach_capability', 'detach', 'جدا شده']]) {
     ctx.tools.register(defineTool({
       name,
       description: `${verb} a shared capability to yourself, or to another Bot if you are a Main Bot.`,

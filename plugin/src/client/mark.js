@@ -85,7 +85,7 @@ function StarIcon({ size = 8 }) {
 }
 // The small star in a disc that marks a group admin, beside a name.
 export function AdminStar() {
-  return h('span', { className: 'bt-admin-star', role: 'img', 'aria-label': t('Admin') }, h(StarIcon, { size: 7 }))
+  return h('span', { className: 'bt-admin-star', role: 'img', 'aria-label': t('مدیر') }, h(StarIcon, { size: 7 }))
 }
 // A Main Bot wears a large solid star; a group admin wears the small star in a disc.
 function MainStar() {
@@ -115,10 +115,10 @@ export function BotAvatar({ bot, size, state = 'idle', main, admin, badge = true
   const badgeKind = !badge ? null : state === 'alert' ? 'alert' : state !== 'idle' && state !== 'waiting' ? 'working' : admin ? 'admin' : main ? 'main' : null
   return h('span', { className: 'bt-mark', style: { width: size, height: size, '--bt-size': `${size}px` } },
     h(BotMark, { bot, size, state: settled ? 'done' : state, live, gaze, pokeable }),
-    badgeKind === 'working' ? h('span', { className: 'bt-badge bt-badge-working', 'aria-label': t('Working'), role: 'img' }) : null,
-    badgeKind === 'alert' ? h('span', { className: 'bt-badge bt-badge-alert', 'aria-label': t('Waiting for your answer'), role: 'img' }, '?') : null,
-    badgeKind === 'admin' ? h('span', { className: 'bt-badge bt-badge-admin', 'aria-label': t('Admin'), role: 'img' }, h(StarIcon)) : null,
-    badgeKind === 'main' ? h('span', { className: 'bt-badge bt-badge-main', 'aria-label': t('Main Bot'), role: 'img' }, h(MainStar)) : null)
+    badgeKind === 'working' ? h('span', { className: 'bt-badge bt-badge-working', 'aria-label': t('در حال کار'), role: 'img' }) : null,
+    badgeKind === 'alert' ? h('span', { className: 'bt-badge bt-badge-alert', 'aria-label': t('در انتظار پاسخ شما'), role: 'img' }, '?') : null,
+    badgeKind === 'admin' ? h('span', { className: 'bt-badge bt-badge-admin', 'aria-label': t('مدیر'), role: 'img' }, h(StarIcon)) : null,
+    badgeKind === 'main' ? h('span', { className: 'bt-badge bt-badge-main', 'aria-label': t('بات اصلی'), role: 'img' }, h(MainStar)) : null)
 }
 
 // A group avatar seats its members' characters in the frame: two on a

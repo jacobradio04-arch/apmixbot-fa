@@ -51,7 +51,7 @@ export function install(rt) {
 
   // An approval ApmixBot asks for itself (app-approvals.js), answered on its own card in a
   // Bot's own chat as in a group. Resolves to the outcome; `always` lets the card offer
-  // "Always allow". A Session that is no Bot's has nobody to ask here.
+  // "همیشه اجازه بده". A Session that is no Bot's has nobody to ask here.
   function askApproval({ sessionId, tool, reason = '', detail = {}, signal, always = false, ...more }) {
     const owner = rt.groupOwners.get(sessionId)
     const botId = owner?.botId ?? rt.chatOwners.get(sessionId)
@@ -80,9 +80,9 @@ export function install(rt) {
 
   function answerApproval(id, choice) {
     const entry = pending.get(String(id ?? ''))
-    if (entry?.answer === undefined) throw Object.assign(new Error('This approval is no longer open'), { code: 'bot/stale' })
+    if (entry?.answer === undefined) throw Object.assign(new Error('این تأیید دیگر باز نیست'), { code: 'bot/stale' })
     const outcome = choice === 'always' && entry.always === true ? ALWAYS : OUTCOMES[choice]
-    if (outcome === undefined) throw Object.assign(new Error('Choose allow or reject'), { code: 'bot/invalid' })
+    if (outcome === undefined) throw Object.assign(new Error('اجازه یا رد را انتخاب کنید'), { code: 'bot/invalid' })
     entry.answer(outcome)
   }
 

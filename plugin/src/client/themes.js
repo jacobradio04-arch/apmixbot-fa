@@ -70,7 +70,7 @@ const customThemes = {}
 export const registry = createSource(0)
 const isPoint = point => Array.isArray(point) && point.length === 2 && point.every(Number.isFinite)
 export function registerShape(id, shape) {
-  if (typeof id !== 'string' || !/^[a-z][\w-]{0,31}$/.test(id)) throw new Error('Shape ids are lowercase words')
+  if (typeof id !== 'string' || !/^[a-z][\w-]{0,31}$/.test(id)) throw new Error('شناسه‌های شکل کلمات کوچک‌نویسی‌شده‌اند')
   if (typeof shape?.body !== 'function' || typeof shape.body('#000') !== 'string') throw new Error('A shape needs body(paint) returning SVG markup')
   const at = shape.eyes?.at
   if (!Array.isArray(at) || at.length !== 2 || !at.every(isPoint)) throw new Error('A shape needs eyes.at: two [x, y] points')

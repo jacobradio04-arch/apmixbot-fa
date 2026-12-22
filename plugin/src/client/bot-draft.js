@@ -14,7 +14,7 @@ export function randomLook(bots, avoid = {}, random = Math.random) {
   return { shape: pick(fresh(DEFAULT_SHAPES, 'shape')), color: pick(fresh(DEFAULT_COLORS, 'color')) }
 }
 
-export function freshBotName(roster, base = 'New Bot') {
+export function freshBotName(roster, base = 'بات جدید') {
   const taken = new Set(roster.bots.map(bot => bot.name.toLowerCase()))
   if (!taken.has(base.toLowerCase())) return base
   let index = 2

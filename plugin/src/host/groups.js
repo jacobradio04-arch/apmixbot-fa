@@ -260,7 +260,7 @@ export function install(rt) {
       earlier.length ? `Earlier in the group, before this round (context only):\n${transcript(earlier, memberText(room))}` : '',
       current.length
         ? `This round so far${spokeThisRound ? ', since your last message' : ', starting with the new message'} (oldest first):\n${transcript(current, memberText(room))}`
-        : 'Nothing new in this round since your last message.',
+        : 'از آخرین پیام شما در این دور چیز جدیدی نیست.',
       round.shown?.includes(member.id) ? '' : referenceNote(round.references),
       working.length > 0 ? `Still at work on what they were asked; each posts here when done: ${working.map(item => `${item.bot.name} (${minutesSince(item.since)} min)`).join(', ')}.` : '',
       `Speaking order for this round: ${round.slots.map(slotLabel).join(' → ')}.`,
@@ -430,7 +430,7 @@ export function install(rt) {
     room.lateRounds = 0
     await rt.save()
     if (signal.aborted) return 0
-    if (!rt.ownsTeam() || rt.roomOf(room.id) !== room) throw new Error('The group changed while saving its inbox')
+    if (!rt.ownsTeam() || rt.roomOf(room.id) !== room) throw new Error('گروه هنگام ذخیرهٔ صندوق ورودی‌اش تغییر کرد')
     const before = round.slots.length
     const members = room.members.map(rt.botOf).filter(Boolean)
     const remaining = new Map(waitingLines(agent).map(line => [line.id, line.text]))
@@ -439,7 +439,7 @@ export function install(rt) {
       if (line.logged === undefined) round.replies.push({ kind: 'user', text: line.shown, time: Date.now() })
       else round.startSeq = Math.min(round.startSeq, line.logged)
       const { all, found } = mentionsIn(line.text, members)
-      const note = all || found.length > 0 ? 'the user mentioned you' : 'new message from the user'
+      const note = all || found.length > 0 ? 'کاربر شما را نام برد' : 'پیام جدید از کاربر'
       callMembers(round, turns, index - 1, openingSpeakers(room, line), note, ROOM_ADMIN_TURNS_EACH)
     }
     if (agent.session) await ctx.sessions.flush(agent.session)
@@ -488,7 +488,7 @@ export function install(rt) {
       const text = session.brief === undefined ? prompt.text : `${session.brief}\n\n${prompt.text}`
       const said = []
       const startedAt = Date.now()
-      const reply = await roomTurn(room, member, session.id, { text, files: prompt.files }, slot.note ?? 'your turn', signal, round, slot.by, said)
+      const reply = await roomTurn(room, member, session.id, { text, files: prompt.files }, slot.note ?? 'نوبت شماست', signal, round, slot.by, said)
       round.speaking = null
       const final = typeof reply === 'string' && !isPass(reply) ? reply : undefined
       if (reply?.failure !== undefined) {
@@ -533,7 +533,7 @@ export function install(rt) {
     async execute(_args, exec) {
       await rt.load()
       const room = rt.roomOf(exec.agent?.id)
-      if (room === undefined) return JSON.stringify({ error: 'Not a group chat' })
+      if (room === undefined) return JSON.stringify({ error: 'گروه‌چت نیست' })
       ensureRoomLog(room)
       // Everything queued since the last relay is posted in order, so messages that the
       // Session folds into one turn are not lost; the newest one picks the speakers.
@@ -559,7 +559,7 @@ export function install(rt) {
         const readings = post.images === undefined ? [] : await rt.imagesForGroup(post.images, room.id)
         const text = [post.text, ...readings, ...(post.files ?? []).map(fileLine)].filter(Boolean).join('\n')
         appendPost(room, channels, {
-          ...(post.botId ? { who: rt.botOf(post.botId)?.name ?? post.name ?? 'Bot', botId: post.botId } : { who: 'User' }),
+          ...(post.botId ? { who: rt.botOf(post.botId)?.name ?? post.name ?? 'بات', botId: post.botId } : { who: 'User' }),
           text,
           ...(post.files === undefined ? {} : { files: post.files }),
         }, post.via)
@@ -582,7 +582,7 @@ export function install(rt) {
         ...(references.length > 0 ? { references, shown: [] } : {}),
         slots: openingSpeakers(room, opener).map(member => ({
           id: member.id, name: member.name, status: 'waiting',
-          ...(opener.kickoff ? { note: 'the group was just created' } : {}),
+          ...(opener.kickoff ? { note: 'گروه همین حالا ساخته شد' } : {}),
           ...(named.includes(member) ? { by: opener.botId } : {}),
           ...(opener.done ? { note: `${opener.name ?? 'a member'} finished the work you asked for` } : {}),
         })),
@@ -695,7 +695,7 @@ export function install(rt) {
     async execute(args, exec) {
       await rt.load()
       const self = rt.selfOf(exec.agent?.id)
-      if (rt.botOf(self) === undefined) return 'Only Bots on the team can read group chats.'
+      if (rt.botOf(self) === undefined) return 'فقط بات‌های تیم می‌توانند گروه‌چت‌ها را بخوانند.'
       const { room, error } = rt.pickRoom(args.group, self)
       if (error) return error
       ensureRoomLog(room)
@@ -895,7 +895,7 @@ export function install(rt) {
     const agent = await rt.resolveAgent(room.id)
     agent.followup(createUserMessage({
       content: [{ type: 'text', text: '[Group chat created]' }],
-      source: { kind: SOURCE_KIND, form: 'relay', role: 'kickoff', exchangeId: randomUUID(), senderName: 'You', roomId: room.id },
+      source: { kind: SOURCE_KIND, form: 'relay', role: 'kickoff', exchangeId: randomUUID(), senderName: 'شما', roomId: room.id },
     }))
     await ctx.sessions.flush(agent.session)
   }
@@ -906,7 +906,7 @@ export function install(rt) {
     const waiting = round.replies.filter(reply => reply.kind === 'approval').map(reply => reply.name)
     const working = round.replies.filter(reply => reply.kind === 'working').map(reply => reply.name)
     const text = [
-      lines.length > 0 ? `Replies to your post (oldest first):\n${lines.join('\n')}` : 'Nobody replied to your post.',
+      lines.length > 0 ? `Replies to your post (oldest first):\n${lines.join('\n')}` : 'کسی به پست شما پاسخ نداد.',
       working.length > 0 ? `Still working on it: ${working.join(', ')}. Each posts its result in the group when done, not to you; read_group_chat shows it.` : '',
       waiting.length > 0 ? `Waiting for the user's approval: ${waiting.join(', ')}. What they say afterwards is posted in the group, not sent to you; read_group_chat shows it.` : '',
       round.passed.length > 0 ? `Stayed silent: ${round.passed.join(', ')}.` : '',
@@ -946,7 +946,7 @@ export function install(rt) {
       // Only for a group made under the PTC preset, which can call nothing but run_code;
       // new group Sessions get the standard preset.
       const [name, args] = declared.has('run_code') && !declared.has('group_relay')
-        ? ['run_code', JSON.stringify({ description: 'Relay the group chat to its Bots', code: 'return await tools.group_relay({})', timeoutMs: 600_000 })]
+        ? ['run_code', JSON.stringify({ description: 'بازارسال گروه‌چت به بات‌هایش', code: 'return await tools.group_relay({})', timeoutMs: 600_000 })]
         : ['group_relay', '{}']
       yield { type: 'block-start', index: 0, blockType: 'tool-call' }
       yield { type: 'tool-call-delta', index: 0, id, name, argumentsDelta: args }

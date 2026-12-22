@@ -68,7 +68,7 @@ function QuestionView({ question, onAnswer, onDismiss, onInteract, busy = false,
   const ownLetter = options.length > 0 ? keyLetter(options.length) : undefined
   const field = ownAnswer ? h('textarea', {
     ref: ownRef, rows: 1, value: own, readOnly: busy, autoComplete: 'off', spellCheck: false, className: 'bt-q-input',
-    'aria-label': t('Your own answer'), placeholder: t('Type your own answer'),
+    'aria-label': t('پاسخ خودتان'), placeholder: t('پاسخ خودتان را بنویسید'),
     'aria-keyshortcuts': ownLetter?.toLowerCase(),
     onChange: (event) => { if (!busy) { onInteract?.(); setOwn(event.target.value) } },
     onKeyDown: (event) => {
@@ -89,7 +89,7 @@ function QuestionView({ question, onAnswer, onDismiss, onInteract, busy = false,
     h('span', { className: 'bt-q-body' },
       h('span', { className: 'bt-q-label' }, option.label),
       option.description ? h('span', { className: 'bt-q-desc' }, option.description) : null),
-    selected && !raised ? h('span', { className: 'bt-q-check', title: t('Selected') }, h(CheckIcon)) : null)
+    selected && !raised ? h('span', { className: 'bt-q-check', title: t('انتخاب‌شده') }, h(CheckIcon)) : null)
   })
   // Raised cards keep the custom answer as one more keyed row; bubbles put it below the list.
   if (raised && field) {
@@ -100,10 +100,10 @@ function QuestionView({ question, onAnswer, onDismiss, onInteract, busy = false,
   let foot = null
   if (raised && multi) {
     foot = h('div', { className: 'bt-q-foot' },
-      h('button', { type: 'button', className: 'bt-q-btn', onClick: onDismiss, disabled: busy }, t('Skip')),
-      h('button', { type: 'submit', className: 'bt-q-submit', disabled: !canSubmit || busy }, t('Submit')))
+      h('button', { type: 'button', className: 'bt-q-btn', onClick: onDismiss, disabled: busy }, t('رد شدن')),
+      h('button', { type: 'submit', className: 'bt-q-submit', disabled: !canSubmit || busy }, t('ارسال')))
   } else if ((raised || multi) && canSubmit) {
-    foot = h('div', { className: 'bt-q-foot' }, h('button', { type: 'submit', className: 'bt-q-submit', disabled: busy }, t('Submit')))
+    foot = h('div', { className: 'bt-q-foot' }, h('button', { type: 'submit', className: 'bt-q-submit', disabled: busy }, t('ارسال')))
   }
   return h('form', {
     className: raised ? 'bt-q bt-q-raised' : 'bt-q', 'aria-labelledby': titleId,
@@ -115,12 +115,12 @@ function QuestionView({ question, onAnswer, onDismiss, onInteract, busy = false,
       h('div', { className: 'bt-q-text' },
         h('p', { className: 'bt-q-title', id: titleId }, question.header ? `${question.header} · ` : '', question.question),
         question.detail ? h('div', { className: 'bt-q-detail' }, question.detail) : null,
-        raised && multi ? h('div', { className: 'bt-q-detail' }, t('Choose all that apply')) : null),
-      h('button', { type: 'button', className: 'bt-q-x', 'aria-label': t('Dismiss question'), title: t('Dismiss'), onClick: onDismiss, disabled: busy }, h(CloseIcon))),
+        raised && multi ? h('div', { className: 'bt-q-detail' }, t('هر مورد که صادق است را انتخاب کنید')) : null),
+      h('button', { type: 'button', className: 'bt-q-x', 'aria-label': t('بستن پرسش'), title: t('Dismiss'), onClick: onDismiss, disabled: busy }, h(CloseIcon))),
     rows.length > 0 ? h('div', { className: 'bt-q-list', role: 'group' }, rows) : null,
     field && !raised ? h('div', { className: 'bt-q-custom' },
       h('label', { className: 'bt-q-field' }, field),
-      !multi && canSubmit ? h('button', { type: 'submit', className: 'bt-q-submit', disabled: busy }, t('Submit')) : null) : null,
+      !multi && canSubmit ? h('button', { type: 'submit', className: 'bt-q-submit', disabled: busy }, t('ارسال')) : null) : null,
     foot)
 }
 
@@ -137,12 +137,12 @@ export function SettledQuestion({ question, answer }) {
   }
   return h('div', { className: 'bt-q bt-q-settled', role: 'group', 'aria-label': prompt },
     prompt ? h('div', { className: 'bt-q-head' }, h('div', { className: 'bt-q-text' }, h('p', { className: 'bt-q-title' }, prompt))) : null,
-    h('div', { className: 'bt-q-list', role: 'group', 'aria-label': t('Your answer') }, chosen.map((label, index) => {
+    h('div', { className: 'bt-q-list', role: 'group', 'aria-label': t('پاسخ شما') }, chosen.map((label, index) => {
       const optionIndex = options.findIndex(option => option.label === label)
       return h('div', { key: `${label}-${index}`, className: 'bt-q-opt' },
         optionIndex >= 0 ? h('span', { className: 'bt-key', 'aria-hidden': true }, keyLetter(optionIndex)) : null,
         h('span', { className: 'bt-q-body' }, h('span', { className: 'bt-q-label' }, label)),
-        h('span', { className: 'bt-q-check', title: t('Selected') }, h(CheckIcon)))
+        h('span', { className: 'bt-q-check', title: t('انتخاب‌شده') }, h(CheckIcon)))
     })))
 }
 

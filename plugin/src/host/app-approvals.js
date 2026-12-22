@@ -1,7 +1,7 @@
 // Approvals for the tools of connected apps (docs/apps.md). A Bot asks before it uses a
 // tool of an app, an MCP capability or the GitHub connector: the call waits on a card
 // with Decline, Allow once and Always allow, in the Bot's own chat or in the group it
-// works in. "Always allow" is kept for that tool, for every Bot. A link such a tool
+// works in. "همیشه اجازه بده" is kept for that tool, for every Bot. A link such a tool
 // hands out for the user to open (Vercel's team approval) gets a card with a button,
 // since the user must not have to fish it out of the Bot's reply.
 import { randomUUID } from 'node:crypto'

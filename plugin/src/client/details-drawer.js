@@ -22,13 +22,13 @@ function transcriptOf(list, id, name, hiddenTurns = []) {
   const lines = []
   for (const entry of outline) {
     if (hiddenTurns.includes(entry.turn)) continue
-    if (entry.prompt && !HEADER.test(entry.prompt)) lines.push(`**${t('You')}:** ${entry.prompt.trim()}`)
+    if (entry.prompt && !HEADER.test(entry.prompt)) lines.push(`**${t('شما')}:** ${entry.prompt.trim()}`)
     if (entry.response) lines.push(`**${name}:** ${stripHeader(entry.response).trim()}`)
   }
   return lines.join('\n\n')
 }
 
-const TAB_LABELS = { details: 'Details', browser: 'Browser' }
+const TAB_LABELS = { details: 'جزئیات', browser: 'مرورگر' }
 
 const hostOf = (url) => { try { return new URL(url).hostname.replace(/^www\./, '') } catch { return '' } }
 const shortUrl = url => String(url ?? '').replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '')
@@ -39,7 +39,7 @@ function PermissionRow({ bot, roster, actions, run }) {
   const catalog = roster.permissions
   if (!catalog?.options?.length) return null
   return h('div', { className: 'bt-drawer-permission' },
-    h('div', { className: 'bt-section-title' }, t('Permissions')),
+    h('div', { className: 'bt-section-title' }, t('مجوزها')),
     // A Bot without its own preset may run on another one set in the engine, so its first pick always applies.
     h(PermissionPicker, { catalog, saved: bot.permission ?? catalog.defaultPreset, repick: bot.permission === undefined, onPick: permission => run(actions.updateBot(bot.id, { permission })) }))
 }
@@ -73,19 +73,19 @@ function BrowserCards({ bot, sessionId, roster, actions, useBrowserTabs, useBrow
   const pages = useBrowserPages(map => map)
   useEffect(() => { actions.browserEnsure?.(bot.id) }, [bot.id])
   if (roster.browser !== true || !actions.browserShow) {
-    return h('div', { className: 'bt-muted' }, t('The browser needs a desktop shell with a browser panel.'))
+    return h('div', { className: 'bt-muted' }, t('مرورگر به میزبان دسکتاپی با پنل مرورگر نیاز دارد.'))
   }
   if (state.ids.length === 0) {
     return h('div', { className: 'bt-browser-empty-mark' },
       h(BotMark, { bot, size: 40, state: 'idle', live: true }),
       h('div', { className: 'bt-browser-empty-title' }, t("{name}'s browser", { name: bot.name })),
       h('div', { className: 'bt-muted' }, t('Open a page here and {name} can read it with you. Logins and cookies stay with {name}; other Bots never see them.', { name: bot.name })),
-      h('button', { type: 'button', className: 'bt-browser-retry', onClick: () => actions.openBrowser(sessionId) }, t('Open browser')))
+      h('button', { type: 'button', className: 'bt-browser-retry', onClick: () => actions.openBrowser(sessionId) }, t('باز کردن مرورگر')))
   }
   return h('div', { className: 'bt-bcards' },
     state.ids.map((tabId, index) => {
       const page = pages[tabId] ?? {}
-      const label = page.title || shortUrl(page.url) || t('New tab')
+      const label = page.title || shortUrl(page.url) || t('زبانهٔ جدید')
       return h('div', { key: tabId, className: 'bt-bcard', 'data-active': state.active === tabId || undefined, style: { animationDelay: `${index * 30}ms` } },
         h('button', { type: 'button', className: 'bt-bcard-shot', 'aria-label': t('Open {title}', { title: label }), title: page.url, onClick: () => actions.browserPick(sessionId, tabId) },
           page.excerpt
@@ -94,7 +94,7 @@ function BrowserCards({ bot, sessionId, roster, actions, useBrowserTabs, useBrow
                 h('span', { className: 'bt-bcard-excerpt' }, page.excerpt))
             : h('span', { className: 'bt-bcard-blank' }, h(GlobeIcon), h('span', null, label))),
         h('button', {
-          type: 'button', className: 'bt-bcard-x', 'aria-label': t('Close tab'), title: t('Close tab'),
+          type: 'button', className: 'bt-bcard-x', 'aria-label': t('بستن زبانه'), title: t('بستن زبانه'),
           onClick: () => { void actions.browserCloseTab(bot.id, tabId) },
         }, '×'),
         h('div', { className: 'bt-bcard-row' },
@@ -102,11 +102,11 @@ function BrowserCards({ bot, sessionId, roster, actions, useBrowserTabs, useBrow
           h('span', { className: 'bt-bcard-title' }, label),
           page.url ? h('span', { className: 'bt-bcard-host' }, hostOf(page.url)) : null))
     }),
-    h('button', { type: 'button', className: 'bt-bcard-new', style: { animationDelay: `${state.ids.length * 30}ms` }, onClick: () => actions.browserNewTab(sessionId) }, h(PlusIcon), t('New tab')))
+    h('button', { type: 'button', className: 'bt-bcard-new', style: { animationDelay: `${state.ids.length * 30}ms` }, onClick: () => actions.browserNewTab(sessionId) }, h(PlusIcon), t('زبانهٔ جدید')))
 }
 
 // About: a Bot's instructions or a group's notice in the overview, folded to five lines.
-function About({ text, title = 'About' }) {
+function About({ text, title = 'درباره' }) {
   const [open, setOpen] = useState(false)
   const long = text.split('\n').length > 5 || text.length > 240
   const body = useRef(null)
@@ -114,7 +114,7 @@ function About({ text, title = 'About' }) {
   return h('div', null,
     h('div', { className: 'bt-section-title' }, t(title)),
     h('div', { ref: body, className: 'bt-about', 'data-open': open || undefined }, text),
-    long ? h('button', { type: 'button', className: 'bt-more', onClick: () => setOpen(value => !value) }, open ? t('Show less') : t('Show more')) : null)
+    long ? h('button', { type: 'button', className: 'bt-more', onClick: () => setOpen(value => !value) }, open ? t('نمایش کمتر') : t('نمایش بیشتر')) : null)
 }
 
 // A group's face in its details: its first members side by side, each on a disc that
@@ -141,7 +141,7 @@ function MemberRow({ member, entry, room, roster, actions }) {
         h('span', { className: 'bt-member-text' },
           h('span', { className: 'bt-member-line' },
             h('span', { className: 'bt-member-name' }, member.name),
-            room.admin === member.id ? h('span', { className: 'bt-tag' }, t('Admin')) : null),
+            room.admin === member.id ? h('span', { className: 'bt-tag' }, t('مدیر')) : null),
           h(MemberState, { entry, bot: member, room, roster }))),
       h(StopMemberWork, { entry, bot: member, room, actions })),
     h(MemberApprovals, { entry, bot: member, actions }))
@@ -154,19 +154,19 @@ function GroupOverview({ room, roster, actions, usage, useWork, openSettings }) 
   const { entries } = useMemberWork(room, useWork)
   return [
     room.notice
-      ? h(About, { key: 'notice', title: 'Notice', text: room.notice })
-      : h('button', { key: 'notice', type: 'button', className: 'bt-more', onClick: openSettings }, t('Add a notice in group settings')),
+      ? h(About, { key: 'notice', title: 'اطلاع‌رسانی', text: room.notice })
+      : h('button', { key: 'notice', type: 'button', className: 'bt-more', onClick: openSettings }, t('افزودن اطلاع‌رسانی در تنظیمات گروه')),
     h('div', { key: 'members' },
       h('div', { className: 'bt-section-title' }, t('Members · {count}', { count: members.length })),
       h('div', { className: 'bt-members', role: 'list' }, members.map(member => h(MemberRow, {
         key: member.id, member, entry: entries.find(item => item.id === member.id), room, roster, actions,
       })))),
-    h('div', { key: 'mode' }, h('div', { className: 'bt-section-title' }, t('Who answers')),
-      h('div', { className: 'bt-kv' }, h('span', null, t(ROOM_MODES.find(([id]) => id === shownMode(room, roster))?.[1] ?? 'Everyone')))),
-    room.permission ? h('div', { key: 'permission' }, h('div', { className: 'bt-section-title' }, t('Permissions')),
+    h('div', { key: 'mode' }, h('div', { className: 'bt-section-title' }, t('چه کسی پاسخ می‌دهد')),
+      h('div', { className: 'bt-kv' }, h('span', null, t(ROOM_MODES.find(([id]) => id === shownMode(room, roster))?.[1] ?? 'همه')))),
+    room.permission ? h('div', { key: 'permission' }, h('div', { className: 'bt-section-title' }, t('مجوزها')),
       h('div', { className: 'bt-kv' }, h('span', { className: presetDanger(room.permission) ? 'bt-perm-danger' : undefined }, presetName(room.permission, roster.permissions)))) : null,
     roster.memory === false ? null : h(MemoryRow, { key: 'memory', owner: { id: room.id, name: room.name, group: true }, actions }),
-    usage ? h('div', { key: 'usage' }, h('div', { className: 'bt-section-title' }, t('Usage')),
+    usage ? h('div', { key: 'usage' }, h('div', { className: 'bt-section-title' }, t('مصرف')),
       h('div', { className: 'bt-kv' }, h('span', null, room.name), h('span', null, usage))) : null,
   ]
 }
@@ -196,7 +196,7 @@ export function DetailsDrawer({ sessionId, startRenaming, startTab, hasStrip, ro
   const bot = owner
   const running = useSessionStatus(map => map.get(part)?.running === true)
   const doing = useActivity(map => map[bot?.id ?? sessionId])
-  const transcript = useSessions(list => transcriptOf(list, part, bot?.name ?? room?.name ?? t('Bot'), roster.exchangeTurns[part]))
+  const transcript = useSessions(list => transcriptOf(list, part, bot?.name ?? room?.name ?? t('بات'), roster.exchangeTurns[part]))
   const usage = useSessions(list => usageOf(list, [part, ...(bot?.parts ?? room?.parts ?? [])]))
   const run = promise => Promise.resolve(promise)
     .then(() => { setError(''); return true })
@@ -211,23 +211,23 @@ export function DetailsDrawer({ sessionId, startRenaming, startTab, hasStrip, ro
   if ((bot || room) && view === 'settings') {
     return [
       h('div', { key: 'head', className: 'bt-subhead', 'data-move': move },
-        h('button', { type: 'button', className: 'bt-icon-btn', 'aria-label': t('Back to details'), onClick: () => setView('overview') }, h(ChevronLeftIcon)),
-        h('span', { className: 'bt-subhead-title' }, bot ? t('Settings') : t('Group settings')),
-        hasStrip ? null : h('button', { type: 'button', className: 'bt-icon-btn', 'aria-label': t('Close details'), onClick: close }, h(CloseIcon))),
+        h('button', { type: 'button', className: 'bt-icon-btn', 'aria-label': t('بازگشت به جزئیات'), onClick: () => setView('overview') }, h(ChevronLeftIcon)),
+        h('span', { className: 'bt-subhead-title' }, bot ? t('تنظیمات') : t('تنظیمات گروه')),
+        hasStrip ? null : h('button', { type: 'button', className: 'bt-icon-btn', 'aria-label': t('بستن جزئیات'), onClick: close }, h(CloseIcon))),
       h('div', { key: 'set-body', className: 'bt-drawer-body bt-set-body', 'data-move': move }, errorLine,
         bot ? h(BotSettingsForm, { bot, roster, actions, run }) : h(GroupSettingsForm, { room, roster, actions, run, onDeleted: close })),
     ]
   }
   const top = h('div', { className: 'bt-drawer-top', 'data-move': side },
-    bot || room ? h('button', { type: 'button', className: 'bt-round', 'aria-label': bot ? t('Edit Bot') : t('Group settings'), title: bot ? t('Edit Bot') : t('Group settings'), 'data-info-row': 'settings', onClick: () => setView('settings') }, h(GearIcon)) : null,
+    bot || room ? h('button', { type: 'button', className: 'bt-round', 'aria-label': bot ? t('ویرایش بات') : t('تنظیمات گروه'), title: bot ? t('ویرایش بات') : t('تنظیمات گروه'), 'data-info-row': 'settings', onClick: () => setView('settings') }, h(GearIcon)) : null,
     bot && roster.browser === true && actions.openBrowser
-      ? h('button', { type: 'button', className: 'bt-round', 'aria-label': t('Open browser'), title: t("Open this Bot's browser"), onClick: () => actions.openBrowser(sessionId) }, h(GlobeIcon))
+      ? h('button', { type: 'button', className: 'bt-round', 'aria-label': t('باز کردن مرورگر'), title: t("باز کردن مرورگر این بات"), onClick: () => actions.openBrowser(sessionId) }, h(GlobeIcon))
       : null,
-    bot || room ? h('button', { type: 'button', className: 'bt-round', 'aria-label': copied ? t('Copied conversation') : t('Share conversation'), title: copied ? t('Copied') : t('Copy conversation as Markdown'), disabled: !transcript || !globalThis.navigator?.clipboard?.writeText, onClick: share }, copied ? h('span', { key: 'copied', className: 'bt-pop-in' }, '✓') : h(ShareIcon)) : null,
-    hasStrip ? null : h('button', { type: 'button', className: 'bt-round', 'aria-label': t('Close details'), onClick: close }, h(CloseIcon)))
+    bot || room ? h('button', { type: 'button', className: 'bt-round', 'aria-label': copied ? t('گفتگوی کپی‌شده') : t('اشتراک گفتگو'), title: copied ? t('کپی شد') : t('کپی گفتگو به‌صورت Markdown'), disabled: !transcript || !globalThis.navigator?.clipboard?.writeText, onClick: share }, copied ? h('span', { key: 'copied', className: 'bt-pop-in' }, '✓') : h(ShareIcon)) : null,
+    hasStrip ? null : h('button', { type: 'button', className: 'bt-round', 'aria-label': t('بستن جزئیات'), onClick: close }, h(CloseIcon)))
   if (!bot && !room) {
     return [h(Fragment, { key: 'top' }, top),
-      h('div', { key: 'body', className: 'bt-drawer-body' }, h('div', { className: 'bt-muted' }, t('This conversation is not part of your Bot team.')))]
+      h('div', { key: 'body', className: 'bt-drawer-body' }, h('div', { className: 'bt-muted' }, t('این گفتگو جزو تیم بات شما نیست.')))]
   }
   const current = bot?.name ?? room.name
   const saveName = async () => {
@@ -247,12 +247,12 @@ export function DetailsDrawer({ sessionId, startRenaming, startTab, hasStrip, ro
         : h(MemberPile, { room, roster }),
       editing
         ? h('input', {
-            className: 'bt-drawer-name-input', autoFocus: true, value: draftName, 'aria-label': bot ? t('Bot name') : t('Group name'),
-            placeholder: room ? t('Name after members') : undefined,
+            className: 'bt-drawer-name-input', autoFocus: true, value: draftName, 'aria-label': bot ? t('نام بات') : t('نام گروه'),
+            placeholder: room ? t('نام‌گذاری بر اساس اعضا') : undefined,
             onChange: event => setDraftName(event.target.value), onBlur: saveName,
             onKeyDown: (event) => { if (event.key === 'Enter') void saveName(); if (event.key === 'Escape') { event.stopPropagation(); setEditing(false) } },
           })
-        : h('button', { type: 'button', className: 'bt-drawer-name', 'aria-label': t('Rename {name}', { name: current }), title: t('Rename'), onClick: () => { setDraftName(room && !room.named ? '' : current); setEditing(true) } }, current),
+        : h('button', { type: 'button', className: 'bt-drawer-name', 'aria-label': t('Rename {name}', { name: current }), title: t('تغییر نام'), onClick: () => { setDraftName(room && !room.named ? '' : current); setEditing(true) } }, current),
       subtitle ? h('span', { className: 'bt-drawer-role' }, subtitle) : null),
     tabs.length > 1 ? h('div', { key: 'tabs', ref: glide.box, className: 'bt-tabs', role: 'tablist', 'data-move': side },
       h('span', { ref: glide.thumb, className: 'bt-thumb', 'aria-hidden': true }),
@@ -263,18 +263,18 @@ export function DetailsDrawer({ sessionId, startRenaming, startTab, hasStrip, ro
       bot && tab === 'details' ? [
         h(RunStats, { key: `stats:${part}`, bot, part, running, actions }),
         h('div', { key: 'model', className: 'bt-drawer-model' },
-          h('div', { className: 'bt-section-title' }, t('Model')),
+          h('div', { className: 'bt-section-title' }, t('مدل')),
           h(ModelMenu, { bot, roster, actions, run, wide: true }),
           modelOf(bot, roster) ? null : h('div', { className: 'bt-note' }, t('Pick a model and {name} can start.', { name: bot.name }))),
         h(PermissionRow, { key: 'permission', bot, roster, actions, run }),
         h('div', { key: 'folder', className: 'bt-drawer-model' },
-          h('div', { className: 'bt-section-title' }, t('Working folder')),
+          h('div', { className: 'bt-section-title' }, t('پوشهٔ کاری')),
           h(FolderMenu, { value: bot.workDir, actions, run, wide: true, onPick: workDir => run(actions.updateBot(bot.id, { workDir })) })),
         bot.instructions
           ? h(About, { key: 'about', text: bot.instructions })
-          : h('button', { key: 'about', type: 'button', className: 'bt-more', onClick: () => setView('settings') }, t('Add instructions in Bot settings')),
+          : h('button', { key: 'about', type: 'button', className: 'bt-more', onClick: () => setView('settings') }, t('افزودن دستورالعمل در تنظیمات بات')),
         roster.memory === false ? null : h(MemoryRow, { key: 'memory', owner: { id: bot.id, name: bot.name }, actions }),
-        usage ? h('div', { key: 'usage' }, h('div', { className: 'bt-section-title' }, t('Usage')),
+        usage ? h('div', { key: 'usage' }, h('div', { className: 'bt-section-title' }, t('مصرف')),
           h('div', { className: 'bt-kv' }, h('span', null, bot.name), h('span', null, usage))) : null,
         h(ScheduleSummary, { key: 'routines', bot, actions }),
       ] : null,

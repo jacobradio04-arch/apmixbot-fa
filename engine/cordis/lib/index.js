@@ -956,7 +956,7 @@ Object.defineProperty(ValidationError.prototype, kValidationError, { value: true
 function resolveConfig(runtime, config) {
 	if (!runtime.Config) return config;
 	const result = runtime.Config["~standard"].validate(config);
-	if ("then" in result) throw new TypeError("Async config validation is not supported");
+	if ("then" in result) throw new TypeError("اعتبارسنجی ناهمگام پیکربندی پشتیبانی نمی‌شود");
 	if (result.issues) throw new ValidationError(result.issues);
 	else return result.value;
 }
@@ -996,7 +996,7 @@ var CordisError = class CordisError extends Error {
 };
 /** Cordis error code definitions. */
 (function(CordisError) {
-	CordisError.Code = { INACTIVE_EFFECT: "cannot create effect on inactive context" };
+	CordisError.Code = { INACTIVE_EFFECT: "روی زمینهٔ غیرفعال نمی‌توان افکت ساخت" };
 })(CordisError || (CordisError = {}));
 const INACTIVE = "__INACTIVE__";
 /**

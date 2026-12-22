@@ -53,10 +53,10 @@ export function messageClock(time, now = Date.now()) {
   return daysBefore(new Date(time), now) === 0 ? clock(time) : clockLabel(time, now)
 }
 
-// A short relative stamp for list rows: "just now", "5 min", "3 h", "2 d", then a date.
+// A short relative stamp for list rows: "همین حالا", "۵ دقیقه", "3 h", "2 d", then a date.
 export function relativeShort(ms) {
   const diff = Math.max(0, Date.now() - ms)
-  if (diff < 60_000) return t('just now')
+  if (diff < 60_000) return t('همین حالا')
   if (diff < 3_600_000) return t('{n} min', { n: Math.floor(diff / 60_000) })
   if (diff < 86_400_000) return t('{n} h', { n: Math.floor(diff / 3_600_000) })
   if (diff < 30 * 86_400_000) return t('{n} d', { n: Math.floor(diff / 86_400_000) })
@@ -84,7 +84,7 @@ export function reminderPrompts(text) {
     const prompts = [...(one ? [JSON.parse(one[1])] : []), ...(batch ? JSON.parse(batch[1]).map(entry => entry.reminder_prompt) : [])]
     return prompts.filter(prompt => typeof prompt === 'string' && prompt.trim() !== '')
   } catch {
-    // An unreadable framing shows as the plain "Routine started" line.
+    // An unreadable framing shows as the plain "روتین آغاز شد" line.
     return []
   }
 }
@@ -193,7 +193,7 @@ export function relaysBefore(contexts, steps, step) {
   return (contexts ?? []).filter(data => isRelayContext(data) && typeof data.time === 'number' && data.time >= prev && data.time < step.time)
 }
 
-// Back-to-back Bot-to-Bot messages fold into one "N messages with" line. A
+// Back-to-back Bot-to-Bot messages fold into one "{n} پیام با" line. A
 // hidden exchange turn holds a request and its reply; a visible one (a reply, or a
 // request answered to the user) adds only its trigger and ends the run. Group turns
 // never show in a one-to-one chat, so they do not break a run.
@@ -272,7 +272,7 @@ export function runStatsOf(values) {
   const usage = values?.tokenUsage
   const pressure = values?.contextPressure
   const shown = []
-  if (stats?.turns > 0) shown.push({ key: 'turns', text: stats.turns === 1 ? t('1 turn') : t('{count} turns', { count: stats.turns }) })
+  if (stats?.turns > 0) shown.push({ key: 'turns', text: stats.turns === 1 ? t('۱ نوبت') : t('{count} turns', { count: stats.turns }) })
   if (stats?.decodeMs > 0 && stats.decodeTokens > 0) {
     const speed = stats.decodeTokens / (stats.decodeMs / 1000)
     shown.push({ key: 'speed', text: t('{speed} tok/s', { speed: speed >= 10 ? Math.round(speed) : Math.round(speed * 10) / 10 }) })

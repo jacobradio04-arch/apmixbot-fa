@@ -52,7 +52,7 @@ export function resolveConfig(runtime: Plugin.Runtime, config: any) {
   // TODO: async validation
   const result = runtime.Config['~standard'].validate(config)
   if ('then' in result) {
-    throw new TypeError('Async config validation is not supported')
+    throw new TypeError('اعتبارسنجی ناهمگام پیکربندی پشتیبانی نمی‌شود')
   }
   if (result.issues) {
     throw new ValidationError(result.issues)
@@ -169,7 +169,7 @@ export namespace CordisError {
   export type Code = keyof typeof Code
 
   export const Code = {
-    INACTIVE_EFFECT: 'cannot create effect on inactive context',
+    INACTIVE_EFFECT: 'روی زمینهٔ غیرفعال نمی‌توان افکت ساخت',
   } as const
 }
 

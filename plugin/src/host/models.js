@@ -171,7 +171,7 @@ export function install(rt) {
   }
 
   // A provider may register after the plugin starts; a greeting waits for its Bot's
-  // model instead of failing with "no adapter registered".
+  // model instead of failing with "آداپتوری ثبت نشده".
   async function waitForModel(bot, ms = ROUTE_WAIT_MS) {
     const deadline = Date.now() + ms
     for (;;) {

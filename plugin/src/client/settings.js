@@ -27,7 +27,7 @@ const capitalize = word => word[0].toUpperCase() + word.slice(1)
 // their members, and one opens on its own settings form. Usage widens the dialog.
 // Models is there wherever the window can reach the host's provider setup. Apps keeps the
 // id `connectors`: it holds the GitHub connector, then the apps (apps-page.js).
-const SETTINGS_PAGES = [['general', 'General'], ['models', 'Models'], ['bots', 'Bots'], ['groups', 'Group chats'], ['connectors', 'Apps'], ['capabilities', 'Capabilities'], ['schedules', 'Scheduled tasks'], ['usage', 'Usage'], ['secrets', 'Secrets'], ['about', 'About ApmixBot']]
+const SETTINGS_PAGES = [['general', 'عمومی'], ['models', 'مدل‌ها'], ['bots', 'بات‌ها'], ['groups', 'گروه‌چت‌ها'], ['connectors', 'اپ‌ها'], ['capabilities', 'قابلیت‌ها'], ['schedules', 'وظایف زمان‌بندی‌شده'], ['usage', 'مصرف'], ['secrets', 'رازها'], ['about', 'دربارهٔ اپ‌میکسبات']]
 const PAGE_ICONS = { ...SETTINGS_ICONS, models: SlidersIcon, connectors: ConnectorIcon, capabilities: PlugIcon, schedules: ClockIcon, secrets: KeyIcon, about: InfoIcon }
 
 function SetSection({ title, className = '', children, setting = title.split(' · ')[0] }) {
@@ -52,22 +52,22 @@ function GeneralPage({ roster, actions, run }) {
     timer.current = setTimeout(() => run(actions.setPrefs({ accent: value })), 350)
   }
   return [
-    h(SetSection, { key: 'look', title: t('Appearance') },
-      h(SetRow, { label: t('Theme'), hint: t('Colors for the whole team, on every device.') },
-        h('select', { className: 'bt-select', 'aria-label': t('Theme'), value: current, onChange: event => run(actions.setPrefs({ theme: event.target.value })) },
+    h(SetSection, { key: 'look', title: t('ظاهر') },
+      h(SetRow, { label: t('پوسته'), hint: t('Colors for the whole team, on every device.') },
+        h('select', { className: 'bt-select', 'aria-label': t('پوسته'), value: current, onChange: event => run(actions.setPrefs({ theme: event.target.value })) },
           Object.entries(themes).map(([id, theme]) => h('option', { key: id, value: id }, t(theme.label))))),
-      h(SetRow, { label: t('Accent'), hint: t('Unread marks, badges, and the brand mark.') },
+      h(SetRow, { label: t('رنگ تأکیدی'), hint: t('Unread marks, badges, and the brand mark.') },
         h('div', { className: 'bt-swatches' },
-          h('button', { type: 'button', className: 'bt-swatch bt-swatch-default', 'data-setting': 'Theme accent', title: t('Theme accent'), 'aria-label': t('Theme accent'), 'aria-pressed': !prefs.accent, onClick: () => run(actions.setPrefs({ accent: null })) }),
+          h('button', { type: 'button', className: 'bt-swatch bt-swatch-default', 'data-setting': 'رنگ تأکیدی پوسته', title: t('رنگ تأکیدی پوسته'), 'aria-label': t('رنگ تأکیدی پوسته'), 'aria-pressed': !prefs.accent, onClick: () => run(actions.setPrefs({ accent: null })) }),
           ACCENT_INKS.map(ink => h('button', {
             key: ink, type: 'button', className: 'bt-swatch', title: t(capitalize(ink)), 'aria-label': t(capitalize(ink)), 'aria-pressed': prefs.accent === INKS[ink][0],
             style: { background: INKS[ink][0] }, onClick: () => run(actions.setPrefs({ accent: INKS[ink][0] })),
           })),
-          h('label', { className: 'bt-swatch bt-swatch-custom', 'data-setting': 'Custom accent', title: t('Custom accent'), 'data-on': Boolean(prefs.accent) && !ACCENT_INKS.some(ink => INKS[ink][0] === prefs.accent) },
-            h('input', { type: 'color', value: custom, 'aria-label': t('Custom accent'), onChange: event => pickCustom(event.target.value) }))))),
-    actions.setSurface ? h(SetSection, { key: 'mode', title: t('Mode') },
-      h(SetRow, { label: t('Classic Agent mode') },
-        h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => actions.setSurface('agent') }, t('Switch')))) : null,
+          h('label', { className: 'bt-swatch bt-swatch-custom', 'data-setting': 'رنگ تأکیدی سفارشی', title: t('رنگ تأکیدی سفارشی'), 'data-on': Boolean(prefs.accent) && !ACCENT_INKS.some(ink => INKS[ink][0] === prefs.accent) },
+            h('input', { type: 'color', value: custom, 'aria-label': t('رنگ تأکیدی سفارشی'), onChange: event => pickCustom(event.target.value) }))))),
+    actions.setSurface ? h(SetSection, { key: 'mode', title: t('حالت') },
+      h(SetRow, { label: t('حالت ایجنت کلاسیک') },
+        h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => actions.setSurface('agent') }, t('سوییچ')))) : null,
     h(LocationsSection, { key: 'places', actions, run }),
   ]
 }
@@ -98,10 +98,10 @@ function LocationsSection({ actions, run }) {
       setMoving(false)
     }))
   }
-  return h(SetSection, { title: t('Locations'), className: 'bt-set-places' },
-    h(SetRow, { label: t('Team workspace'), hint: t('Where Bots without a folder of their own work.') },
+  return h(SetSection, { title: t('مکان‌ها'), className: 'bt-set-places' },
+    h(SetRow, { label: t('فضای کاری تیم'), hint: t('محل کار بات‌هایی که پوشهٔ اختصاصی ندارند.') },
       team === null ? null : h(FolderMenu, { value: team, team: true, actions, run, onPick: pickTeam, disabled: moving })),
-    data === null ? null : h(SetRow, { label: t('Data location'), hint: data.path },
+    data === null ? null : h(SetRow, { label: t('محل داده'), hint: data.path },
       data.fixed ? null : h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: moving, onClick: () => { if (!busy.current) void run(app.moveData(team ?? undefined)) } }, t('Change…'))))
 }
 
@@ -111,21 +111,21 @@ function MainBotsSection({ roster, actions, run }) {
   const mains = (roster.mainBotIds ?? []).map(id => roster.byId[id]).filter(Boolean)
   const [first, ...others] = mains
   const candidates = roster.bots.filter(bot => !isMainOf(roster, bot.id))
-  return h(SetSection, { title: t('Main Bot'), setting: null },
+  return h(SetSection, { title: t('بات اصلی'), setting: null },
     h(SetRow, {
-      label: t('Main Bot'),
+      label: t('بات اصلی'),
       hint: first ? t('First in the sidebar. Pick another Bot to hand it the role; {name} then stops being a Main Bot.', { name: first.name }) : undefined,
     },
     h('select', {
-      className: 'bt-select', 'aria-label': t('Main Bot'), value: first?.id ?? '',
+      className: 'bt-select', 'aria-label': t('بات اصلی'), value: first?.id ?? '',
       onChange: event => run(actions.setMain(event.target.value, true, first ? { replace: first.id } : {})),
     }, first ? null : h('option', { value: '' }, t('Choose a Bot…')), roster.bots.map(bot => h('option', { key: bot.id, value: bot.id }, bot.name)))),
-    others.map(bot => h(SetRow, { key: bot.id, label: bot.name, setting: null, hint: t('Also a Main Bot.') },
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', 'data-setting': `first:${bot.id}`, onClick: () => run(actions.setMain(bot.id, true, { primary: true })) }, t('Move to first')),
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', 'data-setting': `demote:${bot.id}`, onClick: () => run(actions.setMain(bot.id, false)) }, t('Remove Main Bot role')))),
-    candidates.length > 0 ? h(SetRow, { label: t('Add a Main Bot'), hint: t('Main Bots can create and change Bots, and run every group chat.') },
+    others.map(bot => h(SetRow, { key: bot.id, label: bot.name, setting: null, hint: t('بات اصلی هم هست.') },
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', 'data-setting': `first:${bot.id}`, onClick: () => run(actions.setMain(bot.id, true, { primary: true })) }, t('انتقال به ابتدا')),
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', 'data-setting': `demote:${bot.id}`, onClick: () => run(actions.setMain(bot.id, false)) }, t('حذف نقش بات اصلی')))),
+    candidates.length > 0 ? h(SetRow, { label: t('افزودن بات اصلی'), hint: t('Main Bots can create and change Bots, and run every group chat.') },
       h('select', {
-        className: 'bt-select', 'aria-label': t('Add a Main Bot'), value: '',
+        className: 'bt-select', 'aria-label': t('افزودن بات اصلی'), value: '',
         onChange: (event) => { if (event.target.value) void run(actions.setMain(event.target.value, true)) },
       }, h('option', { value: '' }, t('Choose a Bot…')), candidates.map(bot => h('option', { key: bot.id, value: bot.id }, bot.name)))) : null)
 }
@@ -133,9 +133,9 @@ function MainBotsSection({ roster, actions, run }) {
 const MOTIONS = [['quiet', 'Quiet'], ['normal', 'Normal'], ['lively', 'Lively']]
 function MotionSection({ roster, actions, run }) {
   const motion = roster.prefs?.motion === 'quiet' || roster.prefs?.motion === 'lively' ? roster.prefs.motion : 'normal'
-  return h(SetSection, { title: t('Animation') },
-    h(SetRow, { label: t('Bot animation') },
-      h(Segmented, { label: t('Bot animation'), value: motion, className: 'bt-motion-seg' }, MOTIONS.map(([id, label]) => h('button', {
+  return h(SetSection, { title: t('انیمیشن') },
+    h(SetRow, { label: t('انیمیشن بات') },
+      h(Segmented, { label: t('انیمیشن بات'), value: motion, className: 'bt-motion-seg' }, MOTIONS.map(([id, label]) => h('button', {
         key: id, type: 'button', 'aria-pressed': motion === id,
         onClick: () => { if (motion !== id) run(actions.setPrefs({ motion: id })) },
       }, t(label))))))
@@ -148,16 +148,16 @@ function BotsPage({ roster, actions, run }) {
     h(MotionSection, { key: 'motion', roster, actions, run }),
     creating
       ? h(CreateBot, { key: 'create', roster, actions, inline: true, onBack: () => setCreating(false), onCreated: bot => actions.openSettings('bots', bot.id) })
-      : h('div', { key: 'new', className: 'bt-actions', 'data-setting': 'New Bot' },
-          h('button', { type: 'button', className: 'bt-soft bt-soft-sm bt-with-icon', onClick: () => setCreating(true) }, h(PlusIcon), t('New Bot'))),
+      : h('div', { key: 'new', className: 'bt-actions', 'data-setting': 'بات جدید' },
+          h('button', { type: 'button', className: 'bt-soft bt-soft-sm bt-with-icon', onClick: () => setCreating(true) }, h(PlusIcon), t('بات جدید'))),
     h(SetSection, { key: 'bots', title: t('Bots · {count}', { count: roster.bots.length }) },
       roster.bots.map(bot => h('button', { key: bot.id, type: 'button', className: 'bt-set-row', onClick: () => actions.openSettings('bots', bot.id) },
         h('span', { className: 'bt-set-bot' },
           h(BotAvatar, { bot, size: 28, badge: false, live: false }),
           h('span', { className: 'bt-row-title' }, bot.name),
           bot.role ? h('span', { className: 'bt-tag' }, bot.role) : null,
-          isMainOf(roster, bot.id) ? h('span', { className: 'bt-tag' }, t('Main Bot')) : null,
-          bot.hidden && !isMainOf(roster, bot.id) ? h('span', { className: 'bt-tag' }, t('Hidden')) : null),
+          isMainOf(roster, bot.id) ? h('span', { className: 'bt-tag' }, t('بات اصلی')) : null,
+          bot.hidden && !isMainOf(roster, bot.id) ? h('span', { className: 'bt-tag' }, t('پنهان')) : null),
         h('span', { className: 'bt-chevron' }, h(ChevronRightIcon))))),
   ]
 }
@@ -167,11 +167,11 @@ function GroupsPage({ roster, actions, run }) {
   return [
     creating
       ? h(NewGroupForm, { key: 'create', roster, actions, run, onCancel: () => setCreating(false), onCreated: room => actions.openSettings('groups', room.id) })
-      : h('div', { key: 'new', className: 'bt-actions', 'data-setting': 'Create group chat' },
-          h('button', { type: 'button', className: 'bt-soft bt-soft-sm bt-with-icon', disabled: roster.bots.length < 2, title: roster.bots.length < 2 ? t('A group chat needs at least two Bots') : undefined, onClick: () => setCreating(true) }, h(PlusIcon), t('Create group chat'))),
+      : h('div', { key: 'new', className: 'bt-actions', 'data-setting': 'ایجاد گروه‌چت' },
+          h('button', { type: 'button', className: 'bt-soft bt-soft-sm bt-with-icon', disabled: roster.bots.length < 2, title: roster.bots.length < 2 ? t('گروه‌چت دست‌کم به دو بات نیاز دارد') : undefined, onClick: () => setCreating(true) }, h(PlusIcon), t('ایجاد گروه‌چت'))),
     h(SetSection, { key: 'groups', title: t('Group chats · {count}', { count: roster.rooms.length }) },
       roster.rooms.length === 0
-        ? h(SetRow, { label: t('No group chats yet.'), hint: t('A group chat lets several Bots work on one thing with you.') })
+        ? h(SetRow, { label: t('هنوز گروه‌چتی نیست.'), hint: t('یک گروه‌چت به چند بات اجازه می‌دهد با هم روی یک کار کنار شما کار کنند.') })
         : roster.rooms.map((room) => {
             const admin = roster.byId[room.admin]
             return h('button', { key: room.id, type: 'button', className: 'bt-set-row', onClick: () => actions.openSettings('groups', room.id) },
@@ -180,7 +180,7 @@ function GroupsPage({ roster, actions, run }) {
                 h('span', { className: 'bt-row-title' }, room.name),
                 h('span', { className: 'bt-tag' }, t('{count} members', { count: room.members.length })),
                 admin ? h('span', { className: 'bt-tag bt-tag-admin' }, h(AdminStar), admin.name) : null,
-                room.hidden ? h('span', { className: 'bt-tag' }, t('Hidden')) : null),
+                room.hidden ? h('span', { className: 'bt-tag' }, t('پنهان')) : null),
               h('span', { className: 'bt-chevron' }, h(ChevronRightIcon)))
           })),
   ]
@@ -201,7 +201,7 @@ export function SettingsDialog({ page, id, roster, actions, useUpdate, leaving =
   const shown = pages.some(([key]) => key === page) ? page : 'general'
   const usageFocus = shown === 'usage' && id ? id : null
   const label = t(pages.find(([key]) => key === shown)[1])
-  const back = bot ? t('Back to Bots') : room ? t('Back to group chats') : usageFocus ? t('All usage') : null
+  const back = bot ? t('بازگشت به بات‌ها') : room ? t('بازگشت به گروه‌چت‌ها') : usageFocus ? t('کل مصرف') : null
   const nav = useGlide(shown, { axis: 'y', selector: '[aria-current="page"]' })
   const main = useRef(null)
   const [hasUsage, setHasUsage] = useState()
@@ -238,8 +238,8 @@ export function SettingsDialog({ page, id, roster, actions, useUpdate, leaving =
   const errorLine = error ? h('div', { className: 'bt-error', role: 'alert', style: { padding: 0 } }, error) : null
   return h('div', { className: 'bt-settings-layer', 'data-leaving': leaving || undefined },
     h('div', { className: 'bt-scrim', onMouseDown: close }),
-    h('div', { className: 'bt-settings', role: 'dialog', 'aria-modal': true, 'aria-label': t('ApmixBot settings') },
-      h('nav', { ref: nav.box, className: 'bt-settings-nav', 'aria-label': t('Settings pages') },
+    h('div', { className: 'bt-settings', role: 'dialog', 'aria-modal': true, 'aria-label': t('تنظیمات اپ‌میکسبات') },
+      h('nav', { ref: nav.box, className: 'bt-settings-nav', 'aria-label': t('صفحات تنظیمات') },
         h('span', { ref: nav.thumb, className: 'bt-thumb', 'aria-hidden': true }),
         h(SettingsSearch, { pages, roster, actions, hasUsage, canSchedule, leaving, onPick: pick, onFocus: () => setJump(null) }),
         pages.map(([key, text]) => h('button', {
@@ -248,7 +248,7 @@ export function SettingsDialog({ page, id, roster, actions, useUpdate, leaving =
         actions.openEngineSettings ? h('button', {
           type: 'button', className: 'bt-settings-item bt-settings-shell', title: t('Models, providers, and the rest of the engine'),
           onClick: () => { close(); actions.openEngineSettings() },
-        }, h(SlidersIcon), t('Engine settings')) : null),
+        }, h(SlidersIcon), t('تنظیمات موتور')) : null),
       h('div', { ref: main, className: 'bt-settings-main' },
         h('div', { className: 'bt-settings-head' },
           back ? h('button', { type: 'button', className: 'bt-icon-btn', 'aria-label': back, title: back, onClick: () => actions.openSettings(shown) }, h(ChevronLeftIcon)) : null,
@@ -270,5 +270,5 @@ export function SettingsDialog({ page, id, roster, actions, useUpdate, leaving =
         usageOpened ? h('div', { key: 'usage', className: 'bt-settings-scroll bt-settings-usage', 'data-off': shown === 'usage' ? undefined : '', 'aria-hidden': shown === 'usage' ? undefined : true },
           shown === 'usage' ? errorLine : null,
           h(UsagePage, { roster, actions, focusId: usageFocus, onAvailable: setHasUsage })) : null),
-      h('button', { type: 'button', className: 'bt-settings-close', 'aria-label': t('Close settings'), onClick: close }, h(CloseIcon))))
+      h('button', { type: 'button', className: 'bt-settings-close', 'aria-label': t('بستن تنظیمات'), onClick: close }, h(CloseIcon))))
 }

@@ -29,9 +29,9 @@ const insecure = () => typeof location !== 'undefined' && location.protocol === 
   && !/^(localhost|127(?:\.\d{1,3}){3}|\[::1\])$/.test(location.hostname)
 
 const scopeLabel = (scope, roster) => {
-  if (scope === 'all') return t('All Bots')
+  if (scope === 'all') return t('همهٔ بات‌ها')
   const names = (scope ?? []).map(id => roster.byId[id]?.name).filter(Boolean)
-  return names.length === 0 ? t('No Bot') : names.join(t(' and '))
+  return names.length === 0 ? t('باتی نیست') : names.join(t(' and '))
 }
 const when = time => (Number.isFinite(time) ? new Date(time).toLocaleString(dateLocale(), { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '')
 
@@ -51,7 +51,7 @@ export function MaskedInput({ value, onChange, onEnter, label, autoFocus = false
     'data-bwignore': '',
     'data-form-type': 'other',
     'aria-label': label,
-    placeholder: t('Paste or type the key'),
+    placeholder: t('کلید را بچسبانید یا بنویسید'),
     onChange: event => onChange(event.target.value),
     onKeyDown: (event) => {
       if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
@@ -62,8 +62,8 @@ export function MaskedInput({ value, onChange, onEnter, label, autoFocus = false
 }
 
 function ScopeSwitch({ value, onChange, bot }) {
-  const options = [['all', t('All Bots')], ['bot', t('Only {name}', { name: bot.name })]]
-  return h('div', { className: 'bt-secret-scope', role: 'radiogroup', 'aria-label': t('Who may use it') },
+  const options = [['all', t('همهٔ بات‌ها')], ['bot', t('Only {name}', { name: bot.name })]]
+  return h('div', { className: 'bt-secret-scope', role: 'radiogroup', 'aria-label': t('چه کسی می‌تواند استفاده کند') },
     h('span', { className: 'bt-secret-glide', 'data-at': value === 'all' ? 0 : 1, 'aria-hidden': true }),
     options.map(([id, text]) => h('button', {
       key: id, type: 'button', role: 'radio', 'aria-checked': value === id, className: 'bt-secret-seg', onClick: () => onChange(id),
@@ -76,7 +76,7 @@ function SecretHead({ bot, title, detail, name, onClose }) {
     h('div', { className: 'bt-q-text' },
       h('p', { className: 'bt-q-title' }, title),
       h('div', { className: 'bt-q-detail' }, h('code', { className: 'bt-secret-name' }, name), detail ? ` · ${detail}` : '')),
-    onClose ? h('button', { type: 'button', className: 'bt-q-x', 'aria-label': t('Cancel the request'), title: t('Cancel'), onClick: onClose }, h(CloseIcon)) : null)
+    onClose ? h('button', { type: 'button', className: 'bt-q-x', 'aria-label': t('لغو درخواست'), title: t('لغو'), onClick: onClose }, h(CloseIcon)) : null)
 }
 
 export function SecretCard({ sessionId, bot, request, roster, actions, inline = false }) {
@@ -124,11 +124,11 @@ export function SecretCard({ sessionId, bot, request, roster, actions, inline = 
     warn,
     error ? h('div', { className: 'bt-secret-error', role: 'alert' }, error) : null,
     h('div', { className: 'bt-q-foot' },
-      request.kind === 'allow' && !replacing ? h('button', { type: 'button', className: 'bt-q-btn', disabled: busy, onClick: () => { hold(); setReplacing(true) } }, t('Replace value')) : null,
-      h('button', { type: 'button', className: 'bt-q-btn', disabled: busy, onClick: cancel }, t('Cancel')),
+      request.kind === 'allow' && !replacing ? h('button', { type: 'button', className: 'bt-q-btn', disabled: busy, onClick: () => { hold(); setReplacing(true) } }, t('جایگزینی مقدار')) : null,
+      h('button', { type: 'button', className: 'bt-q-btn', disabled: busy, onClick: cancel }, t('لغو')),
       filling
-        ? h('button', { type: 'button', className: 'bt-q-submit', disabled: !long || busy, onClick: save }, busy ? t('Saving…') : t('Save'))
-        : h('button', { type: 'button', className: 'bt-q-submit', disabled: busy, onClick: allow }, busy ? t('Allowing…') : t('Allow'))))
+        ? h('button', { type: 'button', className: 'bt-q-submit', disabled: !long || busy, onClick: save }, busy ? t('Saving…') : t('ذخیره'))
+        : h('button', { type: 'button', className: 'bt-q-submit', disabled: busy, onClick: allow }, busy ? t('Allowing…') : t('اجازه دادن'))))
 }
 
 function SettledSecret({ bot, request, roster }) {
@@ -141,7 +141,7 @@ function SettledSecret({ bot, request, roster }) {
       h('span', { className: 'bt-secret-who' }, h(BotMark, { bot, size: 22 })),
       h('div', { className: 'bt-q-text' }, h('p', { className: 'bt-q-title' }, text,
         canceled ? null : h('span', { className: 'bt-secret-scope-tag' }, ` · ${scopeLabel(request.scope, roster)}`))),
-      canceled ? h('span', { className: 'bt-q-badge' }, t('Canceled')) : h('span', { className: 'bt-q-check bt-secret-check', title: t('Done') }, h(CheckIcon))))
+      canceled ? h('span', { className: 'bt-q-badge' }, t('لغو شد')) : h('span', { className: 'bt-q-check bt-secret-check', title: t('انجام شد') }, h(CheckIcon))))
 }
 
 function RequestView({ sessionId, bot, request, roster, actions }) {
@@ -159,7 +159,7 @@ export function SecretToolCell({ sessionId, callId, name, done, content, roster,
   if (request?.status === 'pending' && heldCards[heldCardKey('secret', request.id)] > 0) return null
   if (request) return h('div', { className: 'bt-q-inline' }, h(RequestView, { sessionId, bot, request, roster, actions }))
   if (done && /already saved/.test(contentText(content))) {
-    return h('div', { className: 'bt-event' }, h('span', { className: 'bt-secret-event' }, h(KeyIcon), t('{bot} is using {name}', { bot: bot.name, name: name ?? t('a saved key') })))
+    return h('div', { className: 'bt-event' }, h('span', { className: 'bt-secret-event' }, h(KeyIcon), t('{bot} is using {name}', { bot: bot.name, name: name ?? t('یک کلید ذخیره‌شده') })))
   }
   return null
 }
@@ -188,15 +188,15 @@ function ScopeEditor({ secret, roster, onSave }) {
   const toggle = id => setPicked(list => (list.includes(id) ? list.filter(item => item !== id) : [...list, id]))
   const same = mode === 'all' ? secret.scope === 'all' : secret.scope !== 'all' && [...picked].sort().join() === [...secret.scope].sort().join()
   return h('div', { className: 'bt-secret-edit-block' },
-    h('div', { className: 'bt-secret-edit-label' }, t('Who may use it')),
+    h('div', { className: 'bt-secret-edit-label' }, t('چه کسی می‌تواند استفاده کند')),
     h('div', { className: 'bt-secret-radios', role: 'radiogroup', 'aria-label': t('Who may use {name}', { name: secret.name }) },
-      [['all', t('All Bots')], ['some', t('Chosen Bots')]].map(([id, text]) => h('label', { key: id, className: 'bt-secret-radio' },
+      [['all', t('همهٔ بات‌ها')], ['some', t('بات‌های انتخاب‌شده')]].map(([id, text]) => h('label', { key: id, className: 'bt-secret-radio' },
         h('input', { type: 'radio', name: `scope-${secret.name}`, checked: mode === id, onChange: () => setMode(id) }), text))),
     mode === 'some' ? h('div', { className: 'bt-secret-bots' }, roster.bots.map(bot => h('button', {
       key: bot.id, type: 'button', className: 'bt-secret-bot', 'aria-pressed': picked.includes(bot.id), onClick: () => toggle(bot.id),
     }, h(BotAvatar, { bot, size: 20, badge: false, live: false }), bot.name, picked.includes(bot.id) ? h(CheckIcon) : null))) : null,
     h('div', { className: 'bt-secret-row-actions' },
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: same, onClick: () => onSave(mode === 'all' ? 'all' : picked) }, t('Save access'))))
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: same, onClick: () => onSave(mode === 'all' ? 'all' : picked) }, t('ذخیرهٔ دسترسی'))))
 }
 
 function ValueEditor({ secret, onSave }) {
@@ -209,28 +209,28 @@ function ValueEditor({ secret, onSave }) {
   }
   const edit = next => { setValue(next); setReplaced(false) }
   return h('div', { className: 'bt-secret-edit-block' },
-    h('div', { className: 'bt-secret-edit-label' }, t('Replace the value')),
+    h('div', { className: 'bt-secret-edit-label' }, t('جایگزینی مقدار')),
     h('div', { className: 'bt-secret-inline' },
       h('label', { className: 'bt-q-field bt-secret-field' }, h(MaskedInput, { value, onChange: edit, onEnter: save, label: t('New value of {name}', { name: secret.name }) })),
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: !long, onClick: save }, t('Replace'))),
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: !long, onClick: save }, t('جایگزینی'))),
     value !== '' && !long ? h('div', { className: 'bt-set-hint' }, t('At least {count} characters.', { count: MIN_VALUE }))
-      : replaced ? h('div', { className: 'bt-set-hint bt-secret-ok', role: 'status' }, h(CheckIcon), t('Replaced. Bots get the new value from their next command.')) : null)
+      : replaced ? h('div', { className: 'bt-set-hint bt-secret-ok', role: 'status' }, h(CheckIcon), t('جایگزین شد. بات‌ها مقدار جدید را از فرمان بعدی‌شان می‌گیرند.')) : null)
 }
 
 function SecretRow({ secret, roster, actions, run, open, onToggle }) {
   const [confirm, setConfirm] = useState(false)
   useEffect(() => { if (!open) setConfirm(false) }, [open])
-  const asker = secret.requestedBy ? roster.byId[secret.requestedBy]?.name ?? t('a deleted Bot') : t('you')
+  const asker = secret.requestedBy ? roster.byId[secret.requestedBy]?.name ?? t('یک بات حذف‌شده') : t('you')
   const allowed = secret.scope === 'all' ? [] : secret.scope.map(id => roster.byId[id]).filter(Boolean)
-  const meta = [t('Asked by {name}', { name: asker }), t('added {time}', { time: when(secret.createdAt) }), secret.lastUsedAt ? t('last used {time}', { time: when(secret.lastUsedAt) }) : t('not used yet')].join(' · ')
+  const meta = [t('Asked by {name}', { name: asker }), t('added {time}', { time: when(secret.createdAt) }), secret.lastUsedAt ? t('last used {time}', { time: when(secret.lastUsedAt) }) : t('هنوز استفاده نشده')].join(' · ')
   return h('div', { className: 'bt-secret-item', 'data-open': open ? '' : undefined },
     h('button', { type: 'button', className: 'bt-set-row bt-secret-summary', 'aria-expanded': open, onClick: onToggle },
       h('span', { className: 'bt-set-copy' },
         h('span', { className: 'bt-secret-title' }, h(KeyIcon), h('code', { className: 'bt-secret-name' }, secret.name), secret.purpose ? h('span', { className: 'bt-secret-purpose' }, secret.purpose) : null),
         h('span', { className: 'bt-set-hint' }, meta)),
       h('span', { className: 'bt-set-control' },
-        secret.scope === 'all' ? h('span', { className: 'bt-tag' }, t('All Bots'))
-          : allowed.length === 0 ? h('span', { className: 'bt-tag' }, t('No Bot'))
+        secret.scope === 'all' ? h('span', { className: 'bt-tag' }, t('همهٔ بات‌ها'))
+          : allowed.length === 0 ? h('span', { className: 'bt-tag' }, t('باتی نیست'))
             : h('span', { className: 'bt-secret-faces', title: allowed.map(bot => bot.name).join(', ') }, allowed.slice(0, 5).map(bot => h(BotAvatar, { key: bot.id, bot, size: 20, badge: false, live: false }))))),
     open ? h('div', { className: 'bt-secret-edit' },
       h(ScopeEditor, { key: JSON.stringify(secret.scope), secret, roster, onSave: scope => run(actions.secretUpdate(secret.name, scope)) }),
@@ -240,9 +240,9 @@ function SecretRow({ secret, roster, actions, run, open, onToggle }) {
           ? [
               h('span', { key: 'q', className: 'bt-set-hint' }, t('Delete {name}? Bots lose it at once.', { name: secret.name })),
               h('button', { key: 'no', type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => setConfirm(false) }, t('Keep')),
-              h('button', { key: 'yes', type: 'button', className: 'bt-soft bt-soft-sm bt-secret-danger', onClick: () => run(actions.secretDelete(secret.name)) }, t('Delete')),
+              h('button', { key: 'yes', type: 'button', className: 'bt-soft bt-soft-sm bt-secret-danger', onClick: () => run(actions.secretDelete(secret.name)) }, t('حذف')),
             ]
-          : h('button', { type: 'button', className: 'bt-soft bt-soft-sm bt-secret-danger', onClick: () => setConfirm(true) }, h(TrashIcon), t('Delete')))) : null)
+          : h('button', { type: 'button', className: 'bt-soft bt-soft-sm bt-secret-danger', onClick: () => setConfirm(true) }, h(TrashIcon), t('حذف')))) : null)
 }
 
 function AddSecret({ secrets, actions, run, onDone }) {
@@ -256,14 +256,14 @@ function AddSecret({ secrets, actions, run, onDone }) {
     if (!ready) return
     void run(actions.secretSet({ name, purpose, value, scope: 'all' })).then(ok => { if (ok) { setValue(''); onDone() } })
   }
-  return h('div', { className: 'bt-set-row bt-set-paste bt-secret-add', 'data-setting': 'Add a key' },
-    h('input', { className: 'bt-input', 'aria-label': t('Key name'), placeholder: t('NAME, e.g. GITHUB_TOKEN'), value: name, spellCheck: false, autoComplete: 'off', autoFocus: true, onChange: event => setName(event.target.value.toUpperCase()) }),
-    h('input', { className: 'bt-input', 'aria-label': t('What it is for'), placeholder: t('What it is for'), value: purpose, autoComplete: 'off', onChange: event => setPurpose(event.target.value) }),
-    h('label', { className: 'bt-q-field bt-secret-field' }, h(MaskedInput, { value, onChange: setValue, onEnter: save, label: t('Value') })),
+  return h('div', { className: 'bt-set-row bt-set-paste bt-secret-add', 'data-setting': 'افزودن کلید' },
+    h('input', { className: 'bt-input', 'aria-label': t('نام کلید'), placeholder: t('NAME, e.g. GITHUB_TOKEN'), value: name, spellCheck: false, autoComplete: 'off', autoFocus: true, onChange: event => setName(event.target.value.toUpperCase()) }),
+    h('input', { className: 'bt-input', 'aria-label': t('برای چه است'), placeholder: t('برای چه است'), value: purpose, autoComplete: 'off', onChange: event => setPurpose(event.target.value) }),
+    h('label', { className: 'bt-q-field bt-secret-field' }, h(MaskedInput, { value, onChange: setValue, onEnter: save, label: t('مقدار') })),
     h('div', { className: 'bt-secret-row-actions' },
-      h('span', { className: 'bt-set-hint' }, taken ? t('That key is already saved. Open it in the list to replace its value.') : t('New keys are for all Bots; narrow it down afterwards.')),
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onDone }, t('Cancel')),
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: !ready, onClick: save }, t('Save key'))))
+      h('span', { className: 'bt-set-hint' }, taken ? t('این کلید قبلاً ذخیره شده. آن را در فهرست باز کنید و مقدارش را جایگزین کنید.') : t('New keys are for all Bots; narrow it down afterwards.')),
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onDone }, t('لغو')),
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: !ready, onClick: save }, t('ذخیرهٔ کلید'))))
 }
 
 export function SecretsPage({ roster, actions, run, Section }) {
@@ -278,7 +278,7 @@ export function SecretsPage({ roster, actions, run, Section }) {
       secrets.length === 0 && !adding ? h('div', { className: 'bt-set-row' }, h('span', { className: 'bt-set-hint' }, t('No keys yet. When a Bot needs one, it shows a card in its chat.'))) : null,
       secrets.map(secret => h(SecretRow, { key: secret.name, secret, roster, actions, run, open: open === secret.name, onToggle: () => setOpen(open === secret.name ? null : secret.name) })),
       adding ? h(AddSecret, { secrets, actions, run, onDone: () => setAdding(false) }) : null),
-    adding ? null : h('div', { key: 'add', className: 'bt-actions', 'data-setting': 'Add a key' }, h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => setAdding(true) }, t('Add a key'))),
+    adding ? null : h('div', { key: 'add', className: 'bt-actions', 'data-setting': 'افزودن کلید' }, h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => setAdding(true) }, t('افزودن کلید'))),
   ]
 }
 

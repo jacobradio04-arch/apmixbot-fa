@@ -45,19 +45,19 @@ export function ExchangeDialog({ pair, roster, actions }) {
   let lastDay = 0
   const paneLeft = usePaneLeft()
   return h('div', { className: 'bt-pane bt-exchange', style: { left: paneLeft }, 'data-leaving': leaving || undefined },
-    h('div', { className: 'bt-dialog', role: 'dialog', 'aria-label': t('Bot exchange') },
+    h('div', { className: 'bt-dialog', role: 'dialog', 'aria-label': t('تبادل بات') },
       h('div', { className: 'bt-head' }, h('span', { className: 'bt-pill', style: { cursor: 'default' } },
         left ? h(BotMark, { bot: left, size: 22 }) : null, left?.name ?? '?',
         h('span', { className: 'bt-swap' }, '⇄'),
         right ? h(BotMark, { bot: right, size: 22 }) : null, right?.name ?? '?')),
-      h('div', { ref: log, className: 'bt-dialog-log', role: 'log', 'aria-label': t('Bot exchange transcript'), onScroll: (event) => {
+      h('div', { ref: log, className: 'bt-dialog-log', role: 'log', 'aria-label': t('رونوشت تبادل بات'), onScroll: (event) => {
         const node = event.currentTarget
         atEnd.current = node.scrollHeight - node.scrollTop - node.clientHeight < 2
       } },
         entries === null ? h('div', { className: 'bt-hint' }, t('Loading…'))
-          : entries.length === 0 ? h('div', { className: 'bt-hint' }, t('No messages yet'))
+          : entries.length === 0 ? h('div', { className: 'bt-hint' }, t('هنوز پیامی نیست'))
             : entries.map((entry) => {
-              const bot = roster.byId[entry.from] ?? { id: entry.from, name: t('You'), color: 'gray' }
+              const bot = roster.byId[entry.from] ?? { id: entry.from, name: t('شما'), color: 'gray' }
               const showDay = entry.time - lastDay > 30 * 60 * 1000
               lastDay = entry.time
               // A long message comes with its start only; the rest is read on request.
@@ -68,5 +68,5 @@ export function ExchangeDialog({ pair, roster, actions }) {
                   h('span', { className: 'bt-group-name', style: { color: inkText(colorOf(bot)) } }, bot.name),
                   h(Bubbles, { texts: [stripLongNote(entry.text)], roster, selfId: bot.id, actions, whole, lead: h('span', { className: 'bt-lead' }, h(BotMark, { bot: bot, size: 22 })) })))
             })),
-      h('div', { className: 'bt-dialog-foot' }, h('button', { type: 'button', className: 'bt-soft', onClick: close }, t('Close Chat')))))
+      h('div', { className: 'bt-dialog-foot' }, h('button', { type: 'button', className: 'bt-soft', onClick: close }, t('بستن گفتگو')))))
 }

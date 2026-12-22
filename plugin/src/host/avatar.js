@@ -79,7 +79,7 @@ function readDataUrl(value) {
   if (!params.includes('base64')) throw new Error('The avatar data URL must be base64 encoded, as in data:image/png;base64,...')
   const payload = value.slice(comma + 1).replace(/\s/g, '')
   if (payload === '' || payload.length % 4 !== 0 || !/^[A-Za-z0-9+/]*={0,2}$/.test(payload)) {
-    throw new Error('The avatar data URL does not hold valid base64 image data.')
+    throw new Error('نشانی دادهٔ آواتار حاوی دادهٔ تصویری base64 معتبر نیست.')
   }
   return toDataUrl(Buffer.from(payload, 'base64'))
 }

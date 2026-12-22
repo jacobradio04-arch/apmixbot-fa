@@ -86,21 +86,21 @@ var clearClientErrors = () => {
 };
 var clientErrors = () => entries.map((entry) => entry.count > 1 ? { ...entry, text: `${entry.text} (×${entry.count})` } : { ...entry });
 var FAILURES = {
-  AUTH: "The API key was rejected",
-  QUOTA: "The account is out of quota",
-  ACCOUNT_QUOTA: "The account is out of quota",
-  RATE_LIMIT: "Too many requests to the model",
-  CONTEXT_WINDOW_EXCEEDED: "The conversation is too long for the model",
-  INVALID_REQUEST: "The model service refused the request",
-  SERVER: "The model service failed",
-  TIMEOUT: "The model took too long to answer",
-  TRANSPORT: "Could not reach the model service",
-  SESSION: "Its group conversation could not open",
+  AUTH: "کلید API رد شد",
+  QUOTA: "سهمیهٔ حساب تمام شده است",
+  ACCOUNT_QUOTA: "سهمیهٔ حساب تمام شده است",
+  RATE_LIMIT: "درخواست‌های بیش از حد به مدل",
+  CONTEXT_WINDOW_EXCEEDED: "گفتگو برای این مدل بیش از حد طولانی است",
+  INVALID_REQUEST: "سرویس مدل درخواست را رد کرد",
+  SERVER: "سرویس مدل خطا داد",
+  TIMEOUT: "پاسخ مدل بیش از حد طول کشید",
+  TRANSPORT: "سرویس مدل در دسترس نبود",
+  SESSION: "گفتگوی گروهی‌اش باز نشد",
   SESSION_RESET: "Its group conversation could not open, so it starts a new one next time"
 };
 function failureLabel(code, message) {
   if (FAILURES[code]) return t(FAILURES[code]);
-  return message || code || t("Unknown error");
+  return message || code || t("خطای ناشناخته");
 }
 
 // src/client/api.js
@@ -119,7 +119,7 @@ var call = async (endpoint, payload, signal) => {
   } catch (error) {
     if (error?.name === "AbortError") throw error;
     noteClientError(endpoint, Object.assign(new Error(`network error: ${error?.message ?? error}`), { code: "NETWORK" }));
-    throw markNoted(Object.assign(new Error(t("Could not reach ApmixBot. Check that it is still running.")), { code: "NETWORK", cause: error }));
+    throw markNoted(Object.assign(new Error(t("به اپ‌میکسبات نرسید. بررسی کنید هنوز در حال اجراست.")), { code: "NETWORK", cause: error }));
   }
   if (!response.ok) {
     const error = Object.assign(new Error(hostText(`HTTP ${response.status}`)), { code: `HTTP_${response.status}` });
@@ -129,10 +129,10 @@ var call = async (endpoint, payload, signal) => {
   const result = await response.json();
   if (!result.ok) {
     const code = result.error?.code ?? "bot/error";
-    const message = hostText(result.error?.message ?? "Request failed");
+    const message = hostText(result.error?.message ?? "درخواست ناموفق بود");
     const error = Object.assign(new Error(message), { code });
     if (!REFUSALS.has(code)) {
-      noteClientError(endpoint, Object.assign(new Error(result.error?.message ?? "Request failed"), { code }));
+      noteClientError(endpoint, Object.assign(new Error(result.error?.message ?? "درخواست ناموفق بود"), { code }));
       markNoted(error);
     }
     throw error;
@@ -717,7 +717,7 @@ var customThemes = {};
 var registry = createSource(0);
 var isPoint = (point) => Array.isArray(point) && point.length === 2 && point.every(Number.isFinite);
 function registerShape(id, shape) {
-  if (typeof id !== "string" || !/^[a-z][\w-]{0,31}$/.test(id)) throw new Error("Shape ids are lowercase words");
+  if (typeof id !== "string" || !/^[a-z][\w-]{0,31}$/.test(id)) throw new Error("شناسه‌های شکل کلمات کوچک‌نویسی‌شده‌اند");
   if (typeof shape?.body !== "function" || typeof shape.body("#000") !== "string") throw new Error("A shape needs body(paint) returning SVG markup");
   const at2 = shape.eyes?.at;
   if (!Array.isArray(at2) || at2.length !== 2 || !at2.every(isPoint)) throw new Error("A shape needs eyes.at: two [x, y] points");
@@ -852,7 +852,7 @@ function messageClock(time, now = Date.now()) {
 }
 function relativeShort(ms) {
   const diff = Math.max(0, Date.now() - ms);
-  if (diff < 6e4) return t("just now");
+  if (diff < 6e4) return t("همین حالا");
   if (diff < 36e5) return t("{n} min", { n: Math.floor(diff / 6e4) });
   if (diff < 864e5) return t("{n} h", { n: Math.floor(diff / 36e5) });
   if (diff < 30 * 864e5) return t("{n} d", { n: Math.floor(diff / 864e5) });
@@ -1019,7 +1019,7 @@ function runStatsOf(values) {
   const usage = values?.tokenUsage;
   const pressure = values?.contextPressure;
   const shown = [];
-  if (stats?.turns > 0) shown.push({ key: "turns", text: stats.turns === 1 ? t("1 turn") : t("{count} turns", { count: stats.turns }) });
+  if (stats?.turns > 0) shown.push({ key: "turns", text: stats.turns === 1 ? t("۱ نوبت") : t("{count} turns", { count: stats.turns }) });
   if (stats?.decodeMs > 0 && stats.decodeTokens > 0) {
     const speed = stats.decodeTokens / (stats.decodeMs / 1e3);
     shown.push({ key: "speed", text: t("{speed} tok/s", { speed: speed >= 10 ? Math.round(speed) : Math.round(speed * 10) / 10 }) });
@@ -1782,7 +1782,7 @@ html:not([data-windows-titlebar]) [class*="_footArea"],:not([class*="_collapsed"
 [class*="_footArea"]>[class*="_footerActions"]>div>*{grid-column:1/-1}
 [class*="_footArea"]>[class*="_footerActions"]>div>.bt-connect-wrap{grid-column:2;order:1}
 [class*="_footArea"]>[class*="_settingsArea"]{grid-column:1;order:1;width:auto!important}
-[class*="_footArea"] button[aria-label="Settings"]{width:auto!important;padding:0!important;background:none!important;border-radius:50%!important;height:auto!important}
+[class*="_footArea"] button[aria-label="تنظیمات"]{width:auto!important;padding:0!important;background:none!important;border-radius:50%!important;height:auto!important}
 ${SKIN_FOOT}{display:flex!important;flex-direction:row!important;align-items:center!important;gap:9px!important}
 ${SKIN_FOOT}>div:has(> [data-slot="sidebar.footer.action"]){display:flex!important;align-items:center!important;flex:1 1 auto!important;min-width:0!important}
 ${SKIN_FOOT}>div:has(> [data-slot="sidebar.settings"]){order:-1!important;flex:none!important;width:auto!important}
@@ -1923,7 +1923,7 @@ body[data-ds-dark-theme] .bt-theme-chip i{background:var(--da)}
 @keyframes bt-rise{from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.bt-addlist{animation:none}}
 
-/* Memory dialog: a summary of every entry, the entries behind the menu, "Ask or update" below. */
+/* Memory dialog: a summary of every entry, the entries behind the menu, "پرسش یا به‌روزرسانی" below. */
 .bt-mem-row{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 8px 0 10px;border:.5px solid var(--bt-line-2);border-radius:10px;background:var(--bt-card);color:var(--bt-ink);font:inherit;font-size:13px;cursor:pointer;box-sizing:border-box;transition:background-color .12s ease}
 .bt-mem-row:hover{background:var(--bt-hover)}
 .bt-mem-row>svg{flex:none;color:var(--bt-ink-2)}
@@ -2140,7 +2140,7 @@ header[class*="_header"] .bt-head{flex:1 1 auto;width:100%}
 [data-composer-card] [data-composer-placeholder]{left:0!important;top:2px!important}
 [data-composer-placeholder]{font-size:0!important;line-height:0!important}
 /* The name sits on ::before so that ::after stays free for other composer skins. */
-[data-composer-placeholder]::before{content:var(--bt-placeholder,"Message")!important;display:block!important;font-size:14px!important;line-height:24px!important;color:color-mix(in srgb,var(--bt-ink) 36%,transparent)!important}
+[data-composer-placeholder]::before{content:var(--bt-placeholder,"پیام")!important;display:block!important;font-size:14px!important;line-height:24px!important;color:color-mix(in srgb,var(--bt-ink) 36%,transparent)!important}
 /* The team's "+" (ComposerPlus) takes the seat of the shell's command-menu button. */
 [data-composer-card] button[class*="_add"]{display:none!important}
 .bt-plus{flex:none;width:28px;height:28px;padding:0;border:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--bt-ink) 5%,transparent);box-shadow:inset 0 0 0 .5px var(--bt-line);color:var(--bt-ink-2);cursor:pointer;transition:background-color .15s ease,color .15s ease,${spring(SPRING_TAP, "scale")}}
@@ -2381,7 +2381,7 @@ function StarIcon({ size = 8 }) {
   );
 }
 function AdminStar() {
-  return (0, import_react2.createElement)("span", { className: "bt-admin-star", role: "img", "aria-label": t("Admin") }, (0, import_react2.createElement)(StarIcon, { size: 7 }));
+  return (0, import_react2.createElement)("span", { className: "bt-admin-star", role: "img", "aria-label": t("مدیر") }, (0, import_react2.createElement)(StarIcon, { size: 7 }));
 }
 function MainStar() {
   return (0, import_react2.createElement)(
@@ -2415,10 +2415,10 @@ function BotAvatar({ bot, size, state = "idle", main, admin, badge = true, live 
     "span",
     { className: "bt-mark", style: { width: size, height: size, "--bt-size": `${size}px` } },
     (0, import_react2.createElement)(BotMark, { bot, size, state: settled ? "done" : state, live, gaze, pokeable }),
-    badgeKind === "working" ? (0, import_react2.createElement)("span", { className: "bt-badge bt-badge-working", "aria-label": t("Working"), role: "img" }) : null,
-    badgeKind === "alert" ? (0, import_react2.createElement)("span", { className: "bt-badge bt-badge-alert", "aria-label": t("Waiting for your answer"), role: "img" }, "?") : null,
-    badgeKind === "admin" ? (0, import_react2.createElement)("span", { className: "bt-badge bt-badge-admin", "aria-label": t("Admin"), role: "img" }, (0, import_react2.createElement)(StarIcon)) : null,
-    badgeKind === "main" ? (0, import_react2.createElement)("span", { className: "bt-badge bt-badge-main", "aria-label": t("Main Bot"), role: "img" }, (0, import_react2.createElement)(MainStar)) : null
+    badgeKind === "working" ? (0, import_react2.createElement)("span", { className: "bt-badge bt-badge-working", "aria-label": t("در حال کار"), role: "img" }) : null,
+    badgeKind === "alert" ? (0, import_react2.createElement)("span", { className: "bt-badge bt-badge-alert", "aria-label": t("در انتظار پاسخ شما"), role: "img" }, "?") : null,
+    badgeKind === "admin" ? (0, import_react2.createElement)("span", { className: "bt-badge bt-badge-admin", "aria-label": t("مدیر"), role: "img" }, (0, import_react2.createElement)(StarIcon)) : null,
+    badgeKind === "main" ? (0, import_react2.createElement)("span", { className: "bt-badge bt-badge-main", "aria-label": t("بات اصلی"), role: "img" }, (0, import_react2.createElement)(MainStar)) : null
   );
 }
 function clusterSeats(count, frame) {
@@ -2653,8 +2653,8 @@ function QuestionView({ question, onAnswer, onDismiss, onInteract, busy = false,
     autoComplete: "off",
     spellCheck: false,
     className: "bt-q-input",
-    "aria-label": t("Your own answer"),
-    placeholder: t("Type your own answer"),
+    "aria-label": t("پاسخ خودتان"),
+    placeholder: t("پاسخ خودتان را بنویسید"),
     "aria-keyshortcuts": ownLetter?.toLowerCase(),
     onChange: (event) => {
       if (!busy) {
@@ -2688,7 +2688,7 @@ function QuestionView({ question, onAnswer, onDismiss, onInteract, busy = false,
         (0, import_react5.createElement)("span", { className: "bt-q-label" }, option.label),
         option.description ? (0, import_react5.createElement)("span", { className: "bt-q-desc" }, option.description) : null
       ),
-      selected && !raised ? (0, import_react5.createElement)("span", { className: "bt-q-check", title: t("Selected") }, (0, import_react5.createElement)(CheckIcon)) : null
+      selected && !raised ? (0, import_react5.createElement)("span", { className: "bt-q-check", title: t("انتخاب‌شده") }, (0, import_react5.createElement)(CheckIcon)) : null
     );
   });
   if (raised && field) {
@@ -2704,11 +2704,11 @@ function QuestionView({ question, onAnswer, onDismiss, onInteract, busy = false,
     foot = (0, import_react5.createElement)(
       "div",
       { className: "bt-q-foot" },
-      (0, import_react5.createElement)("button", { type: "button", className: "bt-q-btn", onClick: onDismiss, disabled: busy }, t("Skip")),
-      (0, import_react5.createElement)("button", { type: "submit", className: "bt-q-submit", disabled: !canSubmit || busy }, t("Submit"))
+      (0, import_react5.createElement)("button", { type: "button", className: "bt-q-btn", onClick: onDismiss, disabled: busy }, t("رد شدن")),
+      (0, import_react5.createElement)("button", { type: "submit", className: "bt-q-submit", disabled: !canSubmit || busy }, t("ارسال"))
     );
   } else if ((raised || multi) && canSubmit) {
-    foot = (0, import_react5.createElement)("div", { className: "bt-q-foot" }, (0, import_react5.createElement)("button", { type: "submit", className: "bt-q-submit", disabled: busy }, t("Submit")));
+    foot = (0, import_react5.createElement)("div", { className: "bt-q-foot" }, (0, import_react5.createElement)("button", { type: "submit", className: "bt-q-submit", disabled: busy }, t("ارسال")));
   }
   return (0, import_react5.createElement)(
     "form",
@@ -2731,16 +2731,16 @@ function QuestionView({ question, onAnswer, onDismiss, onInteract, busy = false,
         { className: "bt-q-text" },
         (0, import_react5.createElement)("p", { className: "bt-q-title", id: titleId }, question.header ? `${question.header} · ` : "", question.question),
         question.detail ? (0, import_react5.createElement)("div", { className: "bt-q-detail" }, question.detail) : null,
-        raised && multi ? (0, import_react5.createElement)("div", { className: "bt-q-detail" }, t("Choose all that apply")) : null
+        raised && multi ? (0, import_react5.createElement)("div", { className: "bt-q-detail" }, t("هر مورد که صادق است را انتخاب کنید")) : null
       ),
-      (0, import_react5.createElement)("button", { type: "button", className: "bt-q-x", "aria-label": t("Dismiss question"), title: t("Dismiss"), onClick: onDismiss, disabled: busy }, (0, import_react5.createElement)(CloseIcon))
+      (0, import_react5.createElement)("button", { type: "button", className: "bt-q-x", "aria-label": t("بستن پرسش"), title: t("Dismiss"), onClick: onDismiss, disabled: busy }, (0, import_react5.createElement)(CloseIcon))
     ),
     rows.length > 0 ? (0, import_react5.createElement)("div", { className: "bt-q-list", role: "group" }, rows) : null,
     field && !raised ? (0, import_react5.createElement)(
       "div",
       { className: "bt-q-custom" },
       (0, import_react5.createElement)("label", { className: "bt-q-field" }, field),
-      !multi && canSubmit ? (0, import_react5.createElement)("button", { type: "submit", className: "bt-q-submit", disabled: busy }, t("Submit")) : null
+      !multi && canSubmit ? (0, import_react5.createElement)("button", { type: "submit", className: "bt-q-submit", disabled: busy }, t("ارسال")) : null
     ) : null,
     foot
   );
@@ -2765,14 +2765,14 @@ function SettledQuestion({ question, answer }) {
     "div",
     { className: "bt-q bt-q-settled", role: "group", "aria-label": prompt },
     prompt ? (0, import_react5.createElement)("div", { className: "bt-q-head" }, (0, import_react5.createElement)("div", { className: "bt-q-text" }, (0, import_react5.createElement)("p", { className: "bt-q-title" }, prompt))) : null,
-    (0, import_react5.createElement)("div", { className: "bt-q-list", role: "group", "aria-label": t("Your answer") }, chosen.map((label, index) => {
+    (0, import_react5.createElement)("div", { className: "bt-q-list", role: "group", "aria-label": t("پاسخ شما") }, chosen.map((label, index) => {
       const optionIndex = options.findIndex((option) => option.label === label);
       return (0, import_react5.createElement)(
         "div",
         { key: `${label}-${index}`, className: "bt-q-opt" },
         optionIndex >= 0 ? (0, import_react5.createElement)("span", { className: "bt-key", "aria-hidden": true }, keyLetter(optionIndex)) : null,
         (0, import_react5.createElement)("span", { className: "bt-q-body" }, (0, import_react5.createElement)("span", { className: "bt-q-label" }, label)),
-        (0, import_react5.createElement)("span", { className: "bt-q-check", title: t("Selected") }, (0, import_react5.createElement)(CheckIcon))
+        (0, import_react5.createElement)("span", { className: "bt-q-check", title: t("انتخاب‌شده") }, (0, import_react5.createElement)(CheckIcon))
       );
     }))
   );
@@ -2897,11 +2897,11 @@ function checkShownView(title, view) {
   try {
     bytes = viewBytes(title, view);
   } catch {
-    return { error: "The view is not JSON data." };
+    return { error: "این نما دادهٔ JSON نیست." };
   }
   if (bytes > VIEW_BYTE_LIMIT) return { error: `The view is ${bytes} bytes; the limit is ${VIEW_BYTE_LIMIT}.` };
   const named = String(title ?? "").trim();
-  if (named === "") return { error: "Give the view a title." };
+  if (named === "") return { error: "به نما یک عنوان بدهید." };
   const checked = validateView(view);
   if (!checked.ok) return { error: checked.error };
   return { title: named, interactive: checked.interactive };
@@ -3114,7 +3114,7 @@ function validateForm(node, values) {
 
 // src/client/widget-cell.js
 var import_react6 = require("react");
-var mdLabels = () => ({ code: { copyLabel: t("Copy"), copiedLabel: t("Copied") }, footnotes: t("Footnotes") });
+var mdLabels = () => ({ code: { copyLabel: t("کپی"), copiedLabel: t("کپی شد") }, footnotes: t("پانوشت‌ها") });
 var optionsOf2 = (node) => (Array.isArray(node?.options) ? node.options : []).map((option) => typeof option === "string" ? { label: option } : option).filter((option) => option !== null && typeof option === "object" && option.label !== void 0);
 var fieldsOf = (node) => (Array.isArray(node?.fields) ? node.fields : []).filter((field) => field !== null && typeof field === "object" && field.id !== void 0);
 var cellText2 = (value) => value === null || value === void 0 ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
@@ -3162,13 +3162,13 @@ function OptionsInput({ node, onSubmit, keys }) {
           (0, import_react6.createElement)("span", { className: "bt-q-label" }, option.label),
           option.description ? (0, import_react6.createElement)("span", { className: "bt-q-desc" }, option.description) : null
         ),
-        selected ? (0, import_react6.createElement)("span", { className: "bt-q-check", title: t("Selected") }, (0, import_react6.createElement)(CheckIcon)) : null
+        selected ? (0, import_react6.createElement)("span", { className: "bt-q-check", title: t("انتخاب‌شده") }, (0, import_react6.createElement)(CheckIcon)) : null
       );
     })),
     multi ? (0, import_react6.createElement)(
       "div",
       { className: "bt-q-foot" },
-      (0, import_react6.createElement)("button", { type: "button", className: "bt-q-submit", disabled: picked.length === 0, onClick: submit }, t("Submit"))
+      (0, import_react6.createElement)("button", { type: "button", className: "bt-q-submit", disabled: picked.length === 0, onClick: submit }, t("ارسال"))
     ) : null
   );
 }
@@ -3177,7 +3177,7 @@ function SettledOptions({ node, answer }) {
   const chosen = Array.isArray(selected) ? selected : [];
   return (0, import_react6.createElement)(
     "div",
-    { className: "bt-q-list", role: "group", "aria-label": t("Your answer") },
+    { className: "bt-q-list", role: "group", "aria-label": t("پاسخ شما") },
     optionsOf2(node).map((option) => (0, import_react6.createElement)(
       "div",
       { key: option.label, className: "bt-q-opt" },
@@ -3187,7 +3187,7 @@ function SettledOptions({ node, answer }) {
         (0, import_react6.createElement)("span", { className: "bt-q-label" }, option.label),
         option.description ? (0, import_react6.createElement)("span", { className: "bt-q-desc" }, option.description) : null
       ),
-      chosen.includes(option.label) ? (0, import_react6.createElement)("span", { className: "bt-q-check", title: t("Selected") }, (0, import_react6.createElement)(CheckIcon)) : null
+      chosen.includes(option.label) ? (0, import_react6.createElement)("span", { className: "bt-q-check", title: t("انتخاب‌شده") }, (0, import_react6.createElement)(CheckIcon)) : null
     ))
   );
 }
@@ -3195,8 +3195,8 @@ function ConfirmInput({ node, onSubmit }) {
   return (0, import_react6.createElement)(
     "div",
     { className: "bt-q-foot" },
-    (0, import_react6.createElement)("button", { type: "button", className: "bt-q-btn", onClick: () => onSubmit?.(node.id, { confirmed: false }) }, node.cancelLabel ?? t("Cancel")),
-    (0, import_react6.createElement)("button", { type: "button", className: "bt-q-submit", onClick: () => onSubmit?.(node.id, { confirmed: true }) }, node.confirmLabel ?? t("Confirm"))
+    (0, import_react6.createElement)("button", { type: "button", className: "bt-q-btn", onClick: () => onSubmit?.(node.id, { confirmed: false }) }, node.cancelLabel ?? t("لغو")),
+    (0, import_react6.createElement)("button", { type: "button", className: "bt-q-submit", onClick: () => onSubmit?.(node.id, { confirmed: true }) }, node.confirmLabel ?? t("تأیید"))
   );
 }
 function SettledConfirm({ node, answer }) {
@@ -3205,11 +3205,11 @@ function SettledConfirm({ node, answer }) {
     return (0, import_react6.createElement)(
       "div",
       { className: "bt-q-foot" },
-      (0, import_react6.createElement)("button", { type: "button", className: "bt-q-btn", disabled: true }, node.cancelLabel ?? t("Cancel")),
-      (0, import_react6.createElement)("button", { type: "button", className: "bt-q-submit", disabled: true }, node.confirmLabel ?? t("Confirm"))
+      (0, import_react6.createElement)("button", { type: "button", className: "bt-q-btn", disabled: true }, node.cancelLabel ?? t("لغو")),
+      (0, import_react6.createElement)("button", { type: "button", className: "bt-q-submit", disabled: true }, node.confirmLabel ?? t("تأیید"))
     );
   }
-  const label = confirmed ? node.confirmLabel ?? t("Confirm") : node.cancelLabel ?? t("Cancel");
+  const label = confirmed ? node.confirmLabel ?? t("تأیید") : node.cancelLabel ?? t("لغو");
   return (0, import_react6.createElement)("span", { className: "bt-q-badge" }, label);
 }
 function FormInput({ node, onSubmit }) {
@@ -3249,7 +3249,7 @@ function FormInput({ node, onSubmit }) {
         })
       )
     )),
-    (0, import_react6.createElement)("div", { className: "bt-q-foot" }, (0, import_react6.createElement)("button", { type: "submit", className: "bt-q-submit" }, node.submitLabel ?? t("Submit")))
+    (0, import_react6.createElement)("div", { className: "bt-q-foot" }, (0, import_react6.createElement)("button", { type: "submit", className: "bt-q-submit" }, node.submitLabel ?? t("ارسال")))
   );
 }
 function SettledForm({ node, answer }) {
@@ -3300,7 +3300,7 @@ function WidgetProgress({ node }) {
       "aria-valuenow": percent2,
       "aria-valuemin": 0,
       "aria-valuemax": 100,
-      "aria-label": node.label ?? t("Progress")
+      "aria-label": node.label ?? t("پیشرفت")
     }, (0, import_react6.createElement)("div", { className: "bt-widget-progress-fill", style: { width: `${percent2}%` } }))
   );
 }
@@ -3357,8 +3357,8 @@ function WidgetCard({ title, view, onSubmit, onDismiss, raised = false, settled 
       "div",
       { className: "bt-q-head" },
       (0, import_react6.createElement)("div", { className: "bt-q-text" }, (0, import_react6.createElement)("p", { className: "bt-q-title", id: titleId }, title)),
-      (0, import_react6.createElement)("span", { className: "bt-q-badge" }, t("View")),
-      onDismiss ? (0, import_react6.createElement)("button", { type: "button", className: "bt-q-x", "aria-label": t("Dismiss view"), title: t("Dismiss"), onClick: onDismiss }, (0, import_react6.createElement)(CloseIcon)) : null
+      (0, import_react6.createElement)("span", { className: "bt-q-badge" }, t("نما")),
+      onDismiss ? (0, import_react6.createElement)("button", { type: "button", className: "bt-q-x", "aria-label": t("بستن نما"), title: t("Dismiss"), onClick: onDismiss }, (0, import_react6.createElement)(CloseIcon)) : null
     ),
     (0, import_react6.createElement)(WidgetView, { view, onSubmit, settled, answer })
   );
@@ -3484,9 +3484,9 @@ var WarnIcon = () => (0, import_react7.createElement)(
 var MASK_BY_CSS = typeof CSS !== "undefined" && typeof CSS.supports === "function" && CSS.supports("-webkit-text-security", "disc");
 var insecure = () => typeof location !== "undefined" && location.protocol === "http:" && !/^(localhost|127(?:\.\d{1,3}){3}|\[::1\])$/.test(location.hostname);
 var scopeLabel = (scope, roster) => {
-  if (scope === "all") return t("All Bots");
+  if (scope === "all") return t("همهٔ بات‌ها");
   const names = (scope ?? []).map((id) => roster.byId[id]?.name).filter(Boolean);
-  return names.length === 0 ? t("No Bot") : names.join(t(" and "));
+  return names.length === 0 ? t("باتی نیست") : names.join(t(" and "));
 };
 var when = (time) => Number.isFinite(time) ? new Date(time).toLocaleString(dateLocale(), { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
 function MaskedInput({ value, onChange, onEnter, label, autoFocus = false }) {
@@ -3505,7 +3505,7 @@ function MaskedInput({ value, onChange, onEnter, label, autoFocus = false }) {
     "data-bwignore": "",
     "data-form-type": "other",
     "aria-label": label,
-    placeholder: t("Paste or type the key"),
+    placeholder: t("کلید را بچسبانید یا بنویسید"),
     onChange: (event) => onChange(event.target.value),
     onKeyDown: (event) => {
       if (event.key !== "Enter" || event.nativeEvent.isComposing) return;
@@ -3515,10 +3515,10 @@ function MaskedInput({ value, onChange, onEnter, label, autoFocus = false }) {
   });
 }
 function ScopeSwitch({ value, onChange, bot }) {
-  const options = [["all", t("All Bots")], ["bot", t("Only {name}", { name: bot.name })]];
+  const options = [["all", t("همهٔ بات‌ها")], ["bot", t("Only {name}", { name: bot.name })]];
   return (0, import_react7.createElement)(
     "div",
-    { className: "bt-secret-scope", role: "radiogroup", "aria-label": t("Who may use it") },
+    { className: "bt-secret-scope", role: "radiogroup", "aria-label": t("چه کسی می‌تواند استفاده کند") },
     (0, import_react7.createElement)("span", { className: "bt-secret-glide", "data-at": value === "all" ? 0 : 1, "aria-hidden": true }),
     options.map(([id, text]) => (0, import_react7.createElement)("button", {
       key: id,
@@ -3541,7 +3541,7 @@ function SecretHead({ bot, title, detail, name, onClose }) {
       (0, import_react7.createElement)("p", { className: "bt-q-title" }, title),
       (0, import_react7.createElement)("div", { className: "bt-q-detail" }, (0, import_react7.createElement)("code", { className: "bt-secret-name" }, name), detail ? ` · ${detail}` : "")
     ),
-    onClose ? (0, import_react7.createElement)("button", { type: "button", className: "bt-q-x", "aria-label": t("Cancel the request"), title: t("Cancel"), onClick: onClose }, (0, import_react7.createElement)(CloseIcon)) : null
+    onClose ? (0, import_react7.createElement)("button", { type: "button", className: "bt-q-x", "aria-label": t("لغو درخواست"), title: t("لغو"), onClick: onClose }, (0, import_react7.createElement)(CloseIcon)) : null
   );
 }
 function SecretCard({ sessionId, bot, request, roster, actions, inline = false }) {
@@ -3614,9 +3614,9 @@ function SecretCard({ sessionId, bot, request, roster, actions, inline = false }
       request.kind === "allow" && !replacing ? (0, import_react7.createElement)("button", { type: "button", className: "bt-q-btn", disabled: busy, onClick: () => {
         hold();
         setReplacing(true);
-      } }, t("Replace value")) : null,
-      (0, import_react7.createElement)("button", { type: "button", className: "bt-q-btn", disabled: busy, onClick: cancel }, t("Cancel")),
-      filling ? (0, import_react7.createElement)("button", { type: "button", className: "bt-q-submit", disabled: !long || busy, onClick: save }, busy ? t("Saving…") : t("Save")) : (0, import_react7.createElement)("button", { type: "button", className: "bt-q-submit", disabled: busy, onClick: allow }, busy ? t("Allowing…") : t("Allow"))
+      } }, t("جایگزینی مقدار")) : null,
+      (0, import_react7.createElement)("button", { type: "button", className: "bt-q-btn", disabled: busy, onClick: cancel }, t("لغو")),
+      filling ? (0, import_react7.createElement)("button", { type: "button", className: "bt-q-submit", disabled: !long || busy, onClick: save }, busy ? t("Saving…") : t("ذخیره")) : (0, import_react7.createElement)("button", { type: "button", className: "bt-q-submit", disabled: busy, onClick: allow }, busy ? t("Allowing…") : t("اجازه دادن"))
     )
   );
 }
@@ -3636,7 +3636,7 @@ function SettledSecret({ bot, request, roster }) {
         text,
         canceled ? null : (0, import_react7.createElement)("span", { className: "bt-secret-scope-tag" }, ` · ${scopeLabel(request.scope, roster)}`)
       )),
-      canceled ? (0, import_react7.createElement)("span", { className: "bt-q-badge" }, t("Canceled")) : (0, import_react7.createElement)("span", { className: "bt-q-check bt-secret-check", title: t("Done") }, (0, import_react7.createElement)(CheckIcon))
+      canceled ? (0, import_react7.createElement)("span", { className: "bt-q-badge" }, t("لغو شد")) : (0, import_react7.createElement)("span", { className: "bt-q-check bt-secret-check", title: t("انجام شد") }, (0, import_react7.createElement)(CheckIcon))
     )
   );
 }
@@ -3650,7 +3650,7 @@ function SecretToolCell({ sessionId, callId, name, done, content, roster, action
   if (request?.status === "pending" && heldCards[heldCardKey("secret", request.id)] > 0) return null;
   if (request) return (0, import_react7.createElement)("div", { className: "bt-q-inline" }, (0, import_react7.createElement)(RequestView, { sessionId, bot, request, roster, actions }));
   if (done && /already saved/.test(contentText(content))) {
-    return (0, import_react7.createElement)("div", { className: "bt-event" }, (0, import_react7.createElement)("span", { className: "bt-secret-event" }, (0, import_react7.createElement)(KeyIcon), t("{bot} is using {name}", { bot: bot.name, name: name ?? t("a saved key") })));
+    return (0, import_react7.createElement)("div", { className: "bt-event" }, (0, import_react7.createElement)("span", { className: "bt-secret-event" }, (0, import_react7.createElement)(KeyIcon), t("{bot} is using {name}", { bot: bot.name, name: name ?? t("یک کلید ذخیره‌شده") })));
   }
   return null;
 }
@@ -3673,11 +3673,11 @@ function ScopeEditor({ secret, roster, onSave }) {
   return (0, import_react7.createElement)(
     "div",
     { className: "bt-secret-edit-block" },
-    (0, import_react7.createElement)("div", { className: "bt-secret-edit-label" }, t("Who may use it")),
+    (0, import_react7.createElement)("div", { className: "bt-secret-edit-label" }, t("چه کسی می‌تواند استفاده کند")),
     (0, import_react7.createElement)(
       "div",
       { className: "bt-secret-radios", role: "radiogroup", "aria-label": t("Who may use {name}", { name: secret.name }) },
-      [["all", t("All Bots")], ["some", t("Chosen Bots")]].map(([id, text]) => (0, import_react7.createElement)(
+      [["all", t("همهٔ بات‌ها")], ["some", t("بات‌های انتخاب‌شده")]].map(([id, text]) => (0, import_react7.createElement)(
         "label",
         { key: id, className: "bt-secret-radio" },
         (0, import_react7.createElement)("input", { type: "radio", name: `scope-${secret.name}`, checked: mode === id, onChange: () => setMode(id) }),
@@ -3694,7 +3694,7 @@ function ScopeEditor({ secret, roster, onSave }) {
     (0, import_react7.createElement)(
       "div",
       { className: "bt-secret-row-actions" },
-      (0, import_react7.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: same, onClick: () => onSave(mode === "all" ? "all" : picked) }, t("Save access"))
+      (0, import_react7.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: same, onClick: () => onSave(mode === "all" ? "all" : picked) }, t("ذخیرهٔ دسترسی"))
     )
   );
 }
@@ -3718,14 +3718,14 @@ function ValueEditor({ secret, onSave }) {
   return (0, import_react7.createElement)(
     "div",
     { className: "bt-secret-edit-block" },
-    (0, import_react7.createElement)("div", { className: "bt-secret-edit-label" }, t("Replace the value")),
+    (0, import_react7.createElement)("div", { className: "bt-secret-edit-label" }, t("جایگزینی مقدار")),
     (0, import_react7.createElement)(
       "div",
       { className: "bt-secret-inline" },
       (0, import_react7.createElement)("label", { className: "bt-q-field bt-secret-field" }, (0, import_react7.createElement)(MaskedInput, { value, onChange: edit, onEnter: save, label: t("New value of {name}", { name: secret.name }) })),
-      (0, import_react7.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: !long, onClick: save }, t("Replace"))
+      (0, import_react7.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: !long, onClick: save }, t("جایگزینی"))
     ),
-    value !== "" && !long ? (0, import_react7.createElement)("div", { className: "bt-set-hint" }, t("At least {count} characters.", { count: MIN_VALUE })) : replaced ? (0, import_react7.createElement)("div", { className: "bt-set-hint bt-secret-ok", role: "status" }, (0, import_react7.createElement)(CheckIcon), t("Replaced. Bots get the new value from their next command.")) : null
+    value !== "" && !long ? (0, import_react7.createElement)("div", { className: "bt-set-hint" }, t("At least {count} characters.", { count: MIN_VALUE })) : replaced ? (0, import_react7.createElement)("div", { className: "bt-set-hint bt-secret-ok", role: "status" }, (0, import_react7.createElement)(CheckIcon), t("جایگزین شد. بات‌ها مقدار جدید را از فرمان بعدی‌شان می‌گیرند.")) : null
   );
 }
 function SecretRow({ secret, roster, actions, run, open, onToggle }) {
@@ -3733,9 +3733,9 @@ function SecretRow({ secret, roster, actions, run, open, onToggle }) {
   (0, import_react7.useEffect)(() => {
     if (!open) setConfirm(false);
   }, [open]);
-  const asker = secret.requestedBy ? roster.byId[secret.requestedBy]?.name ?? t("a deleted Bot") : t("you");
+  const asker = secret.requestedBy ? roster.byId[secret.requestedBy]?.name ?? t("یک بات حذف‌شده") : t("you");
   const allowed2 = secret.scope === "all" ? [] : secret.scope.map((id) => roster.byId[id]).filter(Boolean);
-  const meta = [t("Asked by {name}", { name: asker }), t("added {time}", { time: when(secret.createdAt) }), secret.lastUsedAt ? t("last used {time}", { time: when(secret.lastUsedAt) }) : t("not used yet")].join(" · ");
+  const meta = [t("Asked by {name}", { name: asker }), t("added {time}", { time: when(secret.createdAt) }), secret.lastUsedAt ? t("last used {time}", { time: when(secret.lastUsedAt) }) : t("هنوز استفاده نشده")].join(" · ");
   return (0, import_react7.createElement)(
     "div",
     { className: "bt-secret-item", "data-open": open ? "" : void 0 },
@@ -3751,7 +3751,7 @@ function SecretRow({ secret, roster, actions, run, open, onToggle }) {
       (0, import_react7.createElement)(
         "span",
         { className: "bt-set-control" },
-        secret.scope === "all" ? (0, import_react7.createElement)("span", { className: "bt-tag" }, t("All Bots")) : allowed2.length === 0 ? (0, import_react7.createElement)("span", { className: "bt-tag" }, t("No Bot")) : (0, import_react7.createElement)("span", { className: "bt-secret-faces", title: allowed2.map((bot) => bot.name).join(", ") }, allowed2.slice(0, 5).map((bot) => (0, import_react7.createElement)(BotAvatar, { key: bot.id, bot, size: 20, badge: false, live: false })))
+        secret.scope === "all" ? (0, import_react7.createElement)("span", { className: "bt-tag" }, t("همهٔ بات‌ها")) : allowed2.length === 0 ? (0, import_react7.createElement)("span", { className: "bt-tag" }, t("باتی نیست")) : (0, import_react7.createElement)("span", { className: "bt-secret-faces", title: allowed2.map((bot) => bot.name).join(", ") }, allowed2.slice(0, 5).map((bot) => (0, import_react7.createElement)(BotAvatar, { key: bot.id, bot, size: 20, badge: false, live: false })))
       )
     ),
     open ? (0, import_react7.createElement)(
@@ -3765,8 +3765,8 @@ function SecretRow({ secret, roster, actions, run, open, onToggle }) {
         confirm ? [
           (0, import_react7.createElement)("span", { key: "q", className: "bt-set-hint" }, t("Delete {name}? Bots lose it at once.", { name: secret.name })),
           (0, import_react7.createElement)("button", { key: "no", type: "button", className: "bt-soft bt-soft-sm", onClick: () => setConfirm(false) }, t("Keep")),
-          (0, import_react7.createElement)("button", { key: "yes", type: "button", className: "bt-soft bt-soft-sm bt-secret-danger", onClick: () => run(actions.secretDelete(secret.name)) }, t("Delete"))
-        ] : (0, import_react7.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm bt-secret-danger", onClick: () => setConfirm(true) }, (0, import_react7.createElement)(TrashIcon), t("Delete"))
+          (0, import_react7.createElement)("button", { key: "yes", type: "button", className: "bt-soft bt-soft-sm bt-secret-danger", onClick: () => run(actions.secretDelete(secret.name)) }, t("حذف"))
+        ] : (0, import_react7.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm bt-secret-danger", onClick: () => setConfirm(true) }, (0, import_react7.createElement)(TrashIcon), t("حذف"))
       )
     ) : null
   );
@@ -3788,16 +3788,16 @@ function AddSecret({ secrets, actions, run, onDone }) {
   };
   return (0, import_react7.createElement)(
     "div",
-    { className: "bt-set-row bt-set-paste bt-secret-add", "data-setting": "Add a key" },
-    (0, import_react7.createElement)("input", { className: "bt-input", "aria-label": t("Key name"), placeholder: t("NAME, e.g. GITHUB_TOKEN"), value: name, spellCheck: false, autoComplete: "off", autoFocus: true, onChange: (event) => setName(event.target.value.toUpperCase()) }),
-    (0, import_react7.createElement)("input", { className: "bt-input", "aria-label": t("What it is for"), placeholder: t("What it is for"), value: purpose, autoComplete: "off", onChange: (event) => setPurpose(event.target.value) }),
-    (0, import_react7.createElement)("label", { className: "bt-q-field bt-secret-field" }, (0, import_react7.createElement)(MaskedInput, { value, onChange: setValue, onEnter: save, label: t("Value") })),
+    { className: "bt-set-row bt-set-paste bt-secret-add", "data-setting": "افزودن کلید" },
+    (0, import_react7.createElement)("input", { className: "bt-input", "aria-label": t("نام کلید"), placeholder: t("NAME, e.g. GITHUB_TOKEN"), value: name, spellCheck: false, autoComplete: "off", autoFocus: true, onChange: (event) => setName(event.target.value.toUpperCase()) }),
+    (0, import_react7.createElement)("input", { className: "bt-input", "aria-label": t("برای چه است"), placeholder: t("برای چه است"), value: purpose, autoComplete: "off", onChange: (event) => setPurpose(event.target.value) }),
+    (0, import_react7.createElement)("label", { className: "bt-q-field bt-secret-field" }, (0, import_react7.createElement)(MaskedInput, { value, onChange: setValue, onEnter: save, label: t("مقدار") })),
     (0, import_react7.createElement)(
       "div",
       { className: "bt-secret-row-actions" },
-      (0, import_react7.createElement)("span", { className: "bt-set-hint" }, taken ? t("That key is already saved. Open it in the list to replace its value.") : t("New keys are for all Bots; narrow it down afterwards.")),
-      (0, import_react7.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onDone }, t("Cancel")),
-      (0, import_react7.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: !ready2, onClick: save }, t("Save key"))
+      (0, import_react7.createElement)("span", { className: "bt-set-hint" }, taken ? t("این کلید قبلاً ذخیره شده. آن را در فهرست باز کنید و مقدارش را جایگزین کنید.") : t("New keys are for all Bots; narrow it down afterwards.")),
+      (0, import_react7.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onDone }, t("لغو")),
+      (0, import_react7.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: !ready2, onClick: save }, t("ذخیرهٔ کلید"))
     )
   );
 }
@@ -3822,7 +3822,7 @@ function SecretsPage({ roster, actions, run, Section }) {
       secrets.map((secret) => (0, import_react7.createElement)(SecretRow, { key: secret.name, secret, roster, actions, run, open: open === secret.name, onToggle: () => setOpen(open === secret.name ? null : secret.name) })),
       adding ? (0, import_react7.createElement)(AddSecret, { secrets, actions, run, onDone: () => setAdding(false) }) : null
     ),
-    adding ? null : (0, import_react7.createElement)("div", { key: "add", className: "bt-actions", "data-setting": "Add a key" }, (0, import_react7.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => setAdding(true) }, t("Add a key")))
+    adding ? null : (0, import_react7.createElement)("div", { key: "add", className: "bt-actions", "data-setting": "افزودن کلید" }, (0, import_react7.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => setAdding(true) }, t("افزودن کلید")))
   ];
 }
 var SECRET_CSS = `
@@ -3953,14 +3953,14 @@ function useFold(text, { limit = FOLD_AT, whole, live = false, markdown = true }
     return { shown: preview, folded: true, control: (0, import_react8.createElement)("span", { className: "bt-fold" }, (0, import_react8.createElement)("button", { type: "button", className: "bt-more", onClick: show }, t("Show all · {count} characters", { count }))) };
   }
   const loaded = typeof read?.text === "string" ? read : void 0;
-  const note = !cut || read === void 0 || read === "loading" || loaded?.whole ? null : loaded !== void 0 && loaded.text.length > text.length ? t("Showing the first {count} characters", { count: loaded.text.length.toLocaleString(dateLocale()) }) : t("Only the start of this message is kept here");
+  const note = !cut || read === void 0 || read === "loading" || loaded?.whole ? null : loaded !== void 0 && loaded.text.length > text.length ? t("Showing the first {count} characters", { count: loaded.text.length.toLocaleString(dateLocale()) }) : t("فقط ابتدای این پیام اینجا نگه داشته می‌شود");
   return {
     shown: loaded?.text ?? text,
     control: (0, import_react8.createElement)(
       "span",
       { className: "bt-fold" },
       note ? (0, import_react8.createElement)("span", { className: "bt-fold-note" }, note) : null,
-      (0, import_react8.createElement)("button", { type: "button", className: "bt-more", onClick: () => setOpen(false) }, t("Show less"))
+      (0, import_react8.createElement)("button", { type: "button", className: "bt-more", onClick: () => setOpen(false) }, t("نمایش کمتر"))
     )
   };
 }
@@ -3968,7 +3968,7 @@ function useFold(text, { limit = FOLD_AT, whole, live = false, markdown = true }
 // src/client/cells.js
 var import_react9 = require("react");
 var import_react_dom = require("react-dom");
-var mdLabels2 = () => ({ code: { copyLabel: t("Copy"), copiedLabel: t("Copied") }, footnotes: t("Footnotes") });
+var mdLabels2 = () => ({ code: { copyLabel: t("کپی"), copiedLabel: t("کپی شد") }, footnotes: t("پانوشت‌ها") });
 function Bubbles({ texts: texts2, roster, selfId, actions, streaming, sessionId, msgKey, useUi, lead, mentions, fold = FOLD_AT, whole }) {
   const onClick = (event) => {
     const target = mentionTarget(event);
@@ -4019,7 +4019,7 @@ function Bubble({ text, index, roster, selfId, actions, sessionId, msgKey, menti
         control ? (0, import_react9.createElement)("div", { className: "bt-fold-body" }, body) : body,
         control
       ),
-      live ? null : (0, import_react9.createElement)(MessageTools, { text: folded ? text : shown, name: roster.byId[selfId]?.name ?? t("Bot"), sessionId, react: key ? (emoji) => actions.toggleReaction(msgKey, index, emoji) : void 0, actions })
+      live ? null : (0, import_react9.createElement)(MessageTools, { text: folded ? text : shown, name: roster.byId[selfId]?.name ?? t("بات"), sessionId, react: key ? (emoji) => actions.toggleReaction(msgKey, index, emoji) : void 0, actions })
     ),
     picked.length ? (0, import_react9.createElement)("div", { className: "bt-reacts" }, picked.map((emoji) => (0, import_react9.createElement)("button", {
       key: emoji,
@@ -4089,12 +4089,12 @@ function MessageTools({ text, name, sessionId, react, actions }) {
   return (0, import_react9.createElement)(
     "div",
     { ref: tools, className: "bt-tools", "data-open": panel !== null || void 0 },
-    react ? (0, import_react9.createElement)("button", { type: "button", className: "bt-tool", "aria-label": t("Add reaction"), title: t("Add reaction"), "aria-expanded": panel === "react", onClick: (event) => open("react", event) }, (0, import_react9.createElement)(SmileIcon)) : null,
-    sessionId ? (0, import_react9.createElement)("button", { type: "button", className: "bt-tool", "aria-label": t("Reply"), title: t("Reply"), onClick: () => actions.quote(sessionId, text) }, (0, import_react9.createElement)(ReplyIcon)) : null,
-    (0, import_react9.createElement)("button", { type: "button", className: "bt-tool", "aria-label": t("More message actions"), title: t("More"), "aria-haspopup": "menu", "aria-expanded": panel === "more", onClick: (event) => open("more", event) }, copied ? (0, import_react9.createElement)(CheckIcon) : (0, import_react9.createElement)(DotsIcon)),
+    react ? (0, import_react9.createElement)("button", { type: "button", className: "bt-tool", "aria-label": t("افزودن واکنش"), title: t("افزودن واکنش"), "aria-expanded": panel === "react", onClick: (event) => open("react", event) }, (0, import_react9.createElement)(SmileIcon)) : null,
+    sessionId ? (0, import_react9.createElement)("button", { type: "button", className: "bt-tool", "aria-label": t("پاسخ"), title: t("پاسخ"), onClick: () => actions.quote(sessionId, text) }, (0, import_react9.createElement)(ReplyIcon)) : null,
+    (0, import_react9.createElement)("button", { type: "button", className: "bt-tool", "aria-label": t("عملیات بیشتر پیام"), title: t("بیشتر"), "aria-haspopup": "menu", "aria-expanded": panel === "more", onClick: (event) => open("more", event) }, copied ? (0, import_react9.createElement)(CheckIcon) : (0, import_react9.createElement)(DotsIcon)),
     panel === "react" ? (0, import_react_dom.createPortal)((0, import_react9.createElement)(
       "div",
-      { ref: pop, className: "bt-react-strip", role: "menu", "aria-label": t("Reactions"), style: place },
+      { ref: pop, className: "bt-react-strip", role: "menu", "aria-label": t("واکنش‌ها"), style: place },
       REACTIONS.map((emoji) => (0, import_react9.createElement)("button", { key: emoji, type: "button", role: "menuitem", "aria-label": emoji, onClick: () => {
         close();
         react(emoji);
@@ -4102,9 +4102,9 @@ function MessageTools({ text, name, sessionId, react, actions }) {
     ), document.body) : null,
     panel === "more" ? (0, import_react_dom.createPortal)((0, import_react9.createElement)(
       "div",
-      { ref: pop, className: "bt-menu", role: "menu", "aria-label": t("Message actions"), style: place },
-      item(t("Copy"), CopyIcon, copy),
-      item(t("Download"), DownloadIcon, download)
+      { ref: pop, className: "bt-menu", role: "menu", "aria-label": t("عملیات پیام"), style: place },
+      item(t("کپی"), CopyIcon, copy),
+      item(t("دانلود"), DownloadIcon, download)
     ), document.body) : null
   );
 }
@@ -4159,7 +4159,7 @@ function ThinkingRow({ text, live, at: at2, ms, viewKey }) {
     else if (restore?.top !== void 0) el.scrollTop = restore.top;
     measure();
   }, [text, open]);
-  const title = live ? t("Thinking") : t("Thought it through");
+  const title = live ? t("فکر کردن") : t("خوب فکرش کرد");
   return (0, import_react9.createElement)(
     "details",
     { className: "bt-think", open, onToggle: toggle },
@@ -4207,10 +4207,10 @@ function AssistantCell({ node, groupPart, sessionId, openFile, fileMentions, use
     null,
     relays.map((relay) => {
       const source = relay.source;
-      const sender = roster.byId[source.senderSessionId] ?? { id: source.senderSessionId, name: source.senderName ?? t("a Bot"), color: "gray" };
+      const sender = roster.byId[source.senderSessionId] ?? { id: source.senderSessionId, name: source.senderName ?? t("یک بات"), color: "gray" };
       return (0, import_react9.createElement)(EventLine, {
         key: relay.seq,
-        prefix: source.role === "stopped" ? t("Stopped by") : source.role === "reply" ? t("Reply from") : t("Message from"),
+        prefix: source.role === "stopped" ? t("متوقف‌شده توسط") : source.role === "reply" ? t("پاسخ از") : t("پیام از"),
         bots: [sender],
         onOpen: () => {
           if (sender.id) actions.openExchange(selfId, sender.id);
@@ -4270,7 +4270,7 @@ function GroupMessage({ bot, text, texts: texts2 = [text], room: room2, roster, 
       "span",
       { className: "bt-group-name", style: { color: inkText(colorOf(bot)) } },
       bot.name,
-      room2?.admin === bot.id ? (0, import_react9.createElement)("span", { className: "bt-group-role" }, t("Admin")) : null,
+      room2?.admin === bot.id ? (0, import_react9.createElement)("span", { className: "bt-group-role" }, t("مدیر")) : null,
       Number.isFinite(time) ? (0, import_react9.createElement)("span", { className: "bt-group-time", title: clockLabel(time) }, messageClock(time)) : null,
       took ? (0, import_react9.createElement)("span", { className: "bt-group-took", title: t("Ran for {duration}", { duration: took }) }, took) : null
     ),
@@ -4304,7 +4304,7 @@ function MemoryEvent({ sessionId, scope, result, roster, actions, findBot }) {
   const other = team || !scope ? void 0 : findBot(scope);
   const target = other && other.id !== self?.id ? other : self;
   if (!target) return null;
-  const label = team ? t("Team memory updated") : target === self ? t("Memory updated") : t("Updated {name}'s memory", { name: target.name });
+  const label = team ? t("حافظهٔ تیم به‌روزرسانی شد") : target === self ? t("حافظه به‌روزرسانی شد") : t("Updated {name}'s memory", { name: target.name });
   return (0, import_react9.createElement)(
     "div",
     { className: "bt-event" },
@@ -4328,7 +4328,7 @@ function EarlierUser({ row }) {
     { className: "bt-ububble", "data-folded": folded || void 0 },
     control ? (0, import_react9.createElement)("div", { className: "bt-fold-body" }, body) : body,
     control,
-    row.images ? (0, import_react9.createElement)("span", { className: "bt-uimages" }, row.images === 1 ? t("1 image") : t("{count} images", { count: row.images })) : null
+    row.images ? (0, import_react9.createElement)("span", { className: "bt-uimages" }, row.images === 1 ? t("۱ تصویر") : t("{count} images", { count: row.images })) : null
   ));
 }
 function EarlierParts({ sessionId, roster, actions }) {
@@ -4375,11 +4375,11 @@ function EarlierParts({ sessionId, roster, actions }) {
   }, [view.cursor, view.loading, view.failed]);
   return (0, import_react9.createElement)(
     "div",
-    { className: "bt-earlier", role: "feed", "aria-label": t("Earlier messages"), "aria-busy": view.loading },
+    { className: "bt-earlier", role: "feed", "aria-label": t("پیام‌های پیشین"), "aria-busy": view.loading },
     (0, import_react9.createElement)(
       "div",
       { ref: top, className: "bt-earlier-top" },
-      view.loading ? (0, import_react9.createElement)(Shimmer, null, t("Loading earlier messages…")) : view.failed ? (0, import_react9.createElement)("button", { type: "button", className: "bt-soft", onClick: () => load(view.cursor) }, t("Couldn’t load earlier messages · Retry")) : view.cursor ? (0, import_react9.createElement)("button", { type: "button", className: "bt-soft", onClick: () => load(view.cursor) }, t("Load earlier")) : null
+      view.loading ? (0, import_react9.createElement)(Shimmer, null, t("Loading earlier messages…")) : view.failed ? (0, import_react9.createElement)("button", { type: "button", className: "bt-soft", onClick: () => load(view.cursor) }, t("Couldn’t load earlier messages · Retry")) : view.cursor ? (0, import_react9.createElement)("button", { type: "button", className: "bt-soft", onClick: () => load(view.cursor) }, t("بارگذاری پیشین‌ها")) : null
     ),
     (0, import_react9.createElement)(ChatRows, { items: view.items, sessionId, roster, actions }),
     (0, import_react9.createElement)(PartLine, { time: view.startedAt })
@@ -4421,9 +4421,9 @@ function chatRow(row, key, { sessionId, selfId, roster, actions, useUi }) {
     case "bot":
       return (0, import_react9.createElement)(Bubbles, { key, texts: row.texts, roster, selfId, actions, sessionId: useUi ? sessionId : void 0, msgKey: useUi ? `${sessionId}:${row.time}` : void 0, useUi, fold: FOLD_HUGE });
     case "event": {
-      if (row.role === "report") return (0, import_react9.createElement)(GroupEvent, { key, prefix: t("Replies from"), room: roster.roomsById[row.roomId], name: t("a group chat"), roster, actions });
-      const other = roster.byId[row.botId] ?? { id: row.botId, name: row.name ?? t("a Bot"), color: "gray" };
-      const prefix = { stopped: t("Stopped by"), reply: t("Reply from") }[row.role] ?? t("Message from");
+      if (row.role === "report") return (0, import_react9.createElement)(GroupEvent, { key, prefix: t("پاسخ‌ها از"), room: roster.roomsById[row.roomId], name: t("یک گروه‌چت"), roster, actions });
+      const other = roster.byId[row.botId] ?? { id: row.botId, name: row.name ?? t("یک بات"), color: "gray" };
+      const prefix = { stopped: t("متوقف‌شده توسط"), reply: t("پاسخ از") }[row.role] ?? t("پیام از");
       return (0, import_react9.createElement)(EventLine, { key, prefix, bots: [other], onOpen: () => {
         if (selfId && other.id) actions.openExchange(selfId, other.id);
       }, whole: true });
@@ -4469,7 +4469,7 @@ function TriggerCell({ node, sessionId, useRoster, useSessions, useTurnClock, us
         if (source.logged !== void 0) return null;
         if (source.failed !== void 0 || source.resumed === true || source.stopped === true || source.done === true) return null;
         const room2 = roster.roomsById[sessionId];
-        const poster = roster.byId[source.senderSessionId] ?? { id: source.senderSessionId, name: source.senderName ?? t("a Bot"), color: "gray" };
+        const poster = roster.byId[source.senderSessionId] ?? { id: source.senderSessionId, name: source.senderName ?? t("یک بات"), color: "gray" };
         const file = source.length === void 0 ? void 0 : (data.content ?? []).find((block) => block?.type === "file")?.attachment;
         const text = stripHeader(contentText(data.content));
         return (0, import_react9.createElement)(GroupMessage, {
@@ -4485,10 +4485,10 @@ function TriggerCell({ node, sessionId, useRoster, useSessions, useTurnClock, us
         });
       }
       if (source.role === "report") {
-        return (0, import_react9.createElement)(GroupEvent, { prefix: t("Replies from"), room: roster.roomsById[source.roomId], name: t("a group chat"), roster, actions });
+        return (0, import_react9.createElement)(GroupEvent, { prefix: t("پاسخ‌ها از"), room: roster.roomsById[source.roomId], name: t("یک گروه‌چت"), roster, actions });
       }
-      if (source.role === "resume" || source.resumed === true) return (0, import_react9.createElement)("div", { className: "bt-event" }, t("Picked up its work after a restart"));
-      if (source.role === "retry" || source.retried === true) return (0, import_react9.createElement)("div", { className: "bt-event" }, t("Asked to make the tool call it wrote as text"));
+      if (source.role === "resume" || source.resumed === true) return (0, import_react9.createElement)("div", { className: "bt-event" }, t("کارش را پس از ری‌استارت دوباره گرفت"));
+      if (source.role === "retry" || source.retried === true) return (0, import_react9.createElement)("div", { className: "bt-event" }, t("خواسته شد فراخوانی ابزاری را که به‌صورت متن نوشته بود اجرا کند"));
       const run = relayed ? commRunOf(
         order.split(",").filter(Boolean).map(Number),
         Object.fromEntries(peers.split(",").filter(Boolean).map((pair) => [Number(pair.slice(0, pair.indexOf(":"))), pair.slice(pair.indexOf(":") + 1)])),
@@ -4496,14 +4496,14 @@ function TriggerCell({ node, sessionId, useRoster, useSessions, useTurnClock, us
         hiddenTurns
       ) : null;
       if (run === "folded") return null;
-      const sender = roster.byId[source.senderSessionId] ?? { id: source.senderSessionId, name: source.senderName ?? t("a Bot"), color: "gray" };
+      const sender = roster.byId[source.senderSessionId] ?? { id: source.senderSessionId, name: source.senderName ?? t("یک بات"), color: "gray" };
       const count = run?.count ?? (isHiddenTurn(roster, sessionId, turn) ? 2 : 1);
       const bots = [sender];
       for (const peer of (run?.peerIds ?? []).map((id) => roster.byId[id]).filter(Boolean)) {
         if (!bots.some((bot) => bot.id === peer.id)) bots.push(peer);
       }
       return (0, import_react9.createElement)(EventLine, {
-        prefix: source.role === "stopped" ? t("Stopped by") : count > 1 ? t("{count} messages with", { count }) : t("Message from"),
+        prefix: source.role === "stopped" ? t("متوقف‌شده توسط") : count > 1 ? t("{count} messages with", { count }) : t("پیام از"),
         bots,
         onOpen: (bot) => actions.openExchange(selfId, bot.id),
         whole: true
@@ -4511,14 +4511,14 @@ function TriggerCell({ node, sessionId, useRoster, useSessions, useTurnClock, us
     }
     if (source.kind === "schedule") {
       const prompts = reminderPrompts(contentText(data.content));
-      return (0, import_react9.createElement)("div", { className: "bt-event" }, prompts.length > 0 ? t("Scheduled task: {text}", { text: prompts.join(" · ").slice(0, 80) }) : t("Routine started"));
+      return (0, import_react9.createElement)("div", { className: "bt-event" }, prompts.length > 0 ? t("Scheduled task: {text}", { text: prompts.join(" · ").slice(0, 80) }) : t("روتین آغاز شد"));
     }
     if (source.kind === "user-question-reply" || source.kind === "goal") return null;
-    return (0, import_react9.createElement)("div", { className: "bt-event" }, contentText(data.content).slice(0, 80) || t("Update"));
+    return (0, import_react9.createElement)("div", { className: "bt-event" }, contentText(data.content).slice(0, 80) || t("به‌روزرسانی"));
   }
 }
 function NewDivider() {
-  return (0, import_react9.createElement)("div", { className: "bt-new-sep", role: "separator", "aria-label": t("New messages") }, (0, import_react9.createElement)("span", null, t("New")));
+  return (0, import_react9.createElement)("div", { className: "bt-new-sep", role: "separator", "aria-label": t("پیام‌های جدید") }, (0, import_react9.createElement)("span", null, t("New")));
 }
 function TurnProcessCell({ node, sessionId, turnProcess, useRoster, useUi, useTurnClock, actions }) {
   const open = turnProcess === void 0 || !turnProcess.foldable || turnProcess.open;
@@ -4602,19 +4602,19 @@ function Elapsed({ at: at2, className }) {
   return (0, import_react9.createElement)("span", { className }, `· ${elapsedLabel(Math.max(1e3, now - at2))}`);
 }
 var PHRASES = {
-  thinking: ["Thinking about it", "Weighing the options", "Working out a plan", "Sorting out the details"],
-  working: ["On it", "Busy with it", "Moving ahead", "Taking care of it", "Making headway"]
+  thinking: ["در حال فکر کردن", "وزن کردن گزینه‌ها", "در حال طراحی نقشه", "مرتب کردن جزئیات"],
+  working: ["On it", "مشغول انجام آن است", "در حال پیش رفتن", "رسیدگی می‌کند", "پیشرفت می‌کند"]
 };
 var TOOL_PHRASES = [
-  [/web_?search|search_?web/i, "Searching online"],
-  [/fetch|browse|browser|web/i, "Reading a page"],
-  [/shell|bash|pwsh|powershell|exec|command|terminal/i, "Running shell commands"],
-  [/^(read|view|cat)\b|read_/i, "Opening a file"],
-  [/grep|glob|list_dir|^ls$|find|search/i, "Looking through files"],
-  [/write|edit|patch|apply|replace/i, "Writing changes"],
-  [/image|photo|draw/i, "Working on an image"]
+  [/web_?search|search_?web/i, "جست‌وجوی آنلاین"],
+  [/fetch|browse|browser|web/i, "در حال خواندن صفحه"],
+  [/shell|bash|pwsh|powershell|exec|command|terminal/i, "اجرای فرمان‌های شل"],
+  [/^(read|view|cat)\b|read_/i, "در حال باز کردن فایل"],
+  [/grep|glob|list_dir|^ls$|find|search/i, "در حال بررسی فایل‌ها"],
+  [/write|edit|patch|apply|replace/i, "در حال نوشتن تغییرات"],
+  [/image|photo|draw/i, "در حال کار روی تصویر"]
 ];
-var GROUP_PHRASES = { create_group: "Creating a group", update_group: "Updating the group", delete_group: "Deleting the group", post_to_group: "Posting in the group" };
+var GROUP_PHRASES = { create_group: "در حال ایجاد گروه", update_group: "در حال به‌روزرسانی گروه", delete_group: "در حال حذف گروه", post_to_group: "در حال ارسال در گروه" };
 function toolActivity(name, arg, findBot, self) {
   switch (name) {
     case "ask_user":
@@ -4622,37 +4622,37 @@ function toolActivity(name, arg, findBot, self) {
     case "request_secret":
       return null;
     case "list_secrets":
-      return { label: t("Checking the keys"), state: "searching" };
+      return { label: t("بررسی کلیدها"), state: "searching" };
     case "ask_user_question":
-      return { label: t("Waiting for your answer"), state: "alert" };
+      return { label: t("در انتظار پاسخ شما"), state: "alert" };
     case "group_relay":
       return { relay: true, state: "orbit" };
     case "message_bot": {
       const target = findBot(arg("to"));
-      return { label: target ? t("Asking {name}", { name: target.name }) : t("Asking another Bot"), state: "sending" };
+      return { label: target ? t("Asking {name}", { name: target.name }) : t("از بات دیگری می‌پرسد"), state: "sending" };
     }
     case "stop_bot": {
       const target = findBot(arg("bot"));
-      return { label: target ? t("Stopping {name}", { name: target.name }) : t("Stopping another Bot"), state: "sending" };
+      return { label: target ? t("Stopping {name}", { name: target.name }) : t("توقف بات دیگر"), state: "sending" };
     }
     case "create_bot":
-      return { label: t("Creating {name}", { name: arg("name") ?? t("a Bot") }), state: "sending" };
+      return { label: t("Creating {name}", { name: arg("name") ?? t("یک بات") }), state: "sending" };
     case "update_bot": {
       const target = findBot(arg("name")) ?? findBot(arg("bot")) ?? (arg("bot") ? void 0 : self);
-      return { label: t("Updating {name}", { name: target?.name ?? t("a Bot") }), state: "sending" };
+      return { label: t("Updating {name}", { name: target?.name ?? t("یک بات") }), state: "sending" };
     }
     case "list_bots":
-      return { label: t("Checking the team"), state: "searching" };
+      return { label: t("بررسی تیم"), state: "searching" };
     case "read_group_chat":
-      return { label: t("Reading {name}", { name: arg("group") ?? t("a group chat") }), state: "searching" };
+      return { label: t("Reading {name}", { name: arg("group") ?? t("یک گروه‌چت") }), state: "searching" };
     case "read_own_chat":
-      return { label: t("Looking back through the chat"), state: "searching" };
+      return { label: t("در حال مرور گفتگو"), state: "searching" };
     case "remember":
-      return { label: t("Saving to memory"), state: "working" };
+      return { label: t("ذخیره در حافظه"), state: "working" };
     case "forget":
-      return { label: t("Updating memory"), state: "working" };
+      return { label: t("به‌روزرسانی حافظه"), state: "working" };
     case "recall":
-      return { label: t("Checking memory"), state: "searching" };
+      return { label: t("در حال بررسی حافظه"), state: "searching" };
     default:
       if (GROUP_PHRASES[name]) return { label: t(GROUP_PHRASES[name]), state: "sending" };
       const phrase = TOOL_PHRASES.find(([pattern]) => pattern.test(name))?.[1];
@@ -4661,10 +4661,10 @@ function toolActivity(name, arg, findBot, self) {
 }
 function workPhrase(doing) {
   const { tool, said, note, target, switching } = typeof doing === "string" ? { tool: doing } : doing ?? {};
-  if (switching) return t("Moving to a fresh conversation");
+  if (switching) return t("رفتن به گفتگوی تازه");
   const own = (said || note)?.replace(/[\s.…]+$/u, "");
   if (own) return own;
-  if (!tool) return t("Thinking about it");
+  if (!tool) return t("در حال فکر کردن");
   const label = toolActivity(tool, () => void 0, () => void 0)?.label ?? t("On it");
   return target ? `${label} · ${target}` : label;
 }
@@ -4814,21 +4814,21 @@ function renderCall(call2, { sessionId, roster, actions, useUi, useWork, findBot
     case "message_bot": {
       const target = findBot(arg("to")) ?? { name: arg("to") ?? "…", color: "gray" };
       if (done && call2.isError) return (0, import_react9.createElement)("div", { className: "bt-event" }, t("Couldn't message {name}", { name: target.name }));
-      return (0, import_react9.createElement)(EventLine, { prefix: t("Messaged"), bots: [target], onOpen: (bot) => bot.id && actions.openExchange(self?.id ?? sessionId, bot.id), whole: true });
+      return (0, import_react9.createElement)(EventLine, { prefix: t("پیام داد"), bots: [target], onOpen: (bot) => bot.id && actions.openExchange(self?.id ?? sessionId, bot.id), whole: true });
     }
     case "stop_bot": {
       const target = findBot(arg("bot")) ?? { name: arg("bot") ?? "…", color: "gray" };
       if (done && call2.isError) return (0, import_react9.createElement)("div", { className: "bt-event" }, t("Couldn't stop {name}", { name: target.name }));
-      return (0, import_react9.createElement)(EventLine, { prefix: t("Stopped"), bots: [target], onOpen: (bot) => bot.id && actions.openExchange(self?.id ?? sessionId, bot.id), whole: true });
+      return (0, import_react9.createElement)(EventLine, { prefix: t("متوقف شد"), bots: [target], onOpen: (bot) => bot.id && actions.openExchange(self?.id ?? sessionId, bot.id), whole: true });
     }
     case "create_bot": {
       const created = findBot(arg("name"));
       if (!done || created === void 0) return null;
-      return (0, import_react9.createElement)(EventLine, { prefix: t("Created"), bots: [created], onOpen: (bot) => actions.openSession(bot.id) });
+      return (0, import_react9.createElement)(EventLine, { prefix: t("ایجاد شد"), bots: [created], onOpen: (bot) => actions.openSession(bot.id) });
     }
     case "update_bot": {
       const target = findBot(arg("name")) ?? findBot(arg("bot")) ?? (arg("bot") ? void 0 : self);
-      return done && target ? (0, import_react9.createElement)(EventLine, { prefix: t("Updated"), bots: [target], onOpen: (bot) => actions.openSession(bot.id) }) : null;
+      return done && target ? (0, import_react9.createElement)(EventLine, { prefix: t("به‌روزرسانی شد"), bots: [target], onOpen: (bot) => actions.openSession(bot.id) }) : null;
     }
     case "group_relay":
       return (0, import_react9.createElement)(GroupReplies, { sessionId, callId: call2.callId, done, content: call2.content, roster, actions, useUi, useWork });
@@ -4837,10 +4837,10 @@ function renderCall(call2, { sessionId, roster, actions, useUi, useWork, findBot
     case "delete_group":
     case "post_to_group": {
       const verbs = {
-        create_group: ["Created group", "Couldn't create the group"],
-        update_group: ["Updated group", "Couldn't update the group"],
-        delete_group: ["Deleted group", "Couldn't delete the group"],
-        post_to_group: ["Posted in", "Couldn't post in the group"]
+        create_group: ["گروه ایجاد شد", "ایجاد گروه ناموفق بود"],
+        update_group: ["گروه به‌روزرسانی شد", "به‌روزرسانی گروه ناموفق بود"],
+        delete_group: ["گروه حذف شد", "حذف گروه ناموفق بود"],
+        post_to_group: ["ارسال‌شده در", "ارسال در گروه ناموفق بود"]
       }[tool];
       if (!done) return null;
       const result = contentText(call2.content);
@@ -4876,7 +4876,7 @@ function renderCall(call2, { sessionId, roster, actions, useUi, useWork, findBot
     case "read_group_chat": {
       if (!done) return null;
       const room2 = roster.rooms.find((entry) => entry.name === arg("group"));
-      return room2 ? (0, import_react9.createElement)(GroupEvent, { prefix: t("Read"), room: room2, roster, actions }) : null;
+      return room2 ? (0, import_react9.createElement)(GroupEvent, { prefix: t("خواندن"), room: room2, roster, actions }) : null;
     }
     case "remember":
     case "forget":
@@ -5099,7 +5099,7 @@ function BotRow({ bot, roster, actions, useSessions, useSessionStatus, useSessio
   const groups = workKeys(useGroupWork(useWork, (rooms) => Object.entries(rooms).flatMap(([roomId, entries2]) => entries2.filter((entry) => entry.botId === id).map((entry) => ({ id: roomId, ...doingOf(entry) })))));
   const away = !running && groups.length > 0;
   const state = botState(running || away, doing, alert);
-  const awayLine = away ? workLine(roster.roomsById[groups[0].id]?.name ?? t("a group chat"), groups[0], groups.length - 1) : null;
+  const awayLine = away ? workLine(roster.roomsById[groups[0].id]?.name ?? t("یک گروه‌چت"), groups[0], groups.length - 1) : null;
   const waits = workKeys(useWork ? useWork((work) => JSON.stringify(work.waiting?.[id] ?? null)) : "null");
   const waitsFor = state === "waiting" ? waitingFor(roster, waits) : "";
   if (bot.hidden && !active && !main) return null;
@@ -5108,7 +5108,7 @@ function BotRow({ bot, roster, actions, useSessions, useSessionStatus, useSessio
     actions.openMenu({ kind: "bot", id, x: event.clientX, y: event.clientY });
   };
   const pinned = bot.pinned === true && !tile;
-  const label = [bot.name, main ? t("Main Bot") : "", pinned ? t("Pinned") : "", running || away ? t("Working") : "", waitsFor, approval ? t("Waiting for your approval") : alert ? t("Waiting for your answer") : "", unread ? t("Unread activity") : ""].filter(Boolean).join(", ");
+  const label = [bot.name, main ? t("بات اصلی") : "", pinned ? t("سنجاق‌شده") : "", running || away ? t("در حال کار") : "", waitsFor, approval ? t("در انتظار تأیید شما") : alert ? t("در انتظار پاسخ شما") : "", unread ? t("فعالیت ناخوانده") : ""].filter(Boolean).join(", ");
   if (tile && wide) {
     return (0, import_react11.createElement)("div", { className: "bt-tile-wrap" }, (0, import_react11.createElement)(
       "button",
@@ -5163,7 +5163,7 @@ function RoomRow({ room: room2, roster, actions, useSessions, useSessionStatus, 
   const workingLine = first ? workLine(first.name, members[0], members.length - 1) : null;
   if (room2.hidden && !active) return null;
   const pinned = room2.pinned === true;
-  const label = [room2.name, pinned ? t("Pinned") : "", members.length > 0 ? t("Working") : "", approval ? t("Waiting for your approval") : ""].filter(Boolean).join(", ");
+  const label = [room2.name, pinned ? t("سنجاق‌شده") : "", members.length > 0 ? t("در حال کار") : "", approval ? t("در انتظار تأیید شما") : ""].filter(Boolean).join(", ");
   return (0, import_react11.createElement)(
     "button",
     {
@@ -5218,7 +5218,7 @@ function AgentSessionRow({ session, agent, actions, renaming, index }) {
       (0, import_react11.createElement)("input", {
         ref: input,
         defaultValue: session.title,
-        "aria-label": t("Rename"),
+        "aria-label": t("تغییر نام"),
         onKeyDown: (event) => {
           if (event.nativeEvent.isComposing) return;
           if (event.key === "Enter") commit(true);
@@ -5268,15 +5268,15 @@ function AgentRow({ agent, actions, useSessions, useSessionStatus, useUi, wide, 
     ...session,
     running: statuses[session.id]?.running ?? session.running,
     unread: statuses[session.id]?.unread ?? false,
-    title: session.title === "" ? t("New session") : session.title
+    title: session.title === "" ? t("جلسهٔ جدید") : session.title
   }));
   const renaming = useUi((value) => value.renameAgent);
   const active = sessions.some((session) => session.active);
   const running = sessions.some((session) => session.running);
   const unread = sessions.some((session) => session.unread) || marked && !active;
   useMarkedUnread(agent.id, active, marked, actions);
-  const preview = sessions[0]?.title ?? t("New session");
-  const label = ["Engine Agent", running ? t("Working") : "", unread ? t("Unread activity") : ""].filter(Boolean).join(", ");
+  const preview = sessions[0]?.title ?? t("جلسهٔ جدید");
+  const label = ["ایجنت موتور", running ? t("در حال کار") : "", unread ? t("فعالیت ناخوانده") : ""].filter(Boolean).join(", ");
   const open = active && wide;
   return (0, import_react11.createElement)(
     "div",
@@ -5289,7 +5289,7 @@ function AgentRow({ agent, actions, useSessions, useSessionStatus, useUi, wide, 
         "aria-label": label,
         "aria-current": active ? "page" : void 0,
         "data-agent-id": agent.id,
-        title: wide ? void 0 : "Engine Agent",
+        title: wide ? void 0 : "ایجنت موتور",
         onClick: () => actions.openAgent(agent.id),
         onContextMenu: (event) => {
           event.preventDefault();
@@ -5300,7 +5300,7 @@ function AgentRow({ agent, actions, useSessions, useSessionStatus, useUi, wide, 
       wide ? (0, import_react11.createElement)(
         "span",
         { className: "bt-row-body" },
-        (0, import_react11.createElement)("span", { className: "bt-row-name" }, "Engine Agent"),
+        (0, import_react11.createElement)("span", { className: "bt-row-name" }, "ایجنت موتور"),
         preview ? (0, import_react11.createElement)("span", { className: "bt-row-preview" }, preview) : null
       ) : null,
       wide && unread && !active ? (0, import_react11.createElement)("span", { className: "bt-unread", "aria-hidden": true }) : null
@@ -5317,7 +5317,7 @@ function AgentRow({ agent, actions, useSessions, useSessionStatus, useUi, wide, 
             void actions.newAgentSession(agent.id).catch((error) => actions.reportError(error, "agent-session"));
           } },
           (0, import_react11.createElement)(PlusIcon),
-          (0, import_react11.createElement)("span", { className: "bt-agent-sub-title" }, t("New session"))
+          (0, import_react11.createElement)("span", { className: "bt-agent-sub-title" }, t("جلسهٔ جدید"))
         ),
         sessions.map((session, index) => (0, import_react11.createElement)(AgentSessionRow, {
           key: session.id,
@@ -5410,9 +5410,9 @@ function TeamSidebar(props) {
       { className: "bt-side-top" },
       (0, import_react11.createElement)("span", { className: "bt-brand" }, (0, import_react11.createElement)(BrandMark, { size: 22 }), (0, import_react11.createElement)(BrandName)),
       (0, import_react11.createElement)(UpdateButton, { useUpdate: props.useUpdate, actions }),
-      (0, import_react11.createElement)("button", { type: "button", className: "bt-round", "aria-label": t("Search"), title: t("Search"), onClick: () => actions.openPalette() }, (0, import_react11.createElement)(SearchIcon)),
+      (0, import_react11.createElement)("button", { type: "button", className: "bt-round", "aria-label": t("جست‌وجو"), title: t("جست‌وجو"), onClick: () => actions.openPalette() }, (0, import_react11.createElement)(SearchIcon)),
       (0, import_react11.createElement)("button", { type: "button", className: "bt-round", "aria-label": t("New…"), title: t("New…"), onClick: () => actions.openNewChat("new") }, (0, import_react11.createElement)(PlusIcon)),
-      (0, import_react11.createElement)("button", { type: "button", className: "bt-round bt-side-collapse", "aria-label": t("Collapse sidebar"), title: t("Collapse sidebar"), onClick: () => actions.toggleSidebar() }, (0, import_react11.createElement)(SidebarIcon))
+      (0, import_react11.createElement)("button", { type: "button", className: "bt-round bt-side-collapse", "aria-label": t("جمع کردن نوار کناری"), title: t("جمع کردن نوار کناری"), onClick: () => actions.toggleSidebar() }, (0, import_react11.createElement)(SidebarIcon))
     ) : (0, import_react11.createElement)(
       import_react11.Fragment,
       null,
@@ -5422,7 +5422,7 @@ function TeamSidebar(props) {
     wide && roster.readOnly ? (0, import_react11.createElement)("div", { className: "bt-hint bt-read-only", role: "status" }, hostText(roster.readOnly)) : null,
     (0, import_react11.createElement)(
       "div",
-      { ref: listRef, className: "bt-list", role: "region", "aria-label": t("Bot list") },
+      { ref: listRef, className: "bt-list", role: "region", "aria-label": t("فهرست بات‌ها") },
       main ? (0, import_react11.createElement)(BotRow, { ...rowProps, bot: main, marked: markedUnread[main.id] === true }) : roster.ready ? null : (0, import_react11.createElement)("div", { className: "bt-hint" }, t("Setting up your Main Bot…")),
       order.map((entry) => entry.kind === "bot" ? (0, import_react11.createElement)(BotRow, { key: entry.item.id, ...rowProps, bot: entry.item, marked: markedUnread[entry.item.id] === true }) : entry.kind === "room" ? (0, import_react11.createElement)(RoomRow, { key: entry.item.id, ...rowProps, room: entry.item, marked: markedUnread[entry.item.id] === true }) : (0, import_react11.createElement)(AgentRow, { key: entry.item.id, ...rowProps, agent: entry.item, marked: markedUnread[entry.item.id] === true }))
     )
@@ -5483,20 +5483,20 @@ function UpdateButton({ useUpdate, actions }) {
     }, (0, import_react11.createElement)(CloudDownloadIcon, { done: phase === "installed" }), phase === "failed" ? (0, import_react11.createElement)("span", { className: "bt-update-dot", "aria-hidden": true }) : null),
     open && box2 ? (0, import_react_dom3.createPortal)((0, import_react11.createElement)(
       "div",
-      { className: "bt-update-pop", role: "dialog", "aria-label": t("ApmixBot update"), style: box2 },
-      (0, import_react11.createElement)("div", { className: "bt-update-title" }, phase === "installed" ? t("Update installed") : t("ApmixBot {version}", { version: update.latest })),
+      { className: "bt-update-pop", role: "dialog", "aria-label": t("به‌روزرسانی اپ‌میکسبات"), style: box2 },
+      (0, import_react11.createElement)("div", { className: "bt-update-title" }, phase === "installed" ? t("به‌روزرسانی نصب شد") : t("ApmixBot {version}", { version: update.latest })),
       (0, import_react11.createElement)("div", { className: "bt-update-text" }, phase === "installed" ? t("Restart ApmixBot to start using version {version}.", { version: update.installed ?? update.latest }) : t("You have {version}.", { version: update.current })),
       message ? (0, import_react11.createElement)("div", { className: "bt-update-error", role: "alert" }, t("The update did not finish: {reason}", { reason: message })) : null,
       (0, import_react11.createElement)(
         "div",
         { className: "bt-update-actions" },
-        update.notesUrl ? (0, import_react11.createElement)("a", { className: "bt-update-notes", href: update.notesUrl, target: "_blank", rel: "noopener noreferrer" }, t("What's new")) : null,
+        update.notesUrl ? (0, import_react11.createElement)("a", { className: "bt-update-notes", href: update.notesUrl, target: "_blank", rel: "noopener noreferrer" }, t("چه خبر")) : null,
         phase === "installed" ? null : (0, import_react11.createElement)("button", {
           type: "button",
           className: "bt-update-go",
           disabled: phase === "installing",
           onClick: start
-        }, phase === "installing" ? t("Updating…") : phase === "failed" ? t("Try again") : t("Update"))
+        }, phase === "installing" ? t("Updating…") : phase === "failed" ? t("دوباره تلاش کنید") : t("به‌روزرسانی"))
       )
     ), document.body) : null
   );
@@ -5514,7 +5514,7 @@ function ConnectPlugins({ wide, actions }) {
         onClick: () => actions.openConnectors()
       },
       (0, import_react11.createElement)(PlugIcon),
-      t("Connect apps")
+      t("اتصال اپ‌ها")
     )
   );
 }
@@ -5523,7 +5523,7 @@ function YouAvatar() {
     "span",
     { className: "bt-you-wrap" },
     (0, import_react11.createElement)("span", { className: "bt-you", "aria-hidden": true }, (0, import_react11.createElement)(BotMark, { look: MAIN_LOOK, size: 24 })),
-    (0, import_react11.createElement)("span", { style: { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" } }, t("Settings"))
+    (0, import_react11.createElement)("span", { style: { position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" } }, t("تنظیمات"))
   );
 }
 var openShellSettings = null;
@@ -5619,14 +5619,14 @@ function AccountLauncher({ seat = true, settingsOpen, openSettings, actions }) {
   };
   const groups = [
     [
-      [t("Usage"), GaugeIcon, () => actions.openSettings("usage")],
-      [t("Apps"), ConnectorIcon, () => actions.openConnectors()],
-      [t("Plugins"), PlugIcon, () => actions.selectPanel("plugins")],
-      [t("Automation tasks"), ClockIcon, () => actions.selectPanel("schedules")],
-      [t("Bot settings"), GearIcon, () => actions.openSettings("general")]
+      [t("مصرف"), GaugeIcon, () => actions.openSettings("usage")],
+      [t("اپ‌ها"), ConnectorIcon, () => actions.openConnectors()],
+      [t("افزونه‌ها"), PlugIcon, () => actions.selectPanel("plugins")],
+      [t("وظایف خودکار"), ClockIcon, () => actions.selectPanel("schedules")],
+      [t("تنظیمات بات"), GearIcon, () => actions.openSettings("general")]
     ],
     [
-      [t("Switch to classic Agent mode"), SwitchIcon, () => actions.setSurface("agent")]
+      [t("سوییچ به حالت ایجنت کلاسیک"), SwitchIcon, () => actions.setSurface("agent")]
     ]
   ];
   return (0, import_react11.createElement)(
@@ -5634,12 +5634,12 @@ function AccountLauncher({ seat = true, settingsOpen, openSettings, actions }) {
     null,
     (0, import_react11.createElement)(
       "button",
-      { ref: button, type: "button", className: "bt-account", "aria-label": t("Account"), "aria-haspopup": "menu", "aria-expanded": open, onClick: toggle },
+      { ref: button, type: "button", className: "bt-account", "aria-label": t("حساب"), "aria-haspopup": "menu", "aria-expanded": open, onClick: toggle },
       (0, import_react11.createElement)("span", { className: "bt-you", "aria-hidden": true }, (0, import_react11.createElement)(BotMark, { look: MAIN_LOOK, size: 24 }))
     ),
     open && box2 ? (0, import_react_dom3.createPortal)((0, import_react11.createElement)(
       "div",
-      { className: "bt-menu bt-menu-up bt-account-menu", role: "menu", "aria-label": t("Account"), style: box2 },
+      { className: "bt-menu bt-menu-up bt-account-menu", role: "menu", "aria-label": t("حساب"), style: box2 },
       groups.map((group, index) => (0, import_react11.createElement)(
         import_react11.Fragment,
         { key: index },
@@ -5710,7 +5710,7 @@ function BrandMark({ size = 24 }) {
   return (0, import_react11.createElement)("span", { className: "bt-brand-mark" }, (0, import_react11.createElement)(BotMark, { look: MAIN_LOOK, size, live: true }));
 }
 function BrandName() {
-  return (0, import_react11.createElement)("span", { className: "bt-brand-name" }, "Apmix", (0, import_react11.createElement)("b", null, "Bot"));
+  return (0, import_react11.createElement)("span", { className: "bt-brand-name" }, "Apmix", (0, import_react11.createElement)("b", null, "بات"));
 }
 var SIDEBAR_CSS = `
 .bt-side-top .bt-brand{cursor:default;padding-left:6px}
@@ -5793,7 +5793,7 @@ function useMemoryNotice(ids, useMemoryNews) {
 function MemoryNotice({ shown }) {
   const inner = (0, import_react12.useRef)(null);
   const [width, setWidth] = (0, import_react12.useState)(0);
-  const label = t("Memory updated");
+  const label = t("حافظه به‌روزرسانی شد");
   (0, import_react12.useLayoutEffect)(() => {
     if (shown) setWidth(inner.current?.scrollWidth ?? 0);
   }, [label, shown]);
@@ -5835,8 +5835,8 @@ function HeaderPill({ sessionId, useRoster, useSessions, useSessionStatus, useSe
   const notice = useMemoryNotice(memoryIds, useNews);
   const changed = useNews((map) => latestMemoryChange(map, memoryIds));
   (0, import_react12.useEffect)(() => {
-    document.body.style.setProperty("--bt-placeholder", JSON.stringify(name ? t("Message {name}", { name }) : t("Message")));
-  }, [name, t("Message")]);
+    document.body.style.setProperty("--bt-placeholder", JSON.stringify(name ? t("Message {name}", { name }) : t("پیام")));
+  }, [name, t("پیام")]);
   const ready2 = roster.ready === true;
   (0, import_react12.useEffect)(() => {
     if (!ready2) return void 0;
@@ -5854,20 +5854,20 @@ function HeaderPill({ sessionId, useRoster, useSessions, useSessionStatus, useSe
         className: "bt-pill",
         "aria-expanded": away ? void 0 : detailsOpen,
         "data-memory": memoryNotice ? "updated" : void 0,
-        "aria-label": away ? t("Back to chat") : memoryNotice ? t("Memory updated. Open {name}'s memory", { name: roster.byId[changed]?.name ?? name }) : t("View conversation details"),
+        "aria-label": away ? t("بازگشت به گفتگو") : memoryNotice ? t("Memory updated. Open {name}'s memory", { name: roster.byId[changed]?.name ?? name }) : t("مشاهدهٔ جزئیات گفتگو"),
         title: away ? name : void 0,
         onClick: () => away ? selectView("chat") : memoryNotice ? actions.openMemory(changed) : actions.toggleDetails(sessionId)
       },
       bot ? (0, import_react12.createElement)(BotAvatar, { bot, size: 24, state: botState(running, doing, roster.questions?.[currentPart(bot)] !== void 0), badge: false }) : room2 ? (0, import_react12.createElement)(RoomAvatar, { room: room2, roster, size: 24 }) : null,
-      (0, import_react12.createElement)("span", { className: "bt-pill-name" }, away ? t("Back to chat") : bot?.name ?? room2?.name ?? (title || t("New chat"))),
+      (0, import_react12.createElement)("span", { className: "bt-pill-name" }, away ? t("بازگشت به گفتگو") : bot?.name ?? room2?.name ?? (title || t("گفتگوی جدید"))),
       (0, import_react12.createElement)(MemoryNotice, { shown: memoryNotice }),
       (0, import_react12.createElement)("span", { className: "bt-pill-go", "aria-hidden": true }, (0, import_react12.createElement)(GoArrow))
     ),
-    (0, import_react12.createElement)("span", { className: "bt-sr", role: "status" }, memoryNotice ? t("Memory updated") : ""),
+    (0, import_react12.createElement)("span", { className: "bt-sr", role: "status" }, memoryNotice ? t("حافظه به‌روزرسانی شد") : ""),
     (0, import_react12.createElement)(NewMessagePills, { key: sessionId, sessionId, useSessions, useUi, useTurnClock }),
     (0, import_react12.createElement)(ActivityIndicator, { key: `activity:${sessionId}`, sessionId, useRoster, useSessionStatus, useSession, useLive, useWork, actions }),
     // The engine's way into its right sidebar sits in the session header this pill replaces.
-    actions.hasRightSidebar?.() ? (0, import_react12.createElement)("button", { type: "button", className: "bt-icon-btn bt-head-side", "data-bt-right-sidebar": "", "aria-label": t("Show or hide the right sidebar"), title: t("Right sidebar"), onClick: () => actions.toggleRightSidebar() }, (0, import_react12.createElement)(SidePanelIcon)) : null
+    actions.hasRightSidebar?.() ? (0, import_react12.createElement)("button", { type: "button", className: "bt-icon-btn bt-head-side", "data-bt-right-sidebar": "", "aria-label": t("نمایش یا پنهان کردن نوار کناری راست"), title: t("نوار کناری راست"), onClick: () => actions.toggleRightSidebar() }, (0, import_react12.createElement)(SidePanelIcon)) : null
   );
 }
 function useTranscriptView() {
@@ -5955,7 +5955,7 @@ function NewMessagePills({ sessionId, useSessions, useUi, useTurnClock }) {
     return () => scroller.removeAttribute("data-bt-news");
   }, [showDown]);
   if (!view || !showDown && !showUp) return null;
-  const label = (count) => count === 1 ? t("1 new message") : count > 0 ? t("{count} new messages", { count }) : t("New messages");
+  const label = (count) => count === 1 ? t("۱ پیام جدید") : count > 0 ? t("{count} new messages", { count }) : t("پیام‌های جدید");
   const pill = (direction, count, style, onJump, onDismiss) => (0, import_react12.createElement)(
     "div",
     { className: "bt-news", "data-direction": direction, style },
@@ -5968,7 +5968,7 @@ function NewMessagePills({ sessionId, useSessions, useUi, useTurnClock }) {
     (0, import_react12.createElement)("button", {
       type: "button",
       className: "bt-news-x",
-      "aria-label": t("Dismiss new messages"),
+      "aria-label": t("رد کردن پیام‌های جدید"),
       onClick: (event) => {
         event.stopPropagation();
         onDismiss();
@@ -6081,8 +6081,8 @@ function ComposerPlus({ sessionId, inputActions, useRoster, actions }) {
       ref: button,
       type: "button",
       className: "bt-plus",
-      "aria-label": t("Add"),
-      title: t("Add"),
+      "aria-label": t("افزودن"),
+      title: t("افزودن"),
       "aria-haspopup": "menu",
       "aria-expanded": Boolean(open),
       onMouseDown: keepComposerFocus,
@@ -6094,13 +6094,13 @@ function ComposerPlus({ sessionId, inputActions, useRoster, actions }) {
         ref: menu,
         className: "bt-menu bt-menu-up bt-plus-menu",
         role: "menu",
-        "aria-label": t("Add"),
+        "aria-label": t("افزودن"),
         style: { left: shown.left, bottom: shown.bottom },
         "data-leaving": leaving || void 0
       },
-      shown.files ? (0, import_react13.createElement)("button", { type: "button", role: "menuitem", onClick: attach }, (0, import_react13.createElement)(PaperclipIcon), (0, import_react13.createElement)("span", { className: "bt-menu-label" }, t("Add files"))) : null,
-      canReference ? (0, import_react13.createElement)("button", { type: "button", role: "menuitem", onMouseDown: keepComposerFocus, onClick: reference }, (0, import_react13.createElement)(ChatsIcon), (0, import_react13.createElement)("span", { className: "bt-menu-label" }, t("Reference a chat"))) : null,
-      (0, import_react13.createElement)("button", { type: "button", role: "menuitem", onClick: schedule }, (0, import_react13.createElement)(ClockIcon), (0, import_react13.createElement)("span", { className: "bt-menu-label" }, t("Scheduled task")))
+      shown.files ? (0, import_react13.createElement)("button", { type: "button", role: "menuitem", onClick: attach }, (0, import_react13.createElement)(PaperclipIcon), (0, import_react13.createElement)("span", { className: "bt-menu-label" }, t("افزودن فایل‌ها"))) : null,
+      canReference ? (0, import_react13.createElement)("button", { type: "button", role: "menuitem", onMouseDown: keepComposerFocus, onClick: reference }, (0, import_react13.createElement)(ChatsIcon), (0, import_react13.createElement)("span", { className: "bt-menu-label" }, t("ارجاع به یک گفتگو"))) : null,
+      (0, import_react13.createElement)("button", { type: "button", role: "menuitem", onClick: schedule }, (0, import_react13.createElement)(ClockIcon), (0, import_react13.createElement)("span", { className: "bt-menu-label" }, t("وظیفهٔ زمان‌بندی‌شده")))
     ), document.body) : null
   );
 }
@@ -6123,7 +6123,7 @@ function mentionRows(roster, sessionId, query = "") {
   const bots = here.room ? here.room.members.map((id) => roster.byId[id]).filter(Boolean) : roster.bots.filter((bot) => bot.id !== here.self.id);
   const needle = query.trim().toLowerCase();
   const rows = bots.filter((bot) => bot.name.toLowerCase().includes(needle)).map((bot) => ({ bot, text: `@${bot.name} ` }));
-  const everyone = t("Everyone");
+  const everyone = t("همه");
   if (here.room && bots.length > 1 && [everyone, ...ROOM_ALL].some((word) => word.toLowerCase().startsWith(needle))) {
     rows.push({ room: here.room, text: `@${everyone} ` });
   }
@@ -6158,11 +6158,11 @@ function atSources({ roster, sessions, launched, iconFor }) {
     showGroupTitle: false,
     async candidates(session, { query }) {
       return (mentionRows(roster.getSnapshot(), session.sessionId, query) ?? []).map((row) => ({
-        name: row.bot ? row.bot.name : t("Everyone"),
+        name: row.bot ? row.bot.name : t("همه"),
         ...row.bot?.role ? { description: row.bot.role } : {},
         ...row.room ? { description: t("{count} members", { count: row.room.members.length }) } : {},
         icon: iconFor(row),
-        section: t("Bots"),
+        section: t("بات‌ها"),
         value: row.text
       }));
     },
@@ -6179,7 +6179,7 @@ function atSources({ roster, sessions, launched, iconFor }) {
         name: row.bot ? row.bot.name : row.label,
         ...row.updatedAt ? { description: relativeShort(row.updatedAt) } : {},
         icon: row.bot ? iconFor(row) : "session",
-        section: row.bot ? t("Bots") : t("Conversations"),
+        section: row.bot ? t("بات‌ها") : t("گفتگوها"),
         value: JSON.stringify({ sessionId: row.sessionId, label: row.label })
       }));
     },
@@ -6377,8 +6377,8 @@ function CommandPalette({ start, token, roster, actions, useSessions }) {
       key: bot.id,
       avatar: (0, import_react15.createElement)(BotAvatar, { bot, size: 24, badge: false, live: false }),
       title: bot.name,
-      subtitle: [bot.role, isMainOf(roster, bot.id) ? t("Main Bot") : ""].filter(Boolean).join(" · "),
-      badge: bot.hidden ? t("Hidden") : void 0,
+      subtitle: [bot.role, isMainOf(roster, bot.id) ? t("بات اصلی") : ""].filter(Boolean).join(" · "),
+      badge: bot.hidden ? t("پنهان") : void 0,
       run: async () => {
         if (bot.hidden) await actions.setFlags(bot.id, { hidden: false });
         actions.openSession(bot.id);
@@ -6389,41 +6389,41 @@ function CommandPalette({ start, token, roster, actions, useSessions }) {
       avatar: (0, import_react15.createElement)(RoomAvatar, { room: room2, roster, size: 24 }),
       title: room2.name,
       subtitle: t("{count} members", { count: room2.members.length }),
-      badge: room2.hidden ? t("Hidden") : void 0,
+      badge: room2.hidden ? t("پنهان") : void 0,
       run: async () => {
         if (room2.hidden) await actions.setFlags(room2.id, { hidden: false });
         actions.openSession(room2.id);
       }
     }))
   ];
-  if (people.length) sections.push([t("Bots"), people]);
-  const agents = (roster.agents ?? []).filter(() => matchesName("Engine Agent")).map((agent) => ({
+  if (people.length) sections.push([t("بات‌ها"), people]);
+  const agents = (roster.agents ?? []).filter(() => matchesName("ایجنت موتور")).map((agent) => ({
     key: agent.id,
     avatar: (0, import_react15.createElement)("span", { className: "bt-palette-agent" }, (0, import_react15.createElement)(AgentIcon, { size: 18 })),
-    title: "Engine Agent",
-    subtitle: t("Plain dsh session"),
+    title: "ایجنت موتور",
+    subtitle: t("جلسهٔ سادهٔ dsh"),
     run: () => actions.openAgent(agent.id)
   }));
-  if (agents.length) sections.push(["Engine Agent", agents]);
+  if (agents.length) sections.push(["ایجنت موتور", agents]);
   const messages = JSON.parse(found).map(([id, turn, snippet]) => {
     const bot = roster.byId[id];
     const room2 = roster.roomsById[id];
     return {
       key: `${id}:${turn}`,
-      title: bot?.name ?? room2?.name ?? t("Bot"),
+      title: bot?.name ?? room2?.name ?? t("بات"),
       subtitle: snippet,
       avatar: bot ? (0, import_react15.createElement)(BotAvatar, { bot, size: 24, badge: false, live: false }) : (0, import_react15.createElement)(RoomAvatar, { room: room2, roster, size: 24 }),
       run: () => actions.openSession(id)
     };
   });
-  if (messages.length) sections.push([t("Messages"), messages]);
+  if (messages.length) sections.push([t("پیام‌ها"), messages]);
   const commands = [
-    { key: "cmd:new", icon: (0, import_react15.createElement)(PlusIcon), title: t("New chat"), run: () => actions.openNewChat("new") },
-    { key: "cmd:bot", icon: (0, import_react15.createElement)(PlusIcon), title: t("Create Bot"), run: () => actions.openNewChat("create") },
-    { key: "cmd:group", icon: (0, import_react15.createElement)(PeopleIcon), title: t("Create group chat"), run: () => actions.openNewChat("group") },
-    { key: "cmd:settings", icon: (0, import_react15.createElement)(GearIcon), title: t("Bot settings"), run: () => actions.openSettings("general") }
+    { key: "cmd:new", icon: (0, import_react15.createElement)(PlusIcon), title: t("گفتگوی جدید"), run: () => actions.openNewChat("new") },
+    { key: "cmd:bot", icon: (0, import_react15.createElement)(PlusIcon), title: t("ایجاد بات"), run: () => actions.openNewChat("create") },
+    { key: "cmd:group", icon: (0, import_react15.createElement)(PeopleIcon), title: t("ایجاد گروه‌چت"), run: () => actions.openNewChat("group") },
+    { key: "cmd:settings", icon: (0, import_react15.createElement)(GearIcon), title: t("تنظیمات بات"), run: () => actions.openSettings("general") }
   ].filter((command) => matchesName(command.title));
-  if (commands.length) sections.push([t("Commands"), commands]);
+  if (commands.length) sections.push([t("فرمان‌ها"), commands]);
   const rows = sections.flatMap(([, items]) => items);
   const active = Math.min(cursor, Math.max(rows.length - 1, 0));
   const shown = rows.map((row) => row.key).join("\n");
@@ -6446,7 +6446,7 @@ ${shown}`, { axis: "y", ...QUICK_EDGES });
     (0, import_react15.createElement)("div", { className: "bt-backdrop", onMouseDown: close }),
     (0, import_react15.createElement)(
       "div",
-      { className: "bt-palette", role: "dialog", "aria-label": t("Search"), "aria-modal": true },
+      { className: "bt-palette", role: "dialog", "aria-label": t("جست‌وجو"), "aria-modal": true },
       (0, import_react15.createElement)(
         "div",
         { className: "bt-palette-head" },
@@ -6455,7 +6455,7 @@ ${shown}`, { axis: "y", ...QUICK_EDGES });
           autoFocus: true,
           value: query,
           placeholder: t("Search Bots, chats and messages"),
-          "aria-label": t("Search"),
+          "aria-label": t("جست‌وجو"),
           role: "combobox",
           "aria-expanded": true,
           "aria-controls": "bt-palette-list",
@@ -6477,21 +6477,21 @@ ${shown}`, { axis: "y", ...QUICK_EDGES });
             }
           }
         }),
-        query ? (0, import_react15.createElement)("button", { type: "button", className: "bt-palette-clear", "aria-label": t("Clear search"), onClick: () => {
+        query ? (0, import_react15.createElement)("button", { type: "button", className: "bt-palette-clear", "aria-label": t("پاک کردن جست‌وجو"), onClick: () => {
           setQuery("");
           setCursor(0);
         } }, (0, import_react15.createElement)(CloseIcon)) : null
       ),
       (0, import_react15.createElement)(
         "div",
-        { ref: listRef, id: "bt-palette-list", className: "bt-palette-list", role: "listbox", "aria-label": t("Results") },
+        { ref: listRef, id: "bt-palette-list", className: "bt-palette-list", role: "listbox", "aria-label": t("نتایج") },
         (0, import_react15.createElement)("span", { ref: glide.thumb, className: "bt-thumb", "aria-hidden": true }),
         rows.length === 0 ? (0, import_react15.createElement)(
           "div",
           { className: "bt-palette-empty" },
           (0, import_react15.createElement)("span", { className: "bt-palette-empty-icon", "aria-hidden": true }, (0, import_react15.createElement)(SearchIcon)),
-          (0, import_react15.createElement)("span", { className: "bt-palette-empty-label" }, t("No results")),
-          (0, import_react15.createElement)("span", { className: "bt-palette-empty-hint" }, t("Try a Bot name or words from a message"))
+          (0, import_react15.createElement)("span", { className: "bt-palette-empty-label" }, t("بدون نتیجه")),
+          (0, import_react15.createElement)("span", { className: "bt-palette-empty-hint" }, t("نام بات یا کلماتی از پیام را امتحان کنید"))
         ) : sections.map(([title, items]) => (0, import_react15.createElement)(
           import_react15.Fragment,
           { key: title },
@@ -6532,7 +6532,7 @@ ${shown}`, { axis: "y", ...QUICK_EDGES });
 // src/client/endpoint-form.js
 var import_react16 = require("react");
 var PROTOCOLS = ["openai-completions", "openai-responses", "anthropic-messages"];
-var PROTOCOL_NAMES = { "openai-completions": "OpenAI Chat Completions", "openai-responses": "OpenAI Responses", "anthropic-messages": "Anthropic Messages" };
+var PROTOCOL_NAMES = { "openai-completions": "OpenAI Chat Completions", "openai-responses": "OpenAI Responses", "anthropic-messages": "پیام‌های Anthropic" };
 var ENDPOINT_HINTS = { "anthropic-messages": "https://gateway.example" };
 var ENDPOINT_HINT = "https://gateway.example/v1";
 var SEARCH_FROM = 12;
@@ -6550,12 +6550,12 @@ function ModelPicker({ models, picked, onPick, typed, onType, setting, provider,
   return (0, import_react16.createElement)(
     "div",
     { className: "bt-endpoint-models" },
-    models !== null && listed.length === 0 ? (0, import_react16.createElement)("div", { className: "bt-set-hint" }, t("The endpoint lists no models. Enter their ids below.")) : null,
+    models !== null && listed.length === 0 ? (0, import_react16.createElement)("div", { className: "bt-set-hint" }, t("نقطهٔ اتصال مدلی فهرست نکرده. شناسه‌هایشان را در پایین وارد کنید.")) : null,
     listed.length > SEARCH_FROM ? (0, import_react16.createElement)("input", {
       className: "bt-input",
       type: "search",
-      "aria-label": t("Search models"),
-      placeholder: t("Search models"),
+      "aria-label": t("جست‌وجوی مدل‌ها"),
+      placeholder: t("جست‌وجوی مدل‌ها"),
       value: query,
       spellCheck: false,
       onChange: (event) => setQuery(event.target.value)
@@ -6565,25 +6565,25 @@ function ModelPicker({ models, picked, onPick, typed, onType, setting, provider,
       { className: "bt-endpoint-picks-head" },
       (0, import_react16.createElement)("span", { className: "bt-set-hint" }, t("{count} selected", { count: picked.length })),
       // Select all takes the models the search shows; Clear drops every pick, hidden ones too.
-      (0, import_react16.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: shown.every((model) => picked.includes(model.id)), onClick: () => onPick([.../* @__PURE__ */ new Set([...picked, ...shown.map((model) => model.id)])]) }, t("Select all")),
-      (0, import_react16.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: picked.length === 0, onClick: () => onPick([]) }, t("Clear"))
+      (0, import_react16.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: shown.every((model) => picked.includes(model.id)), onClick: () => onPick([.../* @__PURE__ */ new Set([...picked, ...shown.map((model) => model.id)])]) }, t("انتخاب همه")),
+      (0, import_react16.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: picked.length === 0, onClick: () => onPick([]) }, t("پاک کردن"))
     ) : null,
     listed.length > 0 ? (0, import_react16.createElement)(
       "div",
-      { className: "bt-secret-bots bt-endpoint-found", role: "group", "aria-label": t("Models") },
-      shown.length === 0 ? (0, import_react16.createElement)("span", { className: "bt-set-hint" }, t("No model matches.")) : shown.map((model) => (0, import_react16.createElement)("button", {
+      { className: "bt-secret-bots bt-endpoint-found", role: "group", "aria-label": t("مدل‌ها") },
+      shown.length === 0 ? (0, import_react16.createElement)("span", { className: "bt-set-hint" }, t("مدلی مطابقت ندارد.")) : shown.map((model) => (0, import_react16.createElement)("button", {
         key: model.id,
         type: "button",
         className: "bt-secret-bot",
         "aria-pressed": picked.includes(model.id),
-        "data-setting": jump?.model === `${provider}/${model.id}` ? "Model" : void 0,
+        "data-setting": jump?.model === `${provider}/${model.id}` ? "مدل" : void 0,
         title: model.name && model.name !== model.id ? model.name : void 0,
         onClick: () => toggle(model.id)
       }, (0, import_react16.createElement)("code", null, model.id), picked.includes(model.id) ? (0, import_react16.createElement)(CheckIcon) : null))
     ) : null,
     (0, import_react16.createElement)("input", {
       className: "bt-input",
-      "aria-label": t("Model ids"),
+      "aria-label": t("شناسه‌های مدل"),
       "data-setting": setting,
       value: typed,
       spellCheck: false,
@@ -6659,8 +6659,8 @@ function EndpointForm({ actions, onAdded, onCancel, submitLabel, busyLabel, vari
       { className: "bt-endpoint-pair" },
       (0, import_react16.createElement)("input", {
         className: "bt-input",
-        "aria-label": t("Endpoint"),
-        "data-setting": card ? void 0 : "Endpoint",
+        "aria-label": t("نقطهٔ اتصال"),
+        "data-setting": card ? void 0 : "نقطهٔ اتصال",
         placeholder: ENDPOINT_HINTS[draft.api] ?? ENDPOINT_HINT,
         value: draft.baseURL,
         inputMode: "url",
@@ -6671,7 +6671,7 @@ function EndpointForm({ actions, onAdded, onCancel, submitLabel, busyLabel, vari
       }),
       (0, import_react16.createElement)(
         "select",
-        { className: "bt-select", "aria-label": t("Protocol"), "data-setting": card ? void 0 : "Protocol", value: draft.api, onChange: (event) => set("api", event.target.value) },
+        { className: "bt-select", "aria-label": t("پروتکل"), "data-setting": card ? void 0 : "پروتکل", value: draft.api, onChange: (event) => set("api", event.target.value) },
         PROTOCOLS.map((api) => (0, import_react16.createElement)("option", { key: api, value: api }, PROTOCOL_NAMES[api]))
       )
     ),
@@ -6679,18 +6679,18 @@ function EndpointForm({ actions, onAdded, onCancel, submitLabel, busyLabel, vari
     (0, import_react16.createElement)(
       "div",
       { className: "bt-endpoint-models-head" },
-      (0, import_react16.createElement)("span", { className: "bt-secret-edit-label" }, t("Models")),
-      (0, import_react16.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: asking || !hasEndpoint, onClick: fetchModels }, asking ? t("Asking…") : t("Fetch models"))
+      (0, import_react16.createElement)("span", { className: "bt-secret-edit-label" }, t("مدل‌ها")),
+      (0, import_react16.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: asking || !hasEndpoint, onClick: fetchModels }, asking ? t("Asking…") : t("دریافت مدل‌ها"))
     ),
-    (0, import_react16.createElement)(ModelPicker, { models: found, picked, onPick: setPicked, typed, onType: setTyped, setting: card ? void 0 : "Model ids" }),
+    (0, import_react16.createElement)(ModelPicker, { models: found, picked, onPick: setPicked, typed, onType: setTyped, setting: card ? void 0 : "شناسه‌های مدل" }),
     (0, import_react16.createElement)(
       "details",
       { className: "bt-endpoint-more" },
-      (0, import_react16.createElement)("summary", null, t("More options")),
+      (0, import_react16.createElement)("summary", null, t("گزینه‌های بیشتر")),
       (0, import_react16.createElement)(
         "div",
         { className: "bt-endpoint-pair" },
-        (0, import_react16.createElement)("input", { className: "bt-input", "aria-label": t("Name"), "data-setting": card ? void 0 : "Provider name", placeholder: t("Name (optional)"), value: draft.name, autoComplete: "off", onChange: (event) => set("name", event.target.value) }),
+        (0, import_react16.createElement)("input", { className: "bt-input", "aria-label": t("نام"), "data-setting": card ? void 0 : "نام فراهم‌کننده", placeholder: t("Name (optional)"), value: draft.name, autoComplete: "off", onChange: (event) => set("name", event.target.value) }),
         (0, import_react16.createElement)("input", {
           className: "bt-input",
           "aria-label": t("Context window (tokens)"),
@@ -6702,15 +6702,15 @@ function EndpointForm({ actions, onAdded, onCancel, submitLabel, busyLabel, vari
           onChange: (event) => set("contextWindow", event.target.value.replace(/\D+/g, ""))
         })
       ),
-      (0, import_react16.createElement)("div", { className: "bt-set-hint" }, t("The context window goes to the models whose endpoint does not tell it."))
+      (0, import_react16.createElement)("div", { className: "bt-set-hint" }, t("پنجرهٔ زمینه به مدل‌هایی می‌رود که نقطهٔ اتصالشان آن را اعلام نکند."))
     ),
     error ? (0, import_react16.createElement)("div", { className: "bt-secret-error", role: "alert" }, error) : null,
     (0, import_react16.createElement)(
       "div",
       { className: card ? "bt-q-foot" : "bt-secret-row-actions" },
       extra,
-      onCancel ? (0, import_react16.createElement)("button", { type: "button", className: quiet, onClick: onCancel }, t("Cancel")) : null,
-      (0, import_react16.createElement)("button", { type: "button", className: main, disabled: !ready2, onClick: add }, busy ? busyLabel ?? t("Saving…") : submitLabel ?? t("Add"))
+      onCancel ? (0, import_react16.createElement)("button", { type: "button", className: quiet, onClick: onCancel }, t("لغو")) : null,
+      (0, import_react16.createElement)("button", { type: "button", className: main, disabled: !ready2, onClick: add }, busy ? busyLabel ?? t("Saving…") : submitLabel ?? t("افزودن"))
     )
   );
 }
@@ -6793,7 +6793,7 @@ function useEfforts(served, ref, actions) {
 function effortRows(reasoning) {
   if (reasoning?.efforts === void 0 || reasoning.efforts.length === 0) return [];
   return [
-    { effort: void 0, label: t("Default") },
+    { effort: void 0, label: t("پیش‌فرض") },
     ...reasoning.efforts.map((effort) => ({ effort: effort.id, label: effort.name }))
   ];
 }
@@ -6802,7 +6802,7 @@ function EffortRows({ reasoning, current, onPick }) {
     import_react17.Fragment,
     null,
     (0, import_react17.createElement)("div", { className: "bt-menu-sep", role: "separator" }),
-    (0, import_react17.createElement)("div", { className: "bt-model-group", role: "presentation" }, t("Thinking level")),
+    (0, import_react17.createElement)("div", { className: "bt-model-group", role: "presentation" }, t("سطح تفکر")),
     effortRows(reasoning).map((row) => (0, import_react17.createElement)(
       "button",
       {
@@ -6833,7 +6833,7 @@ function ModelRows({ models, roster, current, onPick }) {
         onClick: () => onPick(model.ref)
       },
       (0, import_react17.createElement)("span", { className: "bt-menu-label" }, model.name),
-      model.ref === roster.defaultModel ? (0, import_react17.createElement)("span", { className: "bt-menu-hint" }, t("Default")) : null,
+      model.ref === roster.defaultModel ? (0, import_react17.createElement)("span", { className: "bt-menu-hint" }, t("پیش‌فرض")) : null,
       (0, import_react17.createElement)("span", { className: "bt-model-tick", "aria-hidden": true }, model.ref === current ? (0, import_react17.createElement)(CheckIcon) : null)
     ))
   ));
@@ -6887,7 +6887,7 @@ function ModelMenu({ bot, roster, actions, run, wide = false, onPick, onPickEffo
   const reasoning = useEfforts(served, current, actions);
   const picked = reasoning?.efforts?.some((effort) => effort.id === bot.effort) ? bot.effort : void 0;
   const currentEffort = picked ?? reasoning?.defaultEffort;
-  const effortLabel = currentEffort === void 0 ? reasoning?.efforts?.length > 0 ? t("Default") : void 0 : reasoning.efforts.find((effort) => effort.id === currentEffort)?.name ?? currentEffort;
+  const effortLabel = currentEffort === void 0 ? reasoning?.efforts?.length > 0 ? t("پیش‌فرض") : void 0 : reasoning.efforts.find((effort) => effort.id === currentEffort)?.name ?? currentEffort;
   const toggle = () => {
     if (isOpen) {
       close();
@@ -6930,7 +6930,7 @@ function ModelMenu({ bot, roster, actions, run, wide = false, onPick, onPickEffo
       (0, import_react17.createElement)(
         "span",
         { className: "bt-model-copy" },
-        (0, import_react17.createElement)("span", { className: "bt-model-name" }, shown?.name ?? t("Choose a model")),
+        (0, import_react17.createElement)("span", { className: "bt-model-name" }, shown?.name ?? t("یک مدل انتخاب کنید")),
         providerLine === void 0 ? null : (0, import_react17.createElement)("span", { className: "bt-model-provider" }, providerLine)
       ),
       (0, import_react17.createElement)(Caret)
@@ -6938,7 +6938,7 @@ function ModelMenu({ bot, roster, actions, run, wide = false, onPick, onPickEffo
     shownPlace ? (0, import_react_dom6.createPortal)((0, import_react17.createElement)(
       "div",
       { ref: menu, className: `bt-menu bt-model-menu${shownPlace.bottom !== void 0 ? " bt-menu-up" : ""}`, role: "menu", "aria-label": t("Model for {name}", { name: bot.name }), style: shownPlace, "data-leaving": leaving || void 0 },
-      choices.length > 0 ? (0, import_react17.createElement)(ModelRows, { models: choices, roster, current, onPick: pick }) : (0, import_react17.createElement)("div", { className: "bt-model-none" }, t("No model is ready yet. Connect a model provider first.")),
+      choices.length > 0 ? (0, import_react17.createElement)(ModelRows, { models: choices, roster, current, onPick: pick }) : (0, import_react17.createElement)("div", { className: "bt-model-none" }, t("هنوز مدلی آماده نیست. ابتدا یک فراهم‌کنندهٔ مدل وصل کنید.")),
       effortRows(reasoning).length > 0 ? (0, import_react17.createElement)(EffortRows, { reasoning, current: picked, onPick: pickEffort }) : null,
       manage ? (0, import_react17.createElement)("div", { className: "bt-menu-sep", role: "separator" }) : null,
       manage ? (0, import_react17.createElement)("button", { type: "button", role: "menuitem", onClick: () => {
@@ -6985,11 +6985,11 @@ function ModelChoiceDock({ sessionId, useRoster, actions }) {
         disabled: busy !== "",
         "aria-busy": busy === model.ref || void 0,
         "aria-label": `${model.name} · ${provider}`,
-        title: model.ref === roster.defaultModel ? `${model.ref} · ${t("Engine default")}` : model.ref,
+        title: model.ref === roster.defaultModel ? `${model.ref} · ${t("پیش‌فرض موتور")}` : model.ref,
         onClick: () => pick(model.ref)
       }, model.name, busy === model.ref ? (0, import_react17.createElement)("span", { className: "bt-model-spin", "aria-label": t("Saving…") }) : null)))
     )),
-    manage ? (0, import_react17.createElement)("button", { key: "manage", type: "button", className: "bt-model-chip bt-model-chip-quiet", onClick: manage }, (0, import_react17.createElement)(SlidersIcon), t("Manage models")) : null
+    manage ? (0, import_react17.createElement)("button", { key: "manage", type: "button", className: "bt-model-chip bt-model-chip-quiet", onClick: manage }, (0, import_react17.createElement)(SlidersIcon), t("مدیریت مدل‌ها")) : null
   ];
   return (0, import_react17.createElement)(
     "div",
@@ -7008,7 +7008,7 @@ function ModelChoiceDock({ sessionId, useRoster, actions }) {
         )
       )
     ),
-    connect ? (0, import_react17.createElement)(ConnectCard, { actions }) : (0, import_react17.createElement)("div", { className: "bt-model-chips", role: "group", "aria-label": t("Choose a model") }, choices),
+    connect ? (0, import_react17.createElement)(ConnectCard, { actions }) : (0, import_react17.createElement)("div", { className: "bt-model-chips", role: "group", "aria-label": t("یک مدل انتخاب کنید") }, choices),
     error ? (0, import_react17.createElement)("div", { className: "bt-secret-error bt-model-error", role: "alert" }, error) : null
   );
 }
@@ -7028,8 +7028,8 @@ function ConnectCard({ actions }) {
     }, CONNECT_POLL_MS);
     return () => clearInterval(timer);
   }, [connected]);
-  const label = t("Connect a model provider");
-  const others = actions.openModels ? [[t("More providers"), actions.openModels]] : [];
+  const label = t("اتصال یک فراهم‌کنندهٔ مدل");
+  const others = actions.openModels ? [[t("فراهم‌کننده‌های بیشتر"), actions.openModels]] : [];
   const again = () => {
     setLate(false);
     setConnected(0);
@@ -7039,13 +7039,13 @@ function ConnectCard({ actions }) {
     { className: "bt-q bt-model-key bt-model-connect", role: "group", "aria-label": label },
     (0, import_react17.createElement)("div", { className: "bt-model-key-title" }, (0, import_react17.createElement)(KeyIcon), label),
     connected === 0 ? [
-      (0, import_react17.createElement)("div", { key: "about", className: "bt-set-hint" }, t("Any OpenAI- or Anthropic-compatible API. The key stays on this machine and is never shown again.")),
+      (0, import_react17.createElement)("div", { key: "about", className: "bt-set-hint" }, t("هر API سازگار با OpenAI یا Anthropic. کلید روی همین دستگاه می‌ماند و دیگر نشان داده نمی‌شود.")),
       (0, import_react17.createElement)(EndpointForm, {
         key: "form",
         actions,
         variant: "card",
         autoFocus: true,
-        submitLabel: t("Connect"),
+        submitLabel: t("اتصال"),
         busyLabel: t("Connecting…"),
         onAdded: () => setConnected(Date.now()),
         extra: others.map(([text, run]) => (0, import_react17.createElement)("button", { key: text, type: "button", className: "bt-q-btn bt-model-key-other", onClick: run }, text))
@@ -7056,14 +7056,14 @@ function ConnectCard({ actions }) {
         "div",
         { key: "foot", className: "bt-q-foot" },
         actions.openModels ? (0, import_react17.createElement)("button", { type: "button", className: "bt-q-btn bt-model-key-other", onClick: actions.openModels }, t("Models and providers…")) : null,
-        (0, import_react17.createElement)("button", { type: "button", className: "bt-q-btn", onClick: again }, t("Connect another"))
+        (0, import_react17.createElement)("button", { type: "button", className: "bt-q-btn", onClick: again }, t("اتصال دیگری"))
       )
     ] : (0, import_react17.createElement)("div", { className: "bt-model-connecting", role: "status" }, (0, import_react17.createElement)("span", { className: "bt-model-spin", "aria-hidden": true }), t("Connected. Loading its models…"))
   );
 }
 var manageModels = (actions) => actions.openModels ?? actions.openEngineSettings;
 function setupChoices(actions) {
-  return actions.openEngineSettings ? [[t("Open settings to set up a custom model"), actions.openEngineSettings]] : [];
+  return actions.openEngineSettings ? [[t("برای راه‌اندازی مدل سفارشی تنظیمات را باز کنید"), actions.openEngineSettings]] : [];
 }
 var MODEL_CSS = `
 .bt-model-trigger{display:inline-flex;align-items:center;gap:8px;max-width:100%;min-width:0;height:auto;min-height:32px;padding:4px 8px 4px 10px;border:0;border-radius:8px;background:var(--bt-hover);color:var(--bt-ink);font:inherit;text-align:left;cursor:pointer;transition:background-color .12s ease}
@@ -7122,7 +7122,7 @@ function FolderMenu({ value, group = false, team = false, actions, run, onPick, 
   const [draft, setDraft] = (0, import_react18.useState)("");
   const [listing, setListing] = (0, import_react18.useState)(null);
   const [problem, setProblem] = (0, import_react18.useState)("");
-  const fallback = group ? t("Each Bot's own folder") : t("Team workspace");
+  const fallback = group ? t("پوشهٔ اختصاصی هر بات") : t("فضای کاری تیم");
   const toggle = () => {
     if (isOpen) {
       close();
@@ -7163,7 +7163,7 @@ function FolderMenu({ value, group = false, team = false, actions, run, onPick, 
       (0, import_react18.createElement)("span", { className: "bt-menu-label" }, fallback),
       (0, import_react18.createElement)(Tick, { on: !value })
     ),
-    folders.length > 0 ? (0, import_react18.createElement)("div", { className: "bt-model-group", role: "presentation" }, t("Folders")) : null,
+    folders.length > 0 ? (0, import_react18.createElement)("div", { className: "bt-model-group", role: "presentation" }, t("پوشه‌ها")) : null,
     folders.map((folder) => (0, import_react18.createElement)(
       "button",
       { key: folder.path, type: "button", role: "menuitemradio", "aria-checked": folder.path === value, title: folder.path, onClick: () => choose(folder.path) },
@@ -7181,29 +7181,29 @@ function FolderMenu({ value, group = false, team = false, actions, run, onPick, 
   const typeView = (0, import_react18.createElement)(
     "div",
     { key: "type", className: "bt-folder-view" },
-    (0, import_react18.createElement)("button", { type: "button", className: "bt-folder-back", onClick: () => setView("list") }, (0, import_react18.createElement)(ChevronLeftIcon), (0, import_react18.createElement)("span", { className: "bt-menu-label" }, t("Back"))),
+    (0, import_react18.createElement)("button", { type: "button", className: "bt-folder-back", onClick: () => setView("list") }, (0, import_react18.createElement)(ChevronLeftIcon), (0, import_react18.createElement)("span", { className: "bt-menu-label" }, t("بازگشت"))),
     (0, import_react18.createElement)("input", {
       className: "bt-folder-input",
       autoFocus: true,
       value: draft,
       spellCheck: false,
-      "aria-label": t("Folder path"),
-      placeholder: t("Full path of a folder"),
+      "aria-label": t("مسیر پوشه"),
+      placeholder: t("مسیر کامل یک پوشه"),
       onChange: (event) => setDraft(event.target.value),
       onKeyDown: (event) => {
         if (event.key === "Enter" && !event.nativeEvent.isComposing) typed();
       }
     }),
-    (0, import_react18.createElement)("button", { type: "button", className: "bt-folder-use", disabled: draft.trim() === "", onClick: typed }, t("Use this folder"))
+    (0, import_react18.createElement)("button", { type: "button", className: "bt-folder-use", disabled: draft.trim() === "", onClick: typed }, t("استفاده از این پوشه"))
   );
   const parent = listing?.crumbs?.length > 1 ? listing.crumbs.at(-2) : void 0;
   const inside = listing?.entries?.filter((entry) => !entry.hidden) ?? [];
   const browseView = listing ? (0, import_react18.createElement)(
     "div",
     { key: `browse:${listing.path}`, className: "bt-folder-view" },
-    (0, import_react18.createElement)("button", { type: "button", className: "bt-folder-back", onClick: () => setView("list") }, (0, import_react18.createElement)(ChevronLeftIcon), (0, import_react18.createElement)("span", { className: "bt-menu-label" }, t("Back"))),
+    (0, import_react18.createElement)("button", { type: "button", className: "bt-folder-back", onClick: () => setView("list") }, (0, import_react18.createElement)(ChevronLeftIcon), (0, import_react18.createElement)("span", { className: "bt-menu-label" }, t("بازگشت"))),
     (0, import_react18.createElement)("div", { className: "bt-folder-path bt-folder-here" }, listing.path),
-    parent ? (0, import_react18.createElement)("button", { type: "button", role: "menuitem", title: parent.path, onClick: () => browse(parent.path) }, (0, import_react18.createElement)(FolderIcon), (0, import_react18.createElement)("span", { className: "bt-menu-label" }, t("Up one level"))) : null,
+    parent ? (0, import_react18.createElement)("button", { type: "button", role: "menuitem", title: parent.path, onClick: () => browse(parent.path) }, (0, import_react18.createElement)(FolderIcon), (0, import_react18.createElement)("span", { className: "bt-menu-label" }, t("یک سطح بالا"))) : null,
     inside.map((entry) => (0, import_react18.createElement)(
       "button",
       { key: entry.path, type: "button", role: "menuitem", onClick: () => browse(entry.path) },
@@ -7211,10 +7211,10 @@ function FolderMenu({ value, group = false, team = false, actions, run, onPick, 
       (0, import_react18.createElement)("span", { className: "bt-menu-label" }, entry.name),
       (0, import_react18.createElement)(ChevronRightIcon)
     )),
-    inside.length === 0 ? (0, import_react18.createElement)("div", { className: "bt-model-none" }, t("No folders inside.")) : null,
-    listing.truncated ? (0, import_react18.createElement)("div", { className: "bt-folder-path bt-folder-here" }, t("Some folders are not shown.")) : null,
+    inside.length === 0 ? (0, import_react18.createElement)("div", { className: "bt-model-none" }, t("پوشه‌ای درون آن نیست.")) : null,
+    listing.truncated ? (0, import_react18.createElement)("div", { className: "bt-folder-path bt-folder-here" }, t("برخی پوشه‌ها نشان داده نمی‌شوند.")) : null,
     (0, import_react18.createElement)("div", { className: "bt-menu-sep", role: "separator" }),
-    (0, import_react18.createElement)("button", { type: "button", className: "bt-folder-use", onClick: () => choose(listing.path) }, t("Use this folder"))
+    (0, import_react18.createElement)("button", { type: "button", className: "bt-folder-use", onClick: () => choose(listing.path) }, t("استفاده از این پوشه"))
   ) : null;
   const shownView = view === "type" ? typeView : view === "browse" && browseView ? browseView : listView;
   return (0, import_react18.createElement)(
@@ -7244,7 +7244,7 @@ function FolderMenu({ value, group = false, team = false, actions, run, onPick, 
     ),
     shownPlace ? (0, import_react_dom7.createPortal)((0, import_react18.createElement)(
       "div",
-      { ref: menu, className: `bt-menu bt-model-menu bt-folder-menu${shownPlace.bottom !== void 0 ? " bt-menu-up" : ""}`, role: "menu", "aria-label": team ? t("Team workspace") : t("Working folder"), style: shownPlace, "data-leaving": leaving || void 0 },
+      { ref: menu, className: `bt-menu bt-model-menu bt-folder-menu${shownPlace.bottom !== void 0 ? " bt-menu-up" : ""}`, role: "menu", "aria-label": team ? t("فضای کاری تیم") : t("پوشهٔ کاری"), style: shownPlace, "data-leaving": leaving || void 0 },
       shownView,
       problem ? (0, import_react18.createElement)("div", { className: "bt-folder-error", role: "alert" }, problem) : null
     ), document.body) : null
@@ -7308,8 +7308,8 @@ function weekdayNames(days) {
   return names.join(", ");
 }
 function everyText(seconds) {
-  if (seconds % 86400 === 0) return seconds === 86400 ? t("Every day") : t("Every {count} days", { count: seconds / 86400 });
-  if (seconds % 3600 === 0) return seconds === 3600 ? t("Every hour") : t("Every {count} hours", { count: seconds / 3600 });
+  if (seconds % 86400 === 0) return seconds === 86400 ? t("هر روز") : t("Every {count} days", { count: seconds / 86400 });
+  if (seconds % 3600 === 0) return seconds === 3600 ? t("هر ساعت") : t("Every {count} hours", { count: seconds / 3600 });
   return t("Every {count} minutes", { count: Math.round(seconds / 60) });
 }
 function timingText(task) {
@@ -7333,7 +7333,7 @@ function timingText(task) {
       return "";
   }
 }
-var nextText = (task) => task.status === "active" ? t("Next: {time}", { time: dayAndTime(Date.parse(task.scheduledAt)) }) : t("Finished");
+var nextText = (task) => task.status === "active" ? t("Next: {time}", { time: dayAndTime(Date.parse(task.scheduledAt)) }) : t("تمام شد");
 function TaskRow({ task, actions, onView, showBot, roster }) {
   const [confirming, setConfirming] = (0, import_react19.useState)(false);
   const [busy, setBusy] = (0, import_react19.useState)(false);
@@ -7368,10 +7368,10 @@ function TaskRow({ task, actions, onView, showBot, roster }) {
       className: "bt-mini bt-task-remove",
       "data-confirm": confirming || void 0,
       disabled: busy,
-      "aria-label": confirming ? t("Click again to delete") : t("Delete task"),
-      title: confirming ? void 0 : t("Delete task"),
+      "aria-label": confirming ? t("برای حذف دوباره کلیک کنید") : t("حذف وظیفه"),
+      title: confirming ? void 0 : t("حذف وظیفه"),
       onClick: remove
-    }, confirming ? t("Delete") : (0, import_react19.createElement)(TrashIcon))
+    }, confirming ? t("حذف") : (0, import_react19.createElement)(TrashIcon))
   );
 }
 var pad = (number) => String(number).padStart(2, "0");
@@ -7380,7 +7380,7 @@ function inAnHour() {
   date.setMinutes(0, 0, 0);
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:00`;
 }
-var KINDS = [["at", "Once"], ["daily", "Every day"], ["weekly", "Every week"], ["every", "Repeat"]];
+var KINDS = [["at", "یک بار"], ["daily", "هر روز"], ["weekly", "هر هفته"], ["every", "تکرار"]];
 var UNITS = [["minutes", 1, "minutes"], ["hours", 60, "hours"], ["days", 1440, "days"]];
 function TaskForm({ roster, actions, start, onDone, onCancel }) {
   const [target, setTarget] = (0, import_react19.useState)(start ?? roster.bots[0]?.id ?? "");
@@ -7408,7 +7408,7 @@ function TaskForm({ roster, actions, start, onDone, onCancel }) {
     try {
       when3 = timing();
     } catch {
-      setError(t("Pick a date and time"));
+      setError(t("تاریخ و ساعت انتخاب کنید"));
       setBusy(false);
       return;
     }
@@ -7420,55 +7420,55 @@ function TaskForm({ roster, actions, start, onDone, onCancel }) {
   const toggleDay = (day) => setWeekdays((days) => days.includes(day) ? days.filter((item) => item !== day) : [...days, day].sort());
   return (0, import_react19.createElement)(
     "form",
-    { className: "bt-set-card bt-task-form", "data-setting": "New task", onSubmit: submit },
+    { className: "bt-set-card bt-task-form", "data-setting": "وظیفهٔ جدید", onSubmit: submit },
     (0, import_react19.createElement)(
       "label",
       { className: "bt-set-row bt-bs-row" },
-      (0, import_react19.createElement)("span", { className: "bt-set-copy" }, (0, import_react19.createElement)("span", { className: "bt-bs-label" }, t("Send to"))),
+      (0, import_react19.createElement)("span", { className: "bt-set-copy" }, (0, import_react19.createElement)("span", { className: "bt-bs-label" }, t("ارسال به"))),
       (0, import_react19.createElement)(
         "select",
         { className: "bt-select bt-task-bot", value: target, onChange: (event) => setTarget(event.target.value) },
-        (0, import_react19.createElement)("optgroup", { label: t("Bots") }, roster.bots.map((bot) => (0, import_react19.createElement)("option", { key: bot.id, value: bot.id }, bot.name))),
-        roster.rooms.length > 0 ? (0, import_react19.createElement)("optgroup", { label: t("Group chats") }, roster.rooms.map((room2) => (0, import_react19.createElement)("option", { key: room2.id, value: room2.id }, room2.name))) : null
+        (0, import_react19.createElement)("optgroup", { label: t("بات‌ها") }, roster.bots.map((bot) => (0, import_react19.createElement)("option", { key: bot.id, value: bot.id }, bot.name))),
+        roster.rooms.length > 0 ? (0, import_react19.createElement)("optgroup", { label: t("گروه‌چت‌ها") }, roster.rooms.map((room2) => (0, import_react19.createElement)("option", { key: room2.id, value: room2.id }, room2.name))) : null
       )
     ),
     (0, import_react19.createElement)(
       "label",
       { className: "bt-set-row bt-bs-row" },
-      (0, import_react19.createElement)("span", { className: "bt-set-copy" }, (0, import_react19.createElement)("span", { className: "bt-bs-label" }, t("Name"))),
-      (0, import_react19.createElement)("input", { className: "bt-bs-input", value: title, maxLength: 120, placeholder: t("Morning briefing"), autoFocus: true, onChange: (event) => setTitle(event.target.value) })
+      (0, import_react19.createElement)("span", { className: "bt-set-copy" }, (0, import_react19.createElement)("span", { className: "bt-bs-label" }, t("نام"))),
+      (0, import_react19.createElement)("input", { className: "bt-bs-input", value: title, maxLength: 120, placeholder: t("بریفینگ صبحگاهی"), autoFocus: true, onChange: (event) => setTitle(event.target.value) })
     ),
     (0, import_react19.createElement)(
       "label",
       { className: "bt-set-row bt-bs-row bt-bs-stack" },
-      (0, import_react19.createElement)("span", { className: "bt-set-copy" }, (0, import_react19.createElement)("span", { className: "bt-bs-label" }, t("What to do"))),
-      (0, import_react19.createElement)("textarea", { className: "bt-bs-input bt-bs-area", value: prompt, rows: 3, placeholder: t("Sum up what changed since yesterday and what needs me today."), onChange: (event) => setPrompt(event.target.value) })
+      (0, import_react19.createElement)("span", { className: "bt-set-copy" }, (0, import_react19.createElement)("span", { className: "bt-bs-label" }, t("چه باید کرد"))),
+      (0, import_react19.createElement)("textarea", { className: "bt-bs-input bt-bs-area", value: prompt, rows: 3, placeholder: t("خلاصه کن چه از دیروز تغییر کرده و امروز چه به من نیاز دارد."), onChange: (event) => setPrompt(event.target.value) })
     ),
     (0, import_react19.createElement)(
       "div",
       { className: "bt-set-row bt-bs-row bt-bs-stack" },
-      (0, import_react19.createElement)("span", { className: "bt-set-copy" }, (0, import_react19.createElement)("span", { className: "bt-bs-label" }, t("When"))),
-      (0, import_react19.createElement)(Segmented, { label: t("When"), value: kind }, KINDS.map(([id, label]) => (0, import_react19.createElement)("button", { key: id, type: "button", "aria-pressed": kind === id, onClick: () => setKind(id) }, t(label)))),
+      (0, import_react19.createElement)("span", { className: "bt-set-copy" }, (0, import_react19.createElement)("span", { className: "bt-bs-label" }, t("چه زمانی"))),
+      (0, import_react19.createElement)(Segmented, { label: t("چه زمانی"), value: kind }, KINDS.map(([id, label]) => (0, import_react19.createElement)("button", { key: id, type: "button", "aria-pressed": kind === id, onClick: () => setKind(id) }, t(label)))),
       (0, import_react19.createElement)(
         "div",
         { key: kind, className: "bt-task-when bt-veil" },
-        kind === "at" ? (0, import_react19.createElement)("input", { className: "bt-input", type: "datetime-local", value: at2, "aria-label": t("Date and time"), onChange: (event) => setAt(event.target.value) }) : null,
-        kind === "weekly" ? (0, import_react19.createElement)("div", { className: "bt-task-days", role: "group", "aria-label": t("Days") }, [1, 2, 3, 4, 5, 6, 7].map((day) => (0, import_react19.createElement)("button", {
+        kind === "at" ? (0, import_react19.createElement)("input", { className: "bt-input", type: "datetime-local", value: at2, "aria-label": t("تاریخ و زمان"), onChange: (event) => setAt(event.target.value) }) : null,
+        kind === "weekly" ? (0, import_react19.createElement)("div", { className: "bt-task-days", role: "group", "aria-label": t("روزها") }, [1, 2, 3, 4, 5, 6, 7].map((day) => (0, import_react19.createElement)("button", {
           key: day,
           type: "button",
           className: "bt-task-day",
           "aria-pressed": weekdays.includes(day),
           onClick: () => toggleDay(day)
         }, when2(Date.UTC(2024, 0, day), { weekday: "narrow", timeZone: "UTC" })))) : null,
-        kind === "daily" || kind === "weekly" ? (0, import_react19.createElement)("input", { className: "bt-input bt-task-time", type: "time", value: time, "aria-label": t("Time"), onChange: (event) => setTime(event.target.value) }) : null,
+        kind === "daily" || kind === "weekly" ? (0, import_react19.createElement)("input", { className: "bt-input bt-task-time", type: "time", value: time, "aria-label": t("زمان"), onChange: (event) => setTime(event.target.value) }) : null,
         kind === "every" ? (0, import_react19.createElement)(
           import_react19.Fragment,
           null,
-          (0, import_react19.createElement)("span", { className: "bt-task-every" }, t("Every")),
-          (0, import_react19.createElement)("input", { className: "bt-input bt-task-count", type: "number", min: 1, value: count, "aria-label": t("How many"), onChange: (event) => setCount(event.target.value) }),
+          (0, import_react19.createElement)("span", { className: "bt-task-every" }, t("هر")),
+          (0, import_react19.createElement)("input", { className: "bt-input bt-task-count", type: "number", min: 1, value: count, "aria-label": t("چه تعداد"), onChange: (event) => setCount(event.target.value) }),
           (0, import_react19.createElement)(
             "select",
-            { className: "bt-select bt-task-unit", value: unit, "aria-label": t("Unit"), onChange: (event) => setUnit(event.target.value) },
+            { className: "bt-select bt-task-unit", value: unit, "aria-label": t("واحد"), onChange: (event) => setUnit(event.target.value) },
             UNITS.map(([id, , label]) => (0, import_react19.createElement)("option", { key: id, value: id }, t(label)))
           )
         ) : null
@@ -7478,8 +7478,8 @@ function TaskForm({ roster, actions, start, onDone, onCancel }) {
     (0, import_react19.createElement)(
       "div",
       { className: "bt-set-row bt-task-foot" },
-      (0, import_react19.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onCancel }, t("Cancel")),
-      (0, import_react19.createElement)("button", { type: "submit", className: "bt-send bt-soft-sm", disabled: busy || !target || title.trim() === "" || prompt.trim() === "" }, busy ? t("Creating…") : t("Create task"))
+      (0, import_react19.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onCancel }, t("لغو")),
+      (0, import_react19.createElement)("button", { type: "submit", className: "bt-send bt-soft-sm", disabled: busy || !target || title.trim() === "" || prompt.trim() === "" }, busy ? t("Creating…") : t("ایجاد وظیفه"))
     )
   );
 }
@@ -7488,9 +7488,9 @@ function AutomationOff({ actions }) {
     "div",
     { className: "bt-set-card bt-task-off" },
     (0, import_react19.createElement)("span", { className: "bt-task-off-mark" }, (0, import_react19.createElement)(ClockIcon)),
-    (0, import_react19.createElement)("span", { className: "bt-task-off-title" }, t("Turn on Automation tasks in the engine settings")),
-    (0, import_react19.createElement)("span", { className: "bt-set-hint" }, t("Switch on Automation tasks on the Plugins page in Engine settings.")),
-    actions.openEngineSettings ? (0, import_react19.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: actions.openEngineSettings }, t("Open Engine settings")) : null
+    (0, import_react19.createElement)("span", { className: "bt-task-off-title" }, t("وظایف خودکار را در تنظیمات موتور روشن کنید")),
+    (0, import_react19.createElement)("span", { className: "bt-set-hint" }, t("وظایف خودکار را در صفحهٔ افزونه‌های تنظیمات موتور روشن کنید.")),
+    actions.openEngineSettings ? (0, import_react19.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: actions.openEngineSettings }, t("باز کردن تنظیمات موتور")) : null
   );
 }
 function SchedulesPage({ roster, actions, start, onAvailable }) {
@@ -7510,8 +7510,8 @@ function SchedulesPage({ roster, actions, start, onAvailable }) {
     ...roster.rooms.map((room2) => [room2.id, (0, import_react19.createElement)(RoomAvatar, { room: room2, roster, size: 18 }), room2.name, view.tasks.filter((task) => task.botId === void 0 && task.roomId === room2.id)])
   ].filter(([, , , tasks]) => tasks.length > 0);
   return [
-    adding ? (0, import_react19.createElement)(TaskForm, { key: "form", roster, actions, start, onDone: shown, onCancel: () => setAdding(false) }) : (0, import_react19.createElement)("div", { key: "add", className: "bt-actions", "data-setting": "New task" }, (0, import_react19.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm bt-with-icon", onClick: () => setAdding(true) }, (0, import_react19.createElement)(PlusIcon), t("New task"))),
-    byChat.length === 0 && !adding ? (0, import_react19.createElement)("div", { key: "none", className: "bt-set-card" }, (0, import_react19.createElement)("div", { className: "bt-set-row" }, (0, import_react19.createElement)("span", { className: "bt-set-hint" }, t("No scheduled tasks yet.")))) : byChat.map(([id, avatar, name, tasks]) => (0, import_react19.createElement)(
+    adding ? (0, import_react19.createElement)(TaskForm, { key: "form", roster, actions, start, onDone: shown, onCancel: () => setAdding(false) }) : (0, import_react19.createElement)("div", { key: "add", className: "bt-actions", "data-setting": "وظیفهٔ جدید" }, (0, import_react19.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm bt-with-icon", onClick: () => setAdding(true) }, (0, import_react19.createElement)(PlusIcon), t("وظیفهٔ جدید"))),
+    byChat.length === 0 && !adding ? (0, import_react19.createElement)("div", { key: "none", className: "bt-set-card" }, (0, import_react19.createElement)("div", { className: "bt-set-row" }, (0, import_react19.createElement)("span", { className: "bt-set-hint" }, t("هنوز وظیفهٔ زمان‌بندی‌شده‌ای نیست.")))) : byChat.map(([id, avatar, name, tasks]) => (0, import_react19.createElement)(
       "section",
       { key: id, className: "bt-set-section" },
       (0, import_react19.createElement)("h3", { className: "bt-task-head" }, avatar, name),
@@ -7525,19 +7525,19 @@ function BotSchedules({ bot, roster, actions }) {
   const tasks = view.available ? view.tasks.filter((task) => task.botId === bot.id) : [];
   return (0, import_react19.createElement)(
     "section",
-    { className: "bt-set-section", "data-setting": "Scheduled tasks" },
-    (0, import_react19.createElement)("h3", null, t("Scheduled tasks")),
+    { className: "bt-set-section", "data-setting": "وظایف زمان‌بندی‌شده" },
+    (0, import_react19.createElement)("h3", null, t("وظایف زمان‌بندی‌شده")),
     (0, import_react19.createElement)(
       "div",
       { className: "bt-set-card" },
       !view.available ? (0, import_react19.createElement)(
         "div",
         { className: "bt-set-row bt-bs-row" },
-        (0, import_react19.createElement)("span", { className: "bt-set-copy" }, (0, import_react19.createElement)("span", { className: "bt-set-hint" }, t("Switch on Automation tasks on the Plugins page in Engine settings."))),
-        actions.openEngineSettings ? (0, import_react19.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: actions.openEngineSettings }, t("Open Engine settings")) : null
+        (0, import_react19.createElement)("span", { className: "bt-set-copy" }, (0, import_react19.createElement)("span", { className: "bt-set-hint" }, t("وظایف خودکار را در صفحهٔ افزونه‌های تنظیمات موتور روشن کنید."))),
+        actions.openEngineSettings ? (0, import_react19.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: actions.openEngineSettings }, t("باز کردن تنظیمات موتور")) : null
       ) : [
         ...tasks.map((task) => (0, import_react19.createElement)(TaskRow, { key: task.id, task, actions, roster, onView: publish })),
-        (0, import_react19.createElement)("button", { key: "new", type: "button", className: "bt-set-row bt-bs-row bt-gs-add", onClick: () => actions.openSettings("schedules", bot.id) }, (0, import_react19.createElement)(PlusIcon), t("New task"))
+        (0, import_react19.createElement)("button", { key: "new", type: "button", className: "bt-set-row bt-bs-row bt-gs-add", onClick: () => actions.openSettings("schedules", bot.id) }, (0, import_react19.createElement)(PlusIcon), t("وظیفهٔ جدید"))
       ]
     )
   );
@@ -7548,8 +7548,8 @@ function ScheduleSummary({ bot, actions }) {
   return (0, import_react19.createElement)(
     "div",
     null,
-    (0, import_react19.createElement)("div", { className: "bt-section-title" }, t("Scheduled tasks")),
-    tasks.length === 0 ? (0, import_react19.createElement)("button", { type: "button", className: "bt-more", onClick: () => actions.openSettings("schedules", bot.id) }, view?.available === false ? t("Switch on Automation tasks on the Plugins page in Engine settings.") : t("No scheduled tasks yet. Add one")) : (0, import_react19.createElement)("div", { className: "bt-task-list" }, tasks.slice(0, 3).map((task) => (0, import_react19.createElement)(
+    (0, import_react19.createElement)("div", { className: "bt-section-title" }, t("وظایف زمان‌بندی‌شده")),
+    tasks.length === 0 ? (0, import_react19.createElement)("button", { type: "button", className: "bt-more", onClick: () => actions.openSettings("schedules", bot.id) }, view?.available === false ? t("وظایف خودکار را در صفحهٔ افزونه‌های تنظیمات موتور روشن کنید.") : t("هنوز وظیفهٔ زمان‌بندی‌شده‌ای نیست. یکی اضافه کنید")) : (0, import_react19.createElement)("div", { className: "bt-task-list" }, tasks.slice(0, 3).map((task) => (0, import_react19.createElement)(
       "button",
       { key: task.id, type: "button", className: "bt-task-line", onClick: () => actions.openSettings("schedules") },
       (0, import_react19.createElement)(ClockIcon),
@@ -7610,7 +7610,7 @@ var parseMap = (text, label) => {
   if (!value || typeof value !== "object" || Array.isArray(value)) throw new Error(t("{label} must be a JSON object.", { label }));
   return value;
 };
-var statusText = (status) => !status ? void 0 : status.state === "ready" ? t("Ready") : status.state === "needs-approval" ? t("Needs approval") : status.state === "error" ? t("Could not connect: {error}", { error: status.error ?? "" }) : t("Connecting…");
+var statusText = (status) => !status ? void 0 : status.state === "ready" ? t("آماده") : status.state === "needs-approval" ? t("نیازمند تأیید") : status.state === "error" ? t("Could not connect: {error}", { error: status.error ?? "" }) : t("Connecting…");
 function Field({ label, value, onChange, multiline = false, disabled = false, placeholder }) {
   return (0, import_react20.createElement)(
     "label",
@@ -7620,7 +7620,7 @@ function Field({ label, value, onChange, multiline = false, disabled = false, pl
       className: multiline ? "bt-input bt-input-area" : "bt-input",
       value,
       disabled,
-      maxLength: label === "Name" ? 32 : void 0,
+      maxLength: label === "نام" ? 32 : void 0,
       placeholder,
       spellCheck: false,
       onChange: (event) => onChange(event.target.value)
@@ -7644,7 +7644,7 @@ function CapabilityForm({ draft, setDraft, items, actions, onClose }) {
       } else if (draft.kind === "mcp") {
         payload.transport = "streamable-http";
         payload.url = draft.url;
-        payload.headers = parseMap(draft.headersText, t("Headers"));
+        payload.headers = parseMap(draft.headersText, t("سرصفحه‌ها"));
       } else if (draft.kind === "skill") payload.content = draft.content;
       else payload.items = draft.items;
     } catch (failure) {
@@ -7662,33 +7662,33 @@ function CapabilityForm({ draft, setDraft, items, actions, onClose }) {
   return (0, import_react20.createElement)(
     "form",
     { className: "bt-connector-form", onSubmit: submit },
-    (0, import_react20.createElement)(Field, { label: "Name", value: draft.name, disabled: draft.originalName !== void 0, onChange: (value) => set("name", value), placeholder: "my-tool" }),
+    (0, import_react20.createElement)(Field, { label: "نام", value: draft.name, disabled: draft.originalName !== void 0, onChange: (value) => set("name", value), placeholder: "my-tool" }),
     (0, import_react20.createElement)(
       "label",
       { className: "bt-set-row bt-bs-row bt-bs-stack" },
-      (0, import_react20.createElement)("span", { className: "bt-set-copy" }, (0, import_react20.createElement)("span", { className: "bt-bs-label" }, t("Type"))),
+      (0, import_react20.createElement)("span", { className: "bt-set-copy" }, (0, import_react20.createElement)("span", { className: "bt-bs-label" }, t("نوع"))),
       (0, import_react20.createElement)(
         "select",
         { className: "bt-input", value: draft.kind, disabled: draft.originalName !== void 0, onChange: (event) => set("kind", event.target.value) },
-        ["mcp", "skill", "pack"].map((kind) => (0, import_react20.createElement)("option", { key: kind, value: kind }, t(kind === "mcp" ? "MCP server" : kind === "skill" ? "Skill" : "Pack")))
+        ["mcp", "skill", "pack"].map((kind) => (0, import_react20.createElement)("option", { key: kind, value: kind }, t(kind === "mcp" ? "سرور MCP" : kind === "skill" ? "مهارت" : "بسته")))
       )
     ),
-    (0, import_react20.createElement)(Field, { label: "Description", value: draft.description, onChange: (value) => set("description", value) }),
+    (0, import_react20.createElement)(Field, { label: "توضیح", value: draft.description, onChange: (value) => set("description", value) }),
     draft.kind === "mcp" ? (0, import_react20.createElement)(
       "label",
       { className: "bt-set-row bt-bs-row bt-bs-stack" },
-      (0, import_react20.createElement)("span", { className: "bt-set-copy" }, (0, import_react20.createElement)("span", { className: "bt-bs-label" }, t("Connection"))),
+      (0, import_react20.createElement)("span", { className: "bt-set-copy" }, (0, import_react20.createElement)("span", { className: "bt-bs-label" }, t("اتصال"))),
       (0, import_react20.createElement)(
         "select",
         { className: "bt-input", value: draft.transport, onChange: (event) => set("transport", event.target.value) },
-        (0, import_react20.createElement)("option", { value: "stdio" }, t("Local command")),
-        (0, import_react20.createElement)("option", { value: "streamable-http" }, t("HTTP server"))
+        (0, import_react20.createElement)("option", { value: "stdio" }, t("فرمان محلی")),
+        (0, import_react20.createElement)("option", { value: "streamable-http" }, t("سرور HTTP"))
       )
     ) : null,
     draft.kind === "mcp" && draft.transport === "stdio" ? (0, import_react20.createElement)(
       "div",
       null,
-      (0, import_react20.createElement)(Field, { label: "Command", value: draft.command, onChange: (value) => set("command", value) }),
+      (0, import_react20.createElement)(Field, { label: "فرمان", value: draft.command, onChange: (value) => set("command", value) }),
       (0, import_react20.createElement)(Field, { label: "Arguments (one per line)", value: draft.argsText, onChange: (value) => set("argsText", value), multiline: true }),
       (0, import_react20.createElement)(Field, { label: "Environment (JSON)", value: draft.envText, onChange: (value) => set("envText", value), multiline: true, placeholder: t('{"API_KEY": "$DSH_SECRET_MY_KEY"}') })
     ) : null,
@@ -7698,11 +7698,11 @@ function CapabilityForm({ draft, setDraft, items, actions, onClose }) {
       (0, import_react20.createElement)(Field, { label: "URL", value: draft.url, onChange: (value) => set("url", value) }),
       (0, import_react20.createElement)(Field, { label: "Headers (JSON)", value: draft.headersText, onChange: (value) => set("headersText", value), multiline: true, placeholder: t('{"API_KEY": "$DSH_SECRET_MY_KEY"}') })
     ) : null,
-    draft.kind === "skill" ? (0, import_react20.createElement)(Field, { label: "Skill instructions", value: draft.content, onChange: (value) => set("content", value), multiline: true }) : null,
+    draft.kind === "skill" ? (0, import_react20.createElement)(Field, { label: "دستورالعمل‌های مهارت", value: draft.content, onChange: (value) => set("content", value), multiline: true }) : null,
     draft.kind === "pack" ? (0, import_react20.createElement)(
       "div",
       { className: "bt-set-card" },
-      available.length === 0 ? (0, import_react20.createElement)("div", { className: "bt-set-row" }, (0, import_react20.createElement)("span", { className: "bt-set-hint" }, t("Save an MCP server or skill first."))) : available.map((item) => (0, import_react20.createElement)(
+      available.length === 0 ? (0, import_react20.createElement)("div", { className: "bt-set-row" }, (0, import_react20.createElement)("span", { className: "bt-set-hint" }, t("ابتدا یک سرور MCP یا مهارت ذخیره کنید."))) : available.map((item) => (0, import_react20.createElement)(
         "label",
         { key: item.name, className: "bt-set-row bt-bs-row" },
         (0, import_react20.createElement)("span", { className: "bt-set-copy" }, (0, import_react20.createElement)("span", { className: "bt-bs-label" }, item.name)),
@@ -7713,16 +7713,16 @@ function CapabilityForm({ draft, setDraft, items, actions, onClose }) {
     (0, import_react20.createElement)(
       "div",
       { className: "bt-connector-form-row" },
-      (0, import_react20.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onClose }, t("Cancel")),
-      (0, import_react20.createElement)("button", { type: "submit", className: "bt-soft bt-soft-sm" }, draft.originalName ? t("Save changes") : t("Add capability"))
+      (0, import_react20.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onClose }, t("لغو")),
+      (0, import_react20.createElement)("button", { type: "submit", className: "bt-soft bt-soft-sm" }, draft.originalName ? t("ذخیرهٔ تغییرات") : t("افزودن قابلیت"))
     )
   );
 }
 var commandLine = (item) => [item.command, ...item.args ?? []].filter((part) => typeof part === "string" && part !== "").join(" ");
 function CapabilityRow({ item, onEdit, onDelete, onApprove, confirming }) {
   const waiting = item.kind === "mcp" && item.transport === "stdio" && !item.approved;
-  const detail = item.kind === "pack" ? `${t("Pack")}: ${(item.items ?? []).join(", ") || t("No items")}` : item.kind === "mcp" ? item.transport === "stdio" ? t("Local command") : t("HTTP server") : t("Skill");
-  const secondary = item.kind === "pack" ? [item.description, (item.items ?? []).join(", ") || t("No items")].filter(Boolean).join(" · ") : item.description || detail;
+  const detail = item.kind === "pack" ? `${t("بسته")}: ${(item.items ?? []).join(", ") || t("موردی نیست")}` : item.kind === "mcp" ? item.transport === "stdio" ? t("فرمان محلی") : t("سرور HTTP") : t("مهارت");
+  const secondary = item.kind === "pack" ? [item.description, (item.items ?? []).join(", ") || t("موردی نیست")].filter(Boolean).join(" · ") : item.description || detail;
   return (0, import_react20.createElement)(
     "div",
     { className: "bt-connector" },
@@ -7739,9 +7739,9 @@ function CapabilityRow({ item, onEdit, onDelete, onApprove, confirming }) {
       (0, import_react20.createElement)(
         "span",
         { className: "bt-connector-actions" },
-        waiting ? (0, import_react20.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onApprove }, t("Allow")) : null,
-        (0, import_react20.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onEdit }, t("Edit")),
-        (0, import_react20.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onDelete }, confirming ? t("Click again to delete.") : t("Delete"))
+        waiting ? (0, import_react20.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onApprove }, t("اجازه دادن")) : null,
+        (0, import_react20.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onEdit }, t("ویرایش")),
+        (0, import_react20.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onDelete }, confirming ? t("برای حذف دوباره کلیک کنید.") : t("حذف"))
       )
     )
   );
@@ -7776,17 +7776,17 @@ function CapabilitiesPage({ roster, actions, run }) {
   return (0, import_react20.createElement)(
     "section",
     { className: "bt-set-section" },
-    (0, import_react20.createElement)("h3", { "data-setting": "Shared capabilities" }, t("Shared capabilities")),
+    (0, import_react20.createElement)("h3", { "data-setting": "قابلیت‌های مشترک" }, t("قابلیت‌های مشترک")),
     (0, import_react20.createElement)(
       "div",
       { className: "bt-actions" },
-      (0, import_react20.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", "data-setting": "Add capability", onClick: startNew }, t("Add capability"))
+      (0, import_react20.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", "data-setting": "افزودن قابلیت", onClick: startNew }, t("افزودن قابلیت"))
     ),
     draft ? (0, import_react20.createElement)(CapabilityForm, { draft, setDraft, items, actions, onClose: () => setDraft(null) }) : null,
     (0, import_react20.createElement)(
       "div",
       { className: "bt-set-card bt-connectors-card" },
-      items.length === 0 ? (0, import_react20.createElement)("div", { className: "bt-set-row" }, (0, import_react20.createElement)("span", { className: "bt-set-hint" }, t("No capabilities saved"))) : items.map((item) => (0, import_react20.createElement)(CapabilityRow, {
+      items.length === 0 ? (0, import_react20.createElement)("div", { className: "bt-set-row" }, (0, import_react20.createElement)("span", { className: "bt-set-hint" }, t("هیچ قابلیتی ذخیره نشده"))) : items.map((item) => (0, import_react20.createElement)(CapabilityRow, {
         key: item.name,
         item,
         confirming: confirming === item.name,
@@ -7804,7 +7804,7 @@ function BotCapabilitiesCard({ bot, roster, actions, run, Card: Card2, SwitchRow
   if (items.length === 0) return null;
   return (0, import_react20.createElement)(
     Card2,
-    { title: t("Capabilities") },
+    { title: t("قابلیت‌ها") },
     items.map((item) => (0, import_react20.createElement)(SwitchRow2, {
       key: item.name,
       label: item.name,
@@ -7846,17 +7846,17 @@ function useMemoryCount(id, actions) {
 }
 function MemoryRow({ owner, actions }) {
   const count = useMemoryCount(owner.id, actions);
-  const label = count === null ? t("Loading…") : count === 0 ? t("Nothing saved yet") : count === 1 ? t("1 entry") : t("{count} entries", { count });
+  const label = count === null ? t("Loading…") : count === 0 ? t("هنوز چیزی ذخیره نشده") : count === 1 ? t("1 entry") : t("{count} entries", { count });
   return (0, import_react21.createElement)(
     "div",
     null,
-    (0, import_react21.createElement)("div", { className: "bt-section-title" }, t("Memory")),
+    (0, import_react21.createElement)("div", { className: "bt-section-title" }, t("حافظه")),
     (0, import_react21.createElement)(
       "button",
       { type: "button", className: "bt-mem-row", "aria-label": t("Manage {name}'s memory", { name: owner.name }), onClick: () => actions.openMemory(owner.id) },
       (0, import_react21.createElement)(MemoryIcon),
       (0, import_react21.createElement)("span", { className: "bt-mem-row-copy" }, label),
-      (0, import_react21.createElement)("span", { className: "bt-mem-row-go" }, t("Manage"), (0, import_react21.createElement)(ChevronRightIcon))
+      (0, import_react21.createElement)("span", { className: "bt-mem-row-go" }, t("مدیریت"), (0, import_react21.createElement)(ChevronRightIcon))
     )
   );
 }
@@ -7891,7 +7891,7 @@ function Summary({ owner, view, regenerate }) {
       "div",
       { className: "bt-mem-empty" },
       (0, import_react21.createElement)("div", { className: "bt-mem-empty-mark" }, (0, import_react21.createElement)(MemoryIcon)),
-      (0, import_react21.createElement)("div", { className: "bt-mem-empty-title" }, owner.group ? t("Nothing is saved for this group yet") : t("{name} has not saved anything yet", { name: owner.name })),
+      (0, import_react21.createElement)("div", { className: "bt-mem-empty-title" }, owner.group ? t("برای این گروه هنوز چیزی ذخیره نشده") : t("{name} has not saved anything yet", { name: owner.name })),
       (0, import_react21.createElement)("div", { className: "bt-mem-empty-text" }, owner.group ? t("A group keeps the decisions, rules, and facts its work needs, for its members to read here. Tell it below, or in the group.") : t("Bots keep lasting preferences, decisions, and what you ask them to remember. Tell {name} below, or in its chat.", { name: owner.name }))
     );
   }
@@ -7899,7 +7899,7 @@ function Summary({ owner, view, regenerate }) {
     "div",
     { className: "bt-mem-failed", role: "alert" },
     (0, import_react21.createElement)("span", null, view.summary ? t("The summary is out of date: {reason}", { reason: hostText(view.error) }) : t("The summary could not be written: {reason}", { reason: hostText(view.error) })),
-    (0, import_react21.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: regenerate }, t("Try again"))
+    (0, import_react21.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: regenerate }, t("دوباره تلاش کنید"))
   ) : null;
   if (!view.summary) return (0, import_react21.createElement)(import_react21.Fragment, null, failed, failed ? null : (0, import_react21.createElement)(Skeleton, { label: t("Writing the summary…") }));
   return (0, import_react21.createElement)(
@@ -7928,7 +7928,7 @@ function EntryRow({ entry, remove }) {
     const timer = setTimeout(() => setConfirming(false), 3e3);
     return () => clearTimeout(timer);
   }, [confirming]);
-  const by = entry.source === "memory panel" ? t("by you") : entry.by ? t("by {name}", { name: entry.by }) : null;
+  const by = entry.source === "memory panel" ? t("توسط شما") : entry.by ? t("توسط {name}", { name: entry.by }) : null;
   const meta = [entry.added, by].filter(Boolean).join(" · ");
   const click = async () => {
     if (!confirming) {
@@ -7952,17 +7952,17 @@ function EntryRow({ entry, remove }) {
       className: "bt-mem-remove",
       "data-confirm": confirming || void 0,
       disabled: busy,
-      "aria-label": confirming ? t("Click again to remove") : t("Remove from memory"),
-      title: confirming ? void 0 : t("Remove from memory"),
+      "aria-label": confirming ? t("برای حذف دوباره کلیک کنید") : t("حذف از حافظه"),
+      title: confirming ? void 0 : t("حذف از حافظه"),
       onClick: click
-    }, confirming ? t("Remove") : (0, import_react21.createElement)(TrashIcon))
+    }, confirming ? t("حذف") : (0, import_react21.createElement)(TrashIcon))
   );
 }
 function Entries({ owner, view, remove }) {
   const groups = groupEntries(view.entries);
-  const sections = owner.group ? [{ scope: "group", title: t("Group memory"), hint: t("Only its members read it"), size: view.sizes.group }] : [
+  const sections = owner.group ? [{ scope: "group", title: t("حافظهٔ گروه"), hint: t("فقط اعضای آن آن را می‌خوانند"), size: view.sizes.group }] : [
     { scope: "own", title: t("{name}'s memory", { name: owner.name }), size: view.sizes.own },
-    { scope: "team", title: t("Team memory"), hint: t("Every Bot reads it"), size: view.sizes.team }
+    { scope: "team", title: t("حافظهٔ تیم"), hint: t("هر بات آن را می‌خواند"), size: view.sizes.team }
   ];
   return (0, import_react21.createElement)(
     "div",
@@ -7982,7 +7982,7 @@ function Entries({ owner, view, remove }) {
         { key: group.key },
         group.topic ? (0, import_react21.createElement)("div", { className: "bt-mem-topic" }, group.topic) : null,
         (0, import_react21.createElement)("ul", { className: "bt-mem-list" }, group.entries.map((entry) => (0, import_react21.createElement)(EntryRow, { key: `${entry.topic ?? ""}:${entry.text}`, entry, remove })))
-      )) : (0, import_react21.createElement)("div", { className: "bt-mem-none" }, t("Nothing saved yet"))
+      )) : (0, import_react21.createElement)("div", { className: "bt-mem-none" }, t("هنوز چیزی ذخیره نشده"))
     ))
   );
 }
@@ -8130,7 +8130,7 @@ function MemoryDialog({ owner, actions, leaving = false }) {
   };
   const count = view?.entries.length ?? 0;
   const when3 = view?.summary ? ago(view.summary.at, now) : null;
-  const status = view === null ? "" : page === "entries" ? count === 1 ? t("1 entry") : t("{count} entries", { count }) : view.summarizing && view.summary ? t("Updating…") : view.summary && view.fresh ? when3 ? t("Updated {time}", { time: when3 }) : t("Updated just now") : "";
+  const status = view === null ? "" : page === "entries" ? count === 1 ? t("1 entry") : t("{count} entries", { count }) : view.summarizing && view.summary ? t("Updating…") : view.summary && view.fresh ? when3 ? t("Updated {time}", { time: when3 }) : t("همین حالا به‌روزرسانی شد") : "";
   const busy = answer?.pending === true;
   return (0, import_react21.createElement)(
     "div",
@@ -8142,25 +8142,25 @@ function MemoryDialog({ owner, actions, leaving = false }) {
       (0, import_react21.createElement)(
         "div",
         { className: "bt-mem-head" },
-        page === "entries" ? (0, import_react21.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("Back to the summary"), onClick: backToSummary }, (0, import_react21.createElement)(ChevronLeftIcon)) : null,
-        (0, import_react21.createElement)("h2", null, page === "entries" ? t("All entries") : t("Memory summary")),
+        page === "entries" ? (0, import_react21.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("بازگشت به خلاصه"), onClick: backToSummary }, (0, import_react21.createElement)(ChevronLeftIcon)) : null,
+        (0, import_react21.createElement)("h2", null, page === "entries" ? t("همهٔ مدخل‌ها") : t("خلاصهٔ حافظه")),
         (0, import_react21.createElement)("span", { className: "bt-mem-status" }, page === "summary" ? [owner.name, status].filter(Boolean).join(" · ") : status),
         (0, import_react21.createElement)("span", { className: "bt-mem-head-gap" }),
-        (0, import_react21.createElement)("button", { ref: dotsRef, type: "button", className: "bt-icon-btn", "aria-label": t("Memory options"), "aria-haspopup": "menu", "aria-expanded": menu, onClick: () => setMenu((value) => !value) }, (0, import_react21.createElement)(DotsIcon)),
-        (0, import_react21.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("Close memory"), onClick: close }, (0, import_react21.createElement)(CloseIcon)),
+        (0, import_react21.createElement)("button", { ref: dotsRef, type: "button", className: "bt-icon-btn", "aria-label": t("گزینه‌های حافظه"), "aria-haspopup": "menu", "aria-expanded": menu, onClick: () => setMenu((value) => !value) }, (0, import_react21.createElement)(DotsIcon)),
+        (0, import_react21.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("بستن حافظه"), onClick: close }, (0, import_react21.createElement)(CloseIcon)),
         menuShown ? (0, import_react21.createElement)(
           "div",
-          { ref: menuRef, className: "bt-menu bt-mem-menu", role: "menu", "aria-label": t("Memory options"), "data-leaving": menuLeaving || void 0 },
+          { ref: menuRef, className: "bt-menu bt-mem-menu", role: "menu", "aria-label": t("گزینه‌های حافظه"), "data-leaving": menuLeaving || void 0 },
           (0, import_react21.createElement)(
             "button",
             { type: "button", role: "menuitem", onClick: openEntries },
-            (0, import_react21.createElement)("span", { className: "bt-menu-label" }, t("All entries")),
+            (0, import_react21.createElement)("span", { className: "bt-menu-label" }, t("همهٔ مدخل‌ها")),
             (0, import_react21.createElement)("span", { className: "bt-menu-hint" }, String(count))
           ),
           (0, import_react21.createElement)(
             "button",
             { type: "button", role: "menuitem", disabled: count === 0 || view?.summarizing, onClick: regenerate },
-            (0, import_react21.createElement)("span", { className: "bt-menu-label" }, t("Regenerate summary"))
+            (0, import_react21.createElement)("span", { className: "bt-menu-label" }, t("بازتولید خلاصه"))
           )
         ) : null
       ),
@@ -8183,13 +8183,13 @@ function MemoryDialog({ owner, actions, leaving = false }) {
             value: text,
             maxLength: 2e3,
             disabled: view === null,
-            placeholder: t("Ask or update"),
+            placeholder: t("پرسش یا به‌روزرسانی"),
             "aria-label": t("Ask about or update {name}'s memory", { name: owner.name }),
             onChange: (event) => setText(event.target.value)
           }),
           (0, import_react21.createElement)(
             "button",
-            { type: "submit", className: "bt-mem-send", disabled: busy || text.trim() === "", "aria-label": t("Send") },
+            { type: "submit", className: "bt-mem-send", disabled: busy || text.trim() === "", "aria-label": t("ارسال") },
             busy ? (0, import_react21.createElement)("span", { className: "bt-mem-spin", "aria-hidden": true }) : (0, import_react21.createElement)(ArrowUpIcon)
           )
         )
@@ -8203,7 +8203,7 @@ var import_react22 = require("react");
 var capitalize = (word) => word[0].toUpperCase() + word.slice(1);
 async function avatarImage(file) {
   if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) throw new Error(t("Choose a PNG, JPEG, WebP, or GIF image"));
-  if (file.size > 25 * 1024 * 1024) throw new Error(t("Choose an image smaller than 25 MB"));
+  if (file.size > 25 * 1024 * 1024) throw new Error(t("تصویری کوچک‌تر از ۲۵ مگابایت انتخاب کنید"));
   const bitmap = await createImageBitmap(file);
   const side = 160;
   const canvas = document.createElement("canvas");
@@ -8220,7 +8220,7 @@ async function avatarImage(file) {
   }
   const png = canvas.toDataURL("image/png");
   if (png.length < 15e4) return png;
-  throw new Error(t("That image is too large"));
+  throw new Error(t("آن تصویر بیش از حد بزرگ است"));
 }
 function InlineText({ label, value, placeholder, required = false, maxLength, multiline = false, onSave }) {
   const [draft, setDraft] = (0, import_react22.useState)(null);
@@ -8289,10 +8289,10 @@ function SwitchRow({ label, hint, on, disabled, onChange, setting }) {
 }
 function modelHint(bot, roster) {
   const shown = modelOf(bot, roster);
-  if (shown === void 0) return t("Pick the model this Bot runs on.");
-  if (!shown.served && (roster.models ?? []).length > 0) return t("This model is not available now. Pick another one.");
-  if (bot.appliedModel && bot.appliedModel === bot.model) return t("Every message of this Bot runs on it.");
-  return t("Applies from the next message.");
+  if (shown === void 0) return t("مدلی که این بات رویش اجرا می‌شود را انتخاب کنید.");
+  if (!shown.served && (roster.models ?? []).length > 0) return t("این مدل الان در دسترس نیست. مدل دیگری انتخاب کنید.");
+  if (bot.appliedModel && bot.appliedModel === bot.model) return t("هر پیام این بات روی آن اجرا می‌شود.");
+  return t("از پیام بعدی اعمال می‌شود.");
 }
 function ShapeRing({ shape, size }) {
   const maskId = (0, import_react22.useRef)("");
@@ -8310,7 +8310,7 @@ function CharacterGrid({ look, hasPhoto = false, onShape, onColor }) {
   return (0, import_react22.createElement)(
     import_react22.Fragment,
     null,
-    (0, import_react22.createElement)("div", { className: "bt-shapes", role: "group", "aria-label": t("Character shape") }, rows.map((row, index) => (0, import_react22.createElement)("div", { key: index, className: "bt-shape-row" }, row.map((id) => (0, import_react22.createElement)("button", {
+    (0, import_react22.createElement)("div", { className: "bt-shapes", role: "group", "aria-label": t("شکل شخصیت") }, rows.map((row, index) => (0, import_react22.createElement)("div", { key: index, className: "bt-shape-row" }, row.map((id) => (0, import_react22.createElement)("button", {
       key: id,
       type: "button",
       className: "bt-shape",
@@ -8319,7 +8319,7 @@ function CharacterGrid({ look, hasPhoto = false, onShape, onColor }) {
       "aria-pressed": !hasPhoto && look.shape === id,
       onClick: () => onShape(id)
     }, (0, import_react22.createElement)(ShapeRing, { shape: id, size: 36 }), (0, import_react22.createElement)(BotMark, { look: { shape: id, color: look.color }, size: 36 })))))),
-    (0, import_react22.createElement)("div", { className: "bt-colors", role: "group", "aria-label": t("Character color") }, CHARACTER_COLORS.map((color) => (0, import_react22.createElement)("button", {
+    (0, import_react22.createElement)("div", { className: "bt-colors", role: "group", "aria-label": t("رنگ شخصیت") }, CHARACTER_COLORS.map((color) => (0, import_react22.createElement)("button", {
       key: color,
       type: "button",
       className: "bt-color",
@@ -8373,22 +8373,22 @@ function AvatarEditor({ bot, actions, run, onClose }) {
   const glide = useGlide(tab);
   return (0, import_react22.createElement)(
     "div",
-    { ref, className: "bt-avedit", role: "dialog", "aria-label": t("Avatar editor") },
+    { ref, className: "bt-avedit", role: "dialog", "aria-label": t("ویرایشگر آواتار") },
     (0, import_react22.createElement)(
       "div",
       { className: "bt-avedit-top" },
       (0, import_react22.createElement)(
         "div",
-        { ref: glide.box, role: "tablist", "aria-label": t("Avatar source"), className: "bt-avedit-tabs" },
+        { ref: glide.box, role: "tablist", "aria-label": t("منبع آواتار"), className: "bt-avedit-tabs" },
         (0, import_react22.createElement)("span", { ref: glide.thumb, className: "bt-thumb", "aria-hidden": true }),
-        [["bot", "Bot"], ["upload", "Upload"]].map(([id, label]) => (0, import_react22.createElement)("button", { key: id, type: "button", role: "tab", className: "bt-avedit-tab", "aria-selected": tab === id, onClick: () => setTab(id) }, t(label)))
+        [["bot", "بات"], ["upload", "بارگذاری"]].map(([id, label]) => (0, import_react22.createElement)("button", { key: id, type: "button", role: "tab", className: "bt-avedit-tab", "aria-selected": tab === id, onClick: () => setTab(id) }, t(label)))
       ),
       (0, import_react22.createElement)("button", {
         type: "button",
         className: "bt-avedit-tab bt-avedit-reset",
-        title: t("Reset character to default"),
+        title: t("بازگرداندن شخصیت به پیش‌فرض"),
         onClick: () => run(actions.updateBot(bot.id, { avatar: null, color: null }))
-      }, t("Reset"))
+      }, t("بازنشانی"))
     ),
     tab === "bot" ? (0, import_react22.createElement)(CharacterGrid, {
       look,
@@ -8417,8 +8417,8 @@ function AvatarEditor({ bot, actions, run, onClose }) {
       (0, import_react22.createElement)(
         "div",
         { className: "bt-actions", style: { justifyContent: "center" } },
-        (0, import_react22.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => fileRef.current?.click() }, hasPhoto ? t("Replace") : t("Browse files")),
-        hasPhoto ? (0, import_react22.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => run(actions.updateBot(bot.id, { avatar: hasShape(bot.avatar?.shape) ? { shape: bot.avatar.shape } : null })) }, t("Remove photo")) : null
+        (0, import_react22.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => fileRef.current?.click() }, hasPhoto ? t("جایگزینی") : t("مرور فایل‌ها")),
+        hasPhoto ? (0, import_react22.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => run(actions.updateBot(bot.id, { avatar: hasShape(bot.avatar?.shape) ? { shape: bot.avatar.shape } : null })) }, t("حذف عکس")) : null
       ),
       (0, import_react22.createElement)("input", { ref: fileRef, type: "file", accept: "image/png,image/jpeg,image/webp,image/gif", hidden: true, onChange: (event) => {
         const file = event.target.files?.[0];
@@ -8430,15 +8430,15 @@ function AvatarEditor({ bot, actions, run, onClose }) {
 }
 function MemoryCard({ bot, actions }) {
   const count = useMemoryCount(bot.id, actions);
-  const label = count === null ? t("Loading…") : count === 0 ? t("Nothing saved yet") : count === 1 ? t("1 entry") : t("{count} entries", { count });
+  const label = count === null ? t("Loading…") : count === 0 ? t("هنوز چیزی ذخیره نشده") : count === 1 ? t("1 entry") : t("{count} entries", { count });
   return (0, import_react22.createElement)(
     Card,
-    { title: t("Memory") },
+    { title: t("حافظه") },
     (0, import_react22.createElement)(
       "button",
       { type: "button", className: "bt-set-row bt-bs-row", "aria-label": t("Manage {name}'s memory", { name: bot.name }), onClick: () => actions.openMemory(bot.id) },
       (0, import_react22.createElement)("span", { className: "bt-set-copy" }, (0, import_react22.createElement)("span", { className: "bt-bs-label" }, label)),
-      (0, import_react22.createElement)("span", { className: "bt-mem-row-go" }, t("Manage"), (0, import_react22.createElement)(ChevronRightIcon))
+      (0, import_react22.createElement)("span", { className: "bt-mem-row-go" }, t("مدیریت"), (0, import_react22.createElement)(ChevronRightIcon))
     )
   );
 }
@@ -8471,10 +8471,10 @@ function BotSettingsForm({ bot, roster, actions, run }) {
       { className: "bt-bs-hero" },
       (0, import_react22.createElement)(
         "div",
-        { className: "bt-avatar-anchor", "data-setting": "Edit Bot avatar" },
+        { className: "bt-avatar-anchor", "data-setting": "ویرایش آواتار بات" },
         (0, import_react22.createElement)(
           "button",
-          { type: "button", className: "bt-avatar-trigger", "aria-label": t("Edit Bot avatar"), "aria-expanded": editing, onClick: () => setEditing((value) => !value) },
+          { type: "button", className: "bt-avatar-trigger", "aria-label": t("ویرایش آواتار بات"), "aria-expanded": editing, onClick: () => setEditing((value) => !value) },
           (0, import_react22.createElement)(BotMark, { bot, size: 64, live: true }),
           (0, import_react22.createElement)("span", { className: "bt-avatar-pencil", "aria-hidden": true }, (0, import_react22.createElement)(PencilIcon))
         ),
@@ -8484,42 +8484,42 @@ function BotSettingsForm({ bot, roster, actions, run }) {
         "div",
         { className: "bt-bs-who" },
         (0, import_react22.createElement)("span", { className: "bt-bs-name" }, bot.name),
-        (0, import_react22.createElement)("span", { className: "bt-bs-sub" }, [bot.role, isMainBot ? t("Main Bot") : ""].filter(Boolean).join(" · ") || t("Bot"))
+        (0, import_react22.createElement)("span", { className: "bt-bs-sub" }, [bot.role, isMainBot ? t("بات اصلی") : ""].filter(Boolean).join(" · ") || t("بات"))
       )
     ),
     (0, import_react22.createElement)(
       Card,
-      { title: t("Profile") },
-      (0, import_react22.createElement)(Row, { label: t("Name") }, (0, import_react22.createElement)(InlineText, { label: t("Name"), value: bot.name, placeholder: "Bob", required: true, maxLength: 40, onSave: (name) => save({ name }) })),
-      (0, import_react22.createElement)(Row, { label: t("Label"), hint: t("Optional. Shown under the name.") }, (0, import_react22.createElement)(InlineText, { label: t("Label"), value: bot.role, placeholder: t("Research, admin…"), maxLength: 24, onSave: (role) => save({ role }) }))
+      { title: t("پروفایل") },
+      (0, import_react22.createElement)(Row, { label: t("نام") }, (0, import_react22.createElement)(InlineText, { label: t("نام"), value: bot.name, placeholder: "Bob", required: true, maxLength: 40, onSave: (name) => save({ name }) })),
+      (0, import_react22.createElement)(Row, { label: t("برچسب"), hint: t("اختیاری. زیر نام نشان داده می‌شود.") }, (0, import_react22.createElement)(InlineText, { label: t("برچسب"), value: bot.role, placeholder: t("Research, admin…"), maxLength: 24, onSave: (role) => save({ role }) }))
     ),
     (0, import_react22.createElement)(
       Card,
-      { title: t("Model") },
+      { title: t("مدل") },
       (0, import_react22.createElement)(
         "div",
         { className: "bt-set-row bt-bs-row" },
-        (0, import_react22.createElement)("span", { className: "bt-set-copy" }, (0, import_react22.createElement)("span", { className: "bt-bs-label" }, t("Model")), (0, import_react22.createElement)("span", { className: "bt-set-hint" }, modelHint(bot, roster))),
+        (0, import_react22.createElement)("span", { className: "bt-set-copy" }, (0, import_react22.createElement)("span", { className: "bt-bs-label" }, t("مدل")), (0, import_react22.createElement)("span", { className: "bt-set-hint" }, modelHint(bot, roster))),
         (0, import_react22.createElement)(ModelMenu, { bot, roster, actions, run })
       )
     ),
     (0, import_react22.createElement)(
       Card,
-      { title: t("Working folder") },
+      { title: t("پوشهٔ کاری") },
       (0, import_react22.createElement)(
         "div",
         { className: "bt-set-row bt-bs-row" },
-        (0, import_react22.createElement)("span", { className: "bt-set-copy" }, (0, import_react22.createElement)("span", { className: "bt-bs-label" }, t("Folder"))),
+        (0, import_react22.createElement)("span", { className: "bt-set-copy" }, (0, import_react22.createElement)("span", { className: "bt-bs-label" }, t("پوشه"))),
         (0, import_react22.createElement)(FolderMenu, { value: bot.workDir, actions, run, onPick: (workDir) => save({ workDir }) })
       )
     ),
     (0, import_react22.createElement)(
       Card,
-      { title: t("Instructions") },
+      { title: t("دستورالعمل‌ها") },
       (0, import_react22.createElement)(
         Row,
-        { label: t("What this Bot does"), hint: t("Its job on the team. Part of the Bot's system prompt."), stack: true },
-        (0, import_react22.createElement)(InlineText, { label: t("Instructions"), value: bot.instructions, multiline: true, placeholder: t("What this Bot is responsible for…"), onSave: (instructions) => save({ instructions }) })
+        { label: t("این بات چه می‌کند"), hint: t("Its job on the team. Part of the Bot's system prompt."), stack: true },
+        (0, import_react22.createElement)(InlineText, { label: t("دستورالعمل‌ها"), value: bot.instructions, multiline: true, placeholder: t("What this Bot is responsible for…"), onSave: (instructions) => save({ instructions }) })
       )
     ),
     (0, import_react22.createElement)(BotCapabilitiesCard, { bot, roster, actions, run, Card, SwitchRow }),
@@ -8527,43 +8527,43 @@ function BotSettingsForm({ bot, roster, actions, run }) {
     (0, import_react22.createElement)(BotSchedules, { bot, roster, actions }),
     (0, import_react22.createElement)(
       Card,
-      { title: t("Main Bot") },
+      { title: t("بات اصلی") },
       onlyMain ? (0, import_react22.createElement)(
         "div",
         { className: "bt-set-row bt-bs-row" },
         (0, import_react22.createElement)(
           "span",
           { className: "bt-set-copy" },
-          (0, import_react22.createElement)("span", { className: "bt-bs-label" }, t("Main Bot")),
+          (0, import_react22.createElement)("span", { className: "bt-bs-label" }, t("بات اصلی")),
           (0, import_react22.createElement)("span", { className: "bt-set-hint" }, t("The only Main Bot. To hand the role to another Bot, use Main Bot on the Bots page."))
         ),
-        (0, import_react22.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => actions.openSettings("bots") }, t("Change"))
-      ) : (0, import_react22.createElement)(SwitchRow, { label: t("Main Bot"), hint: t("Can create and change Bots, and runs every group chat."), on: isMainBot, onChange: (on) => run(actions.setMain(bot.id, on)) })
+        (0, import_react22.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => actions.openSettings("bots") }, t("تغییر"))
+      ) : (0, import_react22.createElement)(SwitchRow, { label: t("بات اصلی"), hint: t("Can create and change Bots, and runs every group chat."), on: isMainBot, onChange: (on) => run(actions.setMain(bot.id, on)) })
     ),
     // The Main Bot tile is always first and always shown, like in the context menu.
     isTile ? null : (0, import_react22.createElement)(
       Card,
-      { title: t("Sidebar") },
-      (0, import_react22.createElement)(SwitchRow, { setting: "Pin", label: t("Pin"), hint: t("Kept above the other chats."), on: bot.pinned === true, onChange: (pinned) => run(actions.setFlags(bot.id, { pinned })) }),
-      isMainBot ? null : (0, import_react22.createElement)(SwitchRow, { setting: "Hide from sidebar", label: t("Hide from sidebar"), hint: t("Search still finds it."), on: bot.hidden === true, onChange: (hidden) => run(actions.setFlags(bot.id, { hidden })) })
+      { title: t("نوار کناری") },
+      (0, import_react22.createElement)(SwitchRow, { setting: "سنجاق", label: t("سنجاق"), hint: t("بالای بقیهٔ گفتگوها نگه داشته می‌شود."), on: bot.pinned === true, onChange: (pinned) => run(actions.setFlags(bot.id, { pinned })) }),
+      isMainBot ? null : (0, import_react22.createElement)(SwitchRow, { setting: "پنهان از نوار کناری", label: t("پنهان از نوار کناری"), hint: t("جست‌وجو هنوز پیدایش می‌کند."), on: bot.hidden === true, onChange: (hidden) => run(actions.setFlags(bot.id, { hidden })) })
     ),
     (0, import_react22.createElement)(
       Card,
-      { title: t("Manage") },
+      { title: t("مدیریت") },
       (0, import_react22.createElement)(
         "button",
-        { type: "button", className: "bt-set-row bt-bs-row", "data-setting": "Duplicate", onClick: duplicate },
-        (0, import_react22.createElement)("span", { className: "bt-set-copy" }, (0, import_react22.createElement)("span", { className: "bt-bs-label" }, t("Duplicate")), (0, import_react22.createElement)("span", { className: "bt-set-hint" }, t("A copy with the same job and model, and fresh memory."))),
+        { type: "button", className: "bt-set-row bt-bs-row", "data-setting": "تکثیر", onClick: duplicate },
+        (0, import_react22.createElement)("span", { className: "bt-set-copy" }, (0, import_react22.createElement)("span", { className: "bt-bs-label" }, t("تکثیر")), (0, import_react22.createElement)("span", { className: "bt-set-hint" }, t("A copy with the same job and model, and fresh memory."))),
         (0, import_react22.createElement)("span", { className: "bt-chevron" }, (0, import_react22.createElement)(ChevronRightIcon))
       ),
       isMainBot ? null : (0, import_react22.createElement)(
         "button",
-        { type: "button", className: "bt-set-row bt-bs-row bt-bs-danger", "data-setting": "Delete Bot", "data-confirm": confirming || void 0, onClick: remove },
+        { type: "button", className: "bt-set-row bt-bs-row bt-bs-danger", "data-setting": "حذف بات", "data-confirm": confirming || void 0, onClick: remove },
         (0, import_react22.createElement)(
           "span",
           { className: "bt-set-copy" },
-          (0, import_react22.createElement)("span", { className: "bt-bs-label" }, confirming ? t("Delete {name}?", { name: bot.name }) : t("Delete Bot")),
-          (0, import_react22.createElement)("span", { className: "bt-set-hint" }, confirming ? t("Click again to delete. Its chats are archived.") : t("Removes the Bot from the team."))
+          (0, import_react22.createElement)("span", { className: "bt-bs-label" }, confirming ? t("Delete {name}?", { name: bot.name }) : t("حذف بات")),
+          (0, import_react22.createElement)("span", { className: "bt-set-hint" }, confirming ? t("برای حذف دوباره کلیک کنید. گفتگوهایش بایگانی می‌شود.") : t("بات را از تیم حذف می‌کند."))
         ),
         (0, import_react22.createElement)("span", { className: "bt-chevron" }, (0, import_react22.createElement)(ChevronRightIcon))
       )
@@ -8615,7 +8615,7 @@ function randomLook(bots, avoid = {}, random = Math.random) {
   const pick = (list) => list[Math.floor(random() * list.length)];
   return { shape: pick(fresh(DEFAULT_SHAPES, "shape")), color: pick(fresh(DEFAULT_COLORS, "color")) };
 }
-function freshBotName(roster, base = "New Bot") {
+function freshBotName(roster, base = "بات جدید") {
   const taken = new Set(roster.bots.map((bot) => bot.name.toLowerCase()));
   if (!taken.has(base.toLowerCase())) return base;
   let index = 2;
@@ -8650,7 +8650,7 @@ function CreateBot({ roster, actions, start, brief = "", onBack, canGoBack, onCr
   (0, import_react23.useEffect)(() => {
     if (inline) frame.current?.scrollIntoView({ block: "start", behavior: "smooth" });
   }, []);
-  const fallbackName = freshBotName(roster, t("New Bot"));
+  const fallbackName = freshBotName(roster, t("بات جدید"));
   const finalName = name.trim() || fallbackName;
   const clash = roster.bots.some((bot) => bot.name.toLowerCase() === finalName.toLowerCase());
   const problem = nameProblem(finalName);
@@ -8686,7 +8686,7 @@ function CreateBot({ roster, actions, start, brief = "", onBack, canGoBack, onCr
       ),
       (0, import_react23.createElement)("span", { className: "bt-create-name" }, finalName)
     ),
-    (0, import_react23.createElement)("div", { className: "bt-create-step" }, t("Look")),
+    (0, import_react23.createElement)("div", { className: "bt-create-step" }, t("نما")),
     (0, import_react23.createElement)(
       "div",
       { className: "bt-create-looks" },
@@ -8708,9 +8708,9 @@ function CreateBot({ roster, actions, start, brief = "", onBack, canGoBack, onCr
         (0, import_react23.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => {
           setImage(null);
           setLook((current) => randomLook(roster.bots, current));
-        } }, t("Shuffle")),
-        (0, import_react23.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => fileRef.current?.click() }, image ? t("Replace photo") : t("Upload photo")),
-        image ? (0, import_react23.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => setImage(null) }, t("Remove photo")) : null,
+        } }, t("بُر زدن")),
+        (0, import_react23.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => fileRef.current?.click() }, image ? t("جایگزینی عکس") : t("بارگذاری عکس")),
+        image ? (0, import_react23.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => setImage(null) }, t("حذف عکس")) : null,
         (0, import_react23.createElement)("input", { ref: fileRef, type: "file", accept: "image/png,image/jpeg,image/webp,image/gif", hidden: true, onChange: (event) => {
           const file = event.target.files?.[0];
           event.target.value = "";
@@ -8721,14 +8721,14 @@ function CreateBot({ roster, actions, start, brief = "", onBack, canGoBack, onCr
     (0, import_react23.createElement)(
       "label",
       { className: "bt-field" },
-      (0, import_react23.createElement)("span", { className: "bt-field-label" }, t("Name")),
+      (0, import_react23.createElement)("span", { className: "bt-field-label" }, t("نام")),
       (0, import_react23.createElement)("input", {
         className: "bt-input",
         autoFocus: !inline,
         value: name,
         placeholder: fallbackName,
         maxLength: 40,
-        "aria-label": t("Name"),
+        "aria-label": t("نام"),
         onChange: (event) => setName(event.target.value),
         onKeyDown: (event) => {
           if (event.key === "Enter" && !event.nativeEvent.isComposing) {
@@ -8742,31 +8742,31 @@ function CreateBot({ roster, actions, start, brief = "", onBack, canGoBack, onCr
     (0, import_react23.createElement)(
       "div",
       { className: "bt-field" },
-      (0, import_react23.createElement)("span", { className: "bt-field-label" }, t("Model")),
+      (0, import_react23.createElement)("span", { className: "bt-field-label" }, t("مدل")),
       (0, import_react23.createElement)(ModelMenu, { bot: { id: "new-bot", name: finalName, model: model || void 0, effort }, roster, actions, wide: true, onPick: (ref) => {
         setModel(ref);
         setEffort(void 0);
       }, onPickEffort: setEffort }),
-      (0, import_react23.createElement)("span", { className: "bt-note" }, (roster.models ?? []).some((entry) => !entry.needsKey) ? t("The Bot runs on this model. You can change it later in its details.") : t("Connect a model provider in Settings → Models first, or pick a model in the Bot's chat later."))
+      (0, import_react23.createElement)("span", { className: "bt-note" }, (roster.models ?? []).some((entry) => !entry.needsKey) ? t("این بات روی این مدل اجرا می‌شود. بعداً می‌توانید در جزئیاتش تغییرش دهید.") : t("Connect a model provider in Settings → Models first, or pick a model in the Bot's chat later."))
     ),
     error ? (0, import_react23.createElement)("div", { className: "bt-error", role: "alert", style: { padding: 0 } }, error) : null,
     (0, import_react23.createElement)(
       "div",
       { className: "bt-create-foot" },
-      (0, import_react23.createElement)("button", { type: "button", className: "bt-soft", onClick: onBack }, canGoBack ? t("Back") : t("Cancel")),
-      (0, import_react23.createElement)("button", { type: "button", className: "bt-send bt-create-go", disabled: busy || clash || Boolean(problem), onClick: () => void create() }, busy ? t("Creating…") : t("Create"))
+      (0, import_react23.createElement)("button", { type: "button", className: "bt-soft", onClick: onBack }, canGoBack ? t("بازگشت") : t("لغو")),
+      (0, import_react23.createElement)("button", { type: "button", className: "bt-send bt-create-go", disabled: busy || clash || Boolean(problem), onClick: () => void create() }, busy ? t("Creating…") : t("ایجاد"))
     )
   );
-  if (inline) return (0, import_react23.createElement)("div", { ref: frame, className: "bt-create-inline", "data-setting": "New Bot", role: "group", "aria-label": t("Create Bot") }, card);
+  if (inline) return (0, import_react23.createElement)("div", { ref: frame, className: "bt-create-inline", "data-setting": "بات جدید", role: "group", "aria-label": t("ایجاد بات") }, card);
   return (0, import_react23.createElement)(
     "div",
-    { className: "bt-create", role: "dialog", "aria-label": t("Create Bot") },
+    { className: "bt-create", role: "dialog", "aria-label": t("ایجاد بات") },
     (0, import_react23.createElement)(
       "div",
       { className: "bt-create-head" },
-      canGoBack ? (0, import_react23.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("Back to new chat"), onClick: onBack }, (0, import_react23.createElement)(ChevronLeftIcon)) : (0, import_react23.createElement)("span", { className: "bt-create-gap" }),
-      (0, import_react23.createElement)("span", { className: "bt-create-title" }, t("Create Bot")),
-      (0, import_react23.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("Close"), onClick: () => actions.closeOverlay() }, (0, import_react23.createElement)(CloseIcon))
+      canGoBack ? (0, import_react23.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("بازگشت به گفتگوی جدید"), onClick: onBack }, (0, import_react23.createElement)(ChevronLeftIcon)) : (0, import_react23.createElement)("span", { className: "bt-create-gap" }),
+      (0, import_react23.createElement)("span", { className: "bt-create-title" }, t("ایجاد بات")),
+      (0, import_react23.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("بستن"), onClick: () => actions.closeOverlay() }, (0, import_react23.createElement)(CloseIcon))
     ),
     (0, import_react23.createElement)("div", { className: "bt-create-body" }, card)
   );
@@ -8870,21 +8870,21 @@ function NewChat({ mode, roster, actions }) {
   });
   const options = [];
   if (!group && picked.length === 0 && mode !== "search" && wanted === "") {
-    options.push({ key: "new", icon: (0, import_react24.createElement)(PlusIcon), label: t("Create new Bot"), run: createBot });
-    options.push({ key: "group", icon: (0, import_react24.createElement)(PeopleIcon), label: t("Create group chat"), run: () => {
+    options.push({ key: "new", icon: (0, import_react24.createElement)(PlusIcon), label: t("ایجاد بات جدید"), run: createBot });
+    options.push({ key: "group", icon: (0, import_react24.createElement)(PeopleIcon), label: t("ایجاد گروه‌چت"), run: () => {
       setGroup(true);
       setCursor(0);
       inputRef.current?.focus();
     } });
     if ((roster.agents ?? []).length === 0 && actions.addAgent) {
-      options.push({ key: "agent", icon: (0, import_react24.createElement)(AgentIcon, { size: 16 }), label: t("Add Engine Agent"), run: () => run(async () => {
+      options.push({ key: "agent", icon: (0, import_react24.createElement)(AgentIcon, { size: 16 }), label: t("افزودن ایجنت موتور"), run: () => run(async () => {
         await actions.addAgent();
         close();
       }) });
     }
   }
   for (const bot of matches) {
-    options.push({ key: bot.id, bot, label: bot.name, hint: choosingAdmin ? t("Make admin") : group || picked.length > 0 ? t("Add to group chat") : void 0, run: () => openBot(bot) });
+    options.push({ key: bot.id, bot, label: bot.name, hint: choosingAdmin ? t("مدیر کن") : group || picked.length > 0 ? t("افزودن به گروه‌چت") : void 0, run: () => openBot(bot) });
   }
   if (wanted !== "" && !exact && mode !== "search") options.push({ key: "create", icon: (0, import_react24.createElement)(PlusIcon), label: t("Create new Bot “{name}”", { name: query.trim() }), run: createBot });
   const active = Math.min(cursor, Math.max(options.length - 1, 0));
@@ -8914,7 +8914,7 @@ ${listed}`, { axis: "y", ...QUICK_EDGES });
   }
   const adminBot = admin === null ? void 0 : roster.byId[admin];
   const recipients = adminBot ? [adminBot, ...pickedBots] : pickedBots;
-  const placeholder = recipients.length > 0 ? t("Message {name}", { name: recipients.map((bot) => bot.name).join(t(" and ")) }) : t("Message Bot");
+  const placeholder = recipients.length > 0 ? t("Message {name}", { name: recipients.map((bot) => bot.name).join(t(" and ")) }) : t("پیام به بات");
   const unpick = () => {
     if (picked.length > 0) setPicked((current) => current.slice(0, -1));
     else if (admin !== null) setAdmin(null);
@@ -8924,14 +8924,14 @@ ${listed}`, { axis: "y", ...QUICK_EDGES });
     { className: "bt-pane", style: { left: paneLeft } },
     (0, import_react24.createElement)(
       "div",
-      { className: "bt-newchat", role: "dialog", "aria-label": mode === "search" ? t("Search") : t("New chat") },
+      { className: "bt-newchat", role: "dialog", "aria-label": mode === "search" ? t("جست‌وجو") : t("گفتگوی جدید") },
       (0, import_react24.createElement)(
         "div",
         { className: "bt-to" },
         (0, import_react24.createElement)("span", { className: "bt-to-label" }, t("To:")),
         adminBot ? (0, import_react24.createElement)(
           "span",
-          { key: adminBot.id, className: "bt-token bt-token-admin", title: t("Admin") },
+          { key: adminBot.id, className: "bt-token bt-token-admin", title: t("مدیر") },
           (0, import_react24.createElement)(BotMark, { bot: adminBot, size: 16 }),
           adminBot.name,
           (0, import_react24.createElement)(AdminStar),
@@ -8949,8 +8949,8 @@ ${listed}`, { axis: "y", ...QUICK_EDGES });
           ref: inputRef,
           autoFocus: true,
           value: query,
-          "aria-label": t("Recipient"),
-          placeholder: mode === "search" ? t("Search Bots…") : choosingAdmin ? t("Choose the group admin") : group ? t("Who to chat with…") : t("Start a chat with…"),
+          "aria-label": t("گیرنده"),
+          placeholder: mode === "search" ? t("Search Bots…") : choosingAdmin ? t("مدیر گروه را انتخاب کنید") : group ? t("Who to chat with…") : t("Start a chat with…"),
           onChange: (event) => {
             setQuery(event.target.value);
             setCursor(0);
@@ -8973,19 +8973,19 @@ ${listed}`, { axis: "y", ...QUICK_EDGES });
           type: "button",
           className: "bt-send bt-to-create",
           disabled: busy || picked.length === 0,
-          title: picked.length === 0 ? t("Add at least one more Bot") : void 0,
+          title: picked.length === 0 ? t("دست‌کم یک بات دیگر اضافه کنید") : void 0,
           onClick: createGroup
-        }, t("Create group chat")) : null,
-        (0, import_react24.createElement)("button", { type: "button", className: "bt-x", "aria-label": t("Close new chat"), onClick: close }, "×")
+        }, t("ایجاد گروه‌چت")) : null,
+        (0, import_react24.createElement)("button", { type: "button", className: "bt-x", "aria-label": t("بستن گفتگوی جدید"), onClick: close }, "×")
       ),
       (0, import_react24.createElement)(
         "div",
         { ref: drop, className: "bt-drop" },
         (0, import_react24.createElement)(
           "div",
-          { ref: glide.box, role: "listbox", "aria-label": t("Recipients"), className: "bt-drop-list" },
+          { ref: glide.box, role: "listbox", "aria-label": t("گیرنده‌ها"), className: "bt-drop-list" },
           (0, import_react24.createElement)("span", { ref: glide.thumb, className: "bt-thumb", "aria-hidden": true }),
-          options.length === 0 ? (0, import_react24.createElement)("div", { className: "bt-hint" }, mode === "search" ? t("No Bots match") : t("Type a name to create a Bot")) : options.map((option, index) => (0, import_react24.createElement)(
+          options.length === 0 ? (0, import_react24.createElement)("div", { className: "bt-hint" }, mode === "search" ? t("هیچ باتی مطابقت ندارد") : t("برای ساخت بات نامی بنویسید")) : options.map((option, index) => (0, import_react24.createElement)(
             "button",
             {
               key: option.key,
@@ -9025,7 +9025,7 @@ ${listed}`, { axis: "y", ...QUICK_EDGES });
               }
             }
           }),
-          (0, import_react24.createElement)("button", { type: "button", className: "bt-nc-send", "aria-label": t("Send message"), disabled: busy || message.trim() === "" || picked.length === 0, onClick: sendMessage }, (0, import_react24.createElement)(ArrowUpIcon))
+          (0, import_react24.createElement)("button", { type: "button", className: "bt-nc-send", "aria-label": t("ارسال پیام"), disabled: busy || message.trim() === "" || picked.length === 0, onClick: sendMessage }, (0, import_react24.createElement)(ArrowUpIcon))
         )
       )
     )
@@ -9080,7 +9080,7 @@ function ExchangeDialog({ pair, roster, actions }) {
     { className: "bt-pane bt-exchange", style: { left: paneLeft }, "data-leaving": leaving || void 0 },
     (0, import_react25.createElement)(
       "div",
-      { className: "bt-dialog", role: "dialog", "aria-label": t("Bot exchange") },
+      { className: "bt-dialog", role: "dialog", "aria-label": t("تبادل بات") },
       (0, import_react25.createElement)("div", { className: "bt-head" }, (0, import_react25.createElement)(
         "span",
         { className: "bt-pill", style: { cursor: "default" } },
@@ -9092,12 +9092,12 @@ function ExchangeDialog({ pair, roster, actions }) {
       )),
       (0, import_react25.createElement)(
         "div",
-        { ref: log, className: "bt-dialog-log", role: "log", "aria-label": t("Bot exchange transcript"), onScroll: (event) => {
+        { ref: log, className: "bt-dialog-log", role: "log", "aria-label": t("رونوشت تبادل بات"), onScroll: (event) => {
           const node = event.currentTarget;
           atEnd.current = node.scrollHeight - node.scrollTop - node.clientHeight < 2;
         } },
-        entries2 === null ? (0, import_react25.createElement)("div", { className: "bt-hint" }, t("Loading…")) : entries2.length === 0 ? (0, import_react25.createElement)("div", { className: "bt-hint" }, t("No messages yet")) : entries2.map((entry) => {
-          const bot = roster.byId[entry.from] ?? { id: entry.from, name: t("You"), color: "gray" };
+        entries2 === null ? (0, import_react25.createElement)("div", { className: "bt-hint" }, t("Loading…")) : entries2.length === 0 ? (0, import_react25.createElement)("div", { className: "bt-hint" }, t("هنوز پیامی نیست")) : entries2.map((entry) => {
+          const bot = roster.byId[entry.from] ?? { id: entry.from, name: t("شما"), color: "gray" };
           const showDay = entry.time - lastDay > 30 * 60 * 1e3;
           lastDay = entry.time;
           const whole = entry.length === void 0 ? void 0 : { length: entry.length, load: () => actions.exchangeText(entry.id) };
@@ -9114,14 +9114,14 @@ function ExchangeDialog({ pair, roster, actions }) {
           );
         })
       ),
-      (0, import_react25.createElement)("div", { className: "bt-dialog-foot" }, (0, import_react25.createElement)("button", { type: "button", className: "bt-soft", onClick: close }, t("Close Chat")))
+      (0, import_react25.createElement)("div", { className: "bt-dialog-foot" }, (0, import_react25.createElement)("button", { type: "button", className: "bt-soft", onClick: close }, t("بستن گفتگو")))
     )
   );
 }
 
 // src/client/permission-picker.js
 var import_react26 = require("react");
-var LABELS = { "read-only": "Read only", "workspace-write": "Workspace", "danger-full-access": "Full access" };
+var LABELS = { "read-only": "فقط خواندن", "workspace-write": "فضای کاری", "danger-full-access": "دسترسی کامل" };
 var DANGER = /* @__PURE__ */ new Set(["danger-full-access"]);
 var presetDanger = (value) => DANGER.has(value);
 var presetName = (value, catalog) => LABELS[value] ? t(LABELS[value]) : catalog?.options?.find((option) => option.value === value)?.name ?? value;
@@ -9157,7 +9157,7 @@ function PermissionPicker({ catalog, saved, onPick, repick = false }) {
   };
   return (0, import_react26.createElement)(
     Segmented,
-    { label: t("Permissions"), value: current },
+    { label: t("مجوزها"), value: current },
     catalog.options.map((option) => (0, import_react26.createElement)("button", {
       key: option.value,
       type: "button",
@@ -9172,23 +9172,23 @@ function PermissionPicker({ catalog, saved, onPick, repick = false }) {
 // src/client/group-settings.js
 var import_react27 = require("react");
 var ROOM_MODES = [
-  ["admin", "Admin leads", "Plain messages go to the admin, who calls others with @Name."],
-  ["everyone", "Everyone", "Every member answers in turn, admin first."]
+  ["admin", "هدایت مدیر", "Plain messages go to the admin, who calls others with @Name."],
+  ["everyone", "همه", "Every member answers in turn, admin first."]
 ];
 var shownMode = (room2, roster) => roster.byId[room2.admin] ? room2.mode : "everyone";
 function roomSubtitle(room2, roster) {
   const admin = roster.byId[room2.admin];
-  return [t("{count} members", { count: room2.members.length }), admin ? t("Admin {name}", { name: admin.name }) : t("No admin")].join(" · ");
+  return [t("{count} members", { count: room2.members.length }), admin ? t("Admin {name}", { name: admin.name }) : t("بدون مدیر")].join(" · ");
 }
 function GroupPermission({ room: room2, catalog, update }) {
   if (!catalog?.options?.length) return null;
   const shared2 = room2.permission !== void 0;
   return (0, import_react27.createElement)(
     Card,
-    { title: t("Permissions") },
+    { title: t("مجوزها") },
     (0, import_react27.createElement)(SwitchRow, {
-      label: t("Same for every member"),
-      hint: t("Replaces each member's own permissions in this group."),
+      label: t("برای هر عضو یکسان"),
+      hint: t("به‌جای مجوزهای اختصاصی هر عضو در این گروه می‌نشیند."),
       on: shared2,
       onChange: (on) => update({ permission: on ? catalog.defaultPreset ?? catalog.options[0].value : null })
     }),
@@ -9242,30 +9242,30 @@ function GroupSettingsForm({ room: room2, roster, actions, run, onDeleted }) {
     ),
     (0, import_react27.createElement)(
       Card,
-      { title: t("Profile") },
+      { title: t("پروفایل") },
       (0, import_react27.createElement)(
         Row,
-        { label: t("Name"), hint: t("Leave it empty to name the group after its members.") },
-        (0, import_react27.createElement)(InlineText, { label: t("Group name"), value: room2.named ? room2.name : "", placeholder: t("Name after members"), maxLength: 60, onSave: (name) => update({ name }) })
+        { label: t("نام"), hint: t("برای نام‌گذاری گروه به نام اعضایش خالی بگذارید.") },
+        (0, import_react27.createElement)(InlineText, { label: t("نام گروه"), value: room2.named ? room2.name : "", placeholder: t("نام‌گذاری بر اساس اعضا"), maxLength: 60, onSave: (name) => update({ name }) })
       ),
       (0, import_react27.createElement)(
         Row,
-        { label: t("Notice"), hint: t("Every member reads it before speaking in this group."), stack: true },
-        (0, import_react27.createElement)(InlineText, { label: t("Group notice"), value: room2.notice, multiline: true, maxLength: 2e3, placeholder: t("Shared instructions every member reads before speaking…"), onSave: (notice) => update({ notice }) })
+        { label: t("اطلاع‌رسانی"), hint: t("هر عضو پیش از صحبت در این گروه آن را می‌خواند."), stack: true },
+        (0, import_react27.createElement)(InlineText, { label: t("اطلاع‌رسانی گروه"), value: room2.notice, multiline: true, maxLength: 2e3, placeholder: t("Shared instructions every member reads before speaking…"), onSave: (notice) => update({ notice }) })
       )
     ),
     (0, import_react27.createElement)(
       Card,
-      { title: t("Who answers") },
+      { title: t("چه کسی پاسخ می‌دهد") },
       (0, import_react27.createElement)(
         "div",
         { className: "bt-set-row bt-bs-row bt-bs-stack" },
-        (0, import_react27.createElement)(Segmented, { label: t("Who answers"), value: mode }, ROOM_MODES.map(([id, label]) => (0, import_react27.createElement)("button", {
+        (0, import_react27.createElement)(Segmented, { label: t("چه کسی پاسخ می‌دهد"), value: mode }, ROOM_MODES.map(([id, label]) => (0, import_react27.createElement)("button", {
           key: id,
           type: "button",
           "aria-pressed": mode === id,
           disabled: id === "admin" && !admin,
-          title: id === "admin" && !admin ? t("Choose an admin first") : void 0,
+          title: id === "admin" && !admin ? t("ابتدا مدیر را انتخاب کنید") : void 0,
           onClick: () => {
             if (mode !== id) void update({ mode: id });
           }
@@ -9275,11 +9275,11 @@ function GroupSettingsForm({ room: room2, roster, actions, run, onDeleted }) {
     ),
     (0, import_react27.createElement)(
       Card,
-      { title: t("Working folder") },
+      { title: t("پوشهٔ کاری") },
       (0, import_react27.createElement)(
         "div",
         { className: "bt-set-row bt-bs-row" },
-        (0, import_react27.createElement)("span", { className: "bt-set-copy" }, (0, import_react27.createElement)("span", { className: "bt-bs-label" }, t("Folder"))),
+        (0, import_react27.createElement)("span", { className: "bt-set-copy" }, (0, import_react27.createElement)("span", { className: "bt-bs-label" }, t("پوشه"))),
         (0, import_react27.createElement)(FolderMenu, { value: room2.workDir, group: true, actions, run, onPick: (workDir) => update({ workDir }) })
       )
     ),
@@ -9297,10 +9297,10 @@ function GroupSettingsForm({ room: room2, roster, actions, run, onDeleted }) {
             { type: "button", className: "bt-gs-who", title: t("Open {name}'s chat", { name: member.name }), onClick: () => openBot(member.id) },
             (0, import_react27.createElement)(BotAvatar, { bot: member, size: 26, main: isMainOf(roster, member.id), admin: leads, live: false }),
             (0, import_react27.createElement)("span", { className: "bt-row-title" }, member.name),
-            leads ? (0, import_react27.createElement)("span", { className: "bt-tag" }, t("Admin")) : null
+            leads ? (0, import_react27.createElement)("span", { className: "bt-tag" }, t("مدیر")) : null
           ),
-          leads ? (0, import_react27.createElement)("button", { type: "button", className: "bt-mini", title: t("Leave the group without an admin"), onClick: () => update({ admin: null }) }, t("Unset")) : (0, import_react27.createElement)("button", { type: "button", className: "bt-mini", onClick: () => update({ admin: member.id }) }, t("Make admin")),
-          members.length > 2 ? (0, import_react27.createElement)("button", { type: "button", className: "bt-x", "aria-label": t("Remove {name} from the group", { name: member.name }), title: t("Remove from group"), onClick: () => update({ remove: [member.id] }) }, "×") : null
+          leads ? (0, import_react27.createElement)("button", { type: "button", className: "bt-mini", title: t("گروه را بدون مدیر ترک کن"), onClick: () => update({ admin: null }) }, t("تعیین‌نشده")) : (0, import_react27.createElement)("button", { type: "button", className: "bt-mini", onClick: () => update({ admin: member.id }) }, t("مدیر کن")),
+          members.length > 2 ? (0, import_react27.createElement)("button", { type: "button", className: "bt-x", "aria-label": t("Remove {name} from the group", { name: member.name }), title: t("حذف از گروه"), onClick: () => update({ remove: [member.id] }) }, "×") : null
         );
       }),
       adding ? [
@@ -9312,10 +9312,10 @@ function GroupSettingsForm({ room: room2, roster, actions, run, onDeleted }) {
           } },
           (0, import_react27.createElement)(BotMark, { bot, size: 22 }),
           (0, import_react27.createElement)("span", { className: "bt-set-copy" }, (0, import_react27.createElement)("span", { className: "bt-bs-label" }, bot.name)),
-          (0, import_react27.createElement)("span", { className: "bt-set-hint" }, t("Add"))
+          (0, import_react27.createElement)("span", { className: "bt-set-hint" }, t("افزودن"))
         )),
-        (0, import_react27.createElement)("button", { key: "cancel", type: "button", className: "bt-set-row bt-bs-row bt-gs-add", onClick: () => setAdding(false) }, t("Cancel"))
-      ] : outside.length > 0 ? (0, import_react27.createElement)("button", { type: "button", className: "bt-set-row bt-bs-row bt-gs-add", onClick: () => setAdding(true) }, (0, import_react27.createElement)(PlusIcon), t("Add member")) : null,
+        (0, import_react27.createElement)("button", { key: "cancel", type: "button", className: "bt-set-row bt-bs-row bt-gs-add", onClick: () => setAdding(false) }, t("لغو"))
+      ] : outside.length > 0 ? (0, import_react27.createElement)("button", { type: "button", className: "bt-set-row bt-bs-row bt-gs-add", onClick: () => setAdding(true) }, (0, import_react27.createElement)(PlusIcon), t("افزودن عضو")) : null,
       (0, import_react27.createElement)("div", { className: "bt-set-row bt-gs-note" }, (0, import_react27.createElement)(
         "span",
         { className: "bt-set-hint" },
@@ -9325,21 +9325,21 @@ function GroupSettingsForm({ room: room2, roster, actions, run, onDeleted }) {
     ),
     (0, import_react27.createElement)(
       Card,
-      { title: t("Sidebar") },
-      (0, import_react27.createElement)(SwitchRow, { setting: "Pin", label: t("Pin"), hint: t("Kept above the other chats."), on: room2.pinned === true, onChange: (pinned) => run(actions.setFlags(room2.id, { pinned })) }),
-      (0, import_react27.createElement)(SwitchRow, { setting: "Hide from sidebar", label: t("Hide from sidebar"), hint: t("Search still finds it."), on: room2.hidden === true, onChange: (hidden) => run(actions.setFlags(room2.id, { hidden })) })
+      { title: t("نوار کناری") },
+      (0, import_react27.createElement)(SwitchRow, { setting: "سنجاق", label: t("سنجاق"), hint: t("بالای بقیهٔ گفتگوها نگه داشته می‌شود."), on: room2.pinned === true, onChange: (pinned) => run(actions.setFlags(room2.id, { pinned })) }),
+      (0, import_react27.createElement)(SwitchRow, { setting: "پنهان از نوار کناری", label: t("پنهان از نوار کناری"), hint: t("جست‌وجو هنوز پیدایش می‌کند."), on: room2.hidden === true, onChange: (hidden) => run(actions.setFlags(room2.id, { hidden })) })
     ),
     (0, import_react27.createElement)(
       Card,
-      { title: t("Manage") },
+      { title: t("مدیریت") },
       (0, import_react27.createElement)(
         "button",
-        { type: "button", className: "bt-set-row bt-bs-row bt-bs-danger", "data-setting": "Delete group", "data-confirm": confirming || void 0, onClick: remove },
+        { type: "button", className: "bt-set-row bt-bs-row bt-bs-danger", "data-setting": "حذف گروه", "data-confirm": confirming || void 0, onClick: remove },
         (0, import_react27.createElement)(
           "span",
           { className: "bt-set-copy" },
-          (0, import_react27.createElement)("span", { className: "bt-bs-label" }, confirming ? t("Delete {name}?", { name: room2.name }) : t("Delete group")),
-          (0, import_react27.createElement)("span", { className: "bt-set-hint" }, confirming ? t("Click again to delete. Its history is archived.") : t("Removes the group chat. Its members stay on the team."))
+          (0, import_react27.createElement)("span", { className: "bt-bs-label" }, confirming ? t("Delete {name}?", { name: room2.name }) : t("حذف گروه")),
+          (0, import_react27.createElement)("span", { className: "bt-set-hint" }, confirming ? t("برای حذف دوباره کلیک کنید. تاریخچه‌اش بایگانی می‌شود.") : t("گروه‌چت را حذف می‌کند. اعضایش در تیم می‌مانند."))
         ),
         (0, import_react27.createElement)("span", { className: "bt-chevron" }, (0, import_react27.createElement)(ChevronRightIcon))
       )
@@ -9376,14 +9376,14 @@ function NewGroupForm({ roster, actions, run, onCreated, onCancel }) {
   }, (0, import_react27.createElement)(BotAvatar, { bot, size: 22, badge: false, live: false }), (0, import_react27.createElement)("span", { className: "bt-ng-name" }, bot.name), on && role === "radio" ? (0, import_react27.createElement)(AdminStar) : null);
   return (0, import_react27.createElement)(
     "div",
-    { className: "bt-set-card bt-ng", "data-setting": "Create group chat" },
+    { className: "bt-set-card bt-ng", "data-setting": "ایجاد گروه‌چت" },
     (0, import_react27.createElement)(
       "div",
       { className: "bt-set-row bt-bs-row bt-bs-stack" },
-      (0, import_react27.createElement)("span", { className: "bt-set-copy" }, (0, import_react27.createElement)("span", { className: "bt-bs-label bt-ng-label" }, (0, import_react27.createElement)(AdminStar), t("Choose the group admin"))),
+      (0, import_react27.createElement)("span", { className: "bt-set-copy" }, (0, import_react27.createElement)("span", { className: "bt-bs-label bt-ng-label" }, (0, import_react27.createElement)(AdminStar), t("مدیر گروه را انتخاب کنید"))),
       (0, import_react27.createElement)(
         "div",
-        { className: "bt-ng-picks", role: "radiogroup", "aria-label": t("Group admin") },
+        { className: "bt-ng-picks", role: "radiogroup", "aria-label": t("مدیر گروه") },
         roster.bots.map((bot) => chip(bot, admin === bot.id, () => pickAdmin(bot.id), "radio"))
       )
     ),
@@ -9393,21 +9393,21 @@ function NewGroupForm({ roster, actions, run, onCreated, onCancel }) {
       (0, import_react27.createElement)("span", { className: "bt-set-copy" }, (0, import_react27.createElement)("span", { className: "bt-bs-label" }, t("Who to chat with…"))),
       (0, import_react27.createElement)(
         "div",
-        { className: "bt-ng-picks", role: "group", "aria-label": t("Members") },
+        { className: "bt-ng-picks", role: "group", "aria-label": t("اعضا") },
         roster.bots.filter((bot) => bot.id !== admin).map((bot) => chip(bot, members.includes(bot.id), () => toggle(bot.id), "checkbox"))
       )
     ),
     admin === null || members.length === 0 ? null : (0, import_react27.createElement)(
       "label",
       { className: "bt-set-row bt-bs-row bt-ng-step" },
-      (0, import_react27.createElement)("span", { className: "bt-set-copy" }, (0, import_react27.createElement)("span", { className: "bt-bs-label" }, t("Name"))),
-      (0, import_react27.createElement)("input", { className: "bt-bs-input", value: name, maxLength: 60, placeholder: t("Name after members"), onChange: (event) => setName(event.target.value) })
+      (0, import_react27.createElement)("span", { className: "bt-set-copy" }, (0, import_react27.createElement)("span", { className: "bt-bs-label" }, t("نام"))),
+      (0, import_react27.createElement)("input", { className: "bt-bs-input", value: name, maxLength: 60, placeholder: t("نام‌گذاری بر اساس اعضا"), onChange: (event) => setName(event.target.value) })
     ),
     (0, import_react27.createElement)(
       "div",
       { className: "bt-set-row bt-task-foot" },
-      (0, import_react27.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onCancel }, t("Cancel")),
-      (0, import_react27.createElement)("button", { type: "button", className: "bt-send bt-soft-sm", disabled: busy || admin === null || members.length === 0, onClick: () => void create() }, t("Create group chat"))
+      (0, import_react27.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onCancel }, t("لغو")),
+      (0, import_react27.createElement)("button", { type: "button", className: "bt-send bt-soft-sm", disabled: busy || admin === null || members.length === 0, onClick: () => void create() }, t("ایجاد گروه‌چت"))
     )
   );
 }
@@ -9572,11 +9572,11 @@ var HEAT_WEEKS = 53;
 var TOP_SERIES = 7;
 var RING_R = 42;
 var RING = 2 * Math.PI * RING_R;
-var rangeLabel = (id) => ({ "24h": t("24 hours"), "7d": t("7 days"), "30d": t("30 days"), "12w": t("12 weeks"), "12m": t("12 months") })[id];
-var unitLabel = (unit) => ({ hour: t("Per hour"), day: t("Per day"), week: t("Per week"), month: t("Per month") })[unit];
+var rangeLabel = (id) => ({ "24h": t("۲۴ ساعت"), "7d": t("۷ روز"), "30d": t("۳۰ روز"), "12w": t("۱۲ هفته"), "12m": t("۱۲ ماه") })[id];
+var unitLabel = (unit) => ({ hour: t("در ساعت"), day: t("در روز"), week: t("در هفته"), month: t("در ماه") })[unit];
 var MODEL_INKS = ["red", "charcoal", "ember", "steel", "rose", "graphite", "crimson", "silver", "wine"];
 var PARTS = [["output", 1], ["input", 0.6], ["cacheRead", 0.32]];
-var partLabel = (part) => ({ output: t("Output"), input: t("Input"), cacheRead: t("Cache hit") })[part];
+var partLabel = (part) => ({ output: t("خروجی"), input: t("ورودی"), cacheRead: t("موفقیت حافظهٔ نهان") })[part];
 var soften = (paint, strength = 1) => {
   const mix = (color) => `color-mix(in srgb, ${color} ${Math.round(88 * strength)}%, var(--bt-card))`;
   return paint.startsWith("linear-gradient(") ? paint.replace(/#[0-9a-f]{6}/gi, mix) : mix(paint);
@@ -9593,11 +9593,11 @@ function spanText(from, to) {
   const format = dates(yearOf(start) !== year || yearOf(end) !== year ? { year: "numeric", month: "short", day: "numeric" } : { month: "short", day: "numeric" });
   return from === to ? format.format(start) : `${format.format(start)} – ${format.format(end)}`;
 }
-var daysText = (count) => count === 1 ? t("1 day") : t("{count} days", { count });
+var daysText = (count) => count === 1 ? t("۱ روز") : t("{count} days", { count });
 var lastText = (range) => range.from ? spanText(range.from, range.to) : t("Last {range}", { range: rangeLabel(range.id) });
 function compareText(range) {
   if (!range.from) return t("Compared with the {range} before", { range: rangeLabel(range.id) });
-  return range.days === 1 ? t("Compared with the day before") : t("Compared with the {count} days before", { count: range.days });
+  return range.days === 1 ? t("در مقایسه با روز قبل") : t("Compared with the {count} days before", { count: range.days });
 }
 function tickOf(range, bucket) {
   if (range.unit === "hour") {
@@ -9647,12 +9647,12 @@ function ModelGlyph({ name, paint, size }) {
 function ownerFace(owner, roster) {
   if (owner.kind === "bot") {
     const bot = roster.byId[owner.id] ?? { id: owner.id, name: owner.name };
-    const name = bot.name || owner.name || t("Deleted Bot");
+    const name = bot.name || owner.name || t("بات حذف شد");
     const role = bot.role?.trim() ?? "";
     return {
       kind: "bot",
       name,
-      sub: owner.deleted ? t("Deleted") : role.toLowerCase() === name.toLowerCase() ? "" : role,
+      sub: owner.deleted ? t("حذف شد") : role.toLowerCase() === name.toLowerCase() ? "" : role,
       paint: paintCss(colorOf(bot)),
       stops: GRADIENTS[colorOf(bot)],
       glyph: (size) => (0, import_react28.createElement)(BotAvatar, { bot, size, badge: false, live: false })
@@ -9662,8 +9662,8 @@ function ownerFace(owner, roster) {
     const room2 = roster.roomsById[owner.id];
     return {
       kind: "room",
-      name: owner.name || t("Deleted group chat"),
-      sub: owner.deleted ? t("Deleted") : t("Group chat"),
+      name: owner.name || t("گروه‌چت حذف شد"),
+      sub: owner.deleted ? t("حذف شد") : t("گروه‌چت"),
       paint: "var(--bt-us-rest)",
       glyph: (size) => room2 ? (0, import_react28.createElement)(RoomAvatar, { room: room2, roster, size }) : glyphBox(size, ChatsIcon)
     };
@@ -9671,16 +9671,16 @@ function ownerFace(owner, roster) {
   if (owner.kind === "agent") {
     return {
       kind: "agent",
-      name: owner.name || "Engine Agent",
-      sub: owner.deleted ? t("Deleted") : "",
+      name: owner.name || "ایجنت موتور",
+      sub: owner.deleted ? t("حذف شد") : "",
       paint: "var(--bt-us-rest)",
       glyph: (size) => glyphBox(size, ChatsIcon)
     };
   }
-  return { kind: "other", name: t("Other"), sub: "", paint: "var(--bt-us-rest)", glyph: (size) => glyphBox(size, ChatsIcon) };
+  return { kind: "other", name: t("دیگر"), sub: "", paint: "var(--bt-us-rest)", glyph: (size) => glyphBox(size, ChatsIcon) };
 }
 function kindLabel(kind, botFocus) {
-  const labels = { chat: botFocus ? t("Own chat") : t("Conversations"), group: t("Group chats"), compaction: t("Compaction and handoff"), image: t("Image reading"), memory: t("Memory"), "session-title": t("Titles"), other: t("Other") };
+  const labels = { chat: botFocus ? t("گفتگوی خود") : t("گفتگوها"), group: t("گروه‌چت‌ها"), compaction: t("فشرده‌سازی و تحویل"), image: t("خواندن تصویر"), memory: t("حافظه"), "session-title": t("عنوان‌ها"), other: t("دیگر") };
   return labels[kind] ?? kind;
 }
 function Tabs({ label, value, options, onChange, boxRef }) {
@@ -9717,9 +9717,9 @@ function Stats({ range, total, previous }) {
         )
       )
     ),
-    cell(t("Cache hit rate"), `${hitRate(total)}%`),
-    cell(t("Output"), compact(total.output)),
-    cell(t("Calls"), full(total.calls))
+    cell(t("نرخ موفقیت حافظهٔ نهان"), `${hitRate(total)}%`),
+    cell(t("خروجی"), compact(total.output)),
+    cell(t("تماس‌ها"), full(total.calls))
   );
 }
 function niceTop(max) {
@@ -9737,12 +9737,12 @@ function Chart({ range, columns, series, tipSeries, by, onBy, onPick }) {
   const tipSide = hover !== null && hover >= count / 2 ? { right: `calc(${(count - hover) / count * 100}% + 8px)` } : { left: `calc(${(hover + 1) / count * 100}% + 8px)` };
   return (0, import_react28.createElement)(
     "section",
-    { className: "bt-us-card bt-us-chart", "data-setting": "Tokens over time", style: { "--i": 1 } },
+    { className: "bt-us-card bt-us-chart", "data-setting": "توکن‌ها در طول زمان", style: { "--i": 1 } },
     (0, import_react28.createElement)(
       "div",
       { className: "bt-us-card-head" },
-      (0, import_react28.createElement)("h3", null, t("Tokens over time"), (0, import_react28.createElement)("span", null, unitLabel(range.unit))),
-      onBy ? (0, import_react28.createElement)(Tabs, { label: t("Group usage by"), value: by, onChange: onBy, options: [["bot", t("By Bot")], ["model", t("By model")]] }) : null
+      (0, import_react28.createElement)("h3", null, t("توکن‌ها در طول زمان"), (0, import_react28.createElement)("span", null, unitLabel(range.unit))),
+      onBy ? (0, import_react28.createElement)(Tabs, { label: t("مصرف گروه بر پایهٔ"), value: by, onChange: onBy, options: [["bot", t("بر پایهٔ بات")], ["model", t("بر پایهٔ مدل")]] }) : null
     ),
     (0, import_react28.createElement)(
       "div",
@@ -9929,7 +9929,7 @@ function SpanPicker({ span, today, oldest, active, near, onPick, onClose }) {
         onClick: () => press(key)
       }, (0, import_react28.createElement)("b", null, day)));
     }
-    const nav = side === "left" ? (0, import_react28.createElement)("button", { type: "button", className: "bt-us-month-nav", "data-side": "left", "aria-label": t("Previous month"), disabled: start <= oldest, onClick: () => setRight(addMonths(right, -1)) }, (0, import_react28.createElement)(ChevronLeftIcon)) : (0, import_react28.createElement)("button", { type: "button", className: "bt-us-month-nav", "data-side": "right", "aria-label": t("Next month"), disabled: start >= thisMonth, onClick: () => setRight(addMonths(right, 1)) }, (0, import_react28.createElement)(ChevronRightIcon));
+    const nav = side === "left" ? (0, import_react28.createElement)("button", { type: "button", className: "bt-us-month-nav", "data-side": "left", "aria-label": t("ماه قبل"), disabled: start <= oldest, onClick: () => setRight(addMonths(right, -1)) }, (0, import_react28.createElement)(ChevronLeftIcon)) : (0, import_react28.createElement)("button", { type: "button", className: "bt-us-month-nav", "data-side": "right", "aria-label": t("ماه بعد"), disabled: start >= thisMonth, onClick: () => setRight(addMonths(right, 1)) }, (0, import_react28.createElement)(ChevronRightIcon));
     return (0, import_react28.createElement)(
       "div",
       { key: start, className: "bt-us-month" },
@@ -9939,14 +9939,14 @@ function SpanPicker({ span, today, oldest, active, near, onPick, onClose }) {
     );
   };
   const shortcuts = [
-    ["month", t("This month"), dayKey(thisMonth), today],
-    ["last", t("Last month"), dayKey(addMonths(thisMonth, -1)), dayKey(thisMonth - DAY_MS)],
-    ["year", t("This year"), `${today.slice(0, 4)}-01-01`, today]
+    ["month", t("این ماه"), dayKey(thisMonth), today],
+    ["last", t("ماه گذشته"), dayKey(addMonths(thisMonth, -1)), dayKey(thisMonth - DAY_MS)],
+    ["year", t("امسال"), `${today.slice(0, 4)}-01-01`, today]
   ];
   const count = low === null ? 0 : Math.round((hourMs(high) - hourMs(low)) / DAY_MS) + 1;
   return (0, import_react28.createElement)(
     "div",
-    { ref: box2, className: "bt-us-pick", role: "dialog", "aria-label": t("Custom range") },
+    { ref: box2, className: "bt-us-pick", role: "dialog", "aria-label": t("بازهٔ سفارشی") },
     (0, import_react28.createElement)(
       "div",
       { className: "bt-us-pick-quick" },
@@ -9961,7 +9961,7 @@ function SpanPicker({ span, today, oldest, active, near, onPick, onClose }) {
     (0, import_react28.createElement)(
       "div",
       { className: "bt-us-pick-foot", role: "status" },
-      (0, import_react28.createElement)("span", null, anchor ? t("Pick the last day") : t("Pick the first day")),
+      (0, import_react28.createElement)("span", null, anchor ? t("روز آخر را انتخاب کنید") : t("روز اول را انتخاب کنید")),
       low === null ? null : (0, import_react28.createElement)("span", null, (0, import_react28.createElement)("b", null, spanText(low, high)), ` · ${daysText(count)}`)
     )
   );
@@ -10005,11 +10005,11 @@ function Heat({ view, keep, paint, index }) {
     ...hover.day < 4 ? { top: `calc(${hover.day / 7 * 100}% - 2px)` } : { top: "auto", bottom: `calc(${(6 - hover.day) / 7 * 100}% - 2px)` }
   } : null;
   const active = [...daily.values()].filter((value) => value > 0).length;
-  const summary = active === 1 ? t("Active on 1 day in the last year") : t("Active on {count} days in the last year", { count: active });
+  const summary = active === 1 ? t("فعال در ۱ روز در سال گذشته") : t("Active on {count} days in the last year", { count: active });
   return (0, import_react28.createElement)(
     "section",
-    { className: "bt-us-card bt-us-heat", "data-setting": "Activity", style: { "--i": index } },
-    (0, import_react28.createElement)("div", { className: "bt-us-card-head" }, (0, import_react28.createElement)("h3", null, t("Activity")), (0, import_react28.createElement)("span", { className: "bt-us-head-note" }, summary)),
+    { className: "bt-us-card bt-us-heat", "data-setting": "فعالیت", style: { "--i": index } },
+    (0, import_react28.createElement)("div", { className: "bt-us-card-head" }, (0, import_react28.createElement)("h3", null, t("فعالیت")), (0, import_react28.createElement)("span", { className: "bt-us-head-note" }, summary)),
     (0, import_react28.createElement)("div", { className: "bt-us-heat-months", "aria-hidden": true }, months),
     (0, import_react28.createElement)(
       "div",
@@ -10094,7 +10094,7 @@ function UsagePage({ roster, actions, focusId, onAvailable }) {
     for (const row of view.rows) lifetime.set(row[MODEL], (lifetime.get(row[MODEL]) ?? 0) + tokensOf(row));
     const modelPaint = new Map([...lifetime].sort((a, b) => b[1] - a[1]).map(([model], rank) => [model, `var(--bt-ink-${MODEL_INKS[rank % MODEL_INKS.length]})`]));
     const models2 = view.models.map((model, at2) => {
-      const name = model.name || model.model || t("Unknown model");
+      const name = model.name || model.model || t("مدل ناشناخته");
       const paint = modelPaint.get(at2) ?? "var(--bt-us-rest)";
       return { kind: "model", name, sub: model.providerName ?? model.provider, paint, glyph: (size) => (0, import_react28.createElement)(ModelGlyph, { name, paint, size }) };
     });
@@ -10120,12 +10120,12 @@ function UsagePage({ roster, actions, focusId, onAvailable }) {
       if (by === "bot") {
         const bots = ranked2(all2.owners).filter(([at2]) => isBot2(at2));
         series2 = bots.slice(0, TOP_SERIES).map(([at2]) => ({ key: `o${at2}`, name: faces2[at2].name, paint: faces2[at2].paint, pick: { kind: "owner", key: view.owners[at2].key } }));
-        if (bots.length > TOP_SERIES) series2.push({ key: "more", name: t("More Bots"), paint: "var(--bt-us-more)" });
-        if (ranked2(all2.owners).some(([at2]) => !isBot2(at2))) series2.push({ key: "rest", name: t("Other"), paint: "var(--bt-us-rest)" });
+        if (bots.length > TOP_SERIES) series2.push({ key: "more", name: t("بات‌های بیشتر"), paint: "var(--bt-us-more)" });
+        if (ranked2(all2.owners).some(([at2]) => !isBot2(at2))) series2.push({ key: "rest", name: t("دیگر"), paint: "var(--bt-us-rest)" });
       } else {
         const used = ranked2(all2.models);
         series2 = used.slice(0, TOP_SERIES).map(([at2]) => ({ key: `m${at2}`, name: models2[at2].name, paint: models2[at2].paint, pick: { kind: "model", key: view.models[at2].key } }));
-        if (used.length > TOP_SERIES) series2.push({ key: "more", name: t("More models"), paint: "var(--bt-us-more)" });
+        if (used.length > TOP_SERIES) series2.push({ key: "more", name: t("مدل‌های بیشتر"), paint: "var(--bt-us-more)" });
       }
       const repeats = /* @__PURE__ */ new Map();
       for (const entry of series2) {
@@ -10159,8 +10159,8 @@ function UsagePage({ roster, actions, focusId, onAvailable }) {
         "div",
         { className: "bt-us-empty" },
         (0, import_react28.createElement)(BotMark, { look: MAIN_LOOK, size: 56, live: true }),
-        (0, import_react28.createElement)("b", null, view.scanning ? t("Reading your chats…") : t("No usage yet.")),
-        (0, import_react28.createElement)("span", null, t("Token usage shows up here after a model is called."))
+        (0, import_react28.createElement)("b", null, view.scanning ? t("Reading your chats…") : t("هنوز مصرفی ثبت نشده.")),
+        (0, import_react28.createElement)("span", null, t("مصرف توکن بعد از فراخوانی مدل اینجا نشان داده می‌شود."))
       )
     );
   }
@@ -10182,7 +10182,7 @@ function UsagePage({ roster, actions, focusId, onAvailable }) {
   };
   const rangeOptions = [
     ...RANGES.map((item) => [item.id, rangeLabel(item.id)]),
-    ["custom", rangeId === "custom" && span ? spanText(span.from, span.to) : t("Custom"), CalendarIcon]
+    ["custom", rangeId === "custom" && span ? spanText(span.from, span.to) : t("سفارشی"), CalendarIcon]
   ];
   const whole = part.total.total;
   const ownerRow = ([at2, sum], index, total = whole) => (0, import_react28.createElement)(Row2, {
@@ -10209,7 +10209,7 @@ function UsagePage({ roster, actions, focusId, onAvailable }) {
     fill: face ? soften(face.paint, 0.8) : fillOf.get(`m${at2}`) ?? soften(models[at2].paint),
     onClick: () => pick({ kind: "model", key: view.models[at2].key })
   });
-  const nothing = (0, import_react28.createElement)("div", { className: "bt-us-none" }, t("Nothing in this range."));
+  const nothing = (0, import_react28.createElement)("div", { className: "bt-us-none" }, t("در این بازه چیزی نیست."));
   let body;
   if (face) {
     const kinds = ranked(part.kinds);
@@ -10225,10 +10225,10 @@ function UsagePage({ roster, actions, focusId, onAvailable }) {
         (0, import_react28.createElement)(
           "div",
           { key: "pair", className: "bt-us-pair" },
-          ownerAt >= 0 ? (0, import_react28.createElement)(ListCard, { title: t("Models"), count: usedModels.length, index: 2 }, usedModels.length > 0 ? usedModels.map(modelRow) : nothing) : (0, import_react28.createElement)(ListCard, { title: t("Who used it"), count: owners.length, index: 2 }, owners.length > 0 ? owners.map((entry, index) => ownerRow(entry, index)) : nothing),
+          ownerAt >= 0 ? (0, import_react28.createElement)(ListCard, { title: t("مدل‌ها"), count: usedModels.length, index: 2 }, usedModels.length > 0 ? usedModels.map(modelRow) : nothing) : (0, import_react28.createElement)(ListCard, { title: t("چه کسی استفاده کرد"), count: owners.length, index: 2 }, owners.length > 0 ? owners.map((entry, index) => ownerRow(entry, index)) : nothing),
           (0, import_react28.createElement)(
             ListCard,
-            { title: t("What for"), index: 3 },
+            { title: t("برای چه"), index: 3 },
             kinds.length > 0 ? kinds.map(([at2, sum], index) => (0, import_react28.createElement)(Row2, { key: at2, name: kindLabel(view.kinds[at2], ownerAt >= 0 && isBot(ownerAt)), sum, whole, index, fill: soften(face.paint, 0.8) })) : nothing
           )
         ),
@@ -10251,13 +10251,13 @@ function UsagePage({ roster, actions, focusId, onAvailable }) {
           { key: "pair", className: "bt-us-pair" },
           (0, import_react28.createElement)(
             ListCard,
-            { title: t("Bots"), count: bots.length, index: 2 },
+            { title: t("بات‌ها"), count: bots.length, index: 2 },
             owners.length > 0 ? null : nothing,
             bots.map((entry, index) => ownerRow(entry, index)),
             bots.length > 0 && rest.length > 0 ? (0, import_react28.createElement)("div", { className: "bt-us-split", role: "separator" }) : null,
             rest.map((entry, index) => ownerRow(entry, bots.length + index))
           ),
-          (0, import_react28.createElement)(ListCard, { title: t("Models"), count: usedModels.length, index: 3 }, usedModels.length > 0 ? usedModels.map(modelRow) : nothing)
+          (0, import_react28.createElement)(ListCard, { title: t("مدل‌ها"), count: usedModels.length, index: 3 }, usedModels.length > 0 ? usedModels.map(modelRow) : nothing)
         ),
         (0, import_react28.createElement)(Heat, { key: "heat", view, keep, paint: "var(--bt-accent)", index: 4 })
       )
@@ -10269,7 +10269,7 @@ function UsagePage({ roster, actions, focusId, onAvailable }) {
     (0, import_react28.createElement)(
       "div",
       { className: "bt-us-top" },
-      (0, import_react28.createElement)(Tabs, { label: t("Time range"), value: rangeId, onChange: chooseRange, options: rangeOptions, boxRef: tabs }),
+      (0, import_react28.createElement)(Tabs, { label: t("بازهٔ زمانی"), value: rangeId, onChange: chooseRange, options: rangeOptions, boxRef: tabs }),
       view.scanning ? (0, import_react28.createElement)("span", { className: "bt-us-note", role: "status" }, t("Still reading older chats; totals may grow.")) : null,
       picking ? (0, import_react28.createElement)(SpanPicker, { span, today, oldest, active: activeDays, near: tabs, onPick: pickSpan, onClose: () => setPicking(false) }) : null
     ),
@@ -10442,7 +10442,7 @@ var ABOUT = { github: () => t("Repositories, issues, and pull requests") };
 function statusText2(connector) {
   if (connector.state === "connecting") return t("Connecting…");
   if (connector.state === "error") return t("Could not connect: {error}", { error: connector.error ?? "" });
-  if (connector.state === "ready") return connector.account ? t("Connected as {account}", { account: connector.account }) : t("Connected");
+  if (connector.state === "ready") return connector.account ? t("Connected as {account}", { account: connector.account }) : t("متصل شد");
   return ABOUT[connector.id]?.() ?? "";
 }
 function ConnectorRow({ connector, actions }) {
@@ -10484,24 +10484,24 @@ function ConnectorRow({ connector, actions }) {
       (0, import_react29.createElement)(
         "span",
         { className: "bt-connector-actions" },
-        connector.state === "error" ? (0, import_react29.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: busy, onClick: () => void run(actions.connectorRetry(connector.id)) }, t("Try again")) : null,
-        on ? (0, import_react29.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: busy, onClick: () => void run(actions.connectorDisconnect(connector.id)) }, t("Disconnect")) : form ? null : (0, import_react29.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => setForm(true) }, t("Connect"))
+        connector.state === "error" ? (0, import_react29.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: busy, onClick: () => void run(actions.connectorRetry(connector.id)) }, t("دوباره تلاش کنید")) : null,
+        on ? (0, import_react29.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: busy, onClick: () => void run(actions.connectorDisconnect(connector.id)) }, t("قطع اتصال")) : form ? null : (0, import_react29.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => setForm(true) }, t("اتصال"))
       )
     ),
     !on && form ? (0, import_react29.createElement)(
       "div",
       { className: "bt-connector-form" },
-      (0, import_react29.createElement)("label", { className: "bt-q-field bt-secret-field" }, (0, import_react29.createElement)(MaskedInput, { value: token, onChange: setToken, onEnter: connect, label: t("GitHub token"), autoFocus: true })),
+      (0, import_react29.createElement)("label", { className: "bt-q-field bt-secret-field" }, (0, import_react29.createElement)(MaskedInput, { value: token, onChange: setToken, onEnter: connect, label: t("توکن GitHub"), autoFocus: true })),
       (0, import_react29.createElement)(
         "div",
         { className: "bt-connector-form-row" },
-        (0, import_react29.createElement)("a", { className: "bt-connector-link", href: TOKEN_URL, target: "_blank", rel: "noopener noreferrer" }, t("Create a token on GitHub")),
+        (0, import_react29.createElement)("a", { className: "bt-connector-link", href: TOKEN_URL, target: "_blank", rel: "noopener noreferrer" }, t("در GitHub توکن بسازید")),
         (0, import_react29.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: busy, onClick: () => {
           setForm(false);
           setToken("");
           setError(null);
-        } }, t("Cancel")),
-        (0, import_react29.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: busy || token.trim() === "", onClick: connect }, busy ? t("Connecting…") : t("Connect"))
+        } }, t("لغو")),
+        (0, import_react29.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: busy || token.trim() === "", onClick: connect }, busy ? t("Connecting…") : t("اتصال"))
       )
     ) : null,
     error ? (0, import_react29.createElement)("div", { className: "bt-connector-error", role: "alert" }, error) : null
@@ -10512,13 +10512,13 @@ function ConnectorsPage({ roster, actions }) {
   return (0, import_react29.createElement)(
     "section",
     { className: "bt-set-section" },
-    (0, import_react29.createElement)("div", { className: "bt-set-card bt-connectors-card" }, list.length === 0 ? (0, import_react29.createElement)("div", { className: "bt-set-row" }, (0, import_react29.createElement)("span", { className: "bt-set-hint" }, t("No connectors"))) : list.map((connector) => (0, import_react29.createElement)(ConnectorRow, { key: connector.id, connector, actions })))
+    (0, import_react29.createElement)("div", { className: "bt-set-card bt-connectors-card" }, list.length === 0 ? (0, import_react29.createElement)("div", { className: "bt-set-row" }, (0, import_react29.createElement)("span", { className: "bt-set-hint" }, t("بدون کانکتور"))) : list.map((connector) => (0, import_react29.createElement)(ConnectorRow, { key: connector.id, connector, actions })))
   );
 }
 
 // src/shared/app-catalog.js
-var APP_CATEGORIES = ["Google", "Work and notes", "Developers", "Design and sites", "Payments", "Search and knowledge", "Travel", "Many apps in one"];
-var GOOGLE_NOTE = `Google's own MCP servers are in developer preview and take only an OAuth client someone made for them: in a Google Cloud project, turn on the app's API and its MCP API, add yourself as a test user, then create an OAuth client (Web application) with the redirect address below and "Use this client for an AI-powered agent" ticked.`;
+var APP_CATEGORIES = ["Google", "کار و یادداشت‌ها", "Developers", "طراحی و وب‌سایت‌ها", "پرداخت‌ها", "جست‌وجو و دانش", "Travel", "چند اپ در یک"];
+var GOOGLE_NOTE = `Google's own MCP servers are in developer preview and take only an OAuth client someone made for them: in a Google Cloud project, turn on the app's API and its MCP API, add yourself as a test user, then create an OAuth client (Web application) with the redirect address below and "استفاده از این کلاینت برای ایجنت هوش‌مصنوعی" ticked.`;
 var google = (id, name, host, about, guide) => ({
   id,
   name,
@@ -10534,39 +10534,39 @@ var LIMITED = { note: "Free without an account, with a rate limit." };
 var BY_CATEGORY = {
   Google: [
     google("gmail", "Gmail", "gmailmcp", "Search and read your email, write drafts, and sort it with labels", "gmail/api/guides/configure-mcp-server"),
-    google("google_calendar", "Google Calendar", "calendarmcp", "See your schedule, find free time, and add or change events", "calendar/api/guides/configure-mcp-server"),
-    google("google_drive", "Google Drive", "drivemcp", "Find, read and upload your files, and share them", "guides/configure-mcp-servers"),
-    google("google_docs", "Google Docs", "docsmcp", "Read and edit your documents", "guides/configure-mcp-servers"),
-    google("google_sheets", "Google Sheets", "sheetsmcp", "Read and update your spreadsheets", "guides/configure-mcp-servers"),
-    google("google_slides", "Google Slides", "slidesmcp", "Read and update your presentations", "guides/configure-mcp-servers"),
-    google("google_chat", "Google Chat", "chatmcp", "Find conversations, read messages and reply", "guides/configure-mcp-servers"),
-    app("google_maps", "Google Maps", "https://mapstools.googleapis.com/mcp", "header", "Places, routes and the weather, from Google Maps", {
+    google("google_calendar", "تقویم گوگل", "calendarmcp", "See your schedule, find free time, and add or change events", "calendar/api/guides/configure-mcp-server"),
+    google("google_drive", "گوگل درایو", "drivemcp", "Find, read and upload your files, and share them", "guides/configure-mcp-servers"),
+    google("google_docs", "گوگل داکس", "docsmcp", "خواندن و ویرایش اسناد شما", "guides/configure-mcp-servers"),
+    google("google_sheets", "گوگل شیتس", "sheetsmcp", "خواندن و به‌روزرسانی صفحه‌گسترده‌های شما", "guides/configure-mcp-servers"),
+    google("google_slides", "گوگل اسلایدها", "slidesmcp", "خواندن و به‌روزرسانی ارائه‌های شما", "guides/configure-mcp-servers"),
+    google("google_chat", "گوگل چت", "chatmcp", "Find conversations, read messages and reply", "guides/configure-mcp-servers"),
+    app("google_maps", "گوگل مپس", "https://mapstools.googleapis.com/mcp", "header", "Places, routes and the weather, from Google Maps", {
       header: "X-Goog-Api-Key",
       keyLabel: "API key",
       keyUrl: "https://console.cloud.google.com/apis/credentials",
-      note: "A Google Cloud API key with the Maps Grounding Lite API turned on.",
+      note: "یک کلید Google Cloud API با فعال بودن Maps Grounding Lite API.",
       docs: "https://developers.google.com/maps/ai/grounding-lite"
     })
   ],
-  "Work and notes": [
+  "کار و یادداشت‌ها": [
     app("notion", "Notion", "https://mcp.notion.com/mcp", "oauth", "Search, read and write your pages and databases"),
     app("linear", "Linear", "https://mcp.linear.app/mcp", "oauth", "Find, create and update issues and projects"),
-    app("atlassian", "Jira and Confluence", "https://mcp.atlassian.com/v2/mcp", "oauth", "Jira issues and Confluence pages, with Atlassian Rovo"),
+    app("atlassian", "ژیرا و کانفلوئنس", "https://mcp.atlassian.com/v2/mcp", "oauth", "Jira issues and Confluence pages, with Atlassian Rovo"),
     app("trello", "Trello", "https://mcp.trello.com/v1", "oauth", "Your boards, lists and cards"),
-    app("monday", "monday.com", "https://mcp.monday.com/mcp", "oauth", "Boards, items and updates in your workspace", { note: "An account admin may have to approve ApmixBot first." }),
+    app("monday", "monday.com", "https://mcp.monday.com/mcp", "oauth", "Boards, items and updates in your workspace", { note: "ممکن است ابتدا مدیر حساب باید اپ‌میکسبات را تأیید کند." }),
     app("todoist", "Todoist", "https://ai.todoist.net/mcp", "oauth", "Your tasks and projects: add, find and finish them"),
-    app("airtable", "Airtable", "https://mcp.airtable.com/mcp", "oauth", "Read and change the records in your bases"),
-    app("miro", "Miro", "https://mcp.miro.com/", "oauth", "Read and add to your boards"),
+    app("airtable", "Airtable", "https://mcp.airtable.com/mcp", "oauth", "خواندن و تغییر رکوردهای پایه‌های شما"),
+    app("miro", "Miro", "https://mcp.miro.com/", "oauth", "خواندن و افزودن به برد‌های شما"),
     app("intercom", "Intercom", "https://mcp.intercom.com/mcp", "oauth", "Conversations, contacts and help articles"),
     app("evernote", "Evernote", "https://mcp.evernote.com/mcp", "oauth", "Your notes, notebooks, tags and tasks"),
-    app("craft", "Craft", "https://mcp.craft.do/my/mcp", "oauth", "Read and write your Craft documents"),
+    app("craft", "Craft", "https://mcp.craft.do/my/mcp", "oauth", "خواندن و ویرایش اسناد Craft شما"),
     app("ticktick", "TickTick", "https://mcp.ticktick.com", "oauth", "Your tasks and lists: add, find and finish them"),
     app("calendly", "Calendly", "https://mcp.calendly.com", "oauth", "Your event types, bookings and free times"),
     app("calcom", "Cal.com", "https://mcp.cal.com/mcp", "oauth", "Your booking pages, bookings and availability"),
-    app("typeform", "Typeform", "https://api.typeform.com/mcp", "oauth", "Your forms and the answers they got"),
-    app("granola", "Granola", "https://mcp.granola.ai/mcp", "oauth", "Your meeting notes and what was decided"),
+    app("typeform", "Typeform", "https://api.typeform.com/mcp", "oauth", "فرم‌های شما و پاسخ‌هایی که گرفتند"),
+    app("granola", "گرانولا", "https://mcp.granola.ai/mcp", "oauth", "یادداشت‌های جلسات شما و آنچه تصمیم گرفته شد"),
     app("fireflies", "Fireflies", "https://api.fireflies.ai/mcp", "oauth", "Your meetings' transcripts and summaries"),
-    app("deepl", "DeepL", "https://mcp.deepl.com/v1/mcp", "oauth", "Translate text and documents, with your glossaries", { note: "A free DeepL account is enough." })
+    app("deepl", "DeepL", "https://mcp.deepl.com/v1/mcp", "oauth", "Translate text and documents, with your glossaries", { note: "یک حساب رایگان DeepL کافی است." })
   ],
   Developers: [
     app("gitlab", "GitLab", "https://gitlab.com/api/v4/mcp", "oauth", "Projects, issues, merge requests and pipelines"),
@@ -10579,34 +10579,34 @@ var BY_CATEGORY = {
     app("netlify", "Netlify", "https://netlify-mcp.netlify.app/mcp", "oauth", "Your sites, deploys and forms"),
     app("neon", "Neon", "https://mcp.neon.tech/mcp", "oauth", "Your Postgres databases: projects, branches and queries"),
     app("postman", "Postman", "https://mcp.postman.com/minimal", "oauth", "Your collections, workspaces and APIs"),
-    app("prisma", "Prisma", "https://mcp.prisma.io/mcp", "oauth", "Your Prisma Postgres databases"),
+    app("prisma", "Prisma", "https://mcp.prisma.io/mcp", "oauth", "پایگاه‌های دادهٔ Prisma Postgres شما"),
     app("posthog", "PostHog", "https://mcp.posthog.com/mcp", "oauth", "Your product analytics: insights, flags and errors"),
-    app("apify", "Apify", "https://mcp.apify.com/", "oauth", "Run web scrapers and automation Actors")
+    app("apify", "Apify", "https://mcp.apify.com/", "oauth", "اجرای اسکریپرهای وب و Actorهای اتوماسیون")
   ],
-  "Design and sites": [
+  "طراحی و وب‌سایت‌ها": [
     app("canva", "Canva", "https://mcp.canva.com/mcp", "oauth", "Find, make and edit your designs"),
     app("webflow", "Webflow", "https://mcp.webflow.com/mcp", "oauth", "Your sites, pages and CMS collections"),
     app("wix", "Wix", "https://mcp.wix.com/mcp", "oauth", "Your Wix sites, stores and bookings"),
-    app("wordpress", "WordPress.com", "https://public-api.wordpress.com/wpcom/v2/mcp/v1", "oauth", "Your sites' posts, pages and comments", { note: "Turn MCP on in your WordPress.com settings first." })
+    app("wordpress", "WordPress.com", "https://public-api.wordpress.com/wpcom/v2/mcp/v1", "oauth", "Your sites' posts, pages and comments", { note: "ابتدا MCP را در تنظیمات WordPress.com خود روشن کنید." })
   ],
   Payments: [
     app("stripe", "Stripe", "https://mcp.stripe.com", "oauth", "Customers, payments, invoices and payment links"),
     app("paypal", "PayPal", "https://mcp.paypal.com/mcp", "oauth", "Invoices, orders, payments and disputes"),
     app("square", "Square", "https://mcp.squareup.com/mcp", "oauth", "Your store's payments, orders and catalog")
   ],
-  "Search and knowledge": [
-    app("deepwiki", "DeepWiki", "https://mcp.deepwiki.com/mcp", "none", "Ask about any public GitHub repository and read its wiki"),
-    app("context7", "Context7", "https://mcp.context7.com/mcp", "none", "Current documentation and code examples for libraries", LIMITED),
+  "جست‌وجو و دانش": [
+    app("deepwiki", "DeepWiki", "https://mcp.deepwiki.com/mcp", "none", "پرسش دربارهٔ هر مخزن عمومی GitHub و خواندن ویکی آن"),
+    app("context7", "Context7", "https://mcp.context7.com/mcp", "none", "مستندات و مثال‌های کدی به‌روز برای کتابخانه‌ها", LIMITED),
     app("microsoft_learn", "Microsoft Learn", "https://learn.microsoft.com/api/mcp", "none", "Microsoft's documentation and code samples"),
     app("cloudflare_docs", "Cloudflare Docs", "https://docs.mcp.cloudflare.com/mcp", "none", "Cloudflare's developer documentation"),
-    app("exa", "Exa", "https://mcp.exa.ai/mcp", "none", "Web search with clean page text", LIMITED),
+    app("exa", "Exa", "https://mcp.exa.ai/mcp", "none", "جست‌وجوی وب با متن تمیز صفحه", LIMITED),
     app("tavily", "Tavily", "https://mcp.tavily.com/mcp/", "oauth", "Web search, page extraction and site crawls"),
-    app("firecrawl", "Firecrawl", "https://mcp.firecrawl.dev/v2/mcp", "none", "Read and search web pages as clean text", { note: "Without an account it reads and searches a little; more with a key." }),
+    app("firecrawl", "Firecrawl", "https://mcp.firecrawl.dev/v2/mcp", "none", "خواندن و جست‌وجوی صفحات وب به‌صورت متن تمیز", { note: "Without an account it reads and searches a little; more with a key." }),
     app("wikidata", "Wikidata", "https://wd-mcp.wmcloud.org/mcp", "none", "Facts about people, places and things, from Wikidata"),
     app("wolfram", "Wolfram|Alpha", "https://agenttools.wolfram.com/mcp", "none", "Exact answers in maths, science, units and data"),
-    app("coingecko", "CoinGecko", "https://mcp.api.coingecko.com/mcp", "none", "Prices and market data for cryptocurrencies"),
-    app("pocketcasts", "Pocket Casts", "https://mcp.pocketcasts.com/mcp", "none", "Find podcasts and episodes, and what is trending"),
-    app("raindrop", "Raindrop.io", "https://api.raindrop.io/rest/v2/ai/mcp", "oauth", "Your bookmarks and collections"),
+    app("coingecko", "CoinGecko", "https://mcp.api.coingecko.com/mcp", "none", "قیمت‌ها و دادهٔ بازار ارزهای دیجیتال"),
+    app("pocketcasts", "پاکت‌کست", "https://mcp.pocketcasts.com/mcp", "none", "Find podcasts and episodes, and what is trending"),
+    app("raindrop", "Raindrop.io", "https://api.raindrop.io/rest/v2/ai/mcp", "oauth", "نشانک‌ها و مجموعه‌های شما"),
     app("readwise", "Readwise", "https://mcp2.readwise.io/mcp", "oauth", "Your highlights, and what you saved to read later"),
     app("kagi", "Kagi", "https://mcp.kagi.com/mcp", "bearer", "Web search without ads, and summaries of pages", {
       keyLabel: "API key",
@@ -10615,20 +10615,20 @@ var BY_CATEGORY = {
     })
   ],
   Travel: [
-    app("kiwi", "Kiwi.com", "https://mcp.kiwi.com", "none", "Search flights and compare their prices"),
-    app("trivago", "trivago", "https://mcp.trivago.com/mcp", "none", "Search hotels and compare their prices"),
+    app("kiwi", "Kiwi.com", "https://mcp.kiwi.com", "none", "جست‌وجوی پرواز و مقایسهٔ قیمت‌ها"),
+    app("trivago", "trivago", "https://mcp.trivago.com/mcp", "none", "جست‌وجوی هتل و مقایسهٔ قیمت‌ها"),
     app("ferryhopper", "Ferryhopper", "https://mcp.ferryhopper.com/mcp", "none", "Ferry routes, ports and trips"),
-    app("peek", "Peek", "https://mcp.peek.com", "none", "Tours and things to do, and when they are free")
+    app("peek", "نگاه سریع", "https://mcp.peek.com", "none", "Tours and things to do, and when they are free")
   ],
-  "Many apps in one": [
+  "چند اپ در یک": [
     app("composio", "Composio", "https://connect.composio.dev/mcp", "oauth", "One sign-in for 1,000+ apps: Gmail, Slack, Outlook, Calendar and more", { note: "You link each app (such as Gmail) in Composio the first time a Bot needs it." }),
     app("pipedream", "Pipedream", "https://mcp.pipedream.net/v2", "oauth", "Gmail, Slack and 2,000+ apps through your Pipedream account"),
     app("zapier", "Zapier", "https://mcp.zapier.com/api/v1/connect", "bearer", "The actions you choose in 8,000+ apps, such as sending a Gmail", {
-      keyLabel: "Connection token",
+      keyLabel: "توکن اتصال",
       keyUrl: "https://mcp.zapier.com",
       note: "In Zapier MCP, add the actions the Bots may use (Gmail: send email, Google Calendar: add event …), then copy the server's token."
     }),
-    app("make", "Make", "https://mcp.make.com/v2", "oauth", "Run your Make scenarios as tools")
+    app("make", "Make", "https://mcp.make.com/v2", "oauth", "اجرای سناریوهای Make شما به‌عنوان ابزار")
   ]
 };
 var APP_CATALOG = Object.freeze(APP_CATEGORIES.flatMap((category) => BY_CATEGORY[category].map((entry) => Object.freeze({ ...entry, category }))));
@@ -10716,17 +10716,17 @@ function tileOf(id, name) {
 }
 function statusLine(app2) {
   if (app2.signingIn) return t("Finish signing in in your browser…");
-  if (app2.enabled === false || app2.state === "off") return t("Switched off");
+  if (app2.enabled === false || app2.state === "off") return t("خاموش شد");
   if (app2.state === "connecting") return t("Connecting…");
   if (app2.state === "ready") {
-    if (!(app2.tools > 0)) return t("Ready");
+    if (!(app2.tools > 0)) return t("آماده");
     return app2.lookedUp ? t("Ready · {count} tools, found by your Bots as they need them", { count: app2.tools }) : t("Ready · {count} tools", { count: app2.tools });
   }
-  if (app2.state === "sign-in") return app2.error || t("Sign in to finish connecting");
-  return app2.error || t("Could not connect");
+  if (app2.state === "sign-in") return app2.error || t("برای تکمیل اتصال وارد شوید");
+  return app2.error || t("اتصال ناموفق بود");
 }
 function allowedLine(allowed2 = []) {
-  if (allowed2.length === 0) return t('None. A Bot asks before it uses a tool of an app, and "Always allow" on its card puts the tool here.');
+  if (allowed2.length === 0) return t('None. A Bot asks before it uses a tool of an app, and "همیشه اجازه بده" on its card puts the tool here.');
   const byApp = /* @__PURE__ */ new Map();
   for (const entry of allowed2) byApp.set(entry.app, [...byApp.get(entry.app) ?? [], entry.tool]);
   return [...byApp].map(([app2, tools]) => `${app2}: ${tools.join(", ")}`).join(" · ");
@@ -10738,14 +10738,14 @@ function searchCatalog(query = "") {
 }
 function connectFields(entry) {
   if (entry.auth === "oauth") return { key: false, client: entry.needsClient ? "required" : "optional", button: t("Sign in with {name}", { name: entry.name }), signsIn: true };
-  if (entry.auth === "bearer" || entry.auth === "header") return { key: true, client: "none", button: t("Connect"), signsIn: false };
-  return { key: false, client: "none", button: t("Connect"), signsIn: false };
+  if (entry.auth === "bearer" || entry.auth === "header") return { key: true, client: "none", button: t("اتصال"), signsIn: false };
+  return { key: false, client: "none", button: t("اتصال"), signsIn: false };
 }
 var SIGN_INS = [
-  ["auto", "Find out for me", "Signs in when the app asks"],
-  ["bearer", "An API key or token", "Sent as Authorization: Bearer"],
-  ["header", "A key in a header of its own", "Sent in the header you name"],
-  ["none", "No sign-in", "The app needs no account"]
+  ["auto", "برای من بررسی کن", "وقتی اپ می‌خواهد وارد می‌شود"],
+  ["bearer", "کلید API یا توکن", "Sent as Authorization: Bearer"],
+  ["header", "کلیدی در سرصفحه‌ای جداگانه", "در سرصفحه‌ای که نام می‌برید ارسال می‌شود"],
+  ["none", "No sign-in", "این اپ به حساب نیاز ندارد"]
 ];
 function addFields(auth) {
   return { header: auth === "header", key: auth === "bearer" || auth === "header", client: auth === "auto" };
@@ -10849,21 +10849,21 @@ function RedirectAddress({ redirect }) {
   return (0, import_react30.createElement)(
     "div",
     { className: "bt-secret-edit-block" },
-    (0, import_react30.createElement)("div", { className: "bt-secret-edit-label" }, t("Redirect address")),
+    (0, import_react30.createElement)("div", { className: "bt-secret-edit-label" }, t("نشانی بازگردانی")),
     (0, import_react30.createElement)(
       "div",
       { className: "bt-secret-inline" },
       (0, import_react30.createElement)("code", { className: "bt-app-code" }, redirect),
       (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => {
         void copyText(redirect).then(setCopied);
-      } }, copied ? t("Copied") : t("Copy"))
+      } }, copied ? t("کپی شد") : t("کپی"))
     )
   );
 }
 function ClientFields({ form, set, redirect }) {
   return [
     (0, import_react30.createElement)(RedirectAddress, { key: "redirect", redirect }),
-    (0, import_react30.createElement)("input", { key: "id", className: "bt-input", "aria-label": t("Client ID"), placeholder: t("Client ID"), value: form.clientId, spellCheck: false, autoComplete: "off", onChange: (event) => set({ clientId: event.target.value }) }),
+    (0, import_react30.createElement)("input", { key: "id", className: "bt-input", "aria-label": t("شناسهٔ کلاینت"), placeholder: t("شناسهٔ کلاینت"), value: form.clientId, spellCheck: false, autoComplete: "off", onChange: (event) => set({ clientId: event.target.value }) }),
     (0, import_react30.createElement)("label", { key: "secret", className: "bt-q-field bt-secret-field" }, (0, import_react30.createElement)(KeyIcon), (0, import_react30.createElement)(MaskedInput, { value: form.clientSecret, onChange: (clientSecret) => set({ clientSecret }), label: t("Client secret (if it has one)") }))
   ];
 }
@@ -10889,7 +10889,7 @@ function CatalogForm({ entry, redirect, actions, onDone }) {
   return (0, import_react30.createElement)(
     "div",
     { className: "bt-connector-form" },
-    entry.note ? (0, import_react30.createElement)("div", { className: "bt-app-note" }, entry.note, entry.docs ? [" ", (0, import_react30.createElement)("a", { key: "docs", href: entry.docs, target: "_blank", rel: "noopener noreferrer" }, t("How to set it up"))] : null) : null,
+    entry.note ? (0, import_react30.createElement)("div", { className: "bt-app-note" }, entry.note, entry.docs ? [" ", (0, import_react30.createElement)("a", { key: "docs", href: entry.docs, target: "_blank", rel: "noopener noreferrer" }, t("نحوهٔ راه‌اندازی"))] : null) : null,
     entry.auth === "none" ? (0, import_react30.createElement)("div", { className: "bt-app-note" }, t("{name} needs no account.", { name: entry.name })) : null,
     fields.key ? (0, import_react30.createElement)("label", { className: "bt-q-field bt-secret-field" }, (0, import_react30.createElement)(KeyIcon), (0, import_react30.createElement)(MaskedInput, { value: form.key, onChange: (key) => set({ key }), onEnter: connect, label: entry.keyLabel ?? t("API key"), autoFocus: true })) : null,
     own ? (0, import_react30.createElement)(ClientFields, { form, set, redirect }) : null,
@@ -10897,8 +10897,8 @@ function CatalogForm({ entry, redirect, actions, onDone }) {
     (0, import_react30.createElement)(
       "div",
       { className: "bt-connector-form-row" },
-      fields.key && entry.keyUrl ? (0, import_react30.createElement)("a", { className: "bt-connector-link", href: entry.keyUrl, target: "_blank", rel: "noopener noreferrer" }, t("Get one")) : fields.client === "optional" ? (0, import_react30.createElement)("button", { type: "button", className: "bt-connector-link bt-app-linkish", "aria-expanded": own, onClick: () => setOwn(!own) }, t("Use my own OAuth client")) : (0, import_react30.createElement)("span", { className: "bt-connector-link" }),
-      (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: task.busy, onClick: onDone }, t("Cancel")),
+      fields.key && entry.keyUrl ? (0, import_react30.createElement)("a", { className: "bt-connector-link", href: entry.keyUrl, target: "_blank", rel: "noopener noreferrer" }, t("بگیرید")) : fields.client === "optional" ? (0, import_react30.createElement)("button", { type: "button", className: "bt-connector-link bt-app-linkish", "aria-expanded": own, onClick: () => setOwn(!own) }, t("استفاده از کلاینت OAuth خودم")) : (0, import_react30.createElement)("span", { className: "bt-connector-link" }),
+      (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: task.busy, onClick: onDone }, t("لغو")),
       (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: !ready2, onClick: connect }, task.busy ? t("Connecting…") : fields.button)
     ),
     (0, import_react30.createElement)(BlockedLink, { url: blocked }),
@@ -10919,7 +10919,7 @@ function CatalogRow({ entry, connected, open, onToggle, redirect, actions }) {
         (0, import_react30.createElement)("span", { className: "bt-connector-name" }, entry.name),
         (0, import_react30.createElement)("span", { className: "bt-connector-status bt-app-about" }, entry.about)
       ),
-      connected ? (0, import_react30.createElement)("span", { className: "bt-set-hint bt-app-done" }, (0, import_react30.createElement)(CheckIcon), t("Connected")) : (0, import_react30.createElement)("span", { className: "bt-chevron", "data-open": open || void 0, "aria-hidden": true }, (0, import_react30.createElement)(ChevronRightIcon))
+      connected ? (0, import_react30.createElement)("span", { className: "bt-set-hint bt-app-done" }, (0, import_react30.createElement)(CheckIcon), t("متصل شد")) : (0, import_react30.createElement)("span", { className: "bt-chevron", "data-open": open || void 0, "aria-hidden": true }, (0, import_react30.createElement)(ChevronRightIcon))
     ),
     open && !connected ? (0, import_react30.createElement)(CatalogForm, { entry, redirect, actions, onDone: onToggle }) : null
   );
@@ -10935,9 +10935,9 @@ function Catalog({ view, actions }) {
     (0, import_react30.createElement)(
       "div",
       { className: "bt-app-search" },
-      (0, import_react30.createElement)("input", { className: "bt-input", role: "searchbox", "aria-label": t("Search apps"), placeholder: t("Search {count} apps", { count: APP_CATALOG.length }), value: query, onChange: (event) => setQuery(event.target.value) })
+      (0, import_react30.createElement)("input", { className: "bt-input", role: "searchbox", "aria-label": t("جست‌وجوی اپ‌ها"), placeholder: t("Search {count} apps", { count: APP_CATALOG.length }), value: query, onChange: (event) => setQuery(event.target.value) })
     ),
-    groups.length === 0 ? (0, import_react30.createElement)("div", { className: "bt-set-row" }, (0, import_react30.createElement)("span", { className: "bt-set-hint" }, t("No app by that name. Add it by its address below."))) : null,
+    groups.length === 0 ? (0, import_react30.createElement)("div", { className: "bt-set-row" }, (0, import_react30.createElement)("span", { className: "bt-set-hint" }, t("اپی با این نام نیست. آن را با نشانی زیر اضافه کنید."))) : null,
     groups.map((group) => (0, import_react30.createElement)(
       "div",
       { key: group.category, className: "bt-app-group", role: "group", "aria-label": t(group.category) },
@@ -11006,9 +11006,9 @@ function ConnectedRow({ app: app2, actions, run, open, onToggle }) {
         "div",
         { className: "bt-connector-form-row" },
         (0, import_react30.createElement)("span", { className: "bt-connector-link" }),
-        app2.state === "error" ? (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: task.busy, onClick: () => run(actions.appRetry(app2.id)) }, t("Try again")) : null,
-        app2.auth === "oauth" || app2.state === "sign-in" ? (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: task.busy, onClick: signIn }, app2.state === "sign-in" ? t("Sign in") : t("Sign in again")) : null,
-        (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm bt-secret-danger", "data-confirm": confirm || void 0, onClick: remove }, (0, import_react30.createElement)(TrashIcon), confirm ? t("Click again to remove") : t("Remove"))
+        app2.state === "error" ? (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: task.busy, onClick: () => run(actions.appRetry(app2.id)) }, t("دوباره تلاش کنید")) : null,
+        app2.auth === "oauth" || app2.state === "sign-in" ? (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: task.busy, onClick: signIn }, app2.state === "sign-in" ? t("ورود") : t("ورود دوباره")) : null,
+        (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm bt-secret-danger", "data-confirm": confirm || void 0, onClick: remove }, (0, import_react30.createElement)(TrashIcon), confirm ? t("برای حذف دوباره کلیک کنید") : t("حذف"))
       ),
       (0, import_react30.createElement)(BlockedLink, { url: blocked }),
       task.error ? (0, import_react30.createElement)("div", { className: "bt-app-error", role: "alert" }, task.error) : null
@@ -11037,30 +11037,30 @@ function AddByAddress({ redirect, actions, onDone }) {
   return (0, import_react30.createElement)(
     "div",
     { className: "bt-set-row bt-set-paste bt-secret-add" },
-    (0, import_react30.createElement)("input", { className: "bt-input", "aria-label": t("Name"), placeholder: t("Name, e.g. My app"), maxLength: 40, value: form.name, autoComplete: "off", autoFocus: true, onChange: (event) => set({ name: event.target.value }) }),
-    (0, import_react30.createElement)("input", { className: "bt-input", "aria-label": t("Address"), placeholder: t("Address, e.g. https://mcp.example.com/mcp"), value: form.url, spellCheck: false, autoComplete: "off", "aria-invalid": problem !== "" || void 0, onChange: (event) => set({ url: event.target.value }) }),
+    (0, import_react30.createElement)("input", { className: "bt-input", "aria-label": t("نام"), placeholder: t("Name, e.g. My app"), maxLength: 40, value: form.name, autoComplete: "off", autoFocus: true, onChange: (event) => set({ name: event.target.value }) }),
+    (0, import_react30.createElement)("input", { className: "bt-input", "aria-label": t("نشانی"), placeholder: t("Address, e.g. https://mcp.example.com/mcp"), value: form.url, spellCheck: false, autoComplete: "off", "aria-invalid": problem !== "" || void 0, onChange: (event) => set({ url: event.target.value }) }),
     problem ? (0, import_react30.createElement)("div", { className: "bt-app-error", role: "alert" }, problem) : null,
     (0, import_react30.createElement)(
       "div",
       { className: "bt-secret-edit-block" },
-      (0, import_react30.createElement)("div", { className: "bt-secret-edit-label" }, t("How it signs in")),
+      (0, import_react30.createElement)("div", { className: "bt-secret-edit-label" }, t("نحوهٔ ورود")),
       (0, import_react30.createElement)(
         "select",
-        { className: "bt-select", "aria-label": t("How it signs in"), value: form.auth, onChange: (event) => set({ auth: event.target.value }) },
+        { className: "bt-select", "aria-label": t("نحوهٔ ورود"), value: form.auth, onChange: (event) => set({ auth: event.target.value }) },
         SIGN_INS.map(([id, label]) => (0, import_react30.createElement)("option", { key: id, value: id }, t(label)))
       ),
       (0, import_react30.createElement)("div", { className: "bt-set-hint" }, t(hint))
     ),
-    fields.header ? (0, import_react30.createElement)("input", { className: "bt-input", "aria-label": t("Header"), placeholder: t("Header, e.g. X-API-Key"), value: form.header, spellCheck: false, autoComplete: "off", onChange: (event) => set({ header: event.target.value }) }) : null,
-    fields.key ? (0, import_react30.createElement)("label", { className: "bt-q-field bt-secret-field" }, (0, import_react30.createElement)(KeyIcon), (0, import_react30.createElement)(MaskedInput, { value: form.key, onChange: (key) => set({ key }), onEnter: add, label: t("Key") })) : null,
+    fields.header ? (0, import_react30.createElement)("input", { className: "bt-input", "aria-label": t("سرصفحه"), placeholder: t("Header, e.g. X-API-Key"), value: form.header, spellCheck: false, autoComplete: "off", onChange: (event) => set({ header: event.target.value }) }) : null,
+    fields.key ? (0, import_react30.createElement)("label", { className: "bt-q-field bt-secret-field" }, (0, import_react30.createElement)(KeyIcon), (0, import_react30.createElement)(MaskedInput, { value: form.key, onChange: (key) => set({ key }), onEnter: add, label: t("کلید") })) : null,
     fields.client && own ? (0, import_react30.createElement)(ClientFields, { form, set, redirect }) : null,
-    fields.client && own ? (0, import_react30.createElement)("div", { className: "bt-set-hint" }, t("For an app that does not register apps itself. Register a client on its developer site with the redirect address above.")) : null,
+    fields.client && own ? (0, import_react30.createElement)("div", { className: "bt-set-hint" }, t("برای اپی که خودش اپ ثبت نمی‌کند. روی سایت توسعه‌دهندهٔ آن، کلاینتی با نشانی بازگردانی بالا ثبت کنید.")) : null,
     (0, import_react30.createElement)(
       "div",
       { className: "bt-secret-row-actions" },
-      fields.client ? (0, import_react30.createElement)("button", { type: "button", className: "bt-set-hint bt-app-linkish", "aria-expanded": own, onClick: () => setOwn(!own) }, t("Use my own OAuth client")) : (0, import_react30.createElement)("span", { className: "bt-set-hint" }),
-      (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: task.busy, onClick: onDone }, t("Cancel")),
-      (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: !ready2, onClick: add }, task.busy ? t("Connecting…") : t("Add the app"))
+      fields.client ? (0, import_react30.createElement)("button", { type: "button", className: "bt-set-hint bt-app-linkish", "aria-expanded": own, onClick: () => setOwn(!own) }, t("استفاده از کلاینت OAuth خودم")) : (0, import_react30.createElement)("span", { className: "bt-set-hint" }),
+      (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: task.busy, onClick: onDone }, t("لغو")),
+      (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: !ready2, onClick: add }, task.busy ? t("Connecting…") : t("افزودن اپ"))
     ),
     (0, import_react30.createElement)(BlockedLink, { url: blocked }),
     task.error ? (0, import_react30.createElement)("div", { className: "bt-app-error", role: "alert" }, task.error) : null
@@ -11072,42 +11072,42 @@ function AppsPage({ roster, actions, run, Section }) {
   const view = appsOf(roster);
   const allowed2 = Array.isArray(roster?.allowedTools) ? roster.allowedTools : [];
   const intro = (0, import_react30.createElement)("p", { key: "about", className: "bt-secret-about bt-app-intro" }, t("Connect the apps you use, and your Bots work in them as you: your email, calendar, files, code and payments."));
-  if (!view.available) return [intro, (0, import_react30.createElement)("p", { key: "off", className: "bt-set-hint" }, t("This engine cannot connect apps."))];
+  if (!view.available) return [intro, (0, import_react30.createElement)("p", { key: "off", className: "bt-set-hint" }, t("این موتور نمی‌تواند اپ وصل کند."))];
   return [
     intro,
     (0, import_react30.createElement)(
       Section,
       { key: "connected", title: t("Connected · {count}", { count: view.apps.length }) },
-      view.apps.length === 0 ? (0, import_react30.createElement)("div", { className: "bt-set-row" }, (0, import_react30.createElement)("span", { className: "bt-set-hint" }, t("No apps yet. Pick one below."))) : null,
+      view.apps.length === 0 ? (0, import_react30.createElement)("div", { className: "bt-set-row" }, (0, import_react30.createElement)("span", { className: "bt-set-hint" }, t("هنوز اپی نیست. یکی را از پایین انتخاب کنید."))) : null,
       view.apps.map((app2) => (0, import_react30.createElement)(ConnectedRow, { key: app2.id, app: app2, actions, run, open: open === app2.id, onToggle: () => setOpen(open === app2.id ? null : app2.id) }))
     ),
     (0, import_react30.createElement)(
       Section,
-      { key: "asking", title: t("Approvals") },
+      { key: "asking", title: t("تأییدها") },
       (0, import_react30.createElement)(
         "div",
         { className: "bt-set-row" },
         (0, import_react30.createElement)(
           "div",
           { className: "bt-set-copy" },
-          (0, import_react30.createElement)("span", null, t("Tools your Bots use without asking")),
+          (0, import_react30.createElement)("span", null, t("ابزارهایی که بات‌های شما بدون پرسش استفاده می‌کنند")),
           (0, import_react30.createElement)("span", { className: "bt-set-hint bt-app-url" }, allowedLine(allowed2))
         ),
-        allowed2.length > 0 ? (0, import_react30.createElement)("div", { className: "bt-set-control" }, (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => run(actions.resetAllowedTools()) }, t("Ask again"))) : null
+        allowed2.length > 0 ? (0, import_react30.createElement)("div", { className: "bt-set-control" }, (0, import_react30.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => run(actions.resetAllowedTools()) }, t("دوباره بپرسید"))) : null
       )
     ),
-    (0, import_react30.createElement)(Section, { key: "catalog", title: t("Add an app") }, (0, import_react30.createElement)(Catalog, { view, actions })),
+    (0, import_react30.createElement)(Section, { key: "catalog", title: t("افزودن اپ") }, (0, import_react30.createElement)(Catalog, { view, actions })),
     (0, import_react30.createElement)(
       Section,
-      { key: "other", title: t("Another app") },
+      { key: "other", title: t("اپ دیگر") },
       adding ? (0, import_react30.createElement)(AddByAddress, { redirect: view.redirect, actions, onDone: () => setAdding(false) }) : (0, import_react30.createElement)(
         "button",
         { type: "button", className: "bt-set-row bt-secret-summary", onClick: () => setAdding(true) },
         (0, import_react30.createElement)(
           "span",
           { className: "bt-set-copy" },
-          (0, import_react30.createElement)("span", null, t("Add an app by its address")),
-          (0, import_react30.createElement)("span", { className: "bt-set-hint" }, t("Any MCP server that answers at an https address"))
+          (0, import_react30.createElement)("span", null, t("افزودن اپ با نشانی آن")),
+          (0, import_react30.createElement)("span", { className: "bt-set-hint" }, t("هر سرور MCP که در نشانی https پاسخ دهد"))
         ),
         (0, import_react30.createElement)("span", { className: "bt-chevron", "aria-hidden": true }, (0, import_react30.createElement)(ChevronRightIcon))
       )
@@ -11158,13 +11158,13 @@ function botHint(update) {
   if (update.phase === "installed") return t("Restart ApmixBot to start using version {version}.", { version: update.installed ?? update.latest });
   if (update.phase === "failed") return t("The update did not finish: {reason}", { reason: hostText(update.error ?? "") });
   if (update.available) return t("ApmixBot {version} is available", { version: update.latest });
-  if (update.source === "app") return t("Updates come with the ApmixBot app.");
-  if (update.enabled === false) return t("Update checks are off.");
+  if (update.source === "app") return t("به‌روزرسانی‌ها همراه اپ اپ‌میکسبات می‌آیند.");
+  if (update.enabled === false) return t("بررسی به‌روزرسانی خاموش است.");
   if (update.source === "path") return t("Installed from a local folder; update it there.");
   if (!update.checkedAt) return null;
-  if (!update.latest && update.source !== "registry") return t("Updates are not offered for this install.");
+  if (!update.latest && update.source !== "registry") return t("برای این نصب به‌روزرسانی ارائه نمی‌شود.");
   const checked = t("Checked {time}", { time: whenText(update.checkedAt) });
-  return `${update.latest ? t("Up to date") : t("Could not check for updates.")} · ${checked}`;
+  return `${update.latest ? t("به‌روز است") : t("بررسی به‌روزرسانی ممکن نشد.")} · ${checked}`;
 }
 var linkProps = (href) => ({ className: "bt-soft bt-soft-sm bt-about-link", href, target: "_blank", rel: "noopener noreferrer" });
 function AboutPage({ useUpdate, actions, run, Section, Row: Row3 }) {
@@ -11202,8 +11202,8 @@ function AboutPage({ useUpdate, actions, run, Section, Row: Row3 }) {
   const botControl = phase === "installed" || update.source === "app" ? null : update.available || phase === "installing" ? (0, import_react31.createElement)(
     "button",
     { type: "button", className: "bt-about-primary", disabled: phase === "installing", onClick: () => run(actions.installUpdate()) },
-    phase === "installing" ? t("Updating…") : phase === "failed" ? t("Try again") : t("Update")
-  ) : (0, import_react31.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: checking || update.enabled === false, onClick: check }, checking ? t("Checking…") : t("Check for updates"));
+    phase === "installing" ? t("Updating…") : phase === "failed" ? t("دوباره تلاش کنید") : t("به‌روزرسانی")
+  ) : (0, import_react31.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: checking || update.enabled === false, onClick: check }, checking ? t("Checking…") : t("بررسی به‌روزرسانی"));
   const repo = update.repoUrl;
   return [
     (0, import_react31.createElement)(
@@ -11213,7 +11213,7 @@ function AboutPage({ useUpdate, actions, run, Section, Row: Row3 }) {
       (0, import_react31.createElement)(
         "div",
         { className: "bt-about-copy" },
-        (0, import_react31.createElement)("span", { className: "bt-about-name" }, "Apmix", (0, import_react31.createElement)("b", null, "Bot")),
+        (0, import_react31.createElement)("span", { className: "bt-about-name" }, "Apmix", (0, import_react31.createElement)("b", null, "بات")),
         update.current ? (0, import_react31.createElement)("span", { className: "bt-about-version" }, t("Version {version}", { version: update.current })) : null
       ),
       repo ? (0, import_react31.createElement)(
@@ -11223,28 +11223,28 @@ function AboutPage({ useUpdate, actions, run, Section, Row: Row3 }) {
           href: repo,
           target: "_blank",
           rel: "noopener noreferrer",
-          title: t("Star ApmixBot on GitHub"),
-          "aria-label": stars === null ? t("Star ApmixBot on GitHub") : `${t("Star ApmixBot on GitHub")} · ${t("{count} stars", { count: stars })}`
+          title: t("ستاره‌گذاری اپ‌میکسبات در GitHub"),
+          "aria-label": stars === null ? t("ستاره‌گذاری اپ‌میکسبات در GitHub") : `${t("ستاره‌گذاری اپ‌میکسبات در GitHub")} · ${t("{count} stars", { count: stars })}`
         },
-        (0, import_react31.createElement)("span", { className: "bt-star-main" }, (0, import_react31.createElement)("span", { className: "bt-star-icon" }, (0, import_react31.createElement)(StarLineIcon)), "Star"),
+        (0, import_react31.createElement)("span", { className: "bt-star-main" }, (0, import_react31.createElement)("span", { className: "bt-star-icon" }, (0, import_react31.createElement)(StarLineIcon)), "ستاره"),
         stars === null ? null : (0, import_react31.createElement)("span", { className: "bt-star-count" }, starCount(stars))
       ) : null
     ),
     repo ? (0, import_react31.createElement)("p", { key: "ask", className: "bt-about-ask" }, t("If ApmixBot helps you, a star on GitHub helps more people find it.")) : null,
     (0, import_react31.createElement)(
       Section,
-      { key: "updates", title: t("Updates") },
-      (0, import_react31.createElement)(Row3, { label: "ApmixBot", hint: botHint(update) }, botControl, update.available && update.notesUrl ? (0, import_react31.createElement)("a", linkProps(update.notesUrl), t("What's new")) : null)
+      { key: "updates", title: t("به‌روزرسانی‌ها") },
+      (0, import_react31.createElement)(Row3, { label: "ApmixBot", hint: botHint(update) }, botControl, update.available && update.notesUrl ? (0, import_react31.createElement)("a", linkProps(update.notesUrl), t("چه خبر")) : null)
     ),
     (0, import_react31.createElement)(
       Section,
-      { key: "links", title: t("Links") },
-      (0, import_react31.createElement)(Row3, { label: t("Website"), hint: bare(WEBSITE) }, (0, import_react31.createElement)("a", linkProps(WEBSITE), t("Open"))),
-      repo ? (0, import_react31.createElement)(Row3, { label: t("Source code"), hint: bare(repo) }, (0, import_react31.createElement)("a", linkProps(repo), (0, import_react31.createElement)(GitHubMark), t("Open"))) : null,
-      update.notesUrl ? (0, import_react31.createElement)(Row3, { label: t("Release notes") }, (0, import_react31.createElement)("a", linkProps(update.notesUrl), t("Open"))) : null,
+      { key: "links", title: t("پیوندها") },
+      (0, import_react31.createElement)(Row3, { label: t("وب‌سایت"), hint: bare(WEBSITE) }, (0, import_react31.createElement)("a", linkProps(WEBSITE), t("باز کردن"))),
+      repo ? (0, import_react31.createElement)(Row3, { label: t("کد منبع"), hint: bare(repo) }, (0, import_react31.createElement)("a", linkProps(repo), (0, import_react31.createElement)(GitHubMark), t("باز کردن"))) : null,
+      update.notesUrl ? (0, import_react31.createElement)(Row3, { label: t("یادداشت‌های انتشار") }, (0, import_react31.createElement)("a", linkProps(update.notesUrl), t("باز کردن"))) : null,
       // No target: a mail address opens the mail app, and a new tab for it would stay empty.
-      (0, import_react31.createElement)(Row3, { label: t("Support"), hint: SUPPORT_EMAIL }, (0, import_react31.createElement)("a", { className: "bt-soft bt-soft-sm bt-about-link", href: `mailto:${SUPPORT_EMAIL}` }, t("Email"))),
-      SOCIALS.map(([name, url]) => (0, import_react31.createElement)(Row3, { key: name, label: name, hint: bare(url) }, (0, import_react31.createElement)("a", linkProps(url), t("Open"))))
+      (0, import_react31.createElement)(Row3, { label: t("پشتیبانی"), hint: SUPPORT_EMAIL }, (0, import_react31.createElement)("a", { className: "bt-soft bt-soft-sm bt-about-link", href: `mailto:${SUPPORT_EMAIL}` }, t("ایمیل"))),
+      SOCIALS.map(([name, url]) => (0, import_react31.createElement)(Row3, { key: name, label: name, hint: bare(url) }, (0, import_react31.createElement)("a", linkProps(url), t("باز کردن"))))
     )
   ];
 }
@@ -11305,7 +11305,7 @@ function ProvidersPage({ actions, run, Section, jump }) {
     if (jump?.model) setOpen(jump.model.split("/")[0]);
   }, [jump]);
   if (view === null) return null;
-  if (!view.available) return (0, import_react32.createElement)("p", { className: "bt-set-hint" }, t("This engine cannot set up model providers."));
+  if (!view.available) return (0, import_react32.createElement)("p", { className: "bt-set-hint" }, t("این موتور نمی‌تواند فراهم‌کنندهٔ مدل راه بیندازد."));
   const added = (next) => {
     if (next?.providers) setView(next);
     setAdding(false);
@@ -11325,14 +11325,14 @@ function ProvidersPage({ actions, run, Section, jump }) {
       })),
       adding ? (0, import_react32.createElement)(AddProvider, { key: "add", view, apply: apply2, actions, jump, onAdded: added, onDone: () => setAdding(false) }) : null
     ),
-    adding ? null : (0, import_react32.createElement)("div", { key: "add", className: "bt-actions", "data-setting": "Add a provider" }, (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => setAdding(true) }, t("Add a provider")))
+    adding ? null : (0, import_react32.createElement)("div", { key: "add", className: "bt-actions", "data-setting": "افزودن فراهم‌کننده" }, (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => setAdding(true) }, t("افزودن فراهم‌کننده")))
   ];
 }
 function keyState(provider) {
   const { key } = provider;
   if (key === null) return null;
-  if (!key.configured) return provider.removable ? ["missing", t("Needs an API key")] : ["off", t("Not set up")];
-  return key.writable ? ["set", t("Key set")] : ["outside", t("Key set outside ApmixBot")];
+  if (!key.configured) return provider.removable ? ["missing", t("کلید API لازم دارد")] : ["off", t("راه‌اندازی نشده")];
+  return key.writable ? ["set", t("کلید تنظیم شد")] : ["outside", t("کلید بیرون از اپ‌میکسبات تنظیم شده")];
 }
 function ProviderRow({ provider, apply: apply2, actions, open, onToggle, jump }) {
   const [confirm, setConfirm] = (0, import_react32.useState)(false);
@@ -11340,7 +11340,7 @@ function ProviderRow({ provider, apply: apply2, actions, open, onToggle, jump })
     if (!open) setConfirm(false);
   }, [open]);
   const state = keyState(provider);
-  const count = provider.models.length === 0 ? t("No models") : provider.models.length === 1 ? t("1 model") : t("{count} models", { count: provider.models.length });
+  const count = provider.models.length === 0 ? t("بدون مدل") : provider.models.length === 1 ? t("۱ مدل") : t("{count} models", { count: provider.models.length });
   const hint = provider.error ?? (provider.endpoint ? `${provider.endpoint} · ${count}` : count);
   return (0, import_react32.createElement)(
     "div",
@@ -11362,15 +11362,15 @@ function ProviderRow({ provider, apply: apply2, actions, open, onToggle, jump })
       provider.api ? (0, import_react32.createElement)("div", { className: "bt-set-hint" }, t("Protocol: {protocol}", { protocol: PROTOCOL_NAMES[provider.api] ?? provider.api })) : null,
       provider.key?.writable ? (0, import_react32.createElement)(KeyEditor, { provider, apply: apply2, actions }) : null,
       provider.key && !provider.key.writable ? (0, import_react32.createElement)("div", { className: "bt-set-hint" }, t("This key comes from outside ApmixBot, such as an environment variable, and cannot be changed here.")) : null,
-      provider.custom && provider.removable ? (0, import_react32.createElement)(ModelsEditor, { provider, apply: apply2, actions, jump }) : provider.models.length > 0 ? (0, import_react32.createElement)("div", { className: "bt-secret-edit-block" }, (0, import_react32.createElement)("div", { className: "bt-secret-edit-label" }, t("Models")), (0, import_react32.createElement)(ModelTags, { provider, jump })) : null,
+      provider.custom && provider.removable ? (0, import_react32.createElement)(ModelsEditor, { provider, apply: apply2, actions, jump }) : provider.models.length > 0 ? (0, import_react32.createElement)("div", { className: "bt-secret-edit-block" }, (0, import_react32.createElement)("div", { className: "bt-secret-edit-label" }, t("مدل‌ها")), (0, import_react32.createElement)(ModelTags, { provider, jump })) : null,
       provider.removable ? (0, import_react32.createElement)(
         "div",
         { className: "bt-secret-row-actions" },
         confirm ? [
           (0, import_react32.createElement)("span", { key: "q", className: "bt-set-hint" }, t("Remove {name}? Bots on its models need another model.", { name: provider.name })),
           (0, import_react32.createElement)("button", { key: "no", type: "button", className: "bt-soft bt-soft-sm", onClick: () => setConfirm(false) }, t("Keep")),
-          (0, import_react32.createElement)("button", { key: "yes", type: "button", className: "bt-soft bt-soft-sm bt-secret-danger", onClick: () => apply2(actions.removeProvider(provider.id)) }, t("Remove"))
-        ] : (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm bt-secret-danger", onClick: () => setConfirm(true) }, (0, import_react32.createElement)(TrashIcon), t("Remove provider"))
+          (0, import_react32.createElement)("button", { key: "yes", type: "button", className: "bt-soft bt-soft-sm bt-secret-danger", onClick: () => apply2(actions.removeProvider(provider.id)) }, t("حذف"))
+        ] : (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm bt-secret-danger", onClick: () => setConfirm(true) }, (0, import_react32.createElement)(TrashIcon), t("حذف فراهم‌کننده"))
       ) : null
     ) : null
   );
@@ -11380,7 +11380,7 @@ function ModelTags({ provider, jump }) {
   return (0, import_react32.createElement)(
     "div",
     { className: "bt-provider-models" },
-    shown.map((model) => (0, import_react32.createElement)("span", { key: model.ref, className: "bt-tag", title: model.ref, "data-setting": model.ref === jump?.model ? "Model" : void 0 }, model.name)),
+    shown.map((model) => (0, import_react32.createElement)("span", { key: model.ref, className: "bt-tag", title: model.ref, "data-setting": model.ref === jump?.model ? "مدل" : void 0 }, model.name)),
     provider.models.length > shown.length ? (0, import_react32.createElement)("span", { className: "bt-set-hint" }, t("and {count} more", { count: provider.models.length - shown.length })) : null
   );
 }
@@ -11391,7 +11391,7 @@ function ModelsEditor({ provider, apply: apply2, actions, jump }) {
   const [picked, setPicked] = (0, import_react32.useState)([]);
   const [typed, setTyped] = (0, import_react32.useState)("");
   const [asking, setAsking] = (0, import_react32.useState)(false);
-  const head = (button) => (0, import_react32.createElement)("div", { className: "bt-provider-models-head" }, (0, import_react32.createElement)("span", { className: "bt-secret-edit-label" }, t("Models")), button);
+  const head = (button) => (0, import_react32.createElement)("div", { className: "bt-provider-models-head" }, (0, import_react32.createElement)("span", { className: "bt-secret-edit-label" }, t("مدل‌ها")), button);
   if (!editing) {
     const edit = () => {
       setFound(null);
@@ -11402,7 +11402,7 @@ function ModelsEditor({ provider, apply: apply2, actions, jump }) {
     return (0, import_react32.createElement)(
       "div",
       { className: "bt-secret-edit-block" },
-      head((0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: edit }, t("Change models"))),
+      head((0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: edit }, t("تغییر مدل‌ها"))),
       provider.models.length > 0 ? (0, import_react32.createElement)(ModelTags, { provider, jump }) : null
     );
   }
@@ -11424,13 +11424,13 @@ function ModelsEditor({ provider, apply: apply2, actions, jump }) {
   return (0, import_react32.createElement)(
     "div",
     { className: "bt-secret-edit-block" },
-    head((0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: asking, onClick: fetchModels }, asking ? t("Asking…") : t("Fetch models"))),
+    head((0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: asking, onClick: fetchModels }, asking ? t("Asking…") : t("دریافت مدل‌ها"))),
     (0, import_react32.createElement)(ModelPicker, { models: listed, picked, onPick: setPicked, typed, onType: setTyped, provider: provider.id, jump }),
     (0, import_react32.createElement)(
       "div",
       { className: "bt-secret-row-actions" },
-      (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => setEditing(false) }, t("Cancel")),
-      (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: models.length === 0, onClick: save }, t("Save models"))
+      (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => setEditing(false) }, t("لغو")),
+      (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: models.length === 0, onClick: save }, t("ذخیرهٔ مدل‌ها"))
     )
   );
 }
@@ -11455,15 +11455,15 @@ function KeyEditor({ provider, apply: apply2, actions }) {
   return (0, import_react32.createElement)(
     "div",
     { className: "bt-secret-edit-block" },
-    (0, import_react32.createElement)("div", { className: "bt-secret-edit-label" }, provider.key.configured ? t("Replace the API key") : t("API key")),
+    (0, import_react32.createElement)("div", { className: "bt-secret-edit-label" }, provider.key.configured ? t("جایگزینی کلید API") : t("API key")),
     (0, import_react32.createElement)(
       "div",
       { className: "bt-secret-inline" },
       (0, import_react32.createElement)("label", { className: "bt-q-field bt-secret-field" }, (0, import_react32.createElement)(KeyIcon), (0, import_react32.createElement)(MaskedInput, { value, onChange: edit, onEnter: save, label })),
-      (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: !filled2, onClick: save }, t("Save")),
-      provider.key.configured ? (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm bt-secret-danger", onClick: () => apply2(actions.setProviderKey(provider.id, null)) }, t("Remove key")) : null
+      (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: !filled2, onClick: save }, t("ذخیره")),
+      provider.key.configured ? (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm bt-secret-danger", onClick: () => apply2(actions.setProviderKey(provider.id, null)) }, t("حذف کلید")) : null
     ),
-    saved ? (0, import_react32.createElement)("div", { className: "bt-set-hint bt-secret-ok", role: "status" }, (0, import_react32.createElement)(CheckIcon), t("Saved.")) : null
+    saved ? (0, import_react32.createElement)("div", { className: "bt-set-hint bt-secret-ok", role: "status" }, (0, import_react32.createElement)(CheckIcon), t("ذخیره شد.")) : null
   );
 }
 function AddProvider({ view, apply: apply2, actions, onAdded, onDone, jump }) {
@@ -11473,11 +11473,11 @@ function AddProvider({ view, apply: apply2, actions, onAdded, onDone, jump }) {
   }, [jump]);
   return (0, import_react32.createElement)(
     "div",
-    { className: "bt-set-row bt-set-paste bt-provider-add", "data-setting": "Add a provider" },
+    { className: "bt-set-row bt-set-paste bt-provider-add", "data-setting": "افزودن فراهم‌کننده" },
     (0, import_react32.createElement)(
       Segmented,
-      { label: t("Kind of provider"), value: mode },
-      [["custom", t("Endpoint and key")], ["known", t("Known provider")]].map(([id, label]) => (0, import_react32.createElement)("button", {
+      { label: t("نوع فراهم‌کننده"), value: mode },
+      [["custom", t("نقطهٔ اتصال و کلید")], ["known", t("فراهم‌کنندهٔ شناخته‌شده")]].map(([id, label]) => (0, import_react32.createElement)("button", {
         key: id,
         type: "button",
         "aria-pressed": mode === id,
@@ -11505,16 +11505,16 @@ function KnownForm({ view, apply: apply2, actions, onDone }) {
     { className: "bt-provider-form" },
     (0, import_react32.createElement)(
       "select",
-      { className: "bt-select", "aria-label": t("Provider"), value: provider, onChange: (event) => setProvider(event.target.value) },
-      (0, import_react32.createElement)("option", { value: "", disabled: true }, t("Choose a provider")),
+      { className: "bt-select", "aria-label": t("فراهم‌کننده"), value: provider, onChange: (event) => setProvider(event.target.value) },
+      (0, import_react32.createElement)("option", { value: "", disabled: true }, t("یک فراهم‌کننده انتخاب کنید")),
       options.map((option) => (0, import_react32.createElement)("option", { key: option.id, value: option.id }, option.name))
     ),
     (0, import_react32.createElement)("label", { className: "bt-q-field bt-secret-field" }, (0, import_react32.createElement)(KeyIcon), (0, import_react32.createElement)(MaskedInput, { value: key, onChange: setKey, onEnter: add, label: t("API key") })),
     (0, import_react32.createElement)(
       "div",
       { className: "bt-secret-row-actions" },
-      (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onDone }, t("Cancel")),
-      (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: provider === "", onClick: add }, t("Add"))
+      (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: onDone }, t("لغو")),
+      (0, import_react32.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: provider === "", onClick: add }, t("افزودن"))
     )
   );
 }
@@ -11546,98 +11546,98 @@ var PROVIDERS_CSS = `
 var import_react33 = require("react");
 function settingsIndex({ pages, roster, actions, hasUsage, canSchedule }) {
   const labels = new Map(pages);
-  const rows = pages.map(([page, title]) => ({ page, title, path: t("Settings") }));
+  const rows = pages.map(([page, title]) => ({ page, title, path: t("تنظیمات") }));
   const add = (page, title, keywords = "", section, options) => {
     if (!labels.has(page)) return;
     const path = [labels.get(page), section].filter(Boolean).join(" › ");
     rows.push({ page, title, path, keywords, target: title, ...options });
   };
-  add("general", "Theme", "colors colours mono paper look scheme", "Appearance");
-  add("general", "Accent", "color colour badges unread brand marks", "Appearance");
-  add("general", "Theme accent", "reset restore default color", "Appearance");
-  add("general", "Custom accent", "color colour picker", "Appearance");
-  if (actions.setSurface) add("general", "Classic Agent mode", "switch interface", "Mode");
-  add("general", "Team workspace", "default working directory workdir folder files path", "Locations");
-  if (globalThis.apmixbotApp?.dataLocation) add("general", "Data location", "storage move folder directory path", "Locations");
+  add("general", "پوسته", "colors colours mono paper look scheme", "ظاهر");
+  add("general", "رنگ تأکیدی", "color colour badges unread brand marks", "ظاهر");
+  add("general", "رنگ تأکیدی پوسته", "reset restore default color", "ظاهر");
+  add("general", "رنگ تأکیدی سفارشی", "color colour picker", "ظاهر");
+  if (actions.setSurface) add("general", "حالت ایجنت کلاسیک", "switch interface", "حالت");
+  add("general", "فضای کاری تیم", "default working directory workdir folder files path", "مکان‌ها");
+  if (globalThis.apmixbotApp?.dataLocation) add("general", "محل داده", "storage move folder directory path", "مکان‌ها");
   if (actions.providers && roster.providerSetup !== false) {
-    add("models", "Model providers", "manage change models");
-    add("models", "Add a provider", "new custom connect model api");
-    const field = (title, keywords) => add("models", title, keywords, "Add a provider", { form: true });
-    field("Endpoint", "base url address server");
-    field("Protocol", "api format");
+    add("models", "فراهم‌کننده‌های مدل", "manage change models");
+    add("models", "افزودن فراهم‌کننده", "new custom connect model api");
+    const field = (title, keywords) => add("models", title, keywords, "افزودن فراهم‌کننده", { form: true });
+    field("نقطهٔ اتصال", "base url address server");
+    field("پروتکل", "api format");
     field("API key", "provider token");
-    field("Model ids", "fetch list manual");
-    field("Provider name", "label");
+    field("شناسه‌های مدل", "fetch list manual");
+    field("نام فراهم‌کننده", "label");
     field("Context window (tokens)", "size limit length");
     for (const model of roster.models ?? []) {
-      if (model.name && model.ref) add("models", model.name, "", model.providerName, { target: "Model", model: model.ref });
+      if (model.name && model.ref) add("models", model.name, "", model.providerName, { target: "مدل", model: model.ref });
     }
   }
   const { bots, rooms } = roster;
-  add("bots", "Main Bot", "primary first sidebar hand over role");
-  if (bots.some((bot) => !isMainOf(roster, bot.id))) add("bots", "Add a Main Bot", "promote permissions");
-  add("bots", "Bot animation", "motion quiet normal lively movement");
-  add("bots", "New Bot", "add create teammate");
-  if (bots.length >= 2) add("groups", "Create group chat", "new add room");
+  add("bots", "بات اصلی", "primary first sidebar hand over role");
+  if (bots.some((bot) => !isMainOf(roster, bot.id))) add("bots", "افزودن بات اصلی", "promote permissions");
+  add("bots", "انیمیشن بات", "motion quiet normal lively movement");
+  add("bots", "بات جدید", "add create teammate");
+  if (bots.length >= 2) add("groups", "ایجاد گروه‌چت", "new add room");
   for (const [page, people] of [["bots", bots], ["groups", rooms]]) {
     for (const person of people) {
       const { id, name } = person;
       const group = page === "groups";
       const main = !group && isMainOf(roster, id);
       const option = (title, keywords) => add(page, title, keywords, name, { id });
-      add(page, name, "profile", "", { id, target: "Profile" });
-      option("Name", "rename profile");
-      option("Working folder", "workspace directory workdir files path");
+      add(page, name, "profile", "", { id, target: "پروفایل" });
+      option("نام", "rename profile");
+      option("پوشهٔ کاری", "workspace directory workdir files path");
       if (group) {
-        option("Notice", "shared instructions message");
-        option("Who answers", "everyone admin leads replies mentions");
-        option("Members", "admin invite add remove");
-        if (roster.permissions?.options?.length) option("Permissions", "same for every member preset");
-        option("Delete group", "remove archive");
+        option("اطلاع‌رسانی", "shared instructions message");
+        option("چه کسی پاسخ می‌دهد", "everyone admin leads replies mentions");
+        option("اعضا", "admin invite add remove");
+        if (roster.permissions?.options?.length) option("مجوزها", "same for every member preset");
+        option("حذف گروه", "remove archive");
       } else {
-        option("Edit Bot avatar", "character photo image upload shape color");
-        option("Label", "role profile");
-        option("Model", "choose thinking level reasoning");
-        option("Instructions", "job system prompt what this bot does");
-        if (roster.capabilities?.length) option("Capabilities", "enable tools mcp skill pack");
-        if (roster.memory !== false) option("Memory", "manage saved entries");
-        if (actions.schedules) option("Scheduled tasks", "automation reminders");
-        option("Main Bot", "role promote");
+        option("ویرایش آواتار بات", "character photo image upload shape color");
+        option("برچسب", "role profile");
+        option("مدل", "choose thinking level reasoning");
+        option("دستورالعمل‌ها", "job system prompt what this bot does");
+        if (roster.capabilities?.length) option("قابلیت‌ها", "enable tools mcp skill pack");
+        if (roster.memory !== false) option("حافظه", "manage saved entries");
+        if (actions.schedules) option("وظایف زمان‌بندی‌شده", "automation reminders");
+        option("بات اصلی", "role promote");
         if (main && id !== roster.mainBotIds[0]) {
-          add("bots", "Move to first", "primary main bot", name, { target: `first:${id}` });
-          add("bots", "Remove Main Bot role", "demote", name, { target: `demote:${id}` });
+          add("bots", "انتقال به ابتدا", "primary main bot", name, { target: `first:${id}` });
+          add("bots", "حذف نقش بات اصلی", "demote", name, { target: `demote:${id}` });
         }
-        option("Duplicate", "copy clone");
-        if (!main) option("Delete Bot", "remove archive");
+        option("تکثیر", "copy clone");
+        if (!main) option("حذف بات", "remove archive");
       }
       if (group || roster.mainBotId !== id) {
-        option("Pin", "sidebar unpin");
-        if (!main) option("Hide from sidebar", "unhide show chat");
+        option("سنجاق", "sidebar unpin");
+        if (!main) option("پنهان از نوار کناری", "unhide show chat");
       }
     }
   }
   if (roster.apps?.available) {
-    add("connectors", "Connected", "manage apps connectors");
-    add("connectors", "Approvals", "tools ask again permissions");
-    add("connectors", "Add an app", "connect catalog integrations");
-    add("connectors", "Another app", "add by address url mcp server");
+    add("connectors", "متصل شد", "manage apps connectors");
+    add("connectors", "تأییدها", "tools ask again permissions");
+    add("connectors", "افزودن اپ", "connect catalog integrations");
+    add("connectors", "اپ دیگر", "add by address url mcp server");
   }
-  add("capabilities", "Add capability", "new mcp server skill pack tool command");
-  add("capabilities", "Shared capabilities", "manage edit allow delete");
-  if (actions.schedules && canSchedule !== false) add("schedules", "New task", "create recurring reminders daily weekly automation");
+  add("capabilities", "افزودن قابلیت", "new mcp server skill pack tool command");
+  add("capabilities", "قابلیت‌های مشترک", "manage edit allow delete");
+  if (actions.schedules && canSchedule !== false) add("schedules", "وظیفهٔ جدید", "create recurring reminders daily weekly automation");
   if (actions.usage && hasUsage !== false) {
-    add("usage", "Time range", "custom dates calendar period");
-    add("usage", "Cache hit rate", "cached tokens");
-    add("usage", "Output", "generated tokens");
-    add("usage", "Calls", "requests");
-    add("usage", "Group usage by", "by model bot breakdown");
-    add("usage", "Tokens over time", "statistics chart consumption");
-    add("usage", "Activity", "history heatmap");
+    add("usage", "بازهٔ زمانی", "custom dates calendar period");
+    add("usage", "نرخ موفقیت حافظهٔ نهان", "cached tokens");
+    add("usage", "خروجی", "generated tokens");
+    add("usage", "تماس‌ها", "requests");
+    add("usage", "مصرف گروه بر پایهٔ", "by model bot breakdown");
+    add("usage", "توکن‌ها در طول زمان", "statistics chart consumption");
+    add("usage", "فعالیت", "history heatmap");
   }
-  add("secrets", "Add a key", "new save secret token");
-  add("about", "Updates", "version check install upgrade");
-  add("about", "Website", "home page", "Links");
-  add("about", "Support", "help contact email", "Links");
+  add("secrets", "افزودن کلید", "new save secret token");
+  add("about", "به‌روزرسانی‌ها", "version check install upgrade");
+  add("about", "وب‌سایت", "صفحهٔ اصلی", "پیوندها");
+  add("about", "پشتیبانی", "help contact email", "پیوندها");
   return rows;
 }
 var words = (text) => text.normalize("NFKC").toLowerCase().replace(/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]+/gu, " $& ").match(/[\p{L}\p{N}\p{M}]+/gu) ?? [];
@@ -11780,9 +11780,9 @@ function SettingsSearch({ pages, roster, actions, hasUsage, canSchedule, onPick,
         autoComplete: "off",
         spellCheck: false,
         maxLength: 120,
-        placeholder: t("Search settings"),
+        placeholder: t("جست‌وجو در تنظیمات"),
         title: t("Search settings (Ctrl+K or ⌘K)"),
-        "aria-label": t("Search settings"),
+        "aria-label": t("جست‌وجو در تنظیمات"),
         "aria-keyshortcuts": "Control+K Meta+K",
         "aria-autocomplete": "list",
         "aria-expanded": expanded,
@@ -11793,11 +11793,11 @@ function SettingsSearch({ pages, roster, actions, hasUsage, canSchedule, onPick,
         onKeyDown: keyDown,
         onBlur: () => change("")
       }),
-      query ? (0, import_react33.createElement)("button", { type: "button", className: "bt-palette-clear", tabIndex: -1, "aria-label": t("Clear search"), onMouseDown: (event) => event.preventDefault(), onClick: () => change("") }, (0, import_react33.createElement)(CloseIcon)) : null
+      query ? (0, import_react33.createElement)("button", { type: "button", className: "bt-palette-clear", tabIndex: -1, "aria-label": t("پاک کردن جست‌وجو"), onMouseDown: (event) => event.preventDefault(), onClick: () => change("") }, (0, import_react33.createElement)(CloseIcon)) : null
     ),
     expanded ? (0, import_react33.createElement)(
       "div",
-      { id: list, role: "listbox", "aria-label": t("Settings results"), className: "bt-settings-results", onMouseDown: (event) => event.preventDefault() },
+      { id: list, role: "listbox", "aria-label": t("نتایج تنظیمات"), className: "bt-settings-results", onMouseDown: (event) => event.preventDefault() },
       results.length ? results.map((row, index) => (0, import_react33.createElement)("button", {
         key: index,
         id: `${list}-${index}`,
@@ -11814,7 +11814,7 @@ function SettingsSearch({ pages, roster, actions, hasUsage, canSchedule, onPick,
         { className: "bt-palette-text" },
         (0, import_react33.createElement)("span", { className: "bt-palette-title" }, mark(row.title)),
         (0, import_react33.createElement)("span", { className: "bt-palette-sub" }, mark(row.path))
-      ))) : (0, import_react33.createElement)("div", { role: "status", className: "bt-set-row" }, t("No results"))
+      ))) : (0, import_react33.createElement)("div", { role: "status", className: "bt-set-row" }, t("بدون نتیجه"))
     ) : null
   );
 }
@@ -11822,7 +11822,7 @@ function SettingsSearch({ pages, roster, actions, hasUsage, canSchedule, onPick,
 // src/client/settings.js
 var import_react34 = require("react");
 var capitalize2 = (word) => word[0].toUpperCase() + word.slice(1);
-var SETTINGS_PAGES = [["general", "General"], ["models", "Models"], ["bots", "Bots"], ["groups", "Group chats"], ["connectors", "Apps"], ["capabilities", "Capabilities"], ["schedules", "Scheduled tasks"], ["usage", "Usage"], ["secrets", "Secrets"], ["about", "About ApmixBot"]];
+var SETTINGS_PAGES = [["general", "عمومی"], ["models", "مدل‌ها"], ["bots", "بات‌ها"], ["groups", "گروه‌چت‌ها"], ["connectors", "اپ‌ها"], ["capabilities", "قابلیت‌ها"], ["schedules", "وظایف زمان‌بندی‌شده"], ["usage", "مصرف"], ["secrets", "رازها"], ["about", "دربارهٔ اپ‌میکسبات"]];
 var PAGE_ICONS = { ...SETTINGS_ICONS, models: SlidersIcon, connectors: ConnectorIcon, capabilities: PlugIcon, schedules: ClockIcon, secrets: KeyIcon, about: InfoIcon };
 function SetSection({ title, className = "", children, setting = title.split(" · ")[0] }) {
   return (0, import_react34.createElement)("section", { className: `bt-set-section ${className}`.trim(), "data-setting": setting }, (0, import_react34.createElement)("h3", null, title), (0, import_react34.createElement)("div", { className: "bt-set-card" }, children));
@@ -11850,23 +11850,23 @@ function GeneralPage({ roster, actions, run }) {
   return [
     (0, import_react34.createElement)(
       SetSection,
-      { key: "look", title: t("Appearance") },
+      { key: "look", title: t("ظاهر") },
       (0, import_react34.createElement)(
         SetRow,
-        { label: t("Theme"), hint: t("Colors for the whole team, on every device.") },
+        { label: t("پوسته"), hint: t("Colors for the whole team, on every device.") },
         (0, import_react34.createElement)(
           "select",
-          { className: "bt-select", "aria-label": t("Theme"), value: current, onChange: (event) => run(actions.setPrefs({ theme: event.target.value })) },
+          { className: "bt-select", "aria-label": t("پوسته"), value: current, onChange: (event) => run(actions.setPrefs({ theme: event.target.value })) },
           Object.entries(themes).map(([id, theme]) => (0, import_react34.createElement)("option", { key: id, value: id }, t(theme.label)))
         )
       ),
       (0, import_react34.createElement)(
         SetRow,
-        { label: t("Accent"), hint: t("Unread marks, badges, and the brand mark.") },
+        { label: t("رنگ تأکیدی"), hint: t("Unread marks, badges, and the brand mark.") },
         (0, import_react34.createElement)(
           "div",
           { className: "bt-swatches" },
-          (0, import_react34.createElement)("button", { type: "button", className: "bt-swatch bt-swatch-default", "data-setting": "Theme accent", title: t("Theme accent"), "aria-label": t("Theme accent"), "aria-pressed": !prefs.accent, onClick: () => run(actions.setPrefs({ accent: null })) }),
+          (0, import_react34.createElement)("button", { type: "button", className: "bt-swatch bt-swatch-default", "data-setting": "رنگ تأکیدی پوسته", title: t("رنگ تأکیدی پوسته"), "aria-label": t("رنگ تأکیدی پوسته"), "aria-pressed": !prefs.accent, onClick: () => run(actions.setPrefs({ accent: null })) }),
           ACCENT_INKS.map((ink) => (0, import_react34.createElement)("button", {
             key: ink,
             type: "button",
@@ -11879,19 +11879,19 @@ function GeneralPage({ roster, actions, run }) {
           })),
           (0, import_react34.createElement)(
             "label",
-            { className: "bt-swatch bt-swatch-custom", "data-setting": "Custom accent", title: t("Custom accent"), "data-on": Boolean(prefs.accent) && !ACCENT_INKS.some((ink) => INKS[ink][0] === prefs.accent) },
-            (0, import_react34.createElement)("input", { type: "color", value: custom, "aria-label": t("Custom accent"), onChange: (event) => pickCustom(event.target.value) })
+            { className: "bt-swatch bt-swatch-custom", "data-setting": "رنگ تأکیدی سفارشی", title: t("رنگ تأکیدی سفارشی"), "data-on": Boolean(prefs.accent) && !ACCENT_INKS.some((ink) => INKS[ink][0] === prefs.accent) },
+            (0, import_react34.createElement)("input", { type: "color", value: custom, "aria-label": t("رنگ تأکیدی سفارشی"), onChange: (event) => pickCustom(event.target.value) })
           )
         )
       )
     ),
     actions.setSurface ? (0, import_react34.createElement)(
       SetSection,
-      { key: "mode", title: t("Mode") },
+      { key: "mode", title: t("حالت") },
       (0, import_react34.createElement)(
         SetRow,
-        { label: t("Classic Agent mode") },
-        (0, import_react34.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => actions.setSurface("agent") }, t("Switch"))
+        { label: t("حالت ایجنت کلاسیک") },
+        (0, import_react34.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", onClick: () => actions.setSurface("agent") }, t("سوییچ"))
       )
     ) : null,
     (0, import_react34.createElement)(LocationsSection, { key: "places", actions, run })
@@ -11923,15 +11923,15 @@ function LocationsSection({ actions, run }) {
   };
   return (0, import_react34.createElement)(
     SetSection,
-    { title: t("Locations"), className: "bt-set-places" },
+    { title: t("مکان‌ها"), className: "bt-set-places" },
     (0, import_react34.createElement)(
       SetRow,
-      { label: t("Team workspace"), hint: t("Where Bots without a folder of their own work.") },
+      { label: t("فضای کاری تیم"), hint: t("محل کار بات‌هایی که پوشهٔ اختصاصی ندارند.") },
       team === null ? null : (0, import_react34.createElement)(FolderMenu, { value: team, team: true, actions, run, onPick: pickTeam, disabled: moving })
     ),
     data === null ? null : (0, import_react34.createElement)(
       SetRow,
-      { label: t("Data location"), hint: data.path },
+      { label: t("محل داده"), hint: data.path },
       data.fixed ? null : (0, import_react34.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", disabled: moving, onClick: () => {
         if (!busy.current) void run(app2.moveData(team ?? void 0));
       } }, t("Change…"))
@@ -11944,32 +11944,32 @@ function MainBotsSection({ roster, actions, run }) {
   const candidates = roster.bots.filter((bot) => !isMainOf(roster, bot.id));
   return (0, import_react34.createElement)(
     SetSection,
-    { title: t("Main Bot"), setting: null },
+    { title: t("بات اصلی"), setting: null },
     (0, import_react34.createElement)(
       SetRow,
       {
-        label: t("Main Bot"),
+        label: t("بات اصلی"),
         hint: first ? t("First in the sidebar. Pick another Bot to hand it the role; {name} then stops being a Main Bot.", { name: first.name }) : void 0
       },
       (0, import_react34.createElement)("select", {
         className: "bt-select",
-        "aria-label": t("Main Bot"),
+        "aria-label": t("بات اصلی"),
         value: first?.id ?? "",
         onChange: (event) => run(actions.setMain(event.target.value, true, first ? { replace: first.id } : {}))
       }, first ? null : (0, import_react34.createElement)("option", { value: "" }, t("Choose a Bot…")), roster.bots.map((bot) => (0, import_react34.createElement)("option", { key: bot.id, value: bot.id }, bot.name)))
     ),
     others.map((bot) => (0, import_react34.createElement)(
       SetRow,
-      { key: bot.id, label: bot.name, setting: null, hint: t("Also a Main Bot.") },
-      (0, import_react34.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", "data-setting": `first:${bot.id}`, onClick: () => run(actions.setMain(bot.id, true, { primary: true })) }, t("Move to first")),
-      (0, import_react34.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", "data-setting": `demote:${bot.id}`, onClick: () => run(actions.setMain(bot.id, false)) }, t("Remove Main Bot role"))
+      { key: bot.id, label: bot.name, setting: null, hint: t("بات اصلی هم هست.") },
+      (0, import_react34.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", "data-setting": `first:${bot.id}`, onClick: () => run(actions.setMain(bot.id, true, { primary: true })) }, t("انتقال به ابتدا")),
+      (0, import_react34.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm", "data-setting": `demote:${bot.id}`, onClick: () => run(actions.setMain(bot.id, false)) }, t("حذف نقش بات اصلی"))
     )),
     candidates.length > 0 ? (0, import_react34.createElement)(
       SetRow,
-      { label: t("Add a Main Bot"), hint: t("Main Bots can create and change Bots, and run every group chat.") },
+      { label: t("افزودن بات اصلی"), hint: t("Main Bots can create and change Bots, and run every group chat.") },
       (0, import_react34.createElement)("select", {
         className: "bt-select",
-        "aria-label": t("Add a Main Bot"),
+        "aria-label": t("افزودن بات اصلی"),
         value: "",
         onChange: (event) => {
           if (event.target.value) void run(actions.setMain(event.target.value, true));
@@ -11983,11 +11983,11 @@ function MotionSection({ roster, actions, run }) {
   const motion = roster.prefs?.motion === "quiet" || roster.prefs?.motion === "lively" ? roster.prefs.motion : "normal";
   return (0, import_react34.createElement)(
     SetSection,
-    { title: t("Animation") },
+    { title: t("انیمیشن") },
     (0, import_react34.createElement)(
       SetRow,
-      { label: t("Bot animation") },
-      (0, import_react34.createElement)(Segmented, { label: t("Bot animation"), value: motion, className: "bt-motion-seg" }, MOTIONS.map(([id, label]) => (0, import_react34.createElement)("button", {
+      { label: t("انیمیشن بات") },
+      (0, import_react34.createElement)(Segmented, { label: t("انیمیشن بات"), value: motion, className: "bt-motion-seg" }, MOTIONS.map(([id, label]) => (0, import_react34.createElement)("button", {
         key: id,
         type: "button",
         "aria-pressed": motion === id,
@@ -12005,8 +12005,8 @@ function BotsPage({ roster, actions, run }) {
     (0, import_react34.createElement)(MotionSection, { key: "motion", roster, actions, run }),
     creating ? (0, import_react34.createElement)(CreateBot, { key: "create", roster, actions, inline: true, onBack: () => setCreating(false), onCreated: (bot) => actions.openSettings("bots", bot.id) }) : (0, import_react34.createElement)(
       "div",
-      { key: "new", className: "bt-actions", "data-setting": "New Bot" },
-      (0, import_react34.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm bt-with-icon", onClick: () => setCreating(true) }, (0, import_react34.createElement)(PlusIcon), t("New Bot"))
+      { key: "new", className: "bt-actions", "data-setting": "بات جدید" },
+      (0, import_react34.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm bt-with-icon", onClick: () => setCreating(true) }, (0, import_react34.createElement)(PlusIcon), t("بات جدید"))
     ),
     (0, import_react34.createElement)(
       SetSection,
@@ -12020,8 +12020,8 @@ function BotsPage({ roster, actions, run }) {
           (0, import_react34.createElement)(BotAvatar, { bot, size: 28, badge: false, live: false }),
           (0, import_react34.createElement)("span", { className: "bt-row-title" }, bot.name),
           bot.role ? (0, import_react34.createElement)("span", { className: "bt-tag" }, bot.role) : null,
-          isMainOf(roster, bot.id) ? (0, import_react34.createElement)("span", { className: "bt-tag" }, t("Main Bot")) : null,
-          bot.hidden && !isMainOf(roster, bot.id) ? (0, import_react34.createElement)("span", { className: "bt-tag" }, t("Hidden")) : null
+          isMainOf(roster, bot.id) ? (0, import_react34.createElement)("span", { className: "bt-tag" }, t("بات اصلی")) : null,
+          bot.hidden && !isMainOf(roster, bot.id) ? (0, import_react34.createElement)("span", { className: "bt-tag" }, t("پنهان")) : null
         ),
         (0, import_react34.createElement)("span", { className: "bt-chevron" }, (0, import_react34.createElement)(ChevronRightIcon))
       ))
@@ -12033,13 +12033,13 @@ function GroupsPage({ roster, actions, run }) {
   return [
     creating ? (0, import_react34.createElement)(NewGroupForm, { key: "create", roster, actions, run, onCancel: () => setCreating(false), onCreated: (room2) => actions.openSettings("groups", room2.id) }) : (0, import_react34.createElement)(
       "div",
-      { key: "new", className: "bt-actions", "data-setting": "Create group chat" },
-      (0, import_react34.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm bt-with-icon", disabled: roster.bots.length < 2, title: roster.bots.length < 2 ? t("A group chat needs at least two Bots") : void 0, onClick: () => setCreating(true) }, (0, import_react34.createElement)(PlusIcon), t("Create group chat"))
+      { key: "new", className: "bt-actions", "data-setting": "ایجاد گروه‌چت" },
+      (0, import_react34.createElement)("button", { type: "button", className: "bt-soft bt-soft-sm bt-with-icon", disabled: roster.bots.length < 2, title: roster.bots.length < 2 ? t("گروه‌چت دست‌کم به دو بات نیاز دارد") : void 0, onClick: () => setCreating(true) }, (0, import_react34.createElement)(PlusIcon), t("ایجاد گروه‌چت"))
     ),
     (0, import_react34.createElement)(
       SetSection,
       { key: "groups", title: t("Group chats · {count}", { count: roster.rooms.length }) },
-      roster.rooms.length === 0 ? (0, import_react34.createElement)(SetRow, { label: t("No group chats yet."), hint: t("A group chat lets several Bots work on one thing with you.") }) : roster.rooms.map((room2) => {
+      roster.rooms.length === 0 ? (0, import_react34.createElement)(SetRow, { label: t("هنوز گروه‌چتی نیست."), hint: t("یک گروه‌چت به چند بات اجازه می‌دهد با هم روی یک کار کنار شما کار کنند.") }) : roster.rooms.map((room2) => {
         const admin = roster.byId[room2.admin];
         return (0, import_react34.createElement)(
           "button",
@@ -12051,7 +12051,7 @@ function GroupsPage({ roster, actions, run }) {
             (0, import_react34.createElement)("span", { className: "bt-row-title" }, room2.name),
             (0, import_react34.createElement)("span", { className: "bt-tag" }, t("{count} members", { count: room2.members.length })),
             admin ? (0, import_react34.createElement)("span", { className: "bt-tag bt-tag-admin" }, (0, import_react34.createElement)(AdminStar), admin.name) : null,
-            room2.hidden ? (0, import_react34.createElement)("span", { className: "bt-tag" }, t("Hidden")) : null
+            room2.hidden ? (0, import_react34.createElement)("span", { className: "bt-tag" }, t("پنهان")) : null
           ),
           (0, import_react34.createElement)("span", { className: "bt-chevron" }, (0, import_react34.createElement)(ChevronRightIcon))
         );
@@ -12076,7 +12076,7 @@ function SettingsDialog({ page, id, roster, actions, useUpdate, leaving = false 
   const shown = pages.some(([key]) => key === page) ? page : "general";
   const usageFocus = shown === "usage" && id ? id : null;
   const label = t(pages.find(([key]) => key === shown)[1]);
-  const back = bot ? t("Back to Bots") : room2 ? t("Back to group chats") : usageFocus ? t("All usage") : null;
+  const back = bot ? t("بازگشت به بات‌ها") : room2 ? t("بازگشت به گروه‌چت‌ها") : usageFocus ? t("کل مصرف") : null;
   const nav = useGlide(shown, { axis: "y", selector: '[aria-current="page"]' });
   const main = (0, import_react34.useRef)(null);
   const [hasUsage, setHasUsage] = (0, import_react34.useState)();
@@ -12111,10 +12111,10 @@ function SettingsDialog({ page, id, roster, actions, useUpdate, leaving = false 
     (0, import_react34.createElement)("div", { className: "bt-scrim", onMouseDown: close }),
     (0, import_react34.createElement)(
       "div",
-      { className: "bt-settings", role: "dialog", "aria-modal": true, "aria-label": t("ApmixBot settings") },
+      { className: "bt-settings", role: "dialog", "aria-modal": true, "aria-label": t("تنظیمات اپ‌میکسبات") },
       (0, import_react34.createElement)(
         "nav",
-        { ref: nav.box, className: "bt-settings-nav", "aria-label": t("Settings pages") },
+        { ref: nav.box, className: "bt-settings-nav", "aria-label": t("صفحات تنظیمات") },
         (0, import_react34.createElement)("span", { ref: nav.thumb, className: "bt-thumb", "aria-hidden": true }),
         (0, import_react34.createElement)(SettingsSearch, { pages, roster, actions, hasUsage, canSchedule, leaving, onPick: pick, onFocus: () => setJump(null) }),
         pages.map(([key, text]) => (0, import_react34.createElement)("button", {
@@ -12132,7 +12132,7 @@ function SettingsDialog({ page, id, roster, actions, useUpdate, leaving = false 
             close();
             actions.openEngineSettings();
           }
-        }, (0, import_react34.createElement)(SlidersIcon), t("Engine settings")) : null
+        }, (0, import_react34.createElement)(SlidersIcon), t("تنظیمات موتور")) : null
       ),
       (0, import_react34.createElement)(
         "div",
@@ -12167,7 +12167,7 @@ function SettingsDialog({ page, id, roster, actions, useUpdate, leaving = false 
           (0, import_react34.createElement)(UsagePage, { roster, actions, focusId: usageFocus, onAvailable: setHasUsage })
         ) : null
       ),
-      (0, import_react34.createElement)("button", { type: "button", className: "bt-settings-close", "aria-label": t("Close settings"), onClick: close }, (0, import_react34.createElement)(CloseIcon))
+      (0, import_react34.createElement)("button", { type: "button", className: "bt-settings-close", "aria-label": t("بستن تنظیمات"), onClick: close }, (0, import_react34.createElement)(CloseIcon))
     )
   );
 }
@@ -12201,29 +12201,29 @@ function ContextMenu({ menu, roster, actions, leaving = false }) {
   const mainCount = (roster.mainBotIds ?? []).length;
   const groups = [
     [
-      isTile ? null : [entry.pinned ? t("Unpin") : t("Pin"), PinIcon, () => actions.setFlags(menu.id, { pinned: !entry.pinned })],
-      [t("Mark as Unread"), UnreadIcon, () => actions.markUnread(menu.id)]
+      isTile ? null : [entry.pinned ? t("برداشتن سنجاق") : t("سنجاق"), PinIcon, () => actions.setFlags(menu.id, { pinned: !entry.pinned })],
+      [t("علامت‌گذاری به‌عنوان ناخوانده"), UnreadIcon, () => actions.markUnread(menu.id)]
     ],
     [
-      bot ? [t("Rename Bot"), PencilIcon, () => actions.renameBot(bot.id)] : null,
-      bot ? [t("Edit Bot"), GearIcon, () => actions.openSettings("bots", bot.id)] : null,
-      room2 ? [t("Group settings"), GearIcon, () => actions.openSettings("groups", room2.id)] : null,
-      room2 ? [t("Rename group"), PencilIcon, () => actions.renameBot(room2.id)] : null,
-      bot ? [t("Duplicate"), DuplicateIcon, async () => {
+      bot ? [t("تغییر نام بات"), PencilIcon, () => actions.renameBot(bot.id)] : null,
+      bot ? [t("ویرایش بات"), GearIcon, () => actions.openSettings("bots", bot.id)] : null,
+      room2 ? [t("تنظیمات گروه"), GearIcon, () => actions.openSettings("groups", room2.id)] : null,
+      room2 ? [t("تغییر نام گروه"), PencilIcon, () => actions.renameBot(room2.id)] : null,
+      bot ? [t("تکثیر"), DuplicateIcon, async () => {
         const copy = await actions.duplicateBot(bot.id);
         actions.openSession(copy.id);
       }] : null,
-      bot && !isMainBot ? [t("Make Main Bot"), StarLineIcon, () => actions.setMain(bot.id, true)] : null,
-      bot && isMainBot && mainCount > 1 ? [t("Remove Main Bot role"), StarLineIcon, () => actions.setMain(bot.id, false)] : null
+      bot && !isMainBot ? [t("بات اصلی کن"), StarLineIcon, () => actions.setMain(bot.id, true)] : null,
+      bot && isMainBot && mainCount > 1 ? [t("حذف نقش بات اصلی"), StarLineIcon, () => actions.setMain(bot.id, false)] : null
     ],
-    [[t("Copy conversation ID"), CopyIcon, () => navigator.clipboard?.writeText(bot ? currentPart(bot) : menu.id)]],
+    [[t("کپی شناسهٔ گفتگو"), CopyIcon, () => navigator.clipboard?.writeText(bot ? currentPart(bot) : menu.id)]],
     [
-      bot ? [t("Clear conversation"), EraseIcon, async () => {
+      bot ? [t("پاک کردن گفتگو"), EraseIcon, async () => {
         await actions.clearChat(bot.id);
         actions.openSession(bot.id);
-      }, true, t("Click again to clear")] : null,
-      isMainBot ? null : [t("Hide from sidebar"), HideIcon, () => actions.setFlags(menu.id, { hidden: true })],
-      isMainBot ? null : [room2 ? t("Delete group") : t("Delete"), TrashIcon, () => bot ? actions.deleteBot(bot.id) : actions.deleteRoom(menu.id), true]
+      }, true, t("برای پاک کردن دوباره کلیک کنید")] : null,
+      isMainBot ? null : [t("پنهان از نوار کناری"), HideIcon, () => actions.setFlags(menu.id, { hidden: true })],
+      isMainBot ? null : [room2 ? t("حذف گروه") : t("حذف"), TrashIcon, () => bot ? actions.deleteBot(bot.id) : actions.deleteRoom(menu.id), true]
     ]
   ].map((group) => group.filter(Boolean)).filter((group) => group.length > 0);
   return (0, import_react35.createElement)(
@@ -12263,22 +12263,22 @@ function AgentMenu({ menu, roster, actions, leaving }) {
   if (agent === void 0) return null;
   const groups = menu.kind === "agent" ? [
     [
-      [agent.pinned ? t("Unpin") : t("Pin"), PinIcon, () => actions.setFlags(agent.id, { pinned: !agent.pinned })]
+      [agent.pinned ? t("برداشتن سنجاق") : t("سنجاق"), PinIcon, () => actions.setFlags(agent.id, { pinned: !agent.pinned })]
     ],
     [
-      [t("Remove Engine Agent"), TrashIcon, () => actions.removeAgent(agent.id), true]
+      [t("حذف ایجنت موتور"), TrashIcon, () => actions.removeAgent(agent.id), true]
     ]
   ] : [
     [
-      [t("Rename"), PencilIcon, () => actions.beginAgentRename(menu.id)]
+      [t("تغییر نام"), PencilIcon, () => actions.beginAgentRename(menu.id)]
     ],
     [
-      [t("Archive"), TrashIcon, () => actions.archiveAgentSession(agent.id, menu.id), true]
+      [t("بایگانی"), TrashIcon, () => actions.archiveAgentSession(agent.id, menu.id), true]
     ]
   ];
   return (0, import_react35.createElement)(
     "div",
-    { ref, className: "bt-menu", role: "menu", "aria-label": menu.kind === "agent" ? "Engine Agent" : t("Session actions"), style: place, "data-leaving": leaving || void 0 },
+    { ref, className: "bt-menu", role: "menu", "aria-label": menu.kind === "agent" ? "ایجنت موتور" : t("عملیات جلسه"), style: place, "data-leaving": leaving || void 0 },
     groups.map((group, index) => (0, import_react35.createElement)(
       import_react35.Fragment,
       { key: index },
@@ -12427,9 +12427,9 @@ function ApprovalCard({ approval, bot, actions }) {
     approval.answerable ? (0, import_react36.createElement)(
       "div",
       { className: "bt-mw-actions" },
-      (0, import_react36.createElement)("button", { type: "button", className: "bt-q-btn", disabled: busy, onClick: () => answer("reject") }, approval.always ? t("Decline") : t("Reject")),
-      approval.always ? (0, import_react36.createElement)("button", { type: "button", className: "bt-q-btn", disabled: busy, onClick: () => answer("always") }, t("Always allow")) : null,
-      (0, import_react36.createElement)("button", { type: "button", className: "bt-q-submit", disabled: busy, onClick: () => answer("allow") }, t("Allow once"))
+      (0, import_react36.createElement)("button", { type: "button", className: "bt-q-btn", disabled: busy, onClick: () => answer("reject") }, approval.always ? t("رد کردن") : t("رد کردن")),
+      approval.always ? (0, import_react36.createElement)("button", { type: "button", className: "bt-q-btn", disabled: busy, onClick: () => answer("always") }, t("همیشه اجازه بده")) : null,
+      (0, import_react36.createElement)("button", { type: "button", className: "bt-q-submit", disabled: busy, onClick: () => answer("allow") }, t("فقط یک بار"))
     ) : (0, import_react36.createElement)(
       "div",
       { className: "bt-mw-actions" },
@@ -12438,9 +12438,9 @@ function ApprovalCard({ approval, bot, actions }) {
   );
 }
 function MemberState({ entry, bot, room: room2, roster }) {
-  if (entry?.state === "ask") return stateLine("bt-member-state bt-mw-ask", entry.approvals[0].at, t("Waiting for your approval"));
+  if (entry?.state === "ask") return stateLine("bt-member-state bt-mw-ask", entry.approvals[0].at, t("در انتظار تأیید شما"));
   if (entry?.state !== "work") return bot.role ? stateLine("bt-member-state", void 0, bot.role) : null;
-  const where = entry.doing.roomId === room2.id ? "" : entry.doing.roomId ? t("in {name}", { name: roster.roomsById[entry.doing.roomId]?.name ?? t("a group chat") }) : t("in its own chat");
+  const where = entry.doing.roomId === room2.id ? "" : entry.doing.roomId ? t("in {name}", { name: roster.roomsById[entry.doing.roomId]?.name ?? t("یک گروه‌چت") }) : t("در گفتگوی خصوصی‌اش");
   return stateLine("bt-member-state", entry.doing.since, (0, import_react36.createElement)(Shimmer, null, `${workPhrase(entry.doing)}…`), where ? ` ${where}` : "");
 }
 function StopMemberWork({ entry, bot, room: room2, actions }) {
@@ -12450,7 +12450,7 @@ function StopMemberWork({ entry, bot, room: room2, actions }) {
     setStopping(true);
     void Promise.resolve(actions.stopMemberWork(room2.id, bot.id)).catch((error) => actions.reportError(error, "stop")).finally(() => setStopping(false));
   };
-  return (0, import_react36.createElement)("button", { type: "button", className: "bt-member-stop", disabled: stopping, "aria-label": `${t("Stop")} · ${bot.name}`, onClick: stop }, t("Stop"));
+  return (0, import_react36.createElement)("button", { type: "button", className: "bt-member-stop", disabled: stopping, "aria-label": `${t("توقف")} · ${bot.name}`, onClick: stop }, t("توقف"));
 }
 function MemberApprovals({ entry, bot, actions }) {
   if (entry?.state !== "ask") return null;
@@ -12520,12 +12520,12 @@ function transcriptOf(list, id, name, hiddenTurns = []) {
   const lines = [];
   for (const entry of outline) {
     if (hiddenTurns.includes(entry.turn)) continue;
-    if (entry.prompt && !HEADER.test(entry.prompt)) lines.push(`**${t("You")}:** ${entry.prompt.trim()}`);
+    if (entry.prompt && !HEADER.test(entry.prompt)) lines.push(`**${t("شما")}:** ${entry.prompt.trim()}`);
     if (entry.response) lines.push(`**${name}:** ${stripHeader(entry.response).trim()}`);
   }
   return lines.join("\n\n");
 }
-var TAB_LABELS = { details: "Details", browser: "Browser" };
+var TAB_LABELS = { details: "جزئیات", browser: "مرورگر" };
 var hostOf = (url) => {
   try {
     return new URL(url).hostname.replace(/^www\./, "");
@@ -12541,7 +12541,7 @@ function PermissionRow({ bot, roster, actions, run }) {
   return (0, import_react37.createElement)(
     "div",
     { className: "bt-drawer-permission" },
-    (0, import_react37.createElement)("div", { className: "bt-section-title" }, t("Permissions")),
+    (0, import_react37.createElement)("div", { className: "bt-section-title" }, t("مجوزها")),
     // A Bot without its own preset may run on another one set in the engine, so its first pick always applies.
     (0, import_react37.createElement)(PermissionPicker, { catalog, saved: bot.permission ?? catalog.defaultPreset, repick: bot.permission === void 0, onPick: (permission) => run(actions.updateBot(bot.id, { permission })) })
   );
@@ -12581,7 +12581,7 @@ function BrowserCards({ bot, sessionId, roster, actions, useBrowserTabs, useBrow
     actions.browserEnsure?.(bot.id);
   }, [bot.id]);
   if (roster.browser !== true || !actions.browserShow) {
-    return (0, import_react37.createElement)("div", { className: "bt-muted" }, t("The browser needs a desktop shell with a browser panel."));
+    return (0, import_react37.createElement)("div", { className: "bt-muted" }, t("مرورگر به میزبان دسکتاپی با پنل مرورگر نیاز دارد."));
   }
   if (state.ids.length === 0) {
     return (0, import_react37.createElement)(
@@ -12590,7 +12590,7 @@ function BrowserCards({ bot, sessionId, roster, actions, useBrowserTabs, useBrow
       (0, import_react37.createElement)(BotMark, { bot, size: 40, state: "idle", live: true }),
       (0, import_react37.createElement)("div", { className: "bt-browser-empty-title" }, t("{name}'s browser", { name: bot.name })),
       (0, import_react37.createElement)("div", { className: "bt-muted" }, t("Open a page here and {name} can read it with you. Logins and cookies stay with {name}; other Bots never see them.", { name: bot.name })),
-      (0, import_react37.createElement)("button", { type: "button", className: "bt-browser-retry", onClick: () => actions.openBrowser(sessionId) }, t("Open browser"))
+      (0, import_react37.createElement)("button", { type: "button", className: "bt-browser-retry", onClick: () => actions.openBrowser(sessionId) }, t("باز کردن مرورگر"))
     );
   }
   return (0, import_react37.createElement)(
@@ -12598,7 +12598,7 @@ function BrowserCards({ bot, sessionId, roster, actions, useBrowserTabs, useBrow
     { className: "bt-bcards" },
     state.ids.map((tabId, index) => {
       const page = pages[tabId] ?? {};
-      const label = page.title || shortUrl(page.url) || t("New tab");
+      const label = page.title || shortUrl(page.url) || t("زبانهٔ جدید");
       return (0, import_react37.createElement)(
         "div",
         { key: tabId, className: "bt-bcard", "data-active": state.active === tabId || void 0, style: { animationDelay: `${index * 30}ms` } },
@@ -12615,8 +12615,8 @@ function BrowserCards({ bot, sessionId, roster, actions, useBrowserTabs, useBrow
         (0, import_react37.createElement)("button", {
           type: "button",
           className: "bt-bcard-x",
-          "aria-label": t("Close tab"),
-          title: t("Close tab"),
+          "aria-label": t("بستن زبانه"),
+          title: t("بستن زبانه"),
           onClick: () => {
             void actions.browserCloseTab(bot.id, tabId);
           }
@@ -12630,10 +12630,10 @@ function BrowserCards({ bot, sessionId, roster, actions, useBrowserTabs, useBrow
         )
       );
     }),
-    (0, import_react37.createElement)("button", { type: "button", className: "bt-bcard-new", style: { animationDelay: `${state.ids.length * 30}ms` }, onClick: () => actions.browserNewTab(sessionId) }, (0, import_react37.createElement)(PlusIcon), t("New tab"))
+    (0, import_react37.createElement)("button", { type: "button", className: "bt-bcard-new", style: { animationDelay: `${state.ids.length * 30}ms` }, onClick: () => actions.browserNewTab(sessionId) }, (0, import_react37.createElement)(PlusIcon), t("زبانهٔ جدید"))
   );
 }
-function About({ text, title = "About" }) {
+function About({ text, title = "درباره" }) {
   const [open, setOpen] = (0, import_react37.useState)(false);
   const long = text.split("\n").length > 5 || text.length > 240;
   const body = (0, import_react37.useRef)(null);
@@ -12643,7 +12643,7 @@ function About({ text, title = "About" }) {
     null,
     (0, import_react37.createElement)("div", { className: "bt-section-title" }, t(title)),
     (0, import_react37.createElement)("div", { ref: body, className: "bt-about", "data-open": open || void 0 }, text),
-    long ? (0, import_react37.createElement)("button", { type: "button", className: "bt-more", onClick: () => setOpen((value) => !value) }, open ? t("Show less") : t("Show more")) : null
+    long ? (0, import_react37.createElement)("button", { type: "button", className: "bt-more", onClick: () => setOpen((value) => !value) }, open ? t("نمایش کمتر") : t("نمایش بیشتر")) : null
   );
 }
 var PILE_MAX = 4;
@@ -12677,7 +12677,7 @@ function MemberRow({ member, entry, room: room2, roster, actions }) {
             "span",
             { className: "bt-member-line" },
             (0, import_react37.createElement)("span", { className: "bt-member-name" }, member.name),
-            room2.admin === member.id ? (0, import_react37.createElement)("span", { className: "bt-tag" }, t("Admin")) : null
+            room2.admin === member.id ? (0, import_react37.createElement)("span", { className: "bt-tag" }, t("مدیر")) : null
           ),
           (0, import_react37.createElement)(MemberState, { entry, bot: member, room: room2, roster })
         )
@@ -12691,7 +12691,7 @@ function GroupOverview({ room: room2, roster, actions, usage, useWork, openSetti
   const members = room2.members.map((id) => roster.byId[id]).filter(Boolean);
   const { entries: entries2 } = useMemberWork(room2, useWork);
   return [
-    room2.notice ? (0, import_react37.createElement)(About, { key: "notice", title: "Notice", text: room2.notice }) : (0, import_react37.createElement)("button", { key: "notice", type: "button", className: "bt-more", onClick: openSettings }, t("Add a notice in group settings")),
+    room2.notice ? (0, import_react37.createElement)(About, { key: "notice", title: "اطلاع‌رسانی", text: room2.notice }) : (0, import_react37.createElement)("button", { key: "notice", type: "button", className: "bt-more", onClick: openSettings }, t("افزودن اطلاع‌رسانی در تنظیمات گروه")),
     (0, import_react37.createElement)(
       "div",
       { key: "members" },
@@ -12708,20 +12708,20 @@ function GroupOverview({ room: room2, roster, actions, usage, useWork, openSetti
     (0, import_react37.createElement)(
       "div",
       { key: "mode" },
-      (0, import_react37.createElement)("div", { className: "bt-section-title" }, t("Who answers")),
-      (0, import_react37.createElement)("div", { className: "bt-kv" }, (0, import_react37.createElement)("span", null, t(ROOM_MODES.find(([id]) => id === shownMode(room2, roster))?.[1] ?? "Everyone")))
+      (0, import_react37.createElement)("div", { className: "bt-section-title" }, t("چه کسی پاسخ می‌دهد")),
+      (0, import_react37.createElement)("div", { className: "bt-kv" }, (0, import_react37.createElement)("span", null, t(ROOM_MODES.find(([id]) => id === shownMode(room2, roster))?.[1] ?? "همه")))
     ),
     room2.permission ? (0, import_react37.createElement)(
       "div",
       { key: "permission" },
-      (0, import_react37.createElement)("div", { className: "bt-section-title" }, t("Permissions")),
+      (0, import_react37.createElement)("div", { className: "bt-section-title" }, t("مجوزها")),
       (0, import_react37.createElement)("div", { className: "bt-kv" }, (0, import_react37.createElement)("span", { className: presetDanger(room2.permission) ? "bt-perm-danger" : void 0 }, presetName(room2.permission, roster.permissions)))
     ) : null,
     roster.memory === false ? null : (0, import_react37.createElement)(MemoryRow, { key: "memory", owner: { id: room2.id, name: room2.name, group: true }, actions }),
     usage ? (0, import_react37.createElement)(
       "div",
       { key: "usage" },
-      (0, import_react37.createElement)("div", { className: "bt-section-title" }, t("Usage")),
+      (0, import_react37.createElement)("div", { className: "bt-section-title" }, t("مصرف")),
       (0, import_react37.createElement)("div", { className: "bt-kv" }, (0, import_react37.createElement)("span", null, room2.name), (0, import_react37.createElement)("span", null, usage))
     ) : null
   ];
@@ -12748,7 +12748,7 @@ function DetailsDrawer({ sessionId, startRenaming, startTab, hasStrip, roster, a
   const bot = owner;
   const running = useSessionStatus((map) => map.get(part)?.running === true);
   const doing = useActivity((map) => map[bot?.id ?? sessionId]);
-  const transcript = useSessions((list) => transcriptOf(list, part, bot?.name ?? room2?.name ?? t("Bot"), roster.exchangeTurns[part]));
+  const transcript = useSessions((list) => transcriptOf(list, part, bot?.name ?? room2?.name ?? t("بات"), roster.exchangeTurns[part]));
   const usage = useSessions((list) => usageOf(list, [part, ...bot?.parts ?? room2?.parts ?? []]));
   const run = (promise) => Promise.resolve(promise).then(() => {
     setError("");
@@ -12769,9 +12769,9 @@ function DetailsDrawer({ sessionId, startRenaming, startTab, hasStrip, roster, a
       (0, import_react37.createElement)(
         "div",
         { key: "head", className: "bt-subhead", "data-move": move },
-        (0, import_react37.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("Back to details"), onClick: () => setView("overview") }, (0, import_react37.createElement)(ChevronLeftIcon)),
-        (0, import_react37.createElement)("span", { className: "bt-subhead-title" }, bot ? t("Settings") : t("Group settings")),
-        hasStrip ? null : (0, import_react37.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("Close details"), onClick: close }, (0, import_react37.createElement)(CloseIcon))
+        (0, import_react37.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("بازگشت به جزئیات"), onClick: () => setView("overview") }, (0, import_react37.createElement)(ChevronLeftIcon)),
+        (0, import_react37.createElement)("span", { className: "bt-subhead-title" }, bot ? t("تنظیمات") : t("تنظیمات گروه")),
+        hasStrip ? null : (0, import_react37.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("بستن جزئیات"), onClick: close }, (0, import_react37.createElement)(CloseIcon))
       ),
       (0, import_react37.createElement)(
         "div",
@@ -12784,15 +12784,15 @@ function DetailsDrawer({ sessionId, startRenaming, startTab, hasStrip, roster, a
   const top = (0, import_react37.createElement)(
     "div",
     { className: "bt-drawer-top", "data-move": side },
-    bot || room2 ? (0, import_react37.createElement)("button", { type: "button", className: "bt-round", "aria-label": bot ? t("Edit Bot") : t("Group settings"), title: bot ? t("Edit Bot") : t("Group settings"), "data-info-row": "settings", onClick: () => setView("settings") }, (0, import_react37.createElement)(GearIcon)) : null,
-    bot && roster.browser === true && actions.openBrowser ? (0, import_react37.createElement)("button", { type: "button", className: "bt-round", "aria-label": t("Open browser"), title: t("Open this Bot's browser"), onClick: () => actions.openBrowser(sessionId) }, (0, import_react37.createElement)(GlobeIcon)) : null,
-    bot || room2 ? (0, import_react37.createElement)("button", { type: "button", className: "bt-round", "aria-label": copied ? t("Copied conversation") : t("Share conversation"), title: copied ? t("Copied") : t("Copy conversation as Markdown"), disabled: !transcript || !globalThis.navigator?.clipboard?.writeText, onClick: share }, copied ? (0, import_react37.createElement)("span", { key: "copied", className: "bt-pop-in" }, "✓") : (0, import_react37.createElement)(ShareIcon)) : null,
-    hasStrip ? null : (0, import_react37.createElement)("button", { type: "button", className: "bt-round", "aria-label": t("Close details"), onClick: close }, (0, import_react37.createElement)(CloseIcon))
+    bot || room2 ? (0, import_react37.createElement)("button", { type: "button", className: "bt-round", "aria-label": bot ? t("ویرایش بات") : t("تنظیمات گروه"), title: bot ? t("ویرایش بات") : t("تنظیمات گروه"), "data-info-row": "settings", onClick: () => setView("settings") }, (0, import_react37.createElement)(GearIcon)) : null,
+    bot && roster.browser === true && actions.openBrowser ? (0, import_react37.createElement)("button", { type: "button", className: "bt-round", "aria-label": t("باز کردن مرورگر"), title: t("باز کردن مرورگر این بات"), onClick: () => actions.openBrowser(sessionId) }, (0, import_react37.createElement)(GlobeIcon)) : null,
+    bot || room2 ? (0, import_react37.createElement)("button", { type: "button", className: "bt-round", "aria-label": copied ? t("گفتگوی کپی‌شده") : t("اشتراک گفتگو"), title: copied ? t("کپی شد") : t("کپی گفتگو به‌صورت Markdown"), disabled: !transcript || !globalThis.navigator?.clipboard?.writeText, onClick: share }, copied ? (0, import_react37.createElement)("span", { key: "copied", className: "bt-pop-in" }, "✓") : (0, import_react37.createElement)(ShareIcon)) : null,
+    hasStrip ? null : (0, import_react37.createElement)("button", { type: "button", className: "bt-round", "aria-label": t("بستن جزئیات"), onClick: close }, (0, import_react37.createElement)(CloseIcon))
   );
   if (!bot && !room2) {
     return [
       (0, import_react37.createElement)(import_react37.Fragment, { key: "top" }, top),
-      (0, import_react37.createElement)("div", { key: "body", className: "bt-drawer-body" }, (0, import_react37.createElement)("div", { className: "bt-muted" }, t("This conversation is not part of your Bot team.")))
+      (0, import_react37.createElement)("div", { key: "body", className: "bt-drawer-body" }, (0, import_react37.createElement)("div", { className: "bt-muted" }, t("این گفتگو جزو تیم بات شما نیست.")))
     ];
   }
   const current = bot?.name ?? room2.name;
@@ -12815,8 +12815,8 @@ function DetailsDrawer({ sessionId, startRenaming, startTab, hasStrip, roster, a
         className: "bt-drawer-name-input",
         autoFocus: true,
         value: draftName,
-        "aria-label": bot ? t("Bot name") : t("Group name"),
-        placeholder: room2 ? t("Name after members") : void 0,
+        "aria-label": bot ? t("نام بات") : t("نام گروه"),
+        placeholder: room2 ? t("نام‌گذاری بر اساس اعضا") : void 0,
         onChange: (event) => setDraftName(event.target.value),
         onBlur: saveName,
         onKeyDown: (event) => {
@@ -12826,7 +12826,7 @@ function DetailsDrawer({ sessionId, startRenaming, startTab, hasStrip, roster, a
             setEditing(false);
           }
         }
-      }) : (0, import_react37.createElement)("button", { type: "button", className: "bt-drawer-name", "aria-label": t("Rename {name}", { name: current }), title: t("Rename"), onClick: () => {
+      }) : (0, import_react37.createElement)("button", { type: "button", className: "bt-drawer-name", "aria-label": t("Rename {name}", { name: current }), title: t("تغییر نام"), onClick: () => {
         setDraftName(room2 && !room2.named ? "" : current);
         setEditing(true);
       } }, current),
@@ -12848,7 +12848,7 @@ function DetailsDrawer({ sessionId, startRenaming, startTab, hasStrip, roster, a
         (0, import_react37.createElement)(
           "div",
           { key: "model", className: "bt-drawer-model" },
-          (0, import_react37.createElement)("div", { className: "bt-section-title" }, t("Model")),
+          (0, import_react37.createElement)("div", { className: "bt-section-title" }, t("مدل")),
           (0, import_react37.createElement)(ModelMenu, { bot, roster, actions, run, wide: true }),
           modelOf(bot, roster) ? null : (0, import_react37.createElement)("div", { className: "bt-note" }, t("Pick a model and {name} can start.", { name: bot.name }))
         ),
@@ -12856,15 +12856,15 @@ function DetailsDrawer({ sessionId, startRenaming, startTab, hasStrip, roster, a
         (0, import_react37.createElement)(
           "div",
           { key: "folder", className: "bt-drawer-model" },
-          (0, import_react37.createElement)("div", { className: "bt-section-title" }, t("Working folder")),
+          (0, import_react37.createElement)("div", { className: "bt-section-title" }, t("پوشهٔ کاری")),
           (0, import_react37.createElement)(FolderMenu, { value: bot.workDir, actions, run, wide: true, onPick: (workDir) => run(actions.updateBot(bot.id, { workDir })) })
         ),
-        bot.instructions ? (0, import_react37.createElement)(About, { key: "about", text: bot.instructions }) : (0, import_react37.createElement)("button", { key: "about", type: "button", className: "bt-more", onClick: () => setView("settings") }, t("Add instructions in Bot settings")),
+        bot.instructions ? (0, import_react37.createElement)(About, { key: "about", text: bot.instructions }) : (0, import_react37.createElement)("button", { key: "about", type: "button", className: "bt-more", onClick: () => setView("settings") }, t("افزودن دستورالعمل در تنظیمات بات")),
         roster.memory === false ? null : (0, import_react37.createElement)(MemoryRow, { key: "memory", owner: { id: bot.id, name: bot.name }, actions }),
         usage ? (0, import_react37.createElement)(
           "div",
           { key: "usage" },
-          (0, import_react37.createElement)("div", { className: "bt-section-title" }, t("Usage")),
+          (0, import_react37.createElement)("div", { className: "bt-section-title" }, t("مصرف")),
           (0, import_react37.createElement)("div", { className: "bt-kv" }, (0, import_react37.createElement)("span", null, bot.name), (0, import_react37.createElement)("span", null, usage))
         ) : null,
         (0, import_react37.createElement)(ScheduleSummary, { key: "routines", bot, actions })
@@ -12960,7 +12960,7 @@ var chatRoom = {
 };
 var shortAddress = (url) => String(url ?? "").replace(/^https?:\/\//i, "").replace(/^www\./i, "").replace(/\/$/, "");
 var reducedMotion2 = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-var tabLabel = (page) => page.title || shortAddress(page.url) || t("New tab");
+var tabLabel = (page) => page.title || shortAddress(page.url) || t("زبانهٔ جدید");
 function PanelStrip({ bot, subject, view, ids, active, reading, onView, actions, useBrowserPages }) {
   const pages = useBrowserPages((map) => map);
   const wrap = (0, import_react38.useRef)(null);
@@ -13012,7 +13012,7 @@ function PanelStrip({ bot, subject, view, ids, active, reading, onView, actions,
   }, []);
   return (0, import_react38.createElement)(
     "div",
-    { className: "bt-ptabs", role: "tablist", "aria-label": t("Panel tabs") },
+    { className: "bt-ptabs", role: "tablist", "aria-label": t("زبانه‌های پنل") },
     (0, import_react38.createElement)(
       "div",
       { className: "bt-ptabs-in", ref: wrap },
@@ -13041,7 +13041,7 @@ function PanelStrip({ bot, subject, view, ids, active, reading, onView, actions,
             "aria-selected": on,
             "data-tab": tabId,
             className: "bt-ptab",
-            title: page.url || t("New tab"),
+            title: page.url || t("زبانهٔ جدید"),
             onClick: () => {
               actions.browserActivate(bot.id, tabId);
               onView("browser");
@@ -13058,8 +13058,8 @@ function PanelStrip({ bot, subject, view, ids, active, reading, onView, actions,
           (0, import_react38.createElement)("span", {
             className: "bt-ptab-x",
             role: "button",
-            "aria-label": t("Close tab"),
-            title: t("Close tab"),
+            "aria-label": t("بستن زبانه"),
+            title: t("بستن زبانه"),
             onClick: (event) => {
               event.stopPropagation();
               void actions.browserCloseTab(bot.id, tabId);
@@ -13070,8 +13070,8 @@ function PanelStrip({ bot, subject, view, ids, active, reading, onView, actions,
       (0, import_react38.createElement)("span", { ref: ind, className: "bt-ptab-ind", "aria-hidden": true })
     ),
     // New tab and Close stay outside the scrolling tabs, so a narrow panel keeps both.
-    (0, import_react38.createElement)("button", { type: "button", className: "bt-ptab-new", "aria-label": t("New tab"), title: t("New tab"), onClick: () => actions.browserNewTab(subject) }, (0, import_react38.createElement)(PlusTabIcon)),
-    (0, import_react38.createElement)("button", { type: "button", className: "bt-icon-btn bt-ptab-close", "aria-label": t("Close panel"), title: t("Close panel"), onClick: () => actions.closePanel() }, (0, import_react38.createElement)(CloseIcon2))
+    (0, import_react38.createElement)("button", { type: "button", className: "bt-ptab-new", "aria-label": t("زبانهٔ جدید"), title: t("زبانهٔ جدید"), onClick: () => actions.browserNewTab(subject) }, (0, import_react38.createElement)(PlusTabIcon)),
+    (0, import_react38.createElement)("button", { type: "button", className: "bt-icon-btn bt-ptab-close", "aria-label": t("بستن پنل"), title: t("بستن پنل"), onClick: () => actions.closePanel() }, (0, import_react38.createElement)(CloseIcon2))
   );
 }
 function BrowserView({ bot, tabId, leaving, landed, actions, useBrowserPages }) {
@@ -13128,14 +13128,14 @@ function BrowserView({ bot, tabId, leaving, landed, actions, useBrowserPages }) 
     (0, import_react38.createElement)(
       "div",
       { className: "bt-browser-bar" },
-      (0, import_react38.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("Back"), title: t("Back"), disabled: !page.canGoBack, onClick: () => actions.browserCommand(tabId, "back") }, (0, import_react38.createElement)(BackIcon)),
-      (0, import_react38.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("Forward"), title: t("Forward"), disabled: !page.canGoForward, onClick: () => actions.browserCommand(tabId, "forward") }, (0, import_react38.createElement)(ForwardIcon)),
+      (0, import_react38.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("بازگشت"), title: t("بازگشت"), disabled: !page.canGoBack, onClick: () => actions.browserCommand(tabId, "back") }, (0, import_react38.createElement)(BackIcon)),
+      (0, import_react38.createElement)("button", { type: "button", className: "bt-icon-btn", "aria-label": t("بازارسال"), title: t("بازارسال"), disabled: !page.canGoForward, onClick: () => actions.browserCommand(tabId, "forward") }, (0, import_react38.createElement)(ForwardIcon)),
       (0, import_react38.createElement)("button", {
         type: "button",
         className: "bt-icon-btn",
         disabled: !page.url,
-        "aria-label": page.loading ? t("Stop") : t("Reload"),
-        title: page.loading ? t("Stop") : t("Reload"),
+        "aria-label": page.loading ? t("توقف") : t("بازآوری"),
+        title: page.loading ? t("توقف") : t("بازآوری"),
         onClick: () => actions.browserCommand(tabId, page.loading ? "stop" : "reload")
       }, (0, import_react38.createElement)(page.loading ? StopIcon : ReloadIcon)),
       (0, import_react38.createElement)(
@@ -13147,8 +13147,8 @@ function BrowserView({ bot, tabId, leaving, landed, actions, useBrowserPages }) 
           type: "text",
           spellCheck: false,
           autoComplete: "off",
-          "aria-label": t("Address"),
-          placeholder: t("Search or enter address"),
+          "aria-label": t("نشانی"),
+          placeholder: t("جست‌وجو یا وارد کردن نشانی"),
           value: editing ? draft : shortAddress(page.url),
           onFocus: (event) => {
             setDraft(page.url);
@@ -13178,7 +13178,7 @@ function BrowserView({ bot, tabId, leaving, landed, actions, useBrowserPages }) 
         (0, import_react38.createElement)("div", { className: "bt-browser-empty-text" }, t(page.error)),
         page.url ? (0, import_react38.createElement)("button", { type: "button", className: "bt-browser-retry", onClick: () => {
           void actions.browserNavigate(tabId, page.url);
-        } }, t("Try again")) : null
+        } }, t("دوباره تلاش کنید")) : null
       ) : !page.url ? (0, import_react38.createElement)(
         "div",
         { className: "bt-browser-empty" },
@@ -13391,7 +13391,7 @@ function BotPanel({ pane, leaving, roster, actions, useSessions, useSessionStatu
       ref: root,
       className: "bt-panel",
       "data-view": view,
-      "aria-label": view === "browser" && bot ? t("{name}'s browser", { name: bot.name }) : t("Conversation details"),
+      "aria-label": view === "browser" && bot ? t("{name}'s browser", { name: bot.name }) : t("جزئیات گفتگو"),
       "data-leaving": leaving || void 0,
       "aria-hidden": leaving || void 0,
       "data-settling": settling || void 0,
@@ -13402,7 +13402,7 @@ function BotPanel({ pane, leaving, roster, actions, useSessions, useSessionStatu
         if (event.target === event.currentTarget) setLanded(true);
       }
     },
-    leaving ? null : (0, import_react38.createElement)("div", { className: "bt-panel-grip", role: "separator", "aria-orientation": "vertical", "aria-label": t("Resize panel"), onPointerDown: startResize }),
+    leaving ? null : (0, import_react38.createElement)("div", { className: "bt-panel-grip", role: "separator", "aria-orientation": "vertical", "aria-label": t("تغییر اندازهٔ پنل"), onPointerDown: startResize }),
     // Over the whole window while dragging: the cursor stays a resize cursor and the
     // pages underneath (the chat, the guest) see no pointer.
     dragging ? (0, import_react_dom8.createPortal)((0, import_react38.createElement)("div", { className: "bt-drag-shield", "aria-hidden": true }), document.body) : null,
@@ -13962,7 +13962,7 @@ var PREVIEW_SCRIPT = `(() => {
 })()`;
 var EMPTY = { url: "", title: "", favicon: null, loading: false, canGoBack: false, canGoForward: false, error: null, live: false, excerpt: "" };
 var METADATA_HOST = /^(169\.254\.\d+\.\d+|\[fd00:ec2::254\]|metadata\.google\.internal)$/i;
-var BLOCKED = "Cloud metadata addresses do not open here.";
+var BLOCKED = "نشانی‌های فرادادهٔ ابری اینجا باز نمی‌شوند.";
 var blockedAddress = (url) => URL.canParse(url) && METADATA_HOST.test(new URL(url).hostname);
 function browserAddress(input) {
   const text = String(input ?? "").trim();
@@ -14120,7 +14120,7 @@ function createBotBrowsers({ bridge, createSource: createSource2, storage = glob
     element.addEventListener("render-process-gone", () => {
       if (views.get(tabId) === void 0) return;
       void release(tabId);
-      publish2(tabId, { loading: false, error: "The page crashed." });
+      publish2(tabId, { loading: false, error: "صفحه کرش کرد." });
     }, { signal });
     views.set(tabId, entry);
     ensureLayer().append(element);
@@ -14228,7 +14228,7 @@ function createBotBrowsers({ bridge, createSource: createSource2, storage = glob
   async function navigate(tabId, input) {
     const url = browserAddress(input);
     if (url === null || blockedAddress(url)) {
-      publish2(tabId, { error: url === null ? "Only http and https addresses open here." : BLOCKED });
+      publish2(tabId, { error: url === null ? "فقط نشانی‌های http و https اینجا باز می‌شوند." : BLOCKED });
       return false;
     }
     const entry = await open(tabId);
@@ -14299,10 +14299,10 @@ function createBotBrowsers({ bridge, createSource: createSource2, storage = glob
     async read(botId) {
       const tabId = activeTab(botId);
       const entry = tabId ? views.get(tabId) : void 0;
-      if (!entry?.ready) throw new Error("This Bot has no browser page open.");
+      if (!entry?.ready) throw new Error("این بات صفحهٔ مرورگری باز ندارد.");
       let timer;
       const timeout = new Promise((_, reject) => {
-        timer = setTimeout(() => reject(new Error("The page took too long to read.")), READ_TIMEOUT_MS);
+        timer = setTimeout(() => reject(new Error("خواندن صفحه بیش از حد طول کشید.")), READ_TIMEOUT_MS);
       });
       try {
         return await Promise.race([entry.element.executeJavaScript(READ_PAGE_SCRIPT), timeout]);
@@ -14458,9 +14458,9 @@ function AppApprovalCard({ approval, bot, actions }) {
     (0, import_react41.createElement)(
       "div",
       { className: "bt-q-foot" },
-      (0, import_react41.createElement)("button", { type: "button", className: "bt-q-btn", disabled: busy, onClick: () => answer("reject") }, t("Decline")),
-      approval.always ? (0, import_react41.createElement)("button", { type: "button", className: "bt-q-btn", disabled: busy, title: t("Bots use {tool} of {app} from now on without asking", { tool: approval.tool, app: approval.app }), onClick: () => answer("always") }, t("Always allow")) : null,
-      (0, import_react41.createElement)("button", { type: "button", className: "bt-q-submit", disabled: busy, onClick: () => answer("allow") }, t("Allow once"))
+      (0, import_react41.createElement)("button", { type: "button", className: "bt-q-btn", disabled: busy, onClick: () => answer("reject") }, t("رد کردن")),
+      approval.always ? (0, import_react41.createElement)("button", { type: "button", className: "bt-q-btn", disabled: busy, title: t("Bots use {tool} of {app} from now on without asking", { tool: approval.tool, app: approval.app }), onClick: () => answer("always") }, t("همیشه اجازه بده")) : null,
+      (0, import_react41.createElement)("button", { type: "button", className: "bt-q-submit", disabled: busy, onClick: () => answer("allow") }, t("فقط یک بار"))
     )
   );
 }
@@ -14476,8 +14476,8 @@ function AppLinkCard({ link, actions }) {
     (0, import_react41.createElement)(
       "div",
       { className: "bt-q-foot" },
-      (0, import_react41.createElement)("button", { type: "button", className: "bt-q-btn", disabled: busy, onClick: () => run(() => actions.dismissAppLink(link.id)) }, t("Done")),
-      (0, import_react41.createElement)("a", { className: "bt-q-submit bt-ap-open", href: link.url, target: "_blank", rel: "noopener noreferrer" }, t("Open link"))
+      (0, import_react41.createElement)("button", { type: "button", className: "bt-q-btn", disabled: busy, onClick: () => run(() => actions.dismissAppLink(link.id)) }, t("انجام شد")),
+      (0, import_react41.createElement)("a", { className: "bt-q-submit bt-ap-open", href: link.url, target: "_blank", rel: "noopener noreferrer" }, t("باز کردن پیوند"))
     )
   );
 }
@@ -14569,7 +14569,7 @@ function CopyButton({ text }) {
       setTimeout(() => setCopied(false), 1e3);
     });
   };
-  return (0, import_react42.createElement)("button", { type: "button", className: "bt-tool", "aria-label": copied ? t("Copied") : t("Copy"), title: copied ? t("Copied") : t("Copy"), onClick: copy }, copied ? (0, import_react42.createElement)(CheckIcon) : (0, import_react42.createElement)(CopyIcon));
+  return (0, import_react42.createElement)("button", { type: "button", className: "bt-tool", "aria-label": copied ? t("کپی شد") : t("کپی"), title: copied ? t("کپی شد") : t("کپی"), onClick: copy }, copied ? (0, import_react42.createElement)(CheckIcon) : (0, import_react42.createElement)(CopyIcon));
 }
 var clock3 = (time) => typeof time === "number" ? new Date(time).toLocaleTimeString(dateLocale(), { hour: "numeric", minute: "2-digit" }) : void 0;
 function UserMessageCell({ node, sessionId, useRoster, actions, renderMessageImages, openFile, openSkill }) {
@@ -14594,7 +14594,7 @@ function UserMessageCell({ node, sessionId, useRoster, actions, renderMessageIma
         { className: "bt-ubody", title: clock3(data.time), "data-folded": folded || void 0 },
         control ? (0, import_react42.createElement)("div", { className: "bt-fold-body" }, body) : body,
         control,
-        rest.map((block, index) => ui.JsonBlock ? (0, import_react42.createElement)(ui.JsonBlock, { key: index, label: t("Content"), payload: block }) : null)
+        rest.map((block, index) => ui.JsonBlock ? (0, import_react42.createElement)(ui.JsonBlock, { key: index, label: t("محتوا"), payload: block }) : null)
       ) : null,
       referenceLabels.length > 0 ? (0, import_react42.createElement)("div", { className: "bt-urefs" }, t("Referenced {labels}", { labels: referenceLabels.join(t(", ")) })) : null,
       groupTime ? (0, import_react42.createElement)("div", { className: "bt-utime", title: clockLabel(data.time) }, groupTime) : null
@@ -14638,7 +14638,7 @@ function noticeApprovals({ work, roster, shownSession, openSession, since = Date
       if (document.visibilityState === "visible" && shownSession() === place) continue;
       const { byId, roomsById } = roster.getSnapshot();
       const room2 = entry.roomId ? roomsById[entry.roomId] : void 0;
-      const note = new Notification(t("{name} is waiting for your approval", { name: byId[entry.botId]?.name ?? t("A Bot") }), {
+      const note = new Notification(t("{name} is waiting for your approval", { name: byId[entry.botId]?.name ?? t("یک بات") }), {
         body: [room2?.name, entry.tool].filter(Boolean).join(" · "),
         tag: `apmixbot-approval-${entry.id}`
       });

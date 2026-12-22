@@ -95,7 +95,7 @@ export function install(rt) {
 
   function setPrefs(body) {
     if (body.theme !== undefined) {
-      if (typeof body.theme !== 'string' || !/^[a-z][\w-]{0,31}$/.test(body.theme)) throw invalid('Unknown theme')
+      if (typeof body.theme !== 'string' || !/^[a-z][\w-]{0,31}$/.test(body.theme)) throw invalid('پوستهٔ ناشناخته')
       state.prefs.theme = body.theme
     }
     if (body.accent !== undefined) {
@@ -173,14 +173,14 @@ export function install(rt) {
         case 'exchange-text': {
           await rt.load()
           const entry = state.exchanges.find(item => item.id === body.id)
-          if (entry === undefined) return fail('This message is no longer kept', 'bot/stale')
+          if (entry === undefined) return fail('این پیام دیگر نگه داشته نمی‌شود', 'bot/stale')
           return ok(await rt.exchangeText(entry))
         }
-        // A long Bot post's file (attachLong), for the group chat's "Show all".
+        // A long Bot post's file (attachLong), for the group chat's "نمایش همه".
         case 'file-text': {
-          if (typeof body.file?.attachmentId !== 'string') return fail('No file named', 'bot/invalid')
+          if (typeof body.file?.attachmentId !== 'string') return fail('فایلی با این نام نیست', 'bot/invalid')
           const read = await rt.fileText(body.file)
-          return read === undefined ? fail('This file cannot be read here', 'bot/unavailable') : ok(read)
+          return read === undefined ? fail('این فایل اینجا خوانده نمی‌شود', 'bot/unavailable') : ok(read)
         }
         case 'earlier':
           await rt.load()
@@ -193,7 +193,7 @@ export function install(rt) {
         case 'run-stats': {
           await rt.load()
           const bot = rt.botOf(String(body.botId ?? ''))
-          if (bot === undefined) return fail('Unknown Bot', 'bot/not-found')
+          if (bot === undefined) return fail('بات ناشناخته', 'bot/not-found')
           const projections = ctx.get?.('sessionProjections')
           if (projections === undefined) return ok(null)
           const sessionId = rt.chatOf(bot.id)
@@ -352,14 +352,14 @@ export function install(rt) {
           await rt.load()
           return ok(await rt.memoryEndpoint(endpoint, body))
         case 'answer-question': {
-          if (typeof body.sessionId !== 'string') return fail('Nothing to send', 'bot/invalid')
+          if (typeof body.sessionId !== 'string') return fail('چیزی برای ارسال نیست', 'bot/invalid')
           await rt.load()
           const past = rt.pastOwners.get(body.sessionId)
           const sessionId = rt.botOf(body.sessionId) ? rt.chatOf(body.sessionId) : past && past.roomId === undefined ? rt.chatOf(past.botId) : body.sessionId
           const question = rt.own(state.questions, sessionId)
-          if (question === undefined || question.id !== body.questionId) return fail('This question is no longer open', 'bot/stale')
+          if (question === undefined || question.id !== body.questionId) return fail('این پرسش دیگر باز نیست', 'bot/stale')
           const reply = questionReply(question, body.answer)
-          if (reply === undefined) return fail('Nothing to send', 'bot/invalid')
+          if (reply === undefined) return fail('چیزی برای ارسال نیست', 'bot/invalid')
           // Claim the question before queueing so a second answer is refused.
           delete state.questions[sessionId]
           try {
@@ -375,16 +375,16 @@ export function install(rt) {
           return ok(true)
         }
         case 'view-reply': {
-          if (typeof body.sessionId !== 'string') return fail('Nothing to send', 'bot/invalid')
+          if (typeof body.sessionId !== 'string') return fail('چیزی برای ارسال نیست', 'bot/invalid')
           await rt.load()
           const past = rt.pastOwners.get(body.sessionId)
           const sessionId = rt.botOf(body.sessionId) ? rt.chatOf(body.sessionId) : past && past.roomId === undefined ? rt.chatOf(past.botId) : body.sessionId
           const pending = rt.own(state.views, sessionId)
-          if (pending === undefined || pending.id !== body.viewId) return fail('This view is no longer open', 'bot/stale')
+          if (pending === undefined || pending.id !== body.viewId) return fail('این نما دیگر باز نیست', 'bot/stale')
           const checked = validateViewAnswer(pending.view, body.action, body.values)
           if (checked.error !== undefined) return fail(checked.error, 'bot/invalid')
           const reply = viewReply(pending, body.action, body.values)
-          if (reply === undefined) return fail('Nothing to send', 'bot/invalid')
+          if (reply === undefined) return fail('چیزی برای ارسال نیست', 'bot/invalid')
           // Claim the view before queueing so a second answer is refused.
           delete state.views[sessionId]
           try {
@@ -401,7 +401,7 @@ export function install(rt) {
         }
         case 'send': {
           const text = String(body.text ?? '').trim()
-          if (text === '' || typeof body.sessionId !== 'string') return fail('Nothing to send', 'bot/invalid')
+          if (text === '' || typeof body.sessionId !== 'string') return fail('چیزی برای ارسال نیست', 'bot/invalid')
           await rt.load()
           // A Bot id or an earlier part of its own chat means the current part.
           const past = rt.pastOwners.get(body.sessionId)
@@ -423,14 +423,14 @@ export function install(rt) {
           return ok(await rt.repoStars())
         // The Desktop window's long poll for read_browser, and its answers.
         case 'browser-wait': {
-          if (rt.browserChannel === undefined) return fail('Bot browsers are off on this host', 'bot/browser-off')
+          if (rt.browserChannel === undefined) return fail('مرورگرهای بات روی این میزبان خاموش است', 'bot/browser-off')
           const clientId = typeof body.clientId === 'string' ? body.clientId.slice(0, 100) : ''
-          if (clientId === '') return fail('A browser poll needs a clientId', 'bot/invalid')
+          if (clientId === '') return fail('بررسی مرورگر به clientId نیاز دارد', 'bot/invalid')
           await rt.load()
           return ok(await rt.browserChannel.wait(clientId, rt.browserOpen(body.open)))
         }
         case 'browser-result':
-          if (rt.browserChannel === undefined) return fail('Bot browsers are off on this host', 'bot/browser-off')
+          if (rt.browserChannel === undefined) return fail('مرورگرهای بات روی این میزبان خاموش است', 'bot/browser-off')
           return ok(rt.browserChannel.result(body))
         case 'diagnostics':
           await rt.load()

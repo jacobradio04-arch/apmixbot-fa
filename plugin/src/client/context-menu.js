@@ -31,23 +31,23 @@ export function ContextMenu({ menu, roster, actions, leaving = false }) {
   const mainCount = (roster.mainBotIds ?? []).length
   const groups = [
     [
-      isTile ? null : [entry.pinned ? t('Unpin') : t('Pin'), PinIcon, () => actions.setFlags(menu.id, { pinned: !entry.pinned })],
-      [t('Mark as Unread'), UnreadIcon, () => actions.markUnread(menu.id)],
+      isTile ? null : [entry.pinned ? t('برداشتن سنجاق') : t('سنجاق'), PinIcon, () => actions.setFlags(menu.id, { pinned: !entry.pinned })],
+      [t('علامت‌گذاری به‌عنوان ناخوانده'), UnreadIcon, () => actions.markUnread(menu.id)],
     ],
     [
-      bot ? [t('Rename Bot'), PencilIcon, () => actions.renameBot(bot.id)] : null,
-      bot ? [t('Edit Bot'), GearIcon, () => actions.openSettings('bots', bot.id)] : null,
-      room ? [t('Group settings'), GearIcon, () => actions.openSettings('groups', room.id)] : null,
-      room ? [t('Rename group'), PencilIcon, () => actions.renameBot(room.id)] : null,
-      bot ? [t('Duplicate'), DuplicateIcon, async () => { const copy = await actions.duplicateBot(bot.id); actions.openSession(copy.id) }] : null,
-      bot && !isMainBot ? [t('Make Main Bot'), StarLineIcon, () => actions.setMain(bot.id, true)] : null,
-      bot && isMainBot && mainCount > 1 ? [t('Remove Main Bot role'), StarLineIcon, () => actions.setMain(bot.id, false)] : null,
+      bot ? [t('تغییر نام بات'), PencilIcon, () => actions.renameBot(bot.id)] : null,
+      bot ? [t('ویرایش بات'), GearIcon, () => actions.openSettings('bots', bot.id)] : null,
+      room ? [t('تنظیمات گروه'), GearIcon, () => actions.openSettings('groups', room.id)] : null,
+      room ? [t('تغییر نام گروه'), PencilIcon, () => actions.renameBot(room.id)] : null,
+      bot ? [t('تکثیر'), DuplicateIcon, async () => { const copy = await actions.duplicateBot(bot.id); actions.openSession(copy.id) }] : null,
+      bot && !isMainBot ? [t('بات اصلی کن'), StarLineIcon, () => actions.setMain(bot.id, true)] : null,
+      bot && isMainBot && mainCount > 1 ? [t('حذف نقش بات اصلی'), StarLineIcon, () => actions.setMain(bot.id, false)] : null,
     ],
-    [[t('Copy conversation ID'), CopyIcon, () => navigator.clipboard?.writeText(bot ? currentPart(bot) : menu.id)]],
+    [[t('کپی شناسهٔ گفتگو'), CopyIcon, () => navigator.clipboard?.writeText(bot ? currentPart(bot) : menu.id)]],
     [
-      bot ? [t('Clear conversation'), EraseIcon, async () => { await actions.clearChat(bot.id); actions.openSession(bot.id) }, true, t('Click again to clear')] : null,
-      isMainBot ? null : [t('Hide from sidebar'), HideIcon, () => actions.setFlags(menu.id, { hidden: true })],
-      isMainBot ? null : [room ? t('Delete group') : t('Delete'), TrashIcon, () => (bot ? actions.deleteBot(bot.id) : actions.deleteRoom(menu.id)), true],
+      bot ? [t('پاک کردن گفتگو'), EraseIcon, async () => { await actions.clearChat(bot.id); actions.openSession(bot.id) }, true, t('برای پاک کردن دوباره کلیک کنید')] : null,
+      isMainBot ? null : [t('پنهان از نوار کناری'), HideIcon, () => actions.setFlags(menu.id, { hidden: true })],
+      isMainBot ? null : [room ? t('حذف گروه') : t('حذف'), TrashIcon, () => (bot ? actions.deleteBot(bot.id) : actions.deleteRoom(menu.id)), true],
     ],
   ].map(group => group.filter(Boolean)).filter(group => group.length > 0)
   return h('div', { ref, className: 'bt-menu', role: 'menu', 'aria-label': t('{name} actions', { name: bot?.name ?? room.name }), style: place, 'data-leaving': leaving || undefined },
@@ -77,21 +77,21 @@ function AgentMenu({ menu, roster, actions, leaving }) {
   const groups = menu.kind === 'agent'
     ? [
         [
-          [agent.pinned ? t('Unpin') : t('Pin'), PinIcon, () => actions.setFlags(agent.id, { pinned: !agent.pinned })],
+          [agent.pinned ? t('برداشتن سنجاق') : t('سنجاق'), PinIcon, () => actions.setFlags(agent.id, { pinned: !agent.pinned })],
         ],
         [
-          [t('Remove Engine Agent'), TrashIcon, () => actions.removeAgent(agent.id), true],
+          [t('حذف ایجنت موتور'), TrashIcon, () => actions.removeAgent(agent.id), true],
         ],
       ]
     : [
         [
-          [t('Rename'), PencilIcon, () => actions.beginAgentRename(menu.id)],
+          [t('تغییر نام'), PencilIcon, () => actions.beginAgentRename(menu.id)],
         ],
         [
-          [t('Archive'), TrashIcon, () => actions.archiveAgentSession(agent.id, menu.id), true],
+          [t('بایگانی'), TrashIcon, () => actions.archiveAgentSession(agent.id, menu.id), true],
         ],
       ]
-  return h('div', { ref, className: 'bt-menu', role: 'menu', 'aria-label': menu.kind === 'agent' ? 'Engine Agent' : t('Session actions'), style: place, 'data-leaving': leaving || undefined },
+  return h('div', { ref, className: 'bt-menu', role: 'menu', 'aria-label': menu.kind === 'agent' ? 'ایجنت موتور' : t('عملیات جلسه'), style: place, 'data-leaving': leaving || undefined },
     groups.map((group, index) => h(Fragment, { key: index },
       index > 0 ? h('div', { className: 'bt-menu-sep', role: 'separator' }) : null,
       group.map(([label, Icon, run, danger]) => h('button', {

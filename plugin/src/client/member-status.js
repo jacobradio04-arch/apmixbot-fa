@@ -143,20 +143,20 @@ function ApprovalCard({ approval, bot, actions }) {
     approval.detail?.code ? h('code', { className: 'bt-mw-code', title: approval.detail.code }, approval.detail.code) : null,
     approval.answerable
       ? h('div', { className: 'bt-mw-actions' },
-        h('button', { type: 'button', className: 'bt-q-btn', disabled: busy, onClick: () => answer('reject') }, approval.always ? t('Decline') : t('Reject')),
-        approval.always ? h('button', { type: 'button', className: 'bt-q-btn', disabled: busy, onClick: () => answer('always') }, t('Always allow')) : null,
-        h('button', { type: 'button', className: 'bt-q-submit', disabled: busy, onClick: () => answer('allow') }, t('Allow once')))
+        h('button', { type: 'button', className: 'bt-q-btn', disabled: busy, onClick: () => answer('reject') }, approval.always ? t('رد کردن') : t('رد کردن')),
+        approval.always ? h('button', { type: 'button', className: 'bt-q-btn', disabled: busy, onClick: () => answer('always') }, t('همیشه اجازه بده')) : null,
+        h('button', { type: 'button', className: 'bt-q-submit', disabled: busy, onClick: () => answer('allow') }, t('فقط یک بار')))
       : h('div', { className: 'bt-mw-actions' },
         h('button', { type: 'button', className: 'bt-q-btn', onClick: () => actions.openSession(bot.id) }, t("Open {name}'s chat", { name: bot.name }))))
 }
 
 // A member's second line in the group's details: what it is doing and where, or its role.
 export function MemberState({ entry, bot, room, roster }) {
-  if (entry?.state === 'ask') return stateLine('bt-member-state bt-mw-ask', entry.approvals[0].at, t('Waiting for your approval'))
+  if (entry?.state === 'ask') return stateLine('bt-member-state bt-mw-ask', entry.approvals[0].at, t('در انتظار تأیید شما'))
   if (entry?.state !== 'work') return bot.role ? stateLine('bt-member-state', undefined, bot.role) : null
   const where = entry.doing.roomId === room.id ? ''
-    : entry.doing.roomId ? t('in {name}', { name: roster.roomsById[entry.doing.roomId]?.name ?? t('a group chat') })
-      : t('in its own chat')
+    : entry.doing.roomId ? t('in {name}', { name: roster.roomsById[entry.doing.roomId]?.name ?? t('یک گروه‌چت') })
+      : t('در گفتگوی خصوصی‌اش')
   return stateLine('bt-member-state', entry.doing.since, h(Shimmer, null, `${workPhrase(entry.doing)}…`), where ? ` ${where}` : '')
 }
 
@@ -171,7 +171,7 @@ export function StopMemberWork({ entry, bot, room, actions }) {
       .catch(error => actions.reportError(error, 'stop'))
       .finally(() => setStopping(false))
   }
-  return h('button', { type: 'button', className: 'bt-member-stop', disabled: stopping, 'aria-label': `${t('Stop')} · ${bot.name}`, onClick: stop }, t('Stop'))
+  return h('button', { type: 'button', className: 'bt-member-stop', disabled: stopping, 'aria-label': `${t('توقف')} · ${bot.name}`, onClick: stop }, t('توقف'))
 }
 
 export function MemberApprovals({ entry, bot, actions }) {

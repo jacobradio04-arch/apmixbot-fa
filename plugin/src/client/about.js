@@ -31,13 +31,13 @@ function botHint(update) {
   if (update.phase === 'installed') return t('Restart ApmixBot to start using version {version}.', { version: update.installed ?? update.latest })
   if (update.phase === 'failed') return t('The update did not finish: {reason}', { reason: hostText(update.error ?? '') })
   if (update.available) return t('ApmixBot {version} is available', { version: update.latest })
-  if (update.source === 'app') return t('Updates come with the ApmixBot app.')
-  if (update.enabled === false) return t('Update checks are off.')
+  if (update.source === 'app') return t('به‌روزرسانی‌ها همراه اپ اپ‌میکسبات می‌آیند.')
+  if (update.enabled === false) return t('بررسی به‌روزرسانی خاموش است.')
   if (update.source === 'path') return t('Installed from a local folder; update it there.')
   if (!update.checkedAt) return null
-  if (!update.latest && update.source !== 'registry') return t('Updates are not offered for this install.')
+  if (!update.latest && update.source !== 'registry') return t('برای این نصب به‌روزرسانی ارائه نمی‌شود.')
   const checked = t('Checked {time}', { time: whenText(update.checkedAt) })
-  return `${update.latest ? t('Up to date') : t('Could not check for updates.')} · ${checked}`
+  return `${update.latest ? t('به‌روز است') : t('بررسی به‌روزرسانی ممکن نشد.')} · ${checked}`
 }
 
 const linkProps = href => ({ className: 'bt-soft bt-soft-sm bt-about-link', href, target: '_blank', rel: 'noopener noreferrer' })
@@ -68,31 +68,31 @@ export function AboutPage({ useUpdate, actions, run, Section, Row }) {
   const botControl = phase === 'installed' || update.source === 'app' ? null
     : update.available || phase === 'installing'
       ? h('button', { type: 'button', className: 'bt-about-primary', disabled: phase === 'installing', onClick: () => run(actions.installUpdate()) },
-          phase === 'installing' ? t('Updating…') : phase === 'failed' ? t('Try again') : t('Update'))
-      : h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: checking || update.enabled === false, onClick: check }, checking ? t('Checking…') : t('Check for updates'))
+          phase === 'installing' ? t('Updating…') : phase === 'failed' ? t('دوباره تلاش کنید') : t('به‌روزرسانی'))
+      : h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: checking || update.enabled === false, onClick: check }, checking ? t('Checking…') : t('بررسی به‌روزرسانی'))
   const repo = update.repoUrl
   return [
     h('div', { key: 'hero', className: 'bt-about-hero' },
       h('span', { className: 'bt-about-mark' }, h(BotMark, { look: MAIN_LOOK, bot: { id: 'about' }, size: 52, state: markState, live: true, gaze: true, pokeable: true })),
       h('div', { className: 'bt-about-copy' },
-        h('span', { className: 'bt-about-name' }, 'Apmix', h('b', null, 'Bot')),
+        h('span', { className: 'bt-about-name' }, 'Apmix', h('b', null, 'بات')),
         update.current ? h('span', { className: 'bt-about-version' }, t('Version {version}', { version: update.current })) : null),
       repo ? h('a', {
-        className: 'bt-star', href: repo, target: '_blank', rel: 'noopener noreferrer', title: t('Star ApmixBot on GitHub'),
-        'aria-label': stars === null ? t('Star ApmixBot on GitHub') : `${t('Star ApmixBot on GitHub')} · ${t('{count} stars', { count: stars })}`,
+        className: 'bt-star', href: repo, target: '_blank', rel: 'noopener noreferrer', title: t('ستاره‌گذاری اپ‌میکسبات در GitHub'),
+        'aria-label': stars === null ? t('ستاره‌گذاری اپ‌میکسبات در GitHub') : `${t('ستاره‌گذاری اپ‌میکسبات در GitHub')} · ${t('{count} stars', { count: stars })}`,
       },
-      h('span', { className: 'bt-star-main' }, h('span', { className: 'bt-star-icon' }, h(StarLineIcon)), 'Star'),
+      h('span', { className: 'bt-star-main' }, h('span', { className: 'bt-star-icon' }, h(StarLineIcon)), 'ستاره'),
       stars === null ? null : h('span', { className: 'bt-star-count' }, starCount(stars))) : null),
     repo ? h('p', { key: 'ask', className: 'bt-about-ask' }, t('If ApmixBot helps you, a star on GitHub helps more people find it.')) : null,
-    h(Section, { key: 'updates', title: t('Updates') },
-      h(Row, { label: 'ApmixBot', hint: botHint(update) }, botControl, update.available && update.notesUrl ? h('a', linkProps(update.notesUrl), t("What's new")) : null)),
-    h(Section, { key: 'links', title: t('Links') },
-      h(Row, { label: t('Website'), hint: bare(WEBSITE) }, h('a', linkProps(WEBSITE), t('Open'))),
-      repo ? h(Row, { label: t('Source code'), hint: bare(repo) }, h('a', linkProps(repo), h(GitHubMark), t('Open'))) : null,
-      update.notesUrl ? h(Row, { label: t('Release notes') }, h('a', linkProps(update.notesUrl), t('Open'))) : null,
+    h(Section, { key: 'updates', title: t('به‌روزرسانی‌ها') },
+      h(Row, { label: 'ApmixBot', hint: botHint(update) }, botControl, update.available && update.notesUrl ? h('a', linkProps(update.notesUrl), t("چه خبر")) : null)),
+    h(Section, { key: 'links', title: t('پیوندها') },
+      h(Row, { label: t('وب‌سایت'), hint: bare(WEBSITE) }, h('a', linkProps(WEBSITE), t('باز کردن'))),
+      repo ? h(Row, { label: t('کد منبع'), hint: bare(repo) }, h('a', linkProps(repo), h(GitHubMark), t('باز کردن'))) : null,
+      update.notesUrl ? h(Row, { label: t('یادداشت‌های انتشار') }, h('a', linkProps(update.notesUrl), t('باز کردن'))) : null,
       // No target: a mail address opens the mail app, and a new tab for it would stay empty.
-      h(Row, { label: t('Support'), hint: SUPPORT_EMAIL }, h('a', { className: 'bt-soft bt-soft-sm bt-about-link', href: `mailto:${SUPPORT_EMAIL}` }, t('Email'))),
-      SOCIALS.map(([name, url]) => h(Row, { key: name, label: name, hint: bare(url) }, h('a', linkProps(url), t('Open'))))),
+      h(Row, { label: t('پشتیبانی'), hint: SUPPORT_EMAIL }, h('a', { className: 'bt-soft bt-soft-sm bt-about-link', href: `mailto:${SUPPORT_EMAIL}` }, t('ایمیل'))),
+      SOCIALS.map(([name, url]) => h(Row, { key: name, label: name, hint: bare(url) }, h('a', linkProps(url), t('باز کردن'))))),
   ]
 }
 

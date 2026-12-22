@@ -93,7 +93,7 @@ export function createBrowserChannel({ now = Date.now, waitMs = WAIT_MS, staleMs
   function result(payload) {
     return settle(String(payload?.id ?? ''), payload?.ok === true
       ? { page: payload.page }
-      : { error: String(payload?.error ?? 'The page could not be read') })
+      : { error: String(payload?.error ?? 'صفحه خوانده نشد') })
   }
 
   /**
@@ -105,7 +105,7 @@ export function createBrowserChannel({ now = Date.now, waitMs = WAIT_MS, staleMs
     if (client === undefined) return Promise.resolve({ absent: true })
     const id = `read-${++nextId}`
     return new Promise((resolve) => {
-      const timer = setTimeout(() => settle(id, { error: 'The Desktop app did not answer in time. Its window may be closed or busy.' }), readTimeoutMs)
+      const timer = setTimeout(() => settle(id, { error: 'اپ دسکتاپ به‌موقع پاسخ نداد. ممکن است پنجره‌اش بسته یا مشغول باشد.' }), readTimeoutMs)
       pending.set(id, { client, resolve, timer })
       client.queue.push({ ...request, id, botId })
       client.wake?.()
@@ -124,7 +124,7 @@ export function createBrowserChannel({ now = Date.now, waitMs = WAIT_MS, staleMs
 
   function dispose() {
     for (const client of clients.values()) client.end?.()
-    for (const id of [...pending.keys()]) settle(id, { error: 'ApmixBot stopped before the page was read.' })
+    for (const id of [...pending.keys()]) settle(id, { error: 'اپ‌میکسبات پیش از خواندن صفحه متوقف شد.' })
     clients.clear()
   }
 
@@ -185,7 +185,7 @@ export function pageText(page, { from = 0, size = TEXT_PAGE, itemsMax = ITEMS_MA
     lines.push('Text: (the page shows no text)')
   } else {
     const rest = end < text.length ? `; call read_browser with from: ${end} for more` : ''
-    const kind = markdown ? 'Text as Markdown; [#n] marks a link or control, listed below' : 'Text'
+    const kind = markdown ? 'Text as Markdown; [#n] marks a link or control, listed below' : 'متن'
     lines.push(start === 0 && end === text.length ? `${kind}:` : `${kind} (characters ${start}–${end} of ${text.length}${rest}):`)
     lines.push(part)
   }
@@ -206,7 +206,7 @@ export function pageText(page, { from = 0, size = TEXT_PAGE, itemsMax = ITEMS_MA
 }
 
 export const NO_BROWSER = 'Your browser panel is not open. It exists only in a desktop shell with a browser panel: ask the user to click your name at the top of your chat, open the browser from there, and load the page.'
-export const NO_PAGE = 'Your browser panel has no page open yet. Ask the user to load the page there first.'
+export const NO_PAGE = 'پنل مرورگر شما هنوز صفحه‌ای باز ندارد. از کاربر بخواهید ابتدا صفحه را آنجا باز کند.'
 
 const OPEN_MAX = 64
 
@@ -235,7 +235,7 @@ export function install(rt) {
     async execute(args, exec) {
       await rt.load()
       const botId = rt.selfOf(exec.agent?.id)
-      if (botId === undefined || rt.botOf(botId) === undefined) return 'Only Bots on the team have a browser.'
+      if (botId === undefined || rt.botOf(botId) === undefined) return 'فقط بات‌های تیم مرورگر دارند.'
       const result = await channel.read(botId)
       if (result.absent) return NO_BROWSER
       if (result.error) return `Your browser page could not be read: ${result.error}`

@@ -71,10 +71,10 @@ export function validateView(view) {
 // in the client. `view` is already normalized; the trimmed title comes back.
 export function checkShownView(title, view) {
   let bytes
-  try { bytes = viewBytes(title, view) } catch { return { error: 'The view is not JSON data.' } }
+  try { bytes = viewBytes(title, view) } catch { return { error: 'این نما دادهٔ JSON نیست.' } }
   if (bytes > VIEW_BYTE_LIMIT) return { error: `The view is ${bytes} bytes; the limit is ${VIEW_BYTE_LIMIT}.` }
   const named = String(title ?? '').trim()
-  if (named === '') return { error: 'Give the view a title.' }
+  if (named === '') return { error: 'به نما یک عنوان بدهید.' }
   const checked = validateView(view)
   if (!checked.ok) return { error: checked.error }
   return { title: named, interactive: checked.interactive }

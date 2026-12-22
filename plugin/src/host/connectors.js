@@ -29,12 +29,12 @@ export async function signIn(token, { api = DEFAULTS.api, fetch: request = fetch
       signal: AbortSignal.timeout(CHECK_TIMEOUT_MS),
     })
   } catch {
-    throw new Error('Could not reach GitHub')
+    throw new Error('دسترسی به GitHub ممکن نشد')
   }
-  if (response.status === 401) throw new Error('GitHub did not accept this token')
+  if (response.status === 401) throw new Error('GitHub این توکن را نپذیرفت')
   if (!response.ok) throw new Error(`GitHub answered ${response.status}`)
   const user = await response.json().catch(() => ({}))
-  if (typeof user?.login !== 'string') throw new Error('GitHub did not say who this token belongs to')
+  if (typeof user?.login !== 'string') throw new Error('GitHub نگفت این توکن متعلق به کیست')
   return { login: user.login }
 }
 
@@ -81,7 +81,7 @@ export function install(rt) {
     const loader = ctx.get?.('loader')
     if (typeof loader?.import !== 'function' || typeof ctx.plugin !== 'function') {
       mount = { token }
-      status = { state: 'error', error: 'This engine cannot load connectors' }
+      status = { state: 'error', error: 'این موتور نمی‌تواند کانکتورها را بارگذاری کند' }
       return
     }
     try {
@@ -121,19 +121,19 @@ export function install(rt) {
   }]
 
   const known = id => {
-    if (options === null || id !== GITHUB) throw new Error('No such connector')
+    if (options === null || id !== GITHUB) throw new Error('چنین کانکتوری نیست')
   }
 
   const endpoints = {
     async 'connector-connect'(body) {
       known(body.id)
       const token = typeof body.token === 'string' ? body.token.trim() : ''
-      if (token === '') throw new Error('Paste a token first')
+      if (token === '') throw new Error('ابتدا یک توکن بچسبانید')
       if (insecure) throw new Error(INSECURE)
       await rt.loadSecrets()
       const kept = rt.secretValue(GITHUB_SECRET) !== undefined
       const { login } = await signIn(token, { api: options.api })
-      await rt.secretEndpoint('secret-set', { name: GITHUB_SECRET, value: token, purpose: 'GitHub connector', ...(kept ? {} : { scope: [] }) })
+      await rt.secretEndpoint('secret-set', { name: GITHUB_SECRET, value: token, purpose: 'کانکتور GitHub', ...(kept ? {} : { scope: [] }) })
       state.connectors = { ...state.connectors, [GITHUB]: { login, connectedAt: Date.now() } }
       await rt.save()
       await sync()

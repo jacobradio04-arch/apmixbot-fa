@@ -76,7 +76,7 @@ function CopyButton({ text }) {
   const copy = () => {
     void navigator.clipboard?.writeText(text).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1000) })
   }
-  return h('button', { type: 'button', className: 'bt-tool', 'aria-label': copied ? t('Copied') : t('Copy'), title: copied ? t('Copied') : t('Copy'), onClick: copy }, copied ? h(CheckIcon) : h(CopyIcon))
+  return h('button', { type: 'button', className: 'bt-tool', 'aria-label': copied ? t('کپی شد') : t('کپی'), title: copied ? t('کپی شد') : t('کپی'), onClick: copy }, copied ? h(CheckIcon) : h(CopyIcon))
 }
 
 const clock = time => (typeof time === 'number' ? new Date(time).toLocaleTimeString(dateLocale(), { hour: 'numeric', minute: '2-digit' }) : undefined)
@@ -98,7 +98,7 @@ export function UserMessageCell({ node, sessionId, useRoster, actions, renderMes
       text !== '' || rest.length > 0 ? h('div', { className: 'bt-ubody', title: clock(data.time), 'data-folded': folded || undefined },
         control ? h('div', { className: 'bt-fold-body' }, body) : body,
         control,
-        rest.map((block, index) => (ui.JsonBlock ? h(ui.JsonBlock, { key: index, label: t('Content'), payload: block }) : null))) : null,
+        rest.map((block, index) => (ui.JsonBlock ? h(ui.JsonBlock, { key: index, label: t('محتوا'), payload: block }) : null))) : null,
       referenceLabels.length > 0 ? h('div', { className: 'bt-urefs' }, t('Referenced {labels}', { labels: referenceLabels.join(t(', ')) })) : null,
       groupTime ? h('div', { className: 'bt-utime', title: clockLabel(data.time) }, groupTime) : null),
     text === '' ? null : h('div', { className: 'bt-utools' }, h(CopyButton, { text })))

@@ -45,9 +45,9 @@ function imageMediaType(value) {
 function decodeImage(block) {
 	const mediaType = imageMediaType(block.mimeType);
 	if (mediaType === void 0) throw new AcpContentError("image mimeType must be image/png, image/jpeg, image/webp, or image/gif", "invalid");
-	if (!CANONICAL_BASE64.test(block.data)) throw new AcpContentError("image data must be canonical base64", "invalid");
+	if (!CANONICAL_BASE64.test(block.data)) throw new AcpContentError("دادهٔ تصویر باید base64 استاندارد باشد", "invalid");
 	const data = Buffer.from(block.data, "base64");
-	if (data.toString("base64") !== block.data) throw new AcpContentError("image data must be canonical base64", "invalid");
+	if (data.toString("base64") !== block.data) throw new AcpContentError("دادهٔ تصویر باید base64 استاندارد باشد", "invalid");
 	return {
 		data,
 		mediaType
@@ -58,12 +58,12 @@ async function assertImageRoute(ctx, route, signal) {
 	const provider = route?.provider;
 	const model = route?.model;
 	const llm = ctx.get("llm");
-	if (provider === void 0 || model === void 0 || llm === void 0) throw new AcpContentError("the current model route could not be resolved for image input", "invalid");
+	if (provider === void 0 || model === void 0 || llm === void 0) throw new AcpContentError("مسیر مدل جاری برای ورودی تصویری حل نشد", "invalid");
 	let info;
 	try {
 		info = await llm.resolveModelInfo(provider, model, signal);
 	} catch (error) {
-		throw new AcpContentError("the current model route could not be verified for image input", "internal", { cause: error });
+		throw new AcpContentError("مسیر مدل جاری برای ورودی تصویری تأیید نشد", "internal", { cause: error });
 	}
 	if (info.inputModalities === void 0 || !info.inputModalities.includes("image")) throw new AcpContentError(`model "${model}" does not declare image input`, "invalid");
 }
@@ -108,25 +108,25 @@ async function admitAcpPrompt(ctx, route, prompt, imageEnabled, signal) {
 		case "text":
 		case "resource_link": break;
 		case "image":
-			if (!imageEnabled) throw new AcpContentError("inline image prompts were not advertised by this connection", "invalid");
+			if (!imageEnabled) throw new AcpContentError("این اتصال پرامپت تصویری را اعلام نکرده", "invalid");
 			images.push(decodeImage(block));
 			break;
-		case "audio": throw new AcpContentError("audio prompt content is not supported", "invalid");
-		case "resource": throw new AcpContentError("embedded resource prompt content is not supported", "invalid");
+		case "audio": throw new AcpContentError("محتوای پرامپت صوتی پشتیبانی نمی‌شود", "invalid");
+		case "resource": throw new AcpContentError("محتوای پرامپتِ منبع درون‌ساخت پشتیبانی نمی‌شود", "invalid");
 		/* v8 ignore next 2 -- ACP ContentBlock is a closed generated union. */
-		default: throw new AcpContentError("unsupported ACP prompt content", "invalid");
+		default: throw new AcpContentError("محتوای پرامپت ACP پشتیبانی نمی‌شود", "invalid");
 	}
 	let refs = [];
 	if (images.length > 0) {
 		const attachments = ctx.get("attachments");
-		if (attachments === void 0) throw new AcpContentError("no attachment store is mounted", "invalid");
+		if (attachments === void 0) throw new AcpContentError("فروشگاه پیوست نصب نشده", "invalid");
 		await assertImageRoute(ctx, route, signal);
 		signal.throwIfAborted();
 		try {
 			refs = await attachments.saveImages(images);
 		} catch (error) {
 			if (isImageAdmissionError(error)) throw new AcpContentError(error.message, "invalid", { cause: error });
-			throw new AcpContentError("unable to persist the prompt image batch", "internal", { cause: error });
+			throw new AcpContentError("ذخیرهٔ دستهٔ تصویر پرامپت ممکن نشد", "internal", { cause: error });
 		}
 		signal.throwIfAborted();
 	}
@@ -165,7 +165,7 @@ async function admitAcpPrompt(ctx, route, prompt, imageEnabled, signal) {
 		default: break;
 	}
 	flushText();
-	if (!content.some((block) => block.type === "image" || block.type === "text" && block.text.trim().length > 0)) throw new AcpContentError("empty prompt", "invalid");
+	if (!content.some((block) => block.type === "image" || block.type === "text" && block.text.trim().length > 0)) throw new AcpContentError("پرامپت خالی", "invalid");
 	return content;
 }
 /**
@@ -278,7 +278,7 @@ function entriesToRecord(entries, field, kind) {
 }
 /** Produce a stable DSH tool namespace from ACP's human-readable server name. */
 function normalizeServerName(name) {
-	if (name.trim().length === 0 || /[\u0000-\u001f\u007f]/.test(name)) throw new AcpMcpConfigError("mcpServers contains an invalid server name");
+	if (name.trim().length === 0 || /[\u0000-\u001f\u007f]/.test(name)) throw new AcpMcpConfigError("mcpServers نام سرور نامعتبری دارد");
 	if (VALID_SERVER_NAME.test(name)) return name;
 	return `${name.normalize("NFKD").replace(/[^A-Za-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "").slice(0, 20) || "server"}_${createHash("sha256").update(name).digest("hex").slice(0, 8)}`.slice(0, 32);
 }
@@ -286,7 +286,7 @@ function normalizeServerName(name) {
 function assertHttpUrl(value, field) {
 	try {
 		const url = new URL(value);
-		if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error("unsupported protocol");
+		if (url.protocol !== "http:" && url.protocol !== "https:") throw new Error("پروتکل پشتیبانی‌نشده");
 	} catch (_invalidUrl) {
 		throw new AcpMcpConfigError(`${field} must be an absolute HTTP(S) URL`);
 	}
@@ -389,7 +389,7 @@ var AcpModelControl = class {
 		return this.serialize(async () => {
 			if (typeof value !== "string") throw new AcpModelConfigError(`${configId} requires a select value`);
 			const current = this.selected;
-			if (current === void 0) throw new AcpModelConfigError("this session has no model selection");
+			if (current === void 0) throw new AcpModelConfigError("این جلسه انتخاب مدلی ندارد");
 			if (configId === MODEL_CONFIG_ID) {
 				const selected = (await this.state(signal)).choices.get(value);
 				if (selected === void 0) throw new AcpModelConfigError(`unknown model option: ${value}`);
@@ -484,7 +484,7 @@ var AcpModelControl = class {
 		}
 		const options = [{
 			id: MODEL_CONFIG_ID,
-			name: "Model",
+			name: "مدل",
 			category: "model",
 			type: "select",
 			currentValue,
@@ -493,13 +493,13 @@ var AcpModelControl = class {
 		const info = routeAvailable ? await this.llm.resolveModelInfo(resolved.provider, resolved.model, signal) : void 0;
 		if (info?.reasoning !== void 0) options.push({
 			id: REASONING_CONFIG_ID,
-			name: "Reasoning effort",
+			name: "میزان استدلال",
 			category: "thought_level",
 			type: "select",
 			currentValue: resolved.reasoningEffort === void 0 ? PROVIDER_DEFAULT_REASONING_VALUE : String(resolved.reasoningEffort),
 			options: [...info.reasoning.defaultEffort === void 0 ? [{
 				value: PROVIDER_DEFAULT_REASONING_VALUE,
-				name: "Provider default"
+				name: "پیش‌فرض فراهم‌کننده"
 			}] : [], ...info.reasoning.efforts.map((effort) => ({
 				value: String(effort.id),
 				name: effort.name,
@@ -795,7 +795,7 @@ var AcpSession = class AcpSession {
 	*/
 	async prompt(params, imageEnabled, requestSignal) {
 		this.assertActive();
-		if (this.inflight !== void 0) throw invalidParams$1("a prompt is already in flight for this session");
+		if (this.inflight !== void 0) throw invalidParams$1("برای این جلسه یک پرامپت در جریان است");
 		const completion = Promise.withResolvers();
 		const admission = Promise.withResolvers();
 		const admissionController = new AbortController();
@@ -979,7 +979,7 @@ var AcpSession = class AcpSession {
 				await subagents?.drainDescendants([this.agent]);
 			} catch (error) {
 				this.ctx.logger.warn(`acp: subagent teardown failed: ${errorChain(error)}`);
-				failures.push(new Error("subagent teardown failed", { cause: error }));
+				failures.push(new Error("پاک‌سازی زیرایجنت ناموفق بود", { cause: error }));
 			}
 			try {
 				await this.ctx.sessions.flush(this.agent.session);
@@ -1123,7 +1123,7 @@ function apply(ctx, config) {
 		return record?.owns(agent) === true ? record : void 0;
 	};
 	const assertOpen = () => {
-		if (closed) throw internalError("the ACP bridge has been disposed");
+		if (closed) throw internalError("پل ACP از بین رفته است");
 	};
 	const requireSession = (sessionId) => {
 		const record = sessions.get(sessionId);
@@ -1165,11 +1165,11 @@ function apply(ctx, config) {
 				toolCall: { toolCallId: callId },
 				options: [{
 					optionId: "allow-once",
-					name: "Allow once",
+					name: "فقط یک بار",
 					kind: "allow_once"
 				}, {
 					optionId: "reject-once",
-					name: "Reject",
+					name: "رد کردن",
 					kind: "reject_once"
 				}]
 			};
@@ -1426,7 +1426,7 @@ function decodeSessionListCursor(value) {
 		const decoded = JSON.parse(Buffer$1.from(value, "base64url").toString("utf8"));
 		const createdAt = Array.isArray(decoded) ? decoded[0] : void 0;
 		const sessionId = Array.isArray(decoded) ? decoded[1] : void 0;
-		if (!Array.isArray(decoded) || decoded.length !== 2 || typeof createdAt !== "number" || !Number.isSafeInteger(createdAt) || createdAt < 0 || typeof sessionId !== "string" || sessionId.length === 0) throw new Error("invalid cursor fields");
+		if (!Array.isArray(decoded) || decoded.length !== 2 || typeof createdAt !== "number" || !Number.isSafeInteger(createdAt) || createdAt < 0 || typeof sessionId !== "string" || sessionId.length === 0) throw new Error("فیلدهای نشانگر نامعتبر است");
 		if (Buffer$1.from(JSON.stringify(decoded), "utf8").toString("base64url") !== value) throw new Error("non-canonical cursor");
 		return {
 			createdAt,
@@ -1451,7 +1451,7 @@ function compareSessionIds(left, right) {
 /** Reject workspace features outside the automation contract. */
 function validateWorkspaceParams(params) {
 	if (!isAbsolute(params.cwd)) throw invalidParams(`cwd must be an absolute path: ${params.cwd}`);
-	if (params.additionalDirectories !== void 0 && params.additionalDirectories !== null && params.additionalDirectories.length > 0) throw invalidParams("additionalDirectories is not supported");
+	if (params.additionalDirectories !== void 0 && params.additionalDirectories !== null && params.additionalDirectories.length > 0) throw invalidParams("additionalDirectories پشتیبانی نمی‌شود");
 }
 /** Compare existing directories by physical identity and missing paths lexically. */
 async function sameDirectory(left, right) {

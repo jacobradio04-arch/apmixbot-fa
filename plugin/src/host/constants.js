@@ -37,7 +37,7 @@ export const ROOM_REPLY_TIMEOUT_MS = 240_000
 export const ROOM_STEP_GAP_MS = 30_000
 export const SOURCE_KIND = 'bot'
 // The fixed reply that opens a fresh conversation part; it is never shown or sent on.
-export const HANDOFF_ACK = 'Noted. I have my handoff note and carry on from here.'
+export const HANDOFF_ACK = 'ثبت شد. یادداشت تحویل را دارم و از همین‌جا ادامه می‌دهم.'
 // An answer from a question card, in the shape the engine's own late question replies use.
 export const REPLY_KIND = 'user-question-reply'
 // The engine's snapshot of a referenced conversation, logged right after the user's message
@@ -54,7 +54,7 @@ export const ROOM_MAX_MEMBERS = 12
 
 // A team's one Engine Agent: a plain engine entry in the sidebar, not a Bot. Its Sessions
 // are ordinary root Sessions, so the team tools must not be offered to them.
-export const AGENT_NAME = 'Engine Agent'
+export const AGENT_NAME = 'ایجنت موتور'
 export const AGENT_SESSION_TITLE_MAX = 80
 // Every tool this plugin registers for Bots. `read_browser` only exists in the
 // Desktop profile, so a restriction filters this list down to registered names.

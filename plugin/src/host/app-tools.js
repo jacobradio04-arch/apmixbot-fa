@@ -138,7 +138,7 @@ export function install(rt) {
       const serverSet = new Set(names.keys())
       const tools = ctx.tools.schemas(exec.agent)
       const { lookedUp } = planTools(tools, serverSet)
-      if (lookedUp.size === 0) return 'The tools of every connected app are in your tool list. Call them directly.'
+      if (lookedUp.size === 0) return 'ابزارهای هر اپ متصل در فهرست ابزار شماست. مستقیم صدا بزنید.'
       const wanted = plain(args.app)
       const server = [...lookedUp.keys()].find(name => plain(name) === wanted || plain(names.get(name)) === wanted)
         ?? (lookedUp.size === 1 ? [...lookedUp.keys()][0] : undefined)

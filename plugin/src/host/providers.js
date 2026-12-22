@@ -47,25 +47,25 @@ const invalid = message => Object.assign(new Error(message), { code: 'bot/invali
 // or a quoted value would be stored as the key and refused by the provider.
 export function checkKey(value) {
   const key = typeof value === 'string' ? value.trim() : ''
-  if (key === '') throw invalid('Enter the API key')
+  if (key === '') throw invalid('کلید API را وارد کنید')
   if (/^[A-Za-z_][A-Za-z0-9_]*=[^=]/.test(key)) throw invalid('Paste only the key, not a NAME=value line')
   if (/^(["']).*\1$/.test(key)) throw invalid('Paste the key without quotes')
-  if (!/^[\x21-\x7E]+$/.test(key)) throw invalid('An API key has no spaces or special characters')
+  if (!/^[\x21-\x7E]+$/.test(key)) throw invalid('کلید API فاصله یا نویسهٔ خاص ندارد')
   return key
 }
 
 function checkEndpoint(value) {
   const text = typeof value === 'string' ? value.trim() : ''
   let url
-  try { url = new URL(text) } catch { throw invalid('Enter the endpoint as an http or https address') }
-  if (url.protocol !== 'http:' && url.protocol !== 'https:') throw invalid('Enter the endpoint as an http or https address')
+  try { url = new URL(text) } catch { throw invalid('نقطهٔ اتصال را به‌صورت نشانی http یا https وارد کنید') }
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') throw invalid('نقطهٔ اتصال را به‌صورت نشانی http یا https وارد کنید')
   return text
 }
 
 // A model as the route stores it: what discovery told about it, under pi-ai's names.
 function modelEntry(model) {
   const id = typeof model === 'string' ? model.trim() : typeof model?.id === 'string' ? model.id.trim() : ''
-  if (id === '') throw invalid('Every model needs an id')
+  if (id === '') throw invalid('هر مدل به شناسه نیاز دارد')
   const whole = value => (Number.isInteger(value) && value > 0 ? value : undefined)
   return {
     id,
@@ -78,8 +78,8 @@ function modelEntry(model) {
 
 function checkedModels(list) {
   const models = Array.isArray(list) ? list.slice(0, MAX_MODELS).map(modelEntry) : []
-  if (models.length === 0) throw invalid('Add at least one model')
-  if (new Set(models.map(model => model.id)).size !== models.length) throw invalid('Two models have the same id')
+  if (models.length === 0) throw invalid('دست‌کم یک مدل اضافه کنید')
+  if (new Set(models.map(model => model.id)).size !== models.length) throw invalid('دو مدل شناسهٔ یکسان دارند')
   return models
 }
 
@@ -93,7 +93,7 @@ export function install(rt) {
   }
   const usable = () => {
     const found = seams()
-    if (found === undefined) throw invalid('This engine cannot set up model providers')
+    if (found === undefined) throw invalid('این موتور نمی‌تواند فراهم‌کنندهٔ مدل راه بیندازد')
     return found
   }
   const sections = settings => new Map(settings.describe({ redactSecrets: true }).map(section => [section.ns, section]))

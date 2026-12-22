@@ -9,8 +9,8 @@ import { PermissionPicker } from './permission-picker.js'
 import { t } from './i18n.js'
 
 export const ROOM_MODES = [
-  ['admin', 'Admin leads', 'Plain messages go to the admin, who calls others with @Name.'],
-  ['everyone', 'Everyone', 'Every member answers in turn, admin first.'],
+  ['admin', 'هدایت مدیر', 'Plain messages go to the admin, who calls others with @Name.'],
+  ['everyone', 'همه', 'Every member answers in turn, admin first.'],
 ]
 
 // Without an admin the host answers as everyone, whatever the stored mode says.
@@ -18,7 +18,7 @@ export const shownMode = (room, roster) => (roster.byId[room.admin] ? room.mode 
 
 export function roomSubtitle(room, roster) {
   const admin = roster.byId[room.admin]
-  return [t('{count} members', { count: room.members.length }), admin ? t('Admin {name}', { name: admin.name }) : t('No admin')].join(' · ')
+  return [t('{count} members', { count: room.members.length }), admin ? t('Admin {name}', { name: admin.name }) : t('بدون مدیر')].join(' · ')
 }
 
 // One preset for every member in the group, or each member's own. Turning it on starts
@@ -26,9 +26,9 @@ export function roomSubtitle(room, roster) {
 function GroupPermission({ room, catalog, update }) {
   if (!catalog?.options?.length) return null
   const shared = room.permission !== undefined
-  return h(Card, { title: t('Permissions') },
+  return h(Card, { title: t('مجوزها') },
     h(SwitchRow, {
-      label: t('Same for every member'), hint: t("Replaces each member's own permissions in this group."), on: shared,
+      label: t('برای هر عضو یکسان'), hint: t("به‌جای مجوزهای اختصاصی هر عضو در این گروه می‌نشیند."), on: shared,
       onChange: on => update({ permission: on ? catalog.defaultPreset ?? catalog.options[0].value : null }),
     }),
     shared ? h('div', { className: 'bt-set-row bt-bs-row bt-bs-stack bt-gs-perm bt-veil' },
@@ -63,22 +63,22 @@ export function GroupSettingsForm({ room, roster, actions, run, onDeleted }) {
       h('div', { className: 'bt-bs-who' },
         h('span', { className: 'bt-bs-name' }, room.name),
         h('span', { className: 'bt-bs-sub' }, roomSubtitle(room, roster)))),
-    h(Card, { title: t('Profile') },
-      h(Row, { label: t('Name'), hint: t('Leave it empty to name the group after its members.') },
-        h(InlineText, { label: t('Group name'), value: room.named ? room.name : '', placeholder: t('Name after members'), maxLength: 60, onSave: name => update({ name }) })),
-      h(Row, { label: t('Notice'), hint: t('Every member reads it before speaking in this group.'), stack: true },
-        h(InlineText, { label: t('Group notice'), value: room.notice, multiline: true, maxLength: 2000, placeholder: t('Shared instructions every member reads before speaking…'), onSave: notice => update({ notice }) }))),
-    h(Card, { title: t('Who answers') },
+    h(Card, { title: t('پروفایل') },
+      h(Row, { label: t('نام'), hint: t('برای نام‌گذاری گروه به نام اعضایش خالی بگذارید.') },
+        h(InlineText, { label: t('نام گروه'), value: room.named ? room.name : '', placeholder: t('نام‌گذاری بر اساس اعضا'), maxLength: 60, onSave: name => update({ name }) })),
+      h(Row, { label: t('اطلاع‌رسانی'), hint: t('هر عضو پیش از صحبت در این گروه آن را می‌خواند.'), stack: true },
+        h(InlineText, { label: t('اطلاع‌رسانی گروه'), value: room.notice, multiline: true, maxLength: 2000, placeholder: t('Shared instructions every member reads before speaking…'), onSave: notice => update({ notice }) }))),
+    h(Card, { title: t('چه کسی پاسخ می‌دهد') },
       h('div', { className: 'bt-set-row bt-bs-row bt-bs-stack' },
-        h(Segmented, { label: t('Who answers'), value: mode }, ROOM_MODES.map(([id, label]) => h('button', {
+        h(Segmented, { label: t('چه کسی پاسخ می‌دهد'), value: mode }, ROOM_MODES.map(([id, label]) => h('button', {
           key: id, type: 'button', 'aria-pressed': mode === id, disabled: id === 'admin' && !admin,
-          title: id === 'admin' && !admin ? t('Choose an admin first') : undefined,
+          title: id === 'admin' && !admin ? t('ابتدا مدیر را انتخاب کنید') : undefined,
           onClick: () => { if (mode !== id) void update({ mode: id }) },
         }, t(label)))),
         h('span', { key: mode, className: 'bt-set-hint bt-veil' }, `${t(modeHint)} ${t('@mentions always pick who answers.')}`))),
-    h(Card, { title: t('Working folder') },
+    h(Card, { title: t('پوشهٔ کاری') },
       h('div', { className: 'bt-set-row bt-bs-row' },
-        h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('Folder'))),
+        h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('پوشه'))),
         h(FolderMenu, { value: room.workDir, group: true, actions, run, onPick: workDir => update({ workDir }) }))),
     h(GroupPermission, { room, catalog: roster.permissions, update }),
     h(Card, { title: t('Members · {count}', { count: members.length }) },
@@ -88,34 +88,34 @@ export function GroupSettingsForm({ room, roster, actions, run, onDeleted }) {
           h('button', { type: 'button', className: 'bt-gs-who', title: t("Open {name}'s chat", { name: member.name }), onClick: () => openBot(member.id) },
             h(BotAvatar, { bot: member, size: 26, main: isMainOf(roster, member.id), admin: leads, live: false }),
             h('span', { className: 'bt-row-title' }, member.name),
-            leads ? h('span', { className: 'bt-tag' }, t('Admin')) : null),
+            leads ? h('span', { className: 'bt-tag' }, t('مدیر')) : null),
           leads
-            ? h('button', { type: 'button', className: 'bt-mini', title: t('Leave the group without an admin'), onClick: () => update({ admin: null }) }, t('Unset'))
-            : h('button', { type: 'button', className: 'bt-mini', onClick: () => update({ admin: member.id }) }, t('Make admin')),
-          members.length > 2 ? h('button', { type: 'button', className: 'bt-x', 'aria-label': t('Remove {name} from the group', { name: member.name }), title: t('Remove from group'), onClick: () => update({ remove: [member.id] }) }, '×') : null)
+            ? h('button', { type: 'button', className: 'bt-mini', title: t('گروه را بدون مدیر ترک کن'), onClick: () => update({ admin: null }) }, t('تعیین‌نشده'))
+            : h('button', { type: 'button', className: 'bt-mini', onClick: () => update({ admin: member.id }) }, t('مدیر کن')),
+          members.length > 2 ? h('button', { type: 'button', className: 'bt-x', 'aria-label': t('Remove {name} from the group', { name: member.name }), title: t('حذف از گروه'), onClick: () => update({ remove: [member.id] }) }, '×') : null)
       }),
       adding
         ? [...outside.map(bot => h('button', { key: bot.id, type: 'button', className: 'bt-set-row bt-bs-row bt-gs-pick', onClick: () => { setAdding(false); void update({ add: [bot.id] }) } },
             h(BotMark, { bot, size: 22 }),
             h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, bot.name)),
-            h('span', { className: 'bt-set-hint' }, t('Add')))),
-          h('button', { key: 'cancel', type: 'button', className: 'bt-set-row bt-bs-row bt-gs-add', onClick: () => setAdding(false) }, t('Cancel'))]
+            h('span', { className: 'bt-set-hint' }, t('افزودن')))),
+          h('button', { key: 'cancel', type: 'button', className: 'bt-set-row bt-bs-row bt-gs-add', onClick: () => setAdding(false) }, t('لغو'))]
         : outside.length > 0
-          ? h('button', { type: 'button', className: 'bt-set-row bt-bs-row bt-gs-add', onClick: () => setAdding(true) }, h(PlusIcon), t('Add member'))
+          ? h('button', { type: 'button', className: 'bt-set-row bt-bs-row bt-gs-add', onClick: () => setAdding(true) }, h(PlusIcon), t('افزودن عضو'))
           : null,
       h('div', { className: 'bt-set-row bt-gs-note' }, h('span', { className: 'bt-set-hint' },
         // The host checks for two members on every change, even a rename.
         members.length < 2 ? t('Add a Bot first: a group chat needs at least two.')
           : admin ? t('{name} leads this group: it can call members with @Name, change the group, and post here.', { name: admin.name })
             : t('No admin yet. An admin can call members with @Name, change the group, and post here.')))),
-    h(Card, { title: t('Sidebar') },
-      h(SwitchRow, { setting: 'Pin', label: t('Pin'), hint: t('Kept above the other chats.'), on: room.pinned === true, onChange: pinned => run(actions.setFlags(room.id, { pinned })) }),
-      h(SwitchRow, { setting: 'Hide from sidebar', label: t('Hide from sidebar'), hint: t('Search still finds it.'), on: room.hidden === true, onChange: hidden => run(actions.setFlags(room.id, { hidden })) })),
-    h(Card, { title: t('Manage') },
-      h('button', { type: 'button', className: 'bt-set-row bt-bs-row bt-bs-danger', 'data-setting': 'Delete group', 'data-confirm': confirming || undefined, onClick: remove },
+    h(Card, { title: t('نوار کناری') },
+      h(SwitchRow, { setting: 'سنجاق', label: t('سنجاق'), hint: t('بالای بقیهٔ گفتگوها نگه داشته می‌شود.'), on: room.pinned === true, onChange: pinned => run(actions.setFlags(room.id, { pinned })) }),
+      h(SwitchRow, { setting: 'پنهان از نوار کناری', label: t('پنهان از نوار کناری'), hint: t('جست‌وجو هنوز پیدایش می‌کند.'), on: room.hidden === true, onChange: hidden => run(actions.setFlags(room.id, { hidden })) })),
+    h(Card, { title: t('مدیریت') },
+      h('button', { type: 'button', className: 'bt-set-row bt-bs-row bt-bs-danger', 'data-setting': 'حذف گروه', 'data-confirm': confirming || undefined, onClick: remove },
         h('span', { className: 'bt-set-copy' },
-          h('span', { className: 'bt-bs-label' }, confirming ? t('Delete {name}?', { name: room.name }) : t('Delete group')),
-          h('span', { className: 'bt-set-hint' }, confirming ? t('Click again to delete. Its history is archived.') : t('Removes the group chat. Its members stay on the team.'))),
+          h('span', { className: 'bt-bs-label' }, confirming ? t('Delete {name}?', { name: room.name }) : t('حذف گروه')),
+          h('span', { className: 'bt-set-hint' }, confirming ? t('برای حذف دوباره کلیک کنید. تاریخچه‌اش بایگانی می‌شود.') : t('گروه‌چت را حذف می‌کند. اعضایش در تیم می‌مانند.'))),
         h('span', { className: 'bt-chevron' }, h(ChevronRightIcon)))))
 }
 
@@ -139,21 +139,21 @@ export function NewGroupForm({ roster, actions, run, onCreated, onCancel }) {
   const chip = (bot, on, onClick, role) => h('button', {
     key: bot.id, type: 'button', role, className: 'bt-ng-chip', 'aria-checked': on, onClick,
   }, h(BotAvatar, { bot, size: 22, badge: false, live: false }), h('span', { className: 'bt-ng-name' }, bot.name), on && role === 'radio' ? h(AdminStar) : null)
-  return h('div', { className: 'bt-set-card bt-ng', 'data-setting': 'Create group chat' },
+  return h('div', { className: 'bt-set-card bt-ng', 'data-setting': 'ایجاد گروه‌چت' },
     h('div', { className: 'bt-set-row bt-bs-row bt-bs-stack' },
-      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label bt-ng-label' }, h(AdminStar), t('Choose the group admin'))),
-      h('div', { className: 'bt-ng-picks', role: 'radiogroup', 'aria-label': t('Group admin') },
+      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label bt-ng-label' }, h(AdminStar), t('مدیر گروه را انتخاب کنید'))),
+      h('div', { className: 'bt-ng-picks', role: 'radiogroup', 'aria-label': t('مدیر گروه') },
         roster.bots.map(bot => chip(bot, admin === bot.id, () => pickAdmin(bot.id), 'radio')))),
     admin === null ? null : h('div', { className: 'bt-set-row bt-bs-row bt-bs-stack bt-ng-step' },
       h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('Who to chat with…'))),
-      h('div', { className: 'bt-ng-picks', role: 'group', 'aria-label': t('Members') },
+      h('div', { className: 'bt-ng-picks', role: 'group', 'aria-label': t('اعضا') },
         roster.bots.filter(bot => bot.id !== admin).map(bot => chip(bot, members.includes(bot.id), () => toggle(bot.id), 'checkbox')))),
     admin === null || members.length === 0 ? null : h('label', { className: 'bt-set-row bt-bs-row bt-ng-step' },
-      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('Name'))),
-      h('input', { className: 'bt-bs-input', value: name, maxLength: 60, placeholder: t('Name after members'), onChange: event => setName(event.target.value) })),
+      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('نام'))),
+      h('input', { className: 'bt-bs-input', value: name, maxLength: 60, placeholder: t('نام‌گذاری بر اساس اعضا'), onChange: event => setName(event.target.value) })),
     h('div', { className: 'bt-set-row bt-task-foot' },
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onCancel }, t('Cancel')),
-      h('button', { type: 'button', className: 'bt-send bt-soft-sm', disabled: busy || admin === null || members.length === 0, onClick: () => void create() }, t('Create group chat'))))
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onCancel }, t('لغو')),
+      h('button', { type: 'button', className: 'bt-send bt-soft-sm', disabled: busy || admin === null || members.length === 0, onClick: () => void create() }, t('ایجاد گروه‌چت'))))
 }
 
 export const GROUP_SETTINGS_CSS = `

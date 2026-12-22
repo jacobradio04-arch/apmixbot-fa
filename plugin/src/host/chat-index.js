@@ -334,7 +334,7 @@ export function install(rt) {
     try { lines = await latestOwnChat(member.id, { limit: OWN_CHAT_BRIEF }) } catch (error) { rt.warn('apmixbot: brief for %s failed: %s', member.name, error) }
     return [
       'Your own chat with the user so far (latest messages, oldest first; private, so share only what the group needs):',
-      lines.length > 0 ? lines.join('\n') : 'Nothing yet.',
+      lines.length > 0 ? lines.join('\n') : 'هنوز چیزی نیست.',
       'This brief does not change. Call read_own_chat when you need something newer or older from your own chat.',
     ].join('\n')
   }

@@ -75,7 +75,7 @@ function useEfforts(served, ref, actions) {
 export function effortRows(reasoning) {
   if (reasoning?.efforts === undefined || reasoning.efforts.length === 0) return []
   return [
-    { effort: undefined, label: t('Default') },
+    { effort: undefined, label: t('پیش‌فرض') },
     ...reasoning.efforts.map(effort => ({ effort: effort.id, label: effort.name })),
   ]
 }
@@ -83,7 +83,7 @@ export function effortRows(reasoning) {
 function EffortRows({ reasoning, current, onPick }) {
   return h(Fragment, null,
     h('div', { className: 'bt-menu-sep', role: 'separator' }),
-    h('div', { className: 'bt-model-group', role: 'presentation' }, t('Thinking level')),
+    h('div', { className: 'bt-model-group', role: 'presentation' }, t('سطح تفکر')),
     effortRows(reasoning).map(row => h('button', {
       key: row.effort ?? 'default', type: 'button', role: 'menuitemradio', 'aria-checked': row.effort === current,
       onClick: () => onPick(row.effort),
@@ -100,7 +100,7 @@ function ModelRows({ models, roster, current, onPick }) {
       onClick: () => onPick(model.ref),
     },
     h('span', { className: 'bt-menu-label' }, model.name),
-    model.ref === roster.defaultModel ? h('span', { className: 'bt-menu-hint' }, t('Default')) : null,
+    model.ref === roster.defaultModel ? h('span', { className: 'bt-menu-hint' }, t('پیش‌فرض')) : null,
     h('span', { className: 'bt-model-tick', 'aria-hidden': true }, model.ref === current ? h(CheckIcon) : null)))))
 }
 
@@ -156,7 +156,7 @@ export function ModelMenu({ bot, roster, actions, run, wide = false, onPick, onP
   const picked = reasoning?.efforts?.some(effort => effort.id === bot.effort) ? bot.effort : undefined
   const currentEffort = picked ?? reasoning?.defaultEffort
   const effortLabel = currentEffort === undefined
-    ? (reasoning?.efforts?.length > 0 ? t('Default') : undefined)
+    ? (reasoning?.efforts?.length > 0 ? t('پیش‌فرض') : undefined)
     : reasoning.efforts.find(effort => effort.id === currentEffort)?.name ?? currentEffort
   const toggle = () => {
     if (isOpen) { close(); return }
@@ -189,12 +189,12 @@ export function ModelMenu({ bot, roster, actions, run, wide = false, onPick, onP
       'data-missing': missing ? '' : undefined, onClick: toggle,
     },
     h('span', { className: 'bt-model-copy' },
-      h('span', { className: 'bt-model-name' }, shown?.name ?? t('Choose a model')),
+      h('span', { className: 'bt-model-name' }, shown?.name ?? t('یک مدل انتخاب کنید')),
       providerLine === undefined ? null : h('span', { className: 'bt-model-provider' }, providerLine)),
     h(Caret)),
     shownPlace ? createPortal(h('div', { ref: menu, className: `bt-menu bt-model-menu${shownPlace.bottom !== undefined ? ' bt-menu-up' : ''}`, role: 'menu', 'aria-label': t('Model for {name}', { name: bot.name }), style: shownPlace, 'data-leaving': leaving || undefined },
       choices.length > 0 ? h(ModelRows, { models: choices, roster, current, onPick: pick })
-        : h('div', { className: 'bt-model-none' }, t('No model is ready yet. Connect a model provider first.')),
+        : h('div', { className: 'bt-model-none' }, t('هنوز مدلی آماده نیست. ابتدا یک فراهم‌کنندهٔ مدل وصل کنید.')),
       effortRows(reasoning).length > 0 ? h(EffortRows, { reasoning, current: picked, onPick: pickEffort }) : null,
       manage ? h('div', { className: 'bt-menu-sep', role: 'separator' }) : null,
       manage ? h('button', { type: 'button', role: 'menuitem', onClick: () => { close(); manage() } }, h(SlidersIcon), h('span', { className: 'bt-menu-label' }, t('Models and providers…'))) : null), document.body) : null)
@@ -243,10 +243,10 @@ export function ModelChoiceDock({ sessionId, useRoster, actions }) {
           h('div', { className: 'bt-model-choice-chips' }, list.map(model => h('button', {
             key: model.ref, type: 'button', className: 'bt-model-chip', disabled: busy !== '', 'aria-busy': busy === model.ref || undefined,
             'aria-label': `${model.name} · ${provider}`,
-            title: model.ref === roster.defaultModel ? `${model.ref} · ${t('Engine default')}` : model.ref,
+            title: model.ref === roster.defaultModel ? `${model.ref} · ${t('پیش‌فرض موتور')}` : model.ref,
             onClick: () => pick(model.ref),
           }, model.name, busy === model.ref ? h('span', { className: 'bt-model-spin', 'aria-label': t('Saving…') }) : null))))),
-        manage ? h('button', { key: 'manage', type: 'button', className: 'bt-model-chip bt-model-chip-quiet', onClick: manage }, h(SlidersIcon), t('Manage models')) : null,
+        manage ? h('button', { key: 'manage', type: 'button', className: 'bt-model-chip bt-model-chip-quiet', onClick: manage }, h(SlidersIcon), t('مدیریت مدل‌ها')) : null,
       ]
   return h('div', { className: 'bt-model-dock' },
     h('div', { className: 'bt-astack', 'data-lead': '' },
@@ -256,7 +256,7 @@ export function ModelChoiceDock({ sessionId, useRoster, actions }) {
           h('div', { className: 'bt-bubble' }, text)))),
     connect
       ? h(ConnectCard, { actions })
-      : h('div', { className: 'bt-model-chips', role: 'group', 'aria-label': t('Choose a model') }, choices),
+      : h('div', { className: 'bt-model-chips', role: 'group', 'aria-label': t('یک مدل انتخاب کنید') }, choices),
     error ? h('div', { className: 'bt-secret-error bt-model-error', role: 'alert' }, error) : null)
 }
 
@@ -275,16 +275,16 @@ function ConnectCard({ actions }) {
     }, CONNECT_POLL_MS)
     return () => clearInterval(timer)
   }, [connected])
-  const label = t('Connect a model provider')
-  const others = actions.openModels ? [[t('More providers'), actions.openModels]] : []
+  const label = t('اتصال یک فراهم‌کنندهٔ مدل')
+  const others = actions.openModels ? [[t('فراهم‌کننده‌های بیشتر'), actions.openModels]] : []
   const again = () => { setLate(false); setConnected(0) }
   return h('div', { className: 'bt-q bt-model-key bt-model-connect', role: 'group', 'aria-label': label },
     h('div', { className: 'bt-model-key-title' }, h(KeyIcon), label),
     connected === 0
       ? [
-          h('div', { key: 'about', className: 'bt-set-hint' }, t('Any OpenAI- or Anthropic-compatible API. The key stays on this machine and is never shown again.')),
+          h('div', { key: 'about', className: 'bt-set-hint' }, t('هر API سازگار با OpenAI یا Anthropic. کلید روی همین دستگاه می‌ماند و دیگر نشان داده نمی‌شود.')),
           h(EndpointForm, {
-            key: 'form', actions, variant: 'card', autoFocus: true, submitLabel: t('Connect'), busyLabel: t('Connecting…'),
+            key: 'form', actions, variant: 'card', autoFocus: true, submitLabel: t('اتصال'), busyLabel: t('Connecting…'),
             onAdded: () => setConnected(Date.now()),
             extra: others.map(([text, run]) => h('button', { key: text, type: 'button', className: 'bt-q-btn bt-model-key-other', onClick: run }, text)),
           }),
@@ -294,7 +294,7 @@ function ConnectCard({ actions }) {
             h('div', { key: 'late', className: 'bt-set-hint', role: 'status' }, t('The provider is saved, but none of its models is ready yet. Check its endpoint, key and models in Settings → Models.')),
             h('div', { key: 'foot', className: 'bt-q-foot' },
               actions.openModels ? h('button', { type: 'button', className: 'bt-q-btn bt-model-key-other', onClick: actions.openModels }, t('Models and providers…')) : null,
-              h('button', { type: 'button', className: 'bt-q-btn', onClick: again }, t('Connect another'))),
+              h('button', { type: 'button', className: 'bt-q-btn', onClick: again }, t('اتصال دیگری'))),
           ]
         : h('div', { className: 'bt-model-connecting', role: 'status' }, h('span', { className: 'bt-model-spin', 'aria-hidden': true }), t('Connected. Loading its models…')))
 }
@@ -304,7 +304,7 @@ const manageModels = actions => actions.openModels ?? actions.openEngineSettings
 
 // Where ApmixBot cannot set up a provider itself, the shell's own settings can.
 function setupChoices(actions) {
-  return actions.openEngineSettings ? [[t('Open settings to set up a custom model'), actions.openEngineSettings]] : []
+  return actions.openEngineSettings ? [[t('برای راه‌اندازی مدل سفارشی تنظیمات را باز کنید'), actions.openEngineSettings]] : []
 }
 
 export const MODEL_CSS = `

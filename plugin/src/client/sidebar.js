@@ -17,7 +17,7 @@ import { hostText, t } from './i18n.js'
 const ROW_MARK = 40
 const RAIL_MARK = 36
 
-// Manual "Mark as Unread" lasts until the conversation is opened again.
+// Manual "علامت‌گذاری به‌عنوان ناخوانده" lasts until the conversation is opened again.
 function useMarkedUnread(id, active, marked, actions) {
   useEffect(() => {
     if (active && marked) actions.clearUnread(id)
@@ -60,7 +60,7 @@ function BotRow({ bot, roster, actions, useSessions, useSessionStatus, useSessio
   const groups = workKeys(useGroupWork(useWork, rooms => Object.entries(rooms).flatMap(([roomId, entries]) => entries.filter(entry => entry.botId === id).map(entry => ({ id: roomId, ...doingOf(entry) })))))
   const away = !running && groups.length > 0
   const state = botState(running || away, doing, alert)
-  const awayLine = away ? workLine(roster.roomsById[groups[0].id]?.name ?? t('a group chat'), groups[0], groups.length - 1) : null
+  const awayLine = away ? workLine(roster.roomsById[groups[0].id]?.name ?? t('یک گروه‌چت'), groups[0], groups.length - 1) : null
   const waits = workKeys(useWork ? useWork(work => JSON.stringify(work.waiting?.[id] ?? null)) : 'null')
   const waitsFor = state === 'waiting' ? waitingFor(roster, waits) : ''
   if (bot.hidden && !active && !main) return null
@@ -69,7 +69,7 @@ function BotRow({ bot, roster, actions, useSessions, useSessionStatus, useSessio
     actions.openMenu({ kind: 'bot', id, x: event.clientX, y: event.clientY })
   }
   const pinned = bot.pinned === true && !tile
-  const label = [bot.name, main ? t('Main Bot') : '', pinned ? t('Pinned') : '', running || away ? t('Working') : '', waitsFor, approval ? t('Waiting for your approval') : alert ? t('Waiting for your answer') : '', unread ? t('Unread activity') : ''].filter(Boolean).join(', ')
+  const label = [bot.name, main ? t('بات اصلی') : '', pinned ? t('سنجاق‌شده') : '', running || away ? t('در حال کار') : '', waitsFor, approval ? t('در انتظار تأیید شما') : alert ? t('در انتظار پاسخ شما') : '', unread ? t('فعالیت ناخوانده') : ''].filter(Boolean).join(', ')
   if (tile && wide) {
     return h('div', { className: 'bt-tile-wrap' }, h('button', {
       type: 'button', className: 'bt-tile', 'aria-label': label, 'aria-current': active ? 'page' : undefined,
@@ -106,7 +106,7 @@ function RoomRow({ room, roster, actions, useSessions, useSessionStatus, useSess
   const workingLine = first ? workLine(first.name, members[0], members.length - 1) : null
   if (room.hidden && !active) return null
   const pinned = room.pinned === true
-  const label = [room.name, pinned ? t('Pinned') : '', members.length > 0 ? t('Working') : '', approval ? t('Waiting for your approval') : ''].filter(Boolean).join(', ')
+  const label = [room.name, pinned ? t('سنجاق‌شده') : '', members.length > 0 ? t('در حال کار') : '', approval ? t('در انتظار تأیید شما') : ''].filter(Boolean).join(', ')
   return h('button', {
     type: 'button', className: 'bt-row', 'aria-label': label, 'aria-current': active ? 'page' : undefined,
     'data-room-id': id, onClick: () => actions.openSession(id),
@@ -146,7 +146,7 @@ function AgentSessionRow({ session, agent, actions, renaming, index }) {
     }
     return h('div', { className: 'bt-agent-sub-row bt-agent-edit', style: { '--i': index } },
       h('input', {
-        ref: input, defaultValue: session.title, 'aria-label': t('Rename'),
+        ref: input, defaultValue: session.title, 'aria-label': t('تغییر نام'),
         onKeyDown: (event) => {
           if (event.nativeEvent.isComposing) return
           if (event.key === 'Enter') commit(true)
@@ -190,31 +190,31 @@ function AgentRow({ agent, actions, useSessions, useSessionStatus, useUi, wide, 
     ...session,
     running: statuses[session.id]?.running ?? session.running,
     unread: statuses[session.id]?.unread ?? false,
-    title: session.title === '' ? t('New session') : session.title,
+    title: session.title === '' ? t('جلسهٔ جدید') : session.title,
   }))
   const renaming = useUi(value => value.renameAgent)
   const active = sessions.some(session => session.active)
   const running = sessions.some(session => session.running)
   const unread = sessions.some(session => session.unread) || (marked && !active)
   useMarkedUnread(agent.id, active, marked, actions)
-  const preview = sessions[0]?.title ?? t('New session')
-  const label = ['Engine Agent', running ? t('Working') : '', unread ? t('Unread activity') : ''].filter(Boolean).join(', ')
+  const preview = sessions[0]?.title ?? t('جلسهٔ جدید')
+  const label = ['ایجنت موتور', running ? t('در حال کار') : '', unread ? t('فعالیت ناخوانده') : ''].filter(Boolean).join(', ')
   const open = active && wide
   return h('div', { className: 'bt-agent' },
     h('button', {
       type: 'button', className: 'bt-row', 'aria-label': label, 'aria-current': active ? 'page' : undefined,
-      'data-agent-id': agent.id, title: wide ? undefined : 'Engine Agent', onClick: () => actions.openAgent(agent.id),
+      'data-agent-id': agent.id, title: wide ? undefined : 'ایجنت موتور', onClick: () => actions.openAgent(agent.id),
       onContextMenu: (event) => { event.preventDefault(); actions.openMenu({ kind: 'agent', id: agent.id, x: event.clientX, y: event.clientY }) },
     },
     h('span', { className: `bt-agent-ava${running ? ' bt-run' : ''}` }, h(AgentIcon, { size: 20 })),
     wide ? h('span', { className: 'bt-row-body' },
-      h('span', { className: 'bt-row-name' }, 'Engine Agent'),
+      h('span', { className: 'bt-row-name' }, 'ایجنت موتور'),
       preview ? h('span', { className: 'bt-row-preview' }, preview) : null) : null,
     wide && unread && !active ? h('span', { className: 'bt-unread', 'aria-hidden': true }) : null),
     h('div', { className: 'bt-agent-sub', 'data-open': open || undefined },
       h('div', { className: 'bt-agent-sub-in' },
         h('button', { type: 'button', className: 'bt-agent-sub-row bt-agent-new', style: { '--i': 0 }, onClick: () => { void actions.newAgentSession(agent.id).catch(error => actions.reportError(error, 'agent-session')) } },
-          h(PlusIcon), h('span', { className: 'bt-agent-sub-title' }, t('New session'))),
+          h(PlusIcon), h('span', { className: 'bt-agent-sub-title' }, t('جلسهٔ جدید'))),
         sessions.map((session, index) => h(AgentSessionRow, {
           key: session.id, session, agent, actions, index: index + 1,
           renaming: renaming === session.id,
@@ -302,14 +302,14 @@ export function TeamSidebar(props) {
     wide ? h('div', { className: 'bt-side-top' },
       h('span', { className: 'bt-brand' }, h(BrandMark, { size: 22 }), h(BrandName)),
       h(UpdateButton, { useUpdate: props.useUpdate, actions }),
-      h('button', { type: 'button', className: 'bt-round', 'aria-label': t('Search'), title: t('Search'), onClick: () => actions.openPalette() }, h(SearchIcon)),
+      h('button', { type: 'button', className: 'bt-round', 'aria-label': t('جست‌وجو'), title: t('جست‌وجو'), onClick: () => actions.openPalette() }, h(SearchIcon)),
       h('button', { type: 'button', className: 'bt-round', 'aria-label': t('New…'), title: t('New…'), onClick: () => actions.openNewChat('new') }, h(PlusIcon)),
-      h('button', { type: 'button', className: 'bt-round bt-side-collapse', 'aria-label': t('Collapse sidebar'), title: t('Collapse sidebar'), onClick: () => actions.toggleSidebar() }, h(SidebarIcon)))
+      h('button', { type: 'button', className: 'bt-round bt-side-collapse', 'aria-label': t('جمع کردن نوار کناری'), title: t('جمع کردن نوار کناری'), onClick: () => actions.toggleSidebar() }, h(SidebarIcon)))
       : h(Fragment, null,
           h(UpdateButton, { useUpdate: props.useUpdate, actions }),
           h('button', { type: 'button', className: 'bt-round', 'aria-label': t('New…'), title: t('New…'), onClick: () => actions.openNewChat('new') }, h(PlusIcon))),
     wide && roster.readOnly ? h('div', { className: 'bt-hint bt-read-only', role: 'status' }, hostText(roster.readOnly)) : null,
-    h('div', { ref: listRef, className: 'bt-list', role: 'region', 'aria-label': t('Bot list') },
+    h('div', { ref: listRef, className: 'bt-list', role: 'region', 'aria-label': t('فهرست بات‌ها') },
       main ? h(BotRow, { ...rowProps, bot: main, marked: markedUnread[main.id] === true }) : roster.ready ? null : h('div', { className: 'bt-hint' }, t('Setting up your Main Bot…')),
       order.map(entry => (entry.kind === 'bot'
         ? h(BotRow, { key: entry.item.id, ...rowProps, bot: entry.item, marked: markedUnread[entry.item.id] === true })
@@ -359,17 +359,17 @@ function UpdateButton({ useUpdate, actions }) {
       ref: button, type: 'button', className: 'bt-round bt-update', 'data-phase': phase, 'aria-label': label, title: label,
       'aria-haspopup': 'dialog', 'aria-expanded': open, onClick: toggle,
     }, h(CloudDownloadIcon, { done: phase === 'installed' }), phase === 'failed' ? h('span', { className: 'bt-update-dot', 'aria-hidden': true }) : null),
-    open && box ? createPortal(h('div', { className: 'bt-update-pop', role: 'dialog', 'aria-label': t('ApmixBot update'), style: box },
-      h('div', { className: 'bt-update-title' }, phase === 'installed' ? t('Update installed') : t('ApmixBot {version}', { version: update.latest })),
+    open && box ? createPortal(h('div', { className: 'bt-update-pop', role: 'dialog', 'aria-label': t('به‌روزرسانی اپ‌میکسبات'), style: box },
+      h('div', { className: 'bt-update-title' }, phase === 'installed' ? t('به‌روزرسانی نصب شد') : t('ApmixBot {version}', { version: update.latest })),
       h('div', { className: 'bt-update-text' }, phase === 'installed'
         ? t('Restart ApmixBot to start using version {version}.', { version: update.installed ?? update.latest })
         : t('You have {version}.', { version: update.current })),
       message ? h('div', { className: 'bt-update-error', role: 'alert' }, t('The update did not finish: {reason}', { reason: message })) : null,
       h('div', { className: 'bt-update-actions' },
-        update.notesUrl ? h('a', { className: 'bt-update-notes', href: update.notesUrl, target: '_blank', rel: 'noopener noreferrer' }, t("What's new")) : null,
+        update.notesUrl ? h('a', { className: 'bt-update-notes', href: update.notesUrl, target: '_blank', rel: 'noopener noreferrer' }, t("چه خبر")) : null,
         phase === 'installed' ? null : h('button', {
           type: 'button', className: 'bt-update-go', disabled: phase === 'installing', onClick: start,
-        }, phase === 'installing' ? t('Updating…') : phase === 'failed' ? t('Try again') : t('Update')))), document.body) : null)
+        }, phase === 'installing' ? t('Updating…') : phase === 'failed' ? t('دوباره تلاش کنید') : t('به‌روزرسانی')))), document.body) : null)
 }
 
 // The footer entry to the shell's plugin panel.
@@ -380,14 +380,14 @@ export function ConnectPlugins({ wide, actions }) {
       type: 'button', className: 'bt-connect bt-connect-foot',
       onClick: () => actions.openConnectors(),
     },
-    h(PlugIcon), t('Connect apps')))
+    h(PlugIcon), t('اتصال اپ‌ها')))
 }
 
 // Account seat of the Settings trigger: the visible label stays for assistive tech only.
 export function YouAvatar() {
   return h('span', { className: 'bt-you-wrap' },
     h('span', { className: 'bt-you', 'aria-hidden': true }, h(BotMark, { look: MAIN_LOOK, size: 24 })),
-    h('span', { style: { position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' } }, t('Settings')))
+    h('span', { style: { position: 'absolute', width: 1, height: 1, overflow: 'hidden', clip: 'rect(0 0 0 0)' } }, t('تنظیمات')))
 }
 
 let openShellSettings = null
@@ -474,20 +474,20 @@ export function AccountLauncher({ seat = true, settingsOpen, openSettings, actio
   }
   const groups = [
     [
-      [t('Usage'), GaugeIcon, () => actions.openSettings('usage')],
-      [t('Apps'), ConnectorIcon, () => actions.openConnectors()],
-      [t('Plugins'), PlugIcon, () => actions.selectPanel('plugins')],
-      [t('Automation tasks'), ClockIcon, () => actions.selectPanel('schedules')],
-      [t('Bot settings'), GearIcon, () => actions.openSettings('general')],
+      [t('مصرف'), GaugeIcon, () => actions.openSettings('usage')],
+      [t('اپ‌ها'), ConnectorIcon, () => actions.openConnectors()],
+      [t('افزونه‌ها'), PlugIcon, () => actions.selectPanel('plugins')],
+      [t('وظایف خودکار'), ClockIcon, () => actions.selectPanel('schedules')],
+      [t('تنظیمات بات'), GearIcon, () => actions.openSettings('general')],
     ],
     [
-      [t('Switch to classic Agent mode'), SwitchIcon, () => actions.setSurface('agent')],
+      [t('سوییچ به حالت ایجنت کلاسیک'), SwitchIcon, () => actions.setSurface('agent')],
     ],
   ]
   return h(Fragment, null,
-    h('button', { ref: button, type: 'button', className: 'bt-account', 'aria-label': t('Account'), 'aria-haspopup': 'menu', 'aria-expanded': open, onClick: toggle },
+    h('button', { ref: button, type: 'button', className: 'bt-account', 'aria-label': t('حساب'), 'aria-haspopup': 'menu', 'aria-expanded': open, onClick: toggle },
       h('span', { className: 'bt-you', 'aria-hidden': true }, h(BotMark, { look: MAIN_LOOK, size: 24 }))),
-    open && box ? createPortal(h('div', { className: 'bt-menu bt-menu-up bt-account-menu', role: 'menu', 'aria-label': t('Account'), style: box },
+    open && box ? createPortal(h('div', { className: 'bt-menu bt-menu-up bt-account-menu', role: 'menu', 'aria-label': t('حساب'), style: box },
       groups.map((group, index) => h(Fragment, { key: index },
         index > 0 ? h('div', { className: 'bt-menu-sep', role: 'separator' }) : null,
         group.map(([label, Icon, run, hint]) => h('button', {
@@ -558,7 +558,7 @@ export function BrandMark({ size = 24 }) {
   return h('span', { className: 'bt-brand-mark' }, h(BotMark, { look: MAIN_LOOK, size, live: true }))
 }
 export function BrandName() {
-  return h('span', { className: 'bt-brand-name' }, 'Apmix', h('b', null, 'Bot'))
+  return h('span', { className: 'bt-brand-name' }, 'Apmix', h('b', null, 'بات'))
 }
 
 // With Apex holding the settings seat, the Bot row is just the account menu

@@ -19,8 +19,8 @@ export const call = async (endpoint, payload, signal) => {
   } catch (error) {
     if (error?.name === 'AbortError') throw error
     noteClientError(endpoint, Object.assign(new Error(`network error: ${error?.message ?? error}`), { code: 'NETWORK' }))
-    // The browser's own text ("Failed to fetch", "Load failed") does not say what failed.
-    throw markNoted(Object.assign(new Error(t('Could not reach ApmixBot. Check that it is still running.')), { code: 'NETWORK', cause: error }))
+    // The browser's own text ("واکشی ناموفق بود", "بارگذاری ناموفق بود") does not say what failed.
+    throw markNoted(Object.assign(new Error(t('به اپ‌میکسبات نرسید. بررسی کنید هنوز در حال اجراست.')), { code: 'NETWORK', cause: error }))
   }
   if (!response.ok) {
     const error = Object.assign(new Error(hostText(`HTTP ${response.status}`)), { code: `HTTP_${response.status}` })
@@ -30,10 +30,10 @@ export const call = async (endpoint, payload, signal) => {
   const result = await response.json()
   if (!result.ok) {
     const code = result.error?.code ?? 'bot/error'
-    const message = hostText(result.error?.message ?? 'Request failed')
+    const message = hostText(result.error?.message ?? 'درخواست ناموفق بود')
     const error = Object.assign(new Error(message), { code })
     if (!REFUSALS.has(code)) {
-      noteClientError(endpoint, Object.assign(new Error(result.error?.message ?? 'Request failed'), { code }))
+      noteClientError(endpoint, Object.assign(new Error(result.error?.message ?? 'درخواست ناموفق بود'), { code }))
       markNoted(error)
     }
     throw error

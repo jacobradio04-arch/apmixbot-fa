@@ -46,9 +46,9 @@ export function AppApprovalCard({ approval, bot, actions }) {
     h('div', { className: 'bt-ap-tool' }, approval.tool),
     approval.detail?.code ? h('code', { className: 'bt-ap-code' }, approval.detail.code) : null,
     h('div', { className: 'bt-q-foot' },
-      h('button', { type: 'button', className: 'bt-q-btn', disabled: busy, onClick: () => answer('reject') }, t('Decline')),
-      approval.always ? h('button', { type: 'button', className: 'bt-q-btn', disabled: busy, title: t('Bots use {tool} of {app} from now on without asking', { tool: approval.tool, app: approval.app }), onClick: () => answer('always') }, t('Always allow')) : null,
-      h('button', { type: 'button', className: 'bt-q-submit', disabled: busy, onClick: () => answer('allow') }, t('Allow once'))))
+      h('button', { type: 'button', className: 'bt-q-btn', disabled: busy, onClick: () => answer('reject') }, t('رد کردن')),
+      approval.always ? h('button', { type: 'button', className: 'bt-q-btn', disabled: busy, title: t('Bots use {tool} of {app} from now on without asking', { tool: approval.tool, app: approval.app }), onClick: () => answer('always') }, t('همیشه اجازه بده')) : null,
+      h('button', { type: 'button', className: 'bt-q-submit', disabled: busy, onClick: () => answer('allow') }, t('فقط یک بار'))))
 }
 
 export function AppLinkCard({ link, actions }) {
@@ -59,8 +59,8 @@ export function AppLinkCard({ link, actions }) {
     h('div', { className: 'bt-q-head' }, h('h4', { className: 'bt-q-title' }, title)),
     h('div', { className: 'bt-ap-url' }, h('b', null, site), rest),
     h('div', { className: 'bt-q-foot' },
-      h('button', { type: 'button', className: 'bt-q-btn', disabled: busy, onClick: () => run(() => actions.dismissAppLink(link.id)) }, t('Done')),
-      h('a', { className: 'bt-q-submit bt-ap-open', href: link.url, target: '_blank', rel: 'noopener noreferrer' }, t('Open link'))))
+      h('button', { type: 'button', className: 'bt-q-btn', disabled: busy, onClick: () => run(() => actions.dismissAppLink(link.id)) }, t('انجام شد')),
+      h('a', { className: 'bt-q-submit bt-ap-open', href: link.url, target: '_blank', rel: 'noopener noreferrer' }, t('باز کردن پیوند'))))
 }
 
 export function ApprovalDock({ sessionId, useRoster, useWork, actions }) {

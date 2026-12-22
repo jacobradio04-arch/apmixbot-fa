@@ -8,101 +8,101 @@ import { t } from './i18n.js'
 // hints, drafts and expanded cards can contain paths, instructions or private keys.
 export function settingsIndex({ pages, roster, actions, hasUsage, canSchedule }) {
   const labels = new Map(pages)
-  const rows = pages.map(([page, title]) => ({ page, title, path: t('Settings') }))
+  const rows = pages.map(([page, title]) => ({ page, title, path: t('تنظیمات') }))
   const add = (page, title, keywords = '', section, options) => {
     if (!labels.has(page)) return
     const path = [labels.get(page), section].filter(Boolean).join(' › ')
     rows.push({ page, title, path, keywords, target: title, ...options })
   }
-  add('general', 'Theme', 'colors colours mono paper look scheme', 'Appearance')
-  add('general', 'Accent', 'color colour badges unread brand marks', 'Appearance')
-  add('general', 'Theme accent', 'reset restore default color', 'Appearance')
-  add('general', 'Custom accent', 'color colour picker', 'Appearance')
-  if (actions.setSurface) add('general', 'Classic Agent mode', 'switch interface', 'Mode')
-  add('general', 'Team workspace', 'default working directory workdir folder files path', 'Locations')
-  if (globalThis.apmixbotApp?.dataLocation) add('general', 'Data location', 'storage move folder directory path', 'Locations')
+  add('general', 'پوسته', 'colors colours mono paper look scheme', 'ظاهر')
+  add('general', 'رنگ تأکیدی', 'color colour badges unread brand marks', 'ظاهر')
+  add('general', 'رنگ تأکیدی پوسته', 'reset restore default color', 'ظاهر')
+  add('general', 'رنگ تأکیدی سفارشی', 'color colour picker', 'ظاهر')
+  if (actions.setSurface) add('general', 'حالت ایجنت کلاسیک', 'switch interface', 'حالت')
+  add('general', 'فضای کاری تیم', 'default working directory workdir folder files path', 'مکان‌ها')
+  if (globalThis.apmixbotApp?.dataLocation) add('general', 'محل داده', 'storage move folder directory path', 'مکان‌ها')
 
   if (actions.providers && roster.providerSetup !== false) {
-    add('models', 'Model providers', 'manage change models')
-    add('models', 'Add a provider', 'new custom connect model api')
-    const field = (title, keywords) => add('models', title, keywords, 'Add a provider', { form: true })
-    field('Endpoint', 'base url address server')
-    field('Protocol', 'api format')
+    add('models', 'فراهم‌کننده‌های مدل', 'manage change models')
+    add('models', 'افزودن فراهم‌کننده', 'new custom connect model api')
+    const field = (title, keywords) => add('models', title, keywords, 'افزودن فراهم‌کننده', { form: true })
+    field('نقطهٔ اتصال', 'base url address server')
+    field('پروتکل', 'api format')
     field('API key', 'provider token')
-    field('Model ids', 'fetch list manual')
-    field('Provider name', 'label')
+    field('شناسه‌های مدل', 'fetch list manual')
+    field('نام فراهم‌کننده', 'label')
     field('Context window (tokens)', 'size limit length')
     for (const model of roster.models ?? []) {
-      if (model.name && model.ref) add('models', model.name, '', model.providerName, { target: 'Model', model: model.ref })
+      if (model.name && model.ref) add('models', model.name, '', model.providerName, { target: 'مدل', model: model.ref })
     }
   }
 
   const { bots, rooms } = roster
-  add('bots', 'Main Bot', 'primary first sidebar hand over role')
-  if (bots.some(bot => !isMainOf(roster, bot.id))) add('bots', 'Add a Main Bot', 'promote permissions')
-  add('bots', 'Bot animation', 'motion quiet normal lively movement')
-  add('bots', 'New Bot', 'add create teammate')
-  if (bots.length >= 2) add('groups', 'Create group chat', 'new add room')
+  add('bots', 'بات اصلی', 'primary first sidebar hand over role')
+  if (bots.some(bot => !isMainOf(roster, bot.id))) add('bots', 'افزودن بات اصلی', 'promote permissions')
+  add('bots', 'انیمیشن بات', 'motion quiet normal lively movement')
+  add('bots', 'بات جدید', 'add create teammate')
+  if (bots.length >= 2) add('groups', 'ایجاد گروه‌چت', 'new add room')
   for (const [page, people] of [['bots', bots], ['groups', rooms]]) {
     for (const person of people) {
       const { id, name } = person
       const group = page === 'groups'
       const main = !group && isMainOf(roster, id)
       const option = (title, keywords) => add(page, title, keywords, name, { id })
-      add(page, name, 'profile', '', { id, target: 'Profile' })
-      option('Name', 'rename profile')
-      option('Working folder', 'workspace directory workdir files path')
+      add(page, name, 'profile', '', { id, target: 'پروفایل' })
+      option('نام', 'rename profile')
+      option('پوشهٔ کاری', 'workspace directory workdir files path')
       if (group) {
-        option('Notice', 'shared instructions message')
-        option('Who answers', 'everyone admin leads replies mentions')
-        option('Members', 'admin invite add remove')
-        if (roster.permissions?.options?.length) option('Permissions', 'same for every member preset')
-        option('Delete group', 'remove archive')
+        option('اطلاع‌رسانی', 'shared instructions message')
+        option('چه کسی پاسخ می‌دهد', 'everyone admin leads replies mentions')
+        option('اعضا', 'admin invite add remove')
+        if (roster.permissions?.options?.length) option('مجوزها', 'same for every member preset')
+        option('حذف گروه', 'remove archive')
       } else {
-        option('Edit Bot avatar', 'character photo image upload shape color')
-        option('Label', 'role profile')
-        option('Model', 'choose thinking level reasoning')
-        option('Instructions', 'job system prompt what this bot does')
-        if (roster.capabilities?.length) option('Capabilities', 'enable tools mcp skill pack')
-        if (roster.memory !== false) option('Memory', 'manage saved entries')
-        if (actions.schedules) option('Scheduled tasks', 'automation reminders')
-        option('Main Bot', 'role promote')
+        option('ویرایش آواتار بات', 'character photo image upload shape color')
+        option('برچسب', 'role profile')
+        option('مدل', 'choose thinking level reasoning')
+        option('دستورالعمل‌ها', 'job system prompt what this bot does')
+        if (roster.capabilities?.length) option('قابلیت‌ها', 'enable tools mcp skill pack')
+        if (roster.memory !== false) option('حافظه', 'manage saved entries')
+        if (actions.schedules) option('وظایف زمان‌بندی‌شده', 'automation reminders')
+        option('بات اصلی', 'role promote')
         if (main && id !== roster.mainBotIds[0]) {
-          add('bots', 'Move to first', 'primary main bot', name, { target: `first:${id}` })
-          add('bots', 'Remove Main Bot role', 'demote', name, { target: `demote:${id}` })
+          add('bots', 'انتقال به ابتدا', 'primary main bot', name, { target: `first:${id}` })
+          add('bots', 'حذف نقش بات اصلی', 'demote', name, { target: `demote:${id}` })
         }
-        option('Duplicate', 'copy clone')
-        if (!main) option('Delete Bot', 'remove archive')
+        option('تکثیر', 'copy clone')
+        if (!main) option('حذف بات', 'remove archive')
       }
       if (group || roster.mainBotId !== id) {
-        option('Pin', 'sidebar unpin')
-        if (!main) option('Hide from sidebar', 'unhide show chat')
+        option('سنجاق', 'sidebar unpin')
+        if (!main) option('پنهان از نوار کناری', 'unhide show chat')
       }
     }
   }
 
   if (roster.apps?.available) {
-    add('connectors', 'Connected', 'manage apps connectors')
-    add('connectors', 'Approvals', 'tools ask again permissions')
-    add('connectors', 'Add an app', 'connect catalog integrations')
-    add('connectors', 'Another app', 'add by address url mcp server')
+    add('connectors', 'متصل شد', 'manage apps connectors')
+    add('connectors', 'تأییدها', 'tools ask again permissions')
+    add('connectors', 'افزودن اپ', 'connect catalog integrations')
+    add('connectors', 'اپ دیگر', 'add by address url mcp server')
   }
-  add('capabilities', 'Add capability', 'new mcp server skill pack tool command')
-  add('capabilities', 'Shared capabilities', 'manage edit allow delete')
-  if (actions.schedules && canSchedule !== false) add('schedules', 'New task', 'create recurring reminders daily weekly automation')
+  add('capabilities', 'افزودن قابلیت', 'new mcp server skill pack tool command')
+  add('capabilities', 'قابلیت‌های مشترک', 'manage edit allow delete')
+  if (actions.schedules && canSchedule !== false) add('schedules', 'وظیفهٔ جدید', 'create recurring reminders daily weekly automation')
   if (actions.usage && hasUsage !== false) {
-    add('usage', 'Time range', 'custom dates calendar period')
-    add('usage', 'Cache hit rate', 'cached tokens')
-    add('usage', 'Output', 'generated tokens')
-    add('usage', 'Calls', 'requests')
-    add('usage', 'Group usage by', 'by model bot breakdown')
-    add('usage', 'Tokens over time', 'statistics chart consumption')
-    add('usage', 'Activity', 'history heatmap')
+    add('usage', 'بازهٔ زمانی', 'custom dates calendar period')
+    add('usage', 'نرخ موفقیت حافظهٔ نهان', 'cached tokens')
+    add('usage', 'خروجی', 'generated tokens')
+    add('usage', 'تماس‌ها', 'requests')
+    add('usage', 'مصرف گروه بر پایهٔ', 'by model bot breakdown')
+    add('usage', 'توکن‌ها در طول زمان', 'statistics chart consumption')
+    add('usage', 'فعالیت', 'history heatmap')
   }
-  add('secrets', 'Add a key', 'new save secret token')
-  add('about', 'Updates', 'version check install upgrade')
-  add('about', 'Website', 'home page', 'Links')
-  add('about', 'Support', 'help contact email', 'Links')
+  add('secrets', 'افزودن کلید', 'new save secret token')
+  add('about', 'به‌روزرسانی‌ها', 'version check install upgrade')
+  add('about', 'وب‌سایت', 'صفحهٔ اصلی', 'پیوندها')
+  add('about', 'پشتیبانی', 'help contact email', 'پیوندها')
   return rows
 }
 
@@ -234,13 +234,13 @@ export function SettingsSearch({ pages, roster, actions, hasUsage, canSchedule, 
       h(SearchIcon),
       h('input', {
         ref: field, className: 'bt-q-input', value: query, role: 'combobox', autoComplete: 'off', spellCheck: false, maxLength: 120,
-        placeholder: t('Search settings'), title: t('Search settings (Ctrl+K or ⌘K)'), 'aria-label': t('Search settings'), 'aria-keyshortcuts': 'Control+K Meta+K',
+        placeholder: t('جست‌وجو در تنظیمات'), title: t('Search settings (Ctrl+K or ⌘K)'), 'aria-label': t('جست‌وجو در تنظیمات'), 'aria-keyshortcuts': 'Control+K Meta+K',
         'aria-autocomplete': 'list', 'aria-expanded': expanded, 'aria-controls': expanded ? list : undefined,
         'aria-activedescendant': expanded && active >= 0 ? `${list}-${active}` : undefined,
         onFocus, onChange: event => change(event.target.value), onKeyDown: keyDown, onBlur: () => change(''),
       }),
-      query ? h('button', { type: 'button', className: 'bt-palette-clear', tabIndex: -1, 'aria-label': t('Clear search'), onMouseDown: event => event.preventDefault(), onClick: () => change('') }, h(CloseIcon)) : null),
-    expanded ? h('div', { id: list, role: 'listbox', 'aria-label': t('Settings results'), className: 'bt-settings-results', onMouseDown: event => event.preventDefault() },
+      query ? h('button', { type: 'button', className: 'bt-palette-clear', tabIndex: -1, 'aria-label': t('پاک کردن جست‌وجو'), onMouseDown: event => event.preventDefault(), onClick: () => change('') }, h(CloseIcon)) : null),
+    expanded ? h('div', { id: list, role: 'listbox', 'aria-label': t('نتایج تنظیمات'), className: 'bt-settings-results', onMouseDown: event => event.preventDefault() },
       results.length ? results.map((row, index) => h('button', {
         key: index, id: `${list}-${index}`, type: 'button', role: 'option', tabIndex: -1, className: 'bt-palette-row',
         ref: active === index ? activeRow : null, 'aria-selected': active === index,
@@ -248,5 +248,5 @@ export function SettingsSearch({ pages, roster, actions, hasUsage, canSchedule, 
       }, h('span', { className: 'bt-palette-text' },
         h('span', { className: 'bt-palette-title' }, mark(row.title)),
         h('span', { className: 'bt-palette-sub' }, mark(row.path)))))
-        : h('div', { role: 'status', className: 'bt-set-row' }, t('No results'))) : null)
+        : h('div', { role: 'status', className: 'bt-set-row' }, t('بدون نتیجه'))) : null)
 }

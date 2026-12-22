@@ -8,8 +8,8 @@ const parseMap = (text, label) => {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new Error(t('{label} must be a JSON object.', { label }))
   return value
 }
-const statusText = status => !status ? undefined : status.state === 'ready' ? t('Ready')
-  : status.state === 'needs-approval' ? t('Needs approval')
+const statusText = status => !status ? undefined : status.state === 'ready' ? t('آماده')
+  : status.state === 'needs-approval' ? t('نیازمند تأیید')
     : status.state === 'error' ? t('Could not connect: {error}', { error: status.error ?? '' })
       : t('Connecting…')
 
@@ -20,7 +20,7 @@ function Field({ label, value, onChange, multiline = false, disabled = false, pl
       className: multiline ? 'bt-input bt-input-area' : 'bt-input',
       value,
       disabled,
-      maxLength: label === 'Name' ? 32 : undefined,
+      maxLength: label === 'نام' ? 32 : undefined,
       placeholder,
       spellCheck: false,
       onChange: event => onChange(event.target.value),
@@ -44,7 +44,7 @@ function CapabilityForm({ draft, setDraft, items, actions, onClose }) {
       } else if (draft.kind === 'mcp') {
         payload.transport = 'streamable-http'
         payload.url = draft.url
-        payload.headers = parseMap(draft.headersText, t('Headers'))
+        payload.headers = parseMap(draft.headersText, t('سرصفحه‌ها'))
       } else if (draft.kind === 'skill') payload.content = draft.content
       else payload.items = draft.items
     } catch (failure) {
@@ -60,47 +60,47 @@ function CapabilityForm({ draft, setDraft, items, actions, onClose }) {
   }
   const available = items.filter(item => item.name !== draft.name && ['mcp', 'skill'].includes(item.kind))
   return h('form', { className: 'bt-connector-form', onSubmit: submit },
-    h(Field, { label: 'Name', value: draft.name, disabled: draft.originalName !== undefined, onChange: value => set('name', value), placeholder: 'my-tool' }),
+    h(Field, { label: 'نام', value: draft.name, disabled: draft.originalName !== undefined, onChange: value => set('name', value), placeholder: 'my-tool' }),
     h('label', { className: 'bt-set-row bt-bs-row bt-bs-stack' },
-      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('Type'))),
+      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('نوع'))),
       h('select', { className: 'bt-input', value: draft.kind, disabled: draft.originalName !== undefined, onChange: event => set('kind', event.target.value) },
-        ['mcp', 'skill', 'pack'].map(kind => h('option', { key: kind, value: kind }, t(kind === 'mcp' ? 'MCP server' : kind === 'skill' ? 'Skill' : 'Pack'))))),
-    h(Field, { label: 'Description', value: draft.description, onChange: value => set('description', value) }),
+        ['mcp', 'skill', 'pack'].map(kind => h('option', { key: kind, value: kind }, t(kind === 'mcp' ? 'سرور MCP' : kind === 'skill' ? 'مهارت' : 'بسته'))))),
+    h(Field, { label: 'توضیح', value: draft.description, onChange: value => set('description', value) }),
     draft.kind === 'mcp' ? h('label', { className: 'bt-set-row bt-bs-row bt-bs-stack' },
-      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('Connection'))),
+      h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, t('اتصال'))),
       h('select', { className: 'bt-input', value: draft.transport, onChange: event => set('transport', event.target.value) },
-        h('option', { value: 'stdio' }, t('Local command')),
-        h('option', { value: 'streamable-http' }, t('HTTP server')))) : null,
+        h('option', { value: 'stdio' }, t('فرمان محلی')),
+        h('option', { value: 'streamable-http' }, t('سرور HTTP')))) : null,
     draft.kind === 'mcp' && draft.transport === 'stdio' ? h('div', null,
-      h(Field, { label: 'Command', value: draft.command, onChange: value => set('command', value) }),
+      h(Field, { label: 'فرمان', value: draft.command, onChange: value => set('command', value) }),
       h(Field, { label: 'Arguments (one per line)', value: draft.argsText, onChange: value => set('argsText', value), multiline: true }),
       h(Field, { label: 'Environment (JSON)', value: draft.envText, onChange: value => set('envText', value), multiline: true, placeholder: t('{"API_KEY": "$DSH_SECRET_MY_KEY"}') })) : null,
     draft.kind === 'mcp' && draft.transport === 'streamable-http' ? h('div', null,
       h(Field, { label: 'URL', value: draft.url, onChange: value => set('url', value) }),
       h(Field, { label: 'Headers (JSON)', value: draft.headersText, onChange: value => set('headersText', value), multiline: true, placeholder: t('{"API_KEY": "$DSH_SECRET_MY_KEY"}') })) : null,
-    draft.kind === 'skill' ? h(Field, { label: 'Skill instructions', value: draft.content, onChange: value => set('content', value), multiline: true }) : null,
+    draft.kind === 'skill' ? h(Field, { label: 'دستورالعمل‌های مهارت', value: draft.content, onChange: value => set('content', value), multiline: true }) : null,
     draft.kind === 'pack' ? h('div', { className: 'bt-set-card' },
-      available.length === 0 ? h('div', { className: 'bt-set-row' }, h('span', { className: 'bt-set-hint' }, t('Save an MCP server or skill first.')))
+      available.length === 0 ? h('div', { className: 'bt-set-row' }, h('span', { className: 'bt-set-hint' }, t('ابتدا یک سرور MCP یا مهارت ذخیره کنید.')))
         : available.map(item => h('label', { key: item.name, className: 'bt-set-row bt-bs-row' },
           h('span', { className: 'bt-set-copy' }, h('span', { className: 'bt-bs-label' }, item.name)),
           h('input', { type: 'checkbox', checked: draft.items.includes(item.name), onChange: event => set('items', event.target.checked ? [...draft.items, item.name] : draft.items.filter(name => name !== item.name)) })))) : null,
     error ? h('div', { className: 'bt-connector-error', role: 'alert' }, error) : null,
     h('div', { className: 'bt-connector-form-row' },
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onClose }, t('Cancel')),
-      h('button', { type: 'submit', className: 'bt-soft bt-soft-sm' }, draft.originalName ? t('Save changes') : t('Add capability'))))
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onClose }, t('لغو')),
+      h('button', { type: 'submit', className: 'bt-soft bt-soft-sm' }, draft.originalName ? t('ذخیرهٔ تغییرات') : t('افزودن قابلیت'))))
 }
 
-// What "Allow" lets run on this computer. A Bot can save a local command under any
+// What "اجازه دادن" lets run on this computer. A Bot can save a local command under any
 // description, so the row of one that waits shows the command itself.
 export const commandLine = item => [item.command, ...(item.args ?? [])].filter(part => typeof part === 'string' && part !== '').join(' ')
 
 export function CapabilityRow({ item, onEdit, onDelete, onApprove, confirming }) {
   const waiting = item.kind === 'mcp' && item.transport === 'stdio' && !item.approved
-  const detail = item.kind === 'pack' ? `${t('Pack')}: ${(item.items ?? []).join(', ') || t('No items')}`
-    : item.kind === 'mcp' ? item.transport === 'stdio' ? t('Local command') : t('HTTP server')
-      : t('Skill')
+  const detail = item.kind === 'pack' ? `${t('بسته')}: ${(item.items ?? []).join(', ') || t('موردی نیست')}`
+    : item.kind === 'mcp' ? item.transport === 'stdio' ? t('فرمان محلی') : t('سرور HTTP')
+      : t('مهارت')
   const secondary = item.kind === 'pack'
-    ? [item.description, (item.items ?? []).join(', ') || t('No items')].filter(Boolean).join(' · ')
+    ? [item.description, (item.items ?? []).join(', ') || t('موردی نیست')].filter(Boolean).join(' · ')
     : item.description || detail
   return h('div', { className: 'bt-connector' },
     h('div', { className: 'bt-connector-head' },
@@ -109,9 +109,9 @@ export function CapabilityRow({ item, onEdit, onDelete, onApprove, confirming })
         h('span', { className: 'bt-connector-status' }, secondary),
         waiting ? h('span', { className: 'bt-connector-status bt-cap-command' }, t('Allow lets it run this on your computer: {command}', { command: commandLine(item) })) : null),
       h('span', { className: 'bt-connector-actions' },
-        waiting ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onApprove }, t('Allow')) : null,
-        h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onEdit }, t('Edit')),
-        h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onDelete }, confirming ? t('Click again to delete.') : t('Delete')))))
+        waiting ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onApprove }, t('اجازه دادن')) : null,
+        h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onEdit }, t('ویرایش')),
+        h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onDelete }, confirming ? t('برای حذف دوباره کلیک کنید.') : t('حذف')))))
 }
 
 export function CapabilitiesPage({ roster, actions, run }) {
@@ -139,12 +139,12 @@ export function CapabilitiesPage({ roster, actions, run }) {
     void run(actions.deleteCapability(item.name))
   }
   return h('section', { className: 'bt-set-section' },
-    h('h3', { 'data-setting': 'Shared capabilities' }, t('Shared capabilities')),
+    h('h3', { 'data-setting': 'قابلیت‌های مشترک' }, t('قابلیت‌های مشترک')),
     h('div', { className: 'bt-actions' },
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', 'data-setting': 'Add capability', onClick: startNew }, t('Add capability'))),
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', 'data-setting': 'افزودن قابلیت', onClick: startNew }, t('افزودن قابلیت'))),
     draft ? h(CapabilityForm, { draft, setDraft, items, actions, onClose: () => setDraft(null) }) : null,
     h('div', { className: 'bt-set-card bt-connectors-card' },
-      items.length === 0 ? h('div', { className: 'bt-set-row' }, h('span', { className: 'bt-set-hint' }, t('No capabilities saved')))
+      items.length === 0 ? h('div', { className: 'bt-set-row' }, h('span', { className: 'bt-set-hint' }, t('هیچ قابلیتی ذخیره نشده')))
         : items.map(item => h(CapabilityRow, {
           key: item.name,
           item,
@@ -160,7 +160,7 @@ export function BotCapabilitiesCard({ bot, roster, actions, run, Card, SwitchRow
   const attached = new Set(bot.capabilities ?? [])
   const statuses = roster.capabilityStatuses?.[bot.id] ?? {}
   if (items.length === 0) return null
-  return h(Card, { title: t('Capabilities') },
+  return h(Card, { title: t('قابلیت‌ها') },
     items.map(item => h(SwitchRow, {
       key: item.name,
       label: item.name,

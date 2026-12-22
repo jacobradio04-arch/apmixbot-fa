@@ -20,7 +20,7 @@ export function FolderMenu({ value, group = false, team = false, actions, run, o
   const [draft, setDraft] = useState('')
   const [listing, setListing] = useState(null)
   const [problem, setProblem] = useState('')
-  const fallback = group ? t("Each Bot's own folder") : t('Team workspace')
+  const fallback = group ? t("پوشهٔ اختصاصی هر بات") : t('فضای کاری تیم')
   const toggle = () => {
     if (isOpen) { close(); return }
     setView('list')
@@ -51,7 +51,7 @@ export function FolderMenu({ value, group = false, team = false, actions, run, o
   const listView = h('div', { key: 'list', className: 'bt-folder-view' },
     team ? null : h('button', { type: 'button', role: 'menuitemradio', 'aria-checked': !value, title: group ? undefined : info?.team ?? undefined, onClick: () => choose('') },
       h('span', { className: 'bt-menu-label' }, fallback), h(Tick, { on: !value })),
-    folders.length > 0 ? h('div', { className: 'bt-model-group', role: 'presentation' }, t('Folders')) : null,
+    folders.length > 0 ? h('div', { className: 'bt-model-group', role: 'presentation' }, t('پوشه‌ها')) : null,
     folders.map(folder => h('button', { key: folder.path, type: 'button', role: 'menuitemradio', 'aria-checked': folder.path === value, title: folder.path, onClick: () => choose(folder.path) },
       h('span', { className: 'bt-folder-copy' }, h('span', { className: 'bt-menu-label' }, folder.title), h('span', { className: 'bt-folder-path' }, folder.path)),
       h(Tick, { on: folder.path === value }))),
@@ -60,25 +60,25 @@ export function FolderMenu({ value, group = false, team = false, actions, run, o
     info?.picker === 'browse' ? h('button', { type: 'button', role: 'menuitem', onClick: () => browse(value) }, h(FolderIcon), h('span', { className: 'bt-menu-label' }, t('Browse folders…'))) : null,
     h('button', { type: 'button', role: 'menuitem', onClick: () => { setDraft(value ?? ''); setView('type') } }, h(PencilIcon), h('span', { className: 'bt-menu-label' }, t('Enter a path…'))))
   const typeView = h('div', { key: 'type', className: 'bt-folder-view' },
-    h('button', { type: 'button', className: 'bt-folder-back', onClick: () => setView('list') }, h(ChevronLeftIcon), h('span', { className: 'bt-menu-label' }, t('Back'))),
+    h('button', { type: 'button', className: 'bt-folder-back', onClick: () => setView('list') }, h(ChevronLeftIcon), h('span', { className: 'bt-menu-label' }, t('بازگشت'))),
     h('input', {
-      className: 'bt-folder-input', autoFocus: true, value: draft, spellCheck: false, 'aria-label': t('Folder path'), placeholder: t('Full path of a folder'),
+      className: 'bt-folder-input', autoFocus: true, value: draft, spellCheck: false, 'aria-label': t('مسیر پوشه'), placeholder: t('مسیر کامل یک پوشه'),
       onChange: event => setDraft(event.target.value),
       onKeyDown: (event) => { if (event.key === 'Enter' && !event.nativeEvent.isComposing) typed() },
     }),
-    h('button', { type: 'button', className: 'bt-folder-use', disabled: draft.trim() === '', onClick: typed }, t('Use this folder')))
+    h('button', { type: 'button', className: 'bt-folder-use', disabled: draft.trim() === '', onClick: typed }, t('استفاده از این پوشه')))
   const parent = listing?.crumbs?.length > 1 ? listing.crumbs.at(-2) : undefined
   const inside = listing?.entries?.filter(entry => !entry.hidden) ?? []
   const browseView = listing ? h('div', { key: `browse:${listing.path}`, className: 'bt-folder-view' },
-    h('button', { type: 'button', className: 'bt-folder-back', onClick: () => setView('list') }, h(ChevronLeftIcon), h('span', { className: 'bt-menu-label' }, t('Back'))),
+    h('button', { type: 'button', className: 'bt-folder-back', onClick: () => setView('list') }, h(ChevronLeftIcon), h('span', { className: 'bt-menu-label' }, t('بازگشت'))),
     h('div', { className: 'bt-folder-path bt-folder-here' }, listing.path),
-    parent ? h('button', { type: 'button', role: 'menuitem', title: parent.path, onClick: () => browse(parent.path) }, h(FolderIcon), h('span', { className: 'bt-menu-label' }, t('Up one level'))) : null,
+    parent ? h('button', { type: 'button', role: 'menuitem', title: parent.path, onClick: () => browse(parent.path) }, h(FolderIcon), h('span', { className: 'bt-menu-label' }, t('یک سطح بالا'))) : null,
     inside.map(entry => h('button', { key: entry.path, type: 'button', role: 'menuitem', onClick: () => browse(entry.path) },
       h(FolderIcon), h('span', { className: 'bt-menu-label' }, entry.name), h(ChevronRightIcon))),
-    inside.length === 0 ? h('div', { className: 'bt-model-none' }, t('No folders inside.')) : null,
-    listing.truncated ? h('div', { className: 'bt-folder-path bt-folder-here' }, t('Some folders are not shown.')) : null,
+    inside.length === 0 ? h('div', { className: 'bt-model-none' }, t('پوشه‌ای درون آن نیست.')) : null,
+    listing.truncated ? h('div', { className: 'bt-folder-path bt-folder-here' }, t('برخی پوشه‌ها نشان داده نمی‌شوند.')) : null,
     h('div', { className: 'bt-menu-sep', role: 'separator' }),
-    h('button', { type: 'button', className: 'bt-folder-use', onClick: () => choose(listing.path) }, t('Use this folder'))) : null
+    h('button', { type: 'button', className: 'bt-folder-use', onClick: () => choose(listing.path) }, t('استفاده از این پوشه'))) : null
   const shownView = view === 'type' ? typeView : view === 'browse' && browseView ? browseView : listView
   return h(Fragment, null,
     h('button', {
@@ -90,7 +90,7 @@ export function FolderMenu({ value, group = false, team = false, actions, run, o
       h('span', { className: 'bt-model-name' }, value ? folderName(value) : fallback),
       value ? h('span', { className: 'bt-model-provider' }, value) : null),
     h(Caret)),
-    shownPlace ? createPortal(h('div', { ref: menu, className: `bt-menu bt-model-menu bt-folder-menu${shownPlace.bottom !== undefined ? ' bt-menu-up' : ''}`, role: 'menu', 'aria-label': team ? t('Team workspace') : t('Working folder'), style: shownPlace, 'data-leaving': leaving || undefined },
+    shownPlace ? createPortal(h('div', { ref: menu, className: `bt-menu bt-model-menu bt-folder-menu${shownPlace.bottom !== undefined ? ' bt-menu-up' : ''}`, role: 'menu', 'aria-label': team ? t('فضای کاری تیم') : t('پوشهٔ کاری'), style: shownPlace, 'data-leaving': leaving || undefined },
       shownView,
       problem ? h('div', { className: 'bt-folder-error', role: 'alert' }, problem) : null), document.body) : null)
 }

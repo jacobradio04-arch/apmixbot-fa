@@ -79,7 +79,7 @@ export function install(rt) {
   }
   const record = (agentId) => {
     const agent = rt.own(state.agents, agentId)
-    if (agent === undefined) throw new Error('Unknown Engine Agent')
+    if (agent === undefined) throw new Error('ایجنت موتور ناشناخته')
     return agent
   }
 
@@ -109,7 +109,7 @@ export function install(rt) {
     await rt.resolveAgent(sessionId)
     const owned = rt.selfOf(sessionId) !== undefined || rt.botOf(sessionId) !== undefined
       || rt.roomOf(sessionId) !== undefined || agentOf(sessionId) !== undefined
-    if (owned) throw new Error('Session already belongs to the team')
+    if (owned) throw new Error('جلسه از قبل به تیم تعلق دارد')
     agent.sessions.push(sessionId)
     await rt.save()
     await restrictTeamTools(await rt.resolveAgent(sessionId))
@@ -118,7 +118,7 @@ export function install(rt) {
 
   async function addAgent() {
     writeCheck()
-    if (Object.keys(state.agents).length > 0) throw new Error('The team already has an Engine Agent')
+    if (Object.keys(state.agents).length > 0) throw new Error('تیم از قبل یک ایجنت موتور دارد')
     const agent = { id: randomUUID(), name: AGENT_NAME, sessions: [], createdAt: Date.now() }
     state.agents[agent.id] = agent
     try {
@@ -139,7 +139,7 @@ export function install(rt) {
   async function archiveAgentSession(agentId, sessionId) {
     writeCheck()
     const agent = record(agentId)
-    if (!agent.sessions.includes(sessionId)) throw new Error('Session does not belong to the Engine Agent')
+    if (!agent.sessions.includes(sessionId)) throw new Error('جلسه متعلق به ایجنت موتور نیست')
     // Archive first: the Session leaves the Agent only once it is actually gone,
     // so a failed archive stays retryable and keeps its tool restriction.
     await ctx.workspaceRegistry.archiveSession(sessionId)
@@ -150,9 +150,9 @@ export function install(rt) {
   async function renameAgentSession(agentId, sessionId, title) {
     writeCheck()
     const agent = record(agentId)
-    if (!agent.sessions.includes(sessionId)) throw new Error('Session does not belong to the Engine Agent')
+    if (!agent.sessions.includes(sessionId)) throw new Error('جلسه متعلق به ایجنت موتور نیست')
     const clean = String(title ?? '').trim()
-    if (clean === '') throw new Error('A session needs a title')
+    if (clean === '') throw new Error('جلسه به یک عنوان نیاز دارد')
     const agent_ = await rt.resolveAgent(sessionId)
     await ctx.sessionTitle.rename(agent_.session, clean.slice(0, AGENT_SESSION_TITLE_MAX))
   }

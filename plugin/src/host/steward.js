@@ -56,7 +56,7 @@ export function stewardRequest({ lines, midTurn, checkpoints, group }) {
   const shown = []
   let used = 0
   for (const line of lines) {
-    const label = line.who === 'you' ? 'Assistant' : line.who === 'user' ? 'User' : 'Another Bot'
+    const label = line.who === 'you' ? 'دستیار' : line.who === 'user' ? 'User' : 'بات دیگر'
     const text = `${label}: ${shorten(line.text)}`
     const cost = estimateTokens(text)
     if (shown.length > 0 && used + cost > STEWARD_TOKENS) break

@@ -14,7 +14,7 @@ const ABOUT = { github: () => t('Repositories, issues, and pull requests') }
 function statusText(connector) {
   if (connector.state === 'connecting') return t('Connecting…')
   if (connector.state === 'error') return t('Could not connect: {error}', { error: connector.error ?? '' })
-  if (connector.state === 'ready') return connector.account ? t('Connected as {account}', { account: connector.account }) : t('Connected')
+  if (connector.state === 'ready') return connector.account ? t('Connected as {account}', { account: connector.account }) : t('متصل شد')
   return ABOUT[connector.id]?.() ?? ''
 }
 
@@ -43,16 +43,16 @@ function ConnectorRow({ connector, actions }) {
         h('span', { className: 'bt-connector-name' }, connector.name),
         h('span', { className: 'bt-connector-status' }, statusText(connector))),
       h('span', { className: 'bt-connector-actions' },
-        connector.state === 'error' ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: busy, onClick: () => void run(actions.connectorRetry(connector.id)) }, t('Try again')) : null,
+        connector.state === 'error' ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: busy, onClick: () => void run(actions.connectorRetry(connector.id)) }, t('دوباره تلاش کنید')) : null,
         on
-          ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: busy, onClick: () => void run(actions.connectorDisconnect(connector.id)) }, t('Disconnect'))
-          : form ? null : h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => setForm(true) }, t('Connect')))),
+          ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: busy, onClick: () => void run(actions.connectorDisconnect(connector.id)) }, t('قطع اتصال'))
+          : form ? null : h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => setForm(true) }, t('اتصال')))),
     !on && form ? h('div', { className: 'bt-connector-form' },
-      h('label', { className: 'bt-q-field bt-secret-field' }, h(MaskedInput, { value: token, onChange: setToken, onEnter: connect, label: t('GitHub token'), autoFocus: true })),
+      h('label', { className: 'bt-q-field bt-secret-field' }, h(MaskedInput, { value: token, onChange: setToken, onEnter: connect, label: t('توکن GitHub'), autoFocus: true })),
       h('div', { className: 'bt-connector-form-row' },
-        h('a', { className: 'bt-connector-link', href: TOKEN_URL, target: '_blank', rel: 'noopener noreferrer' }, t('Create a token on GitHub')),
-        h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: busy, onClick: () => { setForm(false); setToken(''); setError(null) } }, t('Cancel')),
-        h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: busy || token.trim() === '', onClick: connect }, busy ? t('Connecting…') : t('Connect')))) : null,
+        h('a', { className: 'bt-connector-link', href: TOKEN_URL, target: '_blank', rel: 'noopener noreferrer' }, t('در GitHub توکن بسازید')),
+        h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: busy, onClick: () => { setForm(false); setToken(''); setError(null) } }, t('لغو')),
+        h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: busy || token.trim() === '', onClick: connect }, busy ? t('Connecting…') : t('اتصال')))) : null,
     error ? h('div', { className: 'bt-connector-error', role: 'alert' }, error) : null)
 }
 
@@ -61,6 +61,6 @@ export function ConnectorsPage({ roster, actions }) {
   const list = roster?.connectors ?? []
   return h('section', { className: 'bt-set-section' },
     h('div', { className: 'bt-set-card bt-connectors-card' }, list.length === 0
-      ? h('div', { className: 'bt-set-row' }, h('span', { className: 'bt-set-hint' }, t('No connectors')))
+      ? h('div', { className: 'bt-set-row' }, h('span', { className: 'bt-set-hint' }, t('بدون کانکتور')))
       : list.map(connector => h(ConnectorRow, { key: connector.id, connector, actions }))))
 }

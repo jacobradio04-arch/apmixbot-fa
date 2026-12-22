@@ -109,7 +109,7 @@ const chatRoom = {
 const shortAddress = url => String(url ?? '').replace(/^https?:\/\//i, '').replace(/^www\./i, '').replace(/\/$/, '')
 const reducedMotion = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 
-const tabLabel = page => page.title || shortAddress(page.url) || t('New tab')
+const tabLabel = page => page.title || shortAddress(page.url) || t('زبانهٔ جدید')
 
 // The strip across the panel's top: the Bot's own tab first (the details view,
 // collapsed), then one tab per browser page, then new-tab and close.
@@ -159,7 +159,7 @@ function PanelStrip({ bot, subject, view, ids, active, reading, onView, actions,
     observer.observe(box)
     return () => observer.disconnect()
   }, [])
-  return h('div', { className: 'bt-ptabs', role: 'tablist', 'aria-label': t('Panel tabs') },
+  return h('div', { className: 'bt-ptabs', role: 'tablist', 'aria-label': t('زبانه‌های پنل') },
     h('div', { className: 'bt-ptabs-in', ref: wrap },
       h('button', {
         type: 'button', role: 'tab', 'aria-selected': view === 'details', className: 'bt-ptab bt-ptab-bot',
@@ -172,21 +172,21 @@ function PanelStrip({ bot, subject, view, ids, active, reading, onView, actions,
         const on = view === 'browser' && tabId === active
         return h('button', {
           key: tabId, type: 'button', role: 'tab', 'aria-selected': on, 'data-tab': tabId, className: 'bt-ptab',
-          title: page.url || t('New tab'),
+          title: page.url || t('زبانهٔ جدید'),
           onClick: () => { actions.browserActivate(bot.id, tabId); onView('browser') },
           onAuxClick: (event) => { if (event.button === 1) { event.preventDefault(); void actions.browserCloseTab(bot.id, tabId) } },
         },
           h(Favicon, { src: page.favicon, className: 'bt-ptab-fav' }),
           h('span', { className: 'bt-ptab-title' }, tabLabel(page)),
           h('span', {
-            className: 'bt-ptab-x', role: 'button', 'aria-label': t('Close tab'), title: t('Close tab'),
+            className: 'bt-ptab-x', role: 'button', 'aria-label': t('بستن زبانه'), title: t('بستن زبانه'),
             onClick: (event) => { event.stopPropagation(); void actions.browserCloseTab(bot.id, tabId) },
           }, '×'))
       }),
       h('span', { ref: ind, className: 'bt-ptab-ind', 'aria-hidden': true })),
     // New tab and Close stay outside the scrolling tabs, so a narrow panel keeps both.
-    h('button', { type: 'button', className: 'bt-ptab-new', 'aria-label': t('New tab'), title: t('New tab'), onClick: () => actions.browserNewTab(subject) }, h(PlusTabIcon)),
-    h('button', { type: 'button', className: 'bt-icon-btn bt-ptab-close', 'aria-label': t('Close panel'), title: t('Close panel'), onClick: () => actions.closePanel() }, h(CloseIcon)))
+    h('button', { type: 'button', className: 'bt-ptab-new', 'aria-label': t('زبانهٔ جدید'), title: t('زبانهٔ جدید'), onClick: () => actions.browserNewTab(subject) }, h(PlusTabIcon)),
+    h('button', { type: 'button', className: 'bt-icon-btn bt-ptab-close', 'aria-label': t('بستن پنل'), title: t('بستن پنل'), onClick: () => actions.closePanel() }, h(CloseIcon)))
 }
 
 // The browser view: toolbar (back, forward, reload/stop, address) over the frame
@@ -243,18 +243,18 @@ function BrowserView({ bot, tabId, leaving, landed, actions, useBrowserPages }) 
   const secure = /^https:/i.test(page.url)
   return h('div', { className: 'bt-panel-view bt-panel-browser', 'aria-label': t("{name}'s browser", { name: bot.name }) },
     h('div', { className: 'bt-browser-bar' },
-      h('button', { type: 'button', className: 'bt-icon-btn', 'aria-label': t('Back'), title: t('Back'), disabled: !page.canGoBack, onClick: () => actions.browserCommand(tabId, 'back') }, h(BackIcon)),
-      h('button', { type: 'button', className: 'bt-icon-btn', 'aria-label': t('Forward'), title: t('Forward'), disabled: !page.canGoForward, onClick: () => actions.browserCommand(tabId, 'forward') }, h(ForwardIcon)),
+      h('button', { type: 'button', className: 'bt-icon-btn', 'aria-label': t('بازگشت'), title: t('بازگشت'), disabled: !page.canGoBack, onClick: () => actions.browserCommand(tabId, 'back') }, h(BackIcon)),
+      h('button', { type: 'button', className: 'bt-icon-btn', 'aria-label': t('بازارسال'), title: t('بازارسال'), disabled: !page.canGoForward, onClick: () => actions.browserCommand(tabId, 'forward') }, h(ForwardIcon)),
       h('button', {
         type: 'button', className: 'bt-icon-btn', disabled: !page.url,
-        'aria-label': page.loading ? t('Stop') : t('Reload'), title: page.loading ? t('Stop') : t('Reload'),
+        'aria-label': page.loading ? t('توقف') : t('بازآوری'), title: page.loading ? t('توقف') : t('بازآوری'),
         onClick: () => actions.browserCommand(tabId, page.loading ? 'stop' : 'reload'),
       }, h(page.loading ? StopIcon : ReloadIcon)),
       h('form', { className: 'bt-browser-address', onSubmit: go, 'data-editing': editing || undefined },
         h('span', { className: 'bt-browser-scheme', 'aria-hidden': true }, h(secure && !editing ? LockIcon : GlobeIcon)),
         h('input', {
-          ref: input, type: 'text', spellCheck: false, autoComplete: 'off', 'aria-label': t('Address'),
-          placeholder: t('Search or enter address'),
+          ref: input, type: 'text', spellCheck: false, autoComplete: 'off', 'aria-label': t('نشانی'),
+          placeholder: t('جست‌وجو یا وارد کردن نشانی'),
           value: editing ? draft : shortAddress(page.url),
           onFocus: (event) => { setDraft(page.url); const target = event.target; requestAnimationFrame(() => target.select()) },
           onBlur: () => setDraft(null),
@@ -267,7 +267,7 @@ function BrowserView({ bot, tabId, leaving, landed, actions, useBrowserPages }) 
         ? h('div', { className: 'bt-browser-empty' },
             h('div', { className: 'bt-browser-empty-title' }, t('This page didn’t load')),
             h('div', { className: 'bt-browser-empty-text' }, t(page.error)),
-            page.url ? h('button', { type: 'button', className: 'bt-browser-retry', onClick: () => { void actions.browserNavigate(tabId, page.url) } }, t('Try again')) : null)
+            page.url ? h('button', { type: 'button', className: 'bt-browser-retry', onClick: () => { void actions.browserNavigate(tabId, page.url) } }, t('دوباره تلاش کنید')) : null)
         : !page.url
           ? h('div', { className: 'bt-browser-empty' },
               h(BotMark, { bot, size: 48, state: 'idle', live: true }),
@@ -470,12 +470,12 @@ export function BotPanel({ pane, leaving, roster, actions, useSessions, useSessi
 
   const hasStrip = canBrowse && tabState.ids.length > 0
   return h('aside', {
-    ref: root, className: 'bt-panel', 'data-view': view, 'aria-label': view === 'browser' && bot ? t("{name}'s browser", { name: bot.name }) : t('Conversation details'),
+    ref: root, className: 'bt-panel', 'data-view': view, 'aria-label': view === 'browser' && bot ? t("{name}'s browser", { name: bot.name }) : t('جزئیات گفتگو'),
     'data-leaving': leaving || undefined, 'aria-hidden': leaving || undefined, 'data-settling': settling || undefined,
     'data-instant': instant || undefined, 'data-dragging': dragging || undefined, style: { '--bt-panel-w': `${panelWidth}px` },
     onAnimationEnd: (event) => { if (event.target === event.currentTarget) setLanded(true) },
   },
-    leaving ? null : h('div', { className: 'bt-panel-grip', role: 'separator', 'aria-orientation': 'vertical', 'aria-label': t('Resize panel'), onPointerDown: startResize }),
+    leaving ? null : h('div', { className: 'bt-panel-grip', role: 'separator', 'aria-orientation': 'vertical', 'aria-label': t('تغییر اندازهٔ پنل'), onPointerDown: startResize }),
     // Over the whole window while dragging: the cursor stays a resize cursor and the
     // pages underneath (the chat, the guest) see no pointer.
     dragging ? createPortal(h('div', { className: 'bt-drag-shield', 'aria-hidden': true }), document.body) : null,

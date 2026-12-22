@@ -45,26 +45,26 @@ function selectorOf(when) {
   switch (when?.kind) {
     case 'at': {
       const at = new Date(String(when.at ?? ''))
-      if (Number.isNaN(at.getTime())) throw invalid('Pick a date and time')
-      if (at.getTime() <= Date.now()) throw invalid('Pick a time in the future')
+      if (Number.isNaN(at.getTime())) throw invalid('تاریخ و ساعت انتخاب کنید')
+      if (at.getTime() <= Date.now()) throw invalid('زمانی در آینده انتخاب کنید')
       return { at: at.toISOString() }
     }
     case 'daily':
-      if (!TIME.test(String(when.time))) throw invalid('Pick a time of day')
+      if (!TIME.test(String(when.time))) throw invalid('ساعتی از روز انتخاب کنید')
       return { daily: { time: `${when.time}:00`, time_zone: zone } }
     case 'weekly': {
-      if (!TIME.test(String(when.time))) throw invalid('Pick a time of day')
+      if (!TIME.test(String(when.time))) throw invalid('ساعتی از روز انتخاب کنید')
       const weekdays = [...new Set((Array.isArray(when.weekdays) ? when.weekdays : []).map(Number))].filter(day => Number.isInteger(day) && day >= 1 && day <= 7).sort()
-      if (weekdays.length === 0) throw invalid('Pick at least one day')
+      if (weekdays.length === 0) throw invalid('دست‌کم یک روز انتخاب کنید')
       return { weekly: { time: `${when.time}:00`, time_zone: zone, weekdays } }
     }
     case 'every': {
       const minutes = Number(when.minutes)
-      if (!Number.isInteger(minutes) || minutes < 1 || minutes > 7 * 24 * 60) throw invalid('Repeat every 1 minute to 7 days')
+      if (!Number.isInteger(minutes) || minutes < 1 || minutes > 7 * 24 * 60) throw invalid('تکرار از هر ۱ دقیقه تا ۷ روز')
       return { every_seconds: minutes * 60 }
     }
     default:
-      throw invalid('Pick when it runs')
+      throw invalid('انتخاب کنید چه زمانی اجرا شود')
   }
 }
 
@@ -104,21 +104,21 @@ export function install(rt) {
   const endpoints = {
     schedules: () => schedulesView(),
     async 'schedule-create'(body) {
-      if (service === null) throw invalid('Automation tasks are off in the engine settings')
+      if (service === null) throw invalid('وظایف خودکار در تنظیمات موتور خاموش است')
       const bot = rt.botOf(body.target)
       const room = rt.roomOf(body.target)
-      if (bot === undefined && room === undefined) throw invalid('No such Bot or group chat')
+      if (bot === undefined && room === undefined) throw invalid('چنین بات یا گروه‌چتی نیست')
       const title = String(body.title ?? '').trim()
       const prompt = String(body.prompt ?? '').trim()
-      if (title === '') throw invalid('Give the task a name')
+      if (title === '') throw invalid('به وظیفه یک نام بدهید')
       if (title.length > MAX_TITLE) throw invalid(`Keep the name under ${MAX_TITLE} characters`)
-      if (prompt === '') throw invalid('Say what the Bot should do')
+      if (prompt === '') throw invalid('بگویید بات چه کند')
       await service.create(bot ? rt.chatOf(bot.id) : room.id, { title, prompt, ...selectorOf(body.when) })
       return schedulesView()
     },
     async 'schedule-delete'(body) {
-      if (service === null) throw invalid('Automation tasks are off in the engine settings')
-      if (ownerOf(body.sessionId) === undefined) throw invalid('No such task')
+      if (service === null) throw invalid('وظایف خودکار در تنظیمات موتور خاموش است')
+      if (ownerOf(body.sessionId) === undefined) throw invalid('چنین وظیفه‌ای نیست')
       await service.delete({ sessionId: body.sessionId, id: body.id })
       return schedulesView()
     },

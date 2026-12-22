@@ -5,7 +5,7 @@
 // The lock is a small JSON file (pid, host, a random token) whose mtime the holder bumps
 // on a timer. On the same host a holder is live while its process is and while it beats.
 // The pid alone does not say: after a crash Windows hands it to another program, and
-// answers "not yours" for some numbers that are no process at all, which would keep the
+// answers "مال شما نیست" for some numbers that are no process at all, which would keep the
 // second host read-only for good. So a lock that names a live pid but has gone unbeaten
 // for `staleMs` is watched for two more beats, and taken if it still is. A lock of
 // another host, or one that does not parse, goes by `staleMs` alone. The token, not the

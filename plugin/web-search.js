@@ -77,7 +77,7 @@ const httpUrl = (value) => {
   } catch { return undefined }
 }
 const clip = (text, max) => (text.length > max ? `${text.slice(0, max - 1)}…` : text)
-const reasonOf = error => (error?.cause?.message && error.message === 'fetch failed' ? error.cause.message : error?.message ?? String(error))
+const reasonOf = error => (error?.cause?.message && error.message === 'واکشی ناموفق بود' ? error.cause.message : error?.message ?? String(error))
 const seconds = ms => `${Math.round(ms / 1000)}s`
 const trimSlash = url => url.replace(/\/+$/, '')
 
@@ -301,7 +301,7 @@ const UNKNOWN_PROTOCOL = ['responses', 'messages']
  */
 export const SEARCH_APIS = Object.freeze([
   // docs.ollama.com/capabilities/web-search
-  { id: 'ollama', name: 'Ollama web search API', hosts: ['ollama.com'], path: '/api/web_search', maxResults: 10, body: { query: '$query', max_results: '$maxResults' } },
+  { id: 'ollama', name: 'API جست‌وجوی وب Ollama', hosts: ['ollama.com'], path: '/api/web_search', maxResults: 10, body: { query: '$query', max_results: '$maxResults' } },
 ])
 
 const hostMatches = (patterns, host) => patterns.some(pattern => (pattern.startsWith('*.') ? host.endsWith(pattern.slice(1).toLowerCase()) : host === pattern.toLowerCase()))
@@ -398,7 +398,7 @@ export function parseBing(html) {
   const parsed = dedupe(sources)
   if (parsed.length > 0) return { sources: parsed }
   if (/\bclass\s*=\s*"[^"]*\bb_no\b/i.test(html)) return { sources: [] }
-  return { error: /id\s*=\s*"b_results"/i.test(html) ? 'results page had no parsable results' : 'not a results page (bot check or changed layout)' }
+  return { error: /id\s*=\s*"b_results"/i.test(html) ? 'صفحهٔ نتایج نتیجهٔ قابل تجزیه نداشت' : 'not a results page (bot check or changed layout)' }
 }
 
 /** DuckDuckGo HTML results page → `{ sources }`, or `{ error }`. */
@@ -434,14 +434,14 @@ export const ENGINES = {
 // ---------------------------------------------------------------------------
 // The provider
 
-const aborted = signal => new WebError('web search aborted', 'WEB_ABORTED', { cause: signal?.reason })
+const aborted = signal => new WebError('جست‌وجوی وب لغو شد', 'WEB_ABORTED', { cause: signal?.reason })
 
 // AbortSignal.timeout's wait is unref'd, so under Node 22's test runner a pending subtest
 // is cancelled as soon as nothing ref'd holds the loop — and a mocked fetch holds nothing.
 // A plain setTimeout keeps the loop honest; the abort reason stays a TimeoutError.
 const timeoutAfter = (ms) => {
   const timeout = new AbortController()
-  const timer = setTimeout(() => timeout.abort(new DOMException('The operation timed out.', 'TimeoutError')), ms)
+  const timer = setTimeout(() => timeout.abort(new DOMException('عملیات از مهلت گذشت.', 'TimeoutError')), ms)
   return { timeout, timer }
 }
 
@@ -540,11 +540,11 @@ export function createAutoSearchProvider(deps, config = {}) {
       return { reason: `HTTP ${response.status}${detail ? `: ${clip(detail, 200)}` : ''}`, skip: STATUS_OUTCOMES[response.status] }
     }
     let body
-    try { body = JSON.parse(text) } catch { return { reason: 'answered with a body that is not JSON', skip: 'ignored' } }
+    try { body = JSON.parse(text) } catch { return { reason: 'بدنه‌ای غیر از JSON برگرداند', skip: 'ignored' } }
     const read = candidate.read(body)
     if (read.sources.length > 0) return { sources: read.sources }
     if (read.error !== undefined) return { reason: read.error, final: true }
-    if (read.ran || known) return { reason: 'returned no results', final: true }
+    if (read.ran || known) return { reason: 'نتیجه‌ای برنگرداند', final: true }
     // The cap says nothing about support, so a cut-off answer is not remembered.
     if (read.cut) return { reason: 'stopped at the output cap before searching' }
     return { reason: 'answered without running a search, so it does not seem to support this one', skip: 'ignored' }
@@ -662,7 +662,7 @@ export function createAutoSearchProvider(deps, config = {}) {
         fallbackReason = fallback.attempts.join('; ')
       }
       throw new WebError([
-        'Web search is unavailable for this query.',
+        'جست‌وجوی وب برای این پرس‌وجو در دسترس نیست.',
         `Native search: ${native.reason}.`,
         `Keyless fallback: ${fallbackReason}.`,
         'Do not guess URLs or present pages you remember as search results. If you have a browser tool, open a search engine in it; otherwise tell the user that web search is unavailable and why.',

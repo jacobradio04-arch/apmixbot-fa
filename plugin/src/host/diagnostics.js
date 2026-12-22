@@ -75,19 +75,19 @@ export function reportMarkdown({ facts, client = {}, entries = [], clientEntries
     '| | |',
     '|---|---|',
     row('ApmixBot', facts.botVersion),
-    row('Engine', facts.dshVersion),
+    row('موتور', facts.dshVersion),
     row('Surface', client.surface),
     row('OS', facts.os),
     row('Node', facts.node),
-    row('Browser', client.userAgent),
-    row('Language', client.language),
-    row('Team', facts.team),
-    row('Models', facts.models),
-    row('Read-only', facts.readOnly),
+    row('مرورگر', client.userAgent),
+    row('زبان', client.language),
+    row('تیم', facts.team),
+    row('مدل‌ها', facts.models),
+    row('فقط‌خواندنی', facts.readOnly),
   ].filter(Boolean)
   const recent = entries.slice(-REPORT_ENTRIES)
   const out = [...lines, '']
-  out.push(recent.length === 0 ? 'No host errors recorded.' : `Recent host errors (${recent.length} of ${entries.length}, oldest first):`)
+  out.push(recent.length === 0 ? 'هیچ خطای میزبان ثبت نشده است.' : `Recent host errors (${recent.length} of ${entries.length}, oldest first):`)
   if (recent.length > 0) out.push('```', ...recent.map(entryLine), '```')
   const stacks = recent.filter(entry => entry.stack).slice(-3)
   for (const entry of stacks) out.push('', `<details><summary>Stack: ${entry.text.slice(0, 80).replace(/</g, '&lt;')}</summary>`, '', '```', entry.stack, '```', '</details>')
@@ -213,7 +213,7 @@ export function install(rt) {
       dshVersion: dshVersion(),
       os: `${platform()} ${release()} ${arch()}`,
       node: process.version,
-      team: `${count(bots.length, 'Bot', 'Bots')}, ${rt.state.mainBotIds.length} Main, ${count(groups, 'group chat', 'group chats')}`,
+      team: `${count(bots.length, 'بات', 'بات‌ها')}, ${rt.state.mainBotIds.length} Main, ${count(groups, 'group chat', 'group chats')}`,
       models: models.length > 0 ? models.join(', ') : undefined,
       readOnly: rt.readOnly?.() ? 'yes, another ApmixBot holds the team' : undefined,
     }

@@ -10,12 +10,12 @@ export function install(rt) {
 
   const resolveAgent = async (sessionId) => {
     const resolved = await ctx.sessionController.resolveAgent(sessionId)
-    if ('error' in resolved) throw Object.assign(new Error(resolved.error?.message ?? 'Session unavailable'), { code: resolved.error?.code })
+    if ('error' in resolved) throw Object.assign(new Error(resolved.error?.message ?? 'جلسه در دسترس نیست'), { code: resolved.error?.code })
     rt.hideBotUnusedTools(resolved.agent)
     return resolved.agent
   }
 
-  const headerFor = (role, fromName, roomName, audience, note = 'new message', deferred = false, { resumed = false, retried = false, asker } = {}) => {
+  const headerFor = (role, fromName, roomName, audience, note = 'پیام جدید', deferred = false, { resumed = false, retried = false, asker } = {}) => {
     // What came back for work another Bot gave this one says where its answer goes.
     const goesOn = asker === undefined ? '' : ` · for the work ${asker} asked you for; your answer goes to ${asker} once everything you handed on is back`
     if (deferred && role === 'reply') return `[Reply from ${fromName} · you read it during your last task; go on with the work it is for now${goesOn}]`
@@ -37,7 +37,7 @@ export function install(rt) {
   // Roles recorded as team exchanges.
   const EXCHANGE_ROLES = new Set(['request', 'reply', 'stopped'])
 
-  const invalidTarget = () => Object.assign(new Error('The destination no longer belongs to this Bot.'), { code: 'bot/invalid-target' })
+  const invalidTarget = () => Object.assign(new Error('مقصدها دیگر متعلق به این بات نیست.'), { code: 'bot/invalid-target' })
 
   // A room is a separate conversation, even when the recipient is the only
   // remaining member. Never substitute a private chat for an explicit address.
@@ -90,8 +90,8 @@ export function install(rt) {
     // Membership and part ownership can change during either await.
     if (deliveryTarget(args) !== targetSessionId || agent.session.id !== targetSessionId) throw invalidTarget()
     if (canSend && !canSend(agent)) return undefined
-    if (!rt.ownsTeam()) throw new Error('The Bot team is read-only.')
-    const fromName = from?.name ?? 'You'
+    if (!rt.ownsTeam()) throw new Error('تیم بات فقط‌خواندنی است.')
+    const fromName = from?.name ?? 'شما'
     const returning = role === 'reply' && !deferred && rt.ownsWork(fromId, replyTo)
     if (returning && state.works[replyTo].from !== toId) throw invalidTarget()
     if (returning && recovering) {

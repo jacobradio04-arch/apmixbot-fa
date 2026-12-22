@@ -62,7 +62,7 @@ export function install(rt) {
     if (typeof input.shape === 'string' && /^[a-z][\w-]{0,31}$/.test(input.shape)) avatar.shape = input.shape
     if (typeof input.image === 'string') {
       if (!/^data:image\/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(input.image)) throw new Error('Avatar images must be PNG, JPEG, WebP, or GIF')
-      if (input.image.length > MAX_AVATAR_IMAGE) throw new Error('Avatar image is too large')
+      if (input.image.length > MAX_AVATAR_IMAGE) throw new Error('تصویر آواتار بیش از حد بزرگ است')
       avatar.image = input.image
     }
     return Object.keys(avatar).length > 0 ? avatar : undefined
@@ -109,7 +109,7 @@ export function install(rt) {
     const modelRef = model ? await rt.resolveModel(model) : pickModel ? undefined : await rt.defaultModel()
     // A thinking level needs a model to resolve against; with none it would be dropped
     // silently, so the create fails before a Session is made.
-    if (effort !== undefined && effort !== '' && modelRef === undefined) throw new Error('Pick a model before choosing a thinking level')
+    if (effort !== undefined && effort !== '' && modelRef === undefined) throw new Error('پیش از انتخاب سطح تفکر، مدل را انتخاب کنید')
     const effortId = modelRef === undefined ? undefined : await rt.resolveEffort(modelRef, effort)
     const dir = workDir === undefined || workDir === null ? undefined : await rt.cleanWorkDir(workDir)
     const id = await createSession(cleanName, { dir })
@@ -187,7 +187,7 @@ export function install(rt) {
 
   async function duplicateBot(id) {
     const bot = rt.botOf(id)
-    if (bot === undefined) throw new Error('Unknown Bot')
+    if (bot === undefined) throw new Error('بات ناشناخته')
     const served = (await rt.catalog()).some(entry => entry.ref === bot.model)
     // A folder that went away since leaves the copy in the team workspace.
     const workDir = bot.workDir !== undefined && await rt.isFolder(bot.workDir) ? bot.workDir : undefined
@@ -207,7 +207,7 @@ export function install(rt) {
 
   async function updateBot(id, patch) {
     const bot = rt.botOf(id)
-    if (bot === undefined) throw new Error('Unknown Bot')
+    if (bot === undefined) throw new Error('بات ناشناخته')
     // Checked first, so a folder, model or level that does not pass leaves the rest
     // unchanged too.
     const moving = patch.workDir !== undefined
@@ -222,7 +222,7 @@ export function install(rt) {
     if (patch.effort !== undefined) {
       if (patch.effort === null || patch.effort === '') effortId = null
       else {
-        if (effortRef === undefined) throw new Error('Pick a model before choosing a thinking level')
+        if (effortRef === undefined) throw new Error('پیش از انتخاب سطح تفکر، مدل را انتخاب کنید')
         effortId = await rt.resolveEffort(effortRef, patch.effort)
       }
     }
@@ -281,7 +281,7 @@ export function install(rt) {
 
   async function setFlags(id, { pinned, hidden }) {
     const entry = rt.botOf(id) ?? rt.roomOf(id) ?? rt.own(state.agents, id)
-    if (entry === undefined) throw new Error('Unknown conversation')
+    if (entry === undefined) throw new Error('گفتگوی ناشناخته')
     if (typeof pinned === 'boolean') entry.pinned = pinned
     if (typeof hidden === 'boolean') entry.hidden = hidden
     await rt.save()
@@ -293,7 +293,7 @@ export function install(rt) {
   // admin may change its own group but not delete it. Only a member can be admin.
 
   const roomBusy = id => [...rt.roomProgress.values()].some(round => round.roomId === id)
-  const autoRoomName = members => ['You', ...members.map(id => rt.botOf(id)?.name).filter(Boolean)].join(', ')
+  const autoRoomName = members => ['شما', ...members.map(id => rt.botOf(id)?.name).filter(Boolean)].join(', ')
   const cleanNotice = text => String(text ?? '').trim().slice(0, ROOM_NOTICE_MAX)
 
   function cleanRoomName(text, selfId) {
@@ -323,7 +323,7 @@ export function install(rt) {
   }
 
   function checkMembers(members) {
-    if (members.length < 2) throw new Error('A group chat needs at least two Bots')
+    if (members.length < 2) throw new Error('گروه‌چت دست‌کم به دو بات نیاز دارد')
     if (members.length > ROOM_MAX_MEMBERS) throw new Error(`A group chat holds at most ${ROOM_MAX_MEMBERS} Bots`)
   }
 
@@ -336,7 +336,7 @@ export function install(rt) {
     checkMembers(members)
     const custom = cleanRoomName(roomName ?? '')
     const adminId = admin !== undefined ? admin : defaultAdmin(members, createdBy)
-    if (adminId !== null && !members.includes(adminId)) throw new Error('The admin must be a member of the group')
+    if (adminId !== null && !members.includes(adminId)) throw new Error('مدیر باید عضو گروه باشد')
     if (mode !== undefined && !ROOM_MODES.includes(mode)) throw new Error(`Reply mode must be one of ${ROOM_MODES.join(', ')}`)
     return holdName('room', custom, () => buildRoom({ members, custom, notice, mode, adminId, createdBy }))
   }
@@ -395,11 +395,11 @@ export function install(rt) {
     let admin = room.admin ?? null
     if (patch.admin !== undefined) {
       admin = patch.admin || null
-      if (admin === null && byAdmin) throw new Error('Hand the admin role to another member instead of leaving the group without one')
+      if (admin === null && byAdmin) throw new Error('به‌جای ترک گروه بدون مدیر، نقش مدیر را به عضو دیگری بسپارید')
       if (admin !== null && !members.includes(admin)) throw new Error(`${rt.botOf(admin)?.name ?? 'That Bot'} must be a member to be the admin`)
     }
     if (admin !== null && !members.includes(admin)) {
-      if (byAdmin && admin === actorId) throw new Error('Hand the admin role to another member before leaving the group')
+      if (byAdmin && admin === actorId) throw new Error('پیش از ترک گروه، نقش مدیر را به عضوی دیگر بسپارید')
       admin = null
     }
     if (patch.mode !== undefined && !ROOM_MODES.includes(patch.mode)) throw new Error(`Reply mode must be one of ${ROOM_MODES.join(', ')}`)
@@ -417,13 +417,13 @@ export function install(rt) {
   // `actorId` is the Bot asking, or undefined for the user. Returns what changed, in words.
   async function updateRoom(id, patch, actorId) {
     const asked = rt.roomOf(id)
-    if (asked === undefined) throw new Error('Unknown group chat')
+    if (asked === undefined) throw new Error('گروه‌چت ناشناخته')
     planRoomChange(asked, patch, actorId)
     const moving = patch.workDir !== undefined
     const workDir = moving ? await rt.cleanWorkDir(patch.workDir ?? '') : undefined
     // No await from here until every change is written.
     const room = rt.roomOf(id)
-    if (room === undefined) throw new Error('Unknown group chat')
+    if (room === undefined) throw new Error('گروه‌چت ناشناخته')
     const { members, admin, name, notice, permission } = planRoomChange(room, patch, actorId)
 
     const changes = []
@@ -439,21 +439,21 @@ export function install(rt) {
       rt.dropGroupSession(room, member)
     }
     room.members = members
-    if (admin !== (room.admin ?? null)) changes.push(admin ? `made ${rt.botOf(admin).name} the admin` : 'removed the admin')
+    if (admin !== (room.admin ?? null)) changes.push(admin ? `made ${rt.botOf(admin).name} the admin` : 'مدیر را عزل کرد')
     room.admin = admin
     if (patch.mode !== undefined && patch.mode !== room.mode) {
       room.mode = patch.mode
-      changes.push(patch.mode === 'admin' ? 'plain messages now go to the admin first' : 'every member now replies in turn')
+      changes.push(patch.mode === 'admin' ? 'پیام‌های ساده حالا اول به مدیر می‌روند' : 'هر عضو حالا به نوبت پاسخ می‌دهد')
     }
     if (notice !== undefined && notice !== (room.notice ?? '')) {
       room.notice = notice
-      changes.push(notice ? 'updated the notice' : 'cleared the notice')
+      changes.push(notice ? 'اطلاع‌رسانی را به‌روزرسانی کرد' : 'اطلاع‌رسانی را پاک کرد')
     }
     // Members' group conversations move on to the folder at their next turn there.
     if (moving && workDir !== room.workDir) {
       if (workDir === undefined) delete room.workDir
       else room.workDir = workDir
-      changes.push(workDir ? `every member now works in ${workDir} here` : 'every member works in its own folder again')
+      changes.push(workDir ? `every member now works in ${workDir} here` : 'هر عضو دوباره در پوشهٔ خودش کار می‌کند')
     }
     const before = room.name
     if (name !== undefined) {
@@ -467,7 +467,7 @@ export function install(rt) {
     if (!room.named) room.name = autoRoomName(room.members)
     // The preset is written before its first await; the members' Sessions follow it.
     if (permission !== undefined && await rt.setRoomPermission(room, permission)) {
-      changes.push(permission ? `every member now works with the ${permission} permissions here` : 'every member uses its own permissions again')
+      changes.push(permission ? `every member now works with the ${permission} permissions here` : 'هر عضو دوباره از مجوزهای خودش استفاده می‌کند')
     }
     if (room.name !== before) {
       changes.push(`renamed it "${room.name}"`)
@@ -479,7 +479,7 @@ export function install(rt) {
 
   async function deleteRoom(id) {
     const room = rt.roomOf(id)
-    if (room === undefined) throw new Error('Unknown group chat')
+    if (room === undefined) throw new Error('گروه‌چت ناشناخته')
     // Before the group's Sessions leave the state, which the archive reads.
     const archived = rt.archiveGroupMemory(room)
     for (const botId of Object.keys(room.sessions ?? {})) rt.dropGroupSession(room, botId)
@@ -500,16 +500,16 @@ export function install(rt) {
   // front and keeps the others.
   async function setMain(id, main, { primary = false, replace } = {}) {
     const bot = rt.botOf(id)
-    if (bot === undefined) throw new Error('Unknown Bot')
+    if (bot === undefined) throw new Error('بات ناشناخته')
     const others = state.mainBotIds.filter(other => other !== id)
     let next
     if (!main) {
       if (!rt.isMain(id)) return
-      if (others.length === 0) throw new Error('The team needs at least one Main Bot')
+      if (others.length === 0) throw new Error('تیم دست‌کم به یک بات اصلی نیاز دارد')
       next = others
     } else if (replace !== undefined && replace !== id) {
       const at = others.indexOf(replace)
-      if (at === -1) throw new Error('Only a Main Bot can be replaced')
+      if (at === -1) throw new Error('فقط بات اصلی قابل جایگزینی است')
       next = others.with(at, id)
     } else if (primary) {
       next = [id, ...others]
@@ -528,7 +528,7 @@ export function install(rt) {
 
   async function deleteBot(id) {
     const bot = rt.botOf(id)
-    if (bot === undefined) throw new Error('Unknown Bot')
+    if (bot === undefined) throw new Error('بات ناشناخته')
     if (rt.isMain(id)) throw new Error('A Main Bot cannot be deleted; remove its Main Bot role first')
     // Before the Bot and its group Sessions leave the state, which the archive reads.
     const archived = rt.archiveBotMemory(id)
@@ -569,7 +569,7 @@ export function install(rt) {
   // a deleted Bot's do. Its memory, settings, group chats and scheduled tasks stay.
   async function clearChat(id) {
     const bot = rt.botOf(id)
-    if (bot === undefined) throw new Error('Unknown Bot')
+    if (bot === undefined) throw new Error('بات ناشناخته')
     const current = rt.chatOf(id)
     if (rt.live.get(current)?.turn !== undefined) throw new Error(`${bot.name} is still working; stop it before clearing the conversation`)
     const parts = new Set([id, current, ...(bot.segments ?? []).map(segment => segment.sessionId)])

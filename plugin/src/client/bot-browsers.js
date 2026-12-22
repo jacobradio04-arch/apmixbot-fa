@@ -36,7 +36,7 @@ const EMPTY = { url: '', title: '', favicon: null, loading: false, canGoBack: fa
 // Local and LAN pages open; cloud metadata services do not, since on a cloud machine they
 // hand out account credentials. The Desktop shell already refuses its own host port.
 const METADATA_HOST = /^(169\.254\.\d+\.\d+|\[fd00:ec2::254\]|metadata\.google\.internal)$/i
-const BLOCKED = 'Cloud metadata addresses do not open here.'
+const BLOCKED = 'نشانی‌های فرادادهٔ ابری اینجا باز نمی‌شوند.'
 export const blockedAddress = url => URL.canParse(url) && METADATA_HOST.test(new URL(url).hostname)
 
 /**
@@ -218,7 +218,7 @@ export function createBotBrowsers({ bridge, createSource, storage = globalThis.l
       // teardown never lands here.)
       if (views.get(tabId) === undefined) return
       void release(tabId)
-      publish(tabId, { loading: false, error: 'The page crashed.' })
+      publish(tabId, { loading: false, error: 'صفحه کرش کرد.' })
     }, { signal })
     views.set(tabId, entry)
     ensureLayer().append(element)
@@ -349,7 +349,7 @@ export function createBotBrowsers({ bridge, createSource, storage = globalThis.l
   async function navigate(tabId, input) {
     const url = browserAddress(input)
     if (url === null || blockedAddress(url)) {
-      publish(tabId, { error: url === null ? 'Only http and https addresses open here.' : BLOCKED })
+      publish(tabId, { error: url === null ? 'فقط نشانی‌های http و https اینجا باز می‌شوند.' : BLOCKED })
       return false
     }
     const entry = await open(tabId)
@@ -419,9 +419,9 @@ export function createBotBrowsers({ bridge, createSource, storage = globalThis.l
     async read(botId) {
       const tabId = activeTab(botId)
       const entry = tabId ? views.get(tabId) : undefined
-      if (!entry?.ready) throw new Error('This Bot has no browser page open.')
+      if (!entry?.ready) throw new Error('این بات صفحهٔ مرورگری باز ندارد.')
       let timer
-      const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('The page took too long to read.')), READ_TIMEOUT_MS) })
+      const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('خواندن صفحه بیش از حد طول کشید.')), READ_TIMEOUT_MS) })
       try {
         return await Promise.race([entry.element.executeJavaScript(READ_PAGE_SCRIPT), timeout])
       } finally {

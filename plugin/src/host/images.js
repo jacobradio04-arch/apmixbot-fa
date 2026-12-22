@@ -90,7 +90,7 @@ export function install(rt) {
   // `sessionId` is the Session the reading is for; its usage counts there.
   async function readImage(attachment, sessionId) {
     const route = await ocrRoute()
-    if (route === undefined) throw new Error('no vision model is available')
+    if (route === undefined) throw new Error('مدل بینایی در دسترس نیست')
     const assembler = new BlockAssembler()
     for await (const chunk of ctx.llm.stream({
       provider: route.provider,
@@ -103,7 +103,7 @@ export function install(rt) {
     const finish = assembler.finish
     if (finish.kind === 'error' || finish.kind === 'aborted') throw new Error(finish.failure?.message ?? finish.kind)
     const text = assembler.blocks().filter(block => block.type === 'text').map(block => block.text).join('\n').trim()
-    if (text === '') throw new Error('the vision model returned no text')
+    if (text === '') throw new Error('مدل بینایی متنی برنگرداند')
     const model = (await rt.catalog()).find(entry => entry.ref === route.ref)?.name ?? route.model
     return { text, model }
   }

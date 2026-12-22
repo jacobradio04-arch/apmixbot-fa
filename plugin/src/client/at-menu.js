@@ -30,7 +30,7 @@ export function mentionRows(roster, sessionId, query = '') {
     : roster.bots.filter(bot => bot.id !== here.self.id)
   const needle = query.trim().toLowerCase()
   const rows = bots.filter(bot => bot.name.toLowerCase().includes(needle)).map(bot => ({ bot, text: `@${bot.name} ` }))
-  const everyone = t('Everyone')
+  const everyone = t('همه')
   if (here.room && bots.length > 1 && [everyone, ...ROOM_ALL].some(word => word.toLowerCase().startsWith(needle))) {
     rows.push({ room: here.room, text: `@${everyone} ` })
   }
@@ -79,11 +79,11 @@ export function atSources({ roster, sessions, launched, iconFor }) {
     showGroupTitle: false,
     async candidates(session, { query }) {
       return (mentionRows(roster.getSnapshot(), session.sessionId, query) ?? []).map(row => ({
-        name: row.bot ? row.bot.name : t('Everyone'),
+        name: row.bot ? row.bot.name : t('همه'),
         ...(row.bot?.role ? { description: row.bot.role } : {}),
         ...(row.room ? { description: t('{count} members', { count: row.room.members.length }) } : {}),
         icon: iconFor(row),
-        section: t('Bots'),
+        section: t('بات‌ها'),
         value: row.text,
       }))
     },
@@ -100,7 +100,7 @@ export function atSources({ roster, sessions, launched, iconFor }) {
         name: row.bot ? row.bot.name : row.label,
         ...(row.updatedAt ? { description: relativeShort(row.updatedAt) } : {}),
         icon: row.bot ? iconFor(row) : 'session',
-        section: row.bot ? t('Bots') : t('Conversations'),
+        section: row.bot ? t('بات‌ها') : t('گفتگوها'),
         value: JSON.stringify({ sessionId: row.sessionId, label: row.label }),
       }))
     },

@@ -33,7 +33,7 @@ export function ProvidersPage({ actions, run, Section, jump }) {
     if (jump?.model) setOpen(jump.model.split('/')[0])
   }, [jump])
   if (view === null) return null
-  if (!view.available) return h('p', { className: 'bt-set-hint' }, t('This engine cannot set up model providers.'))
+  if (!view.available) return h('p', { className: 'bt-set-hint' }, t('این موتور نمی‌تواند فراهم‌کنندهٔ مدل راه بیندازد.'))
   const added = (next) => {
     if (next?.providers) setView(next)
     setAdding(false)
@@ -46,7 +46,7 @@ export function ProvidersPage({ actions, run, Section, jump }) {
         open: open === provider.id, onToggle: () => setOpen(open === provider.id ? null : provider.id),
       })),
       adding ? h(AddProvider, { key: 'add', view, apply, actions, jump, onAdded: added, onDone: () => setAdding(false) }) : null),
-    adding ? null : h('div', { key: 'add', className: 'bt-actions', 'data-setting': 'Add a provider' }, h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => setAdding(true) }, t('Add a provider'))),
+    adding ? null : h('div', { key: 'add', className: 'bt-actions', 'data-setting': 'افزودن فراهم‌کننده' }, h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => setAdding(true) }, t('افزودن فراهم‌کننده'))),
   ]
 }
 
@@ -54,16 +54,16 @@ function keyState(provider) {
   const { key } = provider
   if (key === null) return null
   // One that comes with the setup and has no key is simply not in use.
-  if (!key.configured) return provider.removable ? ['missing', t('Needs an API key')] : ['off', t('Not set up')]
-  return key.writable ? ['set', t('Key set')] : ['outside', t('Key set outside ApmixBot')]
+  if (!key.configured) return provider.removable ? ['missing', t('کلید API لازم دارد')] : ['off', t('راه‌اندازی نشده')]
+  return key.writable ? ['set', t('کلید تنظیم شد')] : ['outside', t('کلید بیرون از اپ‌میکسبات تنظیم شده')]
 }
 
 function ProviderRow({ provider, apply, actions, open, onToggle, jump }) {
   const [confirm, setConfirm] = useState(false)
   useEffect(() => { if (!open) setConfirm(false) }, [open])
   const state = keyState(provider)
-  const count = provider.models.length === 0 ? t('No models')
-    : provider.models.length === 1 ? t('1 model') : t('{count} models', { count: provider.models.length })
+  const count = provider.models.length === 0 ? t('بدون مدل')
+    : provider.models.length === 1 ? t('۱ مدل') : t('{count} models', { count: provider.models.length })
   const hint = provider.error ?? (provider.endpoint ? `${provider.endpoint} · ${count}` : count)
   return h('div', { className: 'bt-secret-item bt-provider', 'data-open': open ? '' : undefined },
     h('button', { type: 'button', className: 'bt-set-row bt-secret-summary', 'aria-expanded': open, onClick: onToggle },
@@ -77,21 +77,21 @@ function ProviderRow({ provider, apply, actions, open, onToggle, jump }) {
       provider.key && !provider.key.writable ? h('div', { className: 'bt-set-hint' }, t('This key comes from outside ApmixBot, such as an environment variable, and cannot be changed here.')) : null,
       provider.custom && provider.removable
         ? h(ModelsEditor, { provider, apply, actions, jump })
-        : provider.models.length > 0 ? h('div', { className: 'bt-secret-edit-block' }, h('div', { className: 'bt-secret-edit-label' }, t('Models')), h(ModelTags, { provider, jump })) : null,
+        : provider.models.length > 0 ? h('div', { className: 'bt-secret-edit-block' }, h('div', { className: 'bt-secret-edit-label' }, t('مدل‌ها')), h(ModelTags, { provider, jump })) : null,
       provider.removable ? h('div', { className: 'bt-secret-row-actions' },
         confirm
           ? [
               h('span', { key: 'q', className: 'bt-set-hint' }, t('Remove {name}? Bots on its models need another model.', { name: provider.name })),
               h('button', { key: 'no', type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => setConfirm(false) }, t('Keep')),
-              h('button', { key: 'yes', type: 'button', className: 'bt-soft bt-soft-sm bt-secret-danger', onClick: () => apply(actions.removeProvider(provider.id)) }, t('Remove')),
+              h('button', { key: 'yes', type: 'button', className: 'bt-soft bt-soft-sm bt-secret-danger', onClick: () => apply(actions.removeProvider(provider.id)) }, t('حذف')),
             ]
-          : h('button', { type: 'button', className: 'bt-soft bt-soft-sm bt-secret-danger', onClick: () => setConfirm(true) }, h(TrashIcon), t('Remove provider'))) : null) : null)
+          : h('button', { type: 'button', className: 'bt-soft bt-soft-sm bt-secret-danger', onClick: () => setConfirm(true) }, h(TrashIcon), t('حذف فراهم‌کننده'))) : null) : null)
 }
 
 function ModelTags({ provider, jump }) {
   const shown = provider.models.filter((model, index) => index < SHOWN_MODELS || model.ref === jump?.model)
   return h('div', { className: 'bt-provider-models' },
-    shown.map(model => h('span', { key: model.ref, className: 'bt-tag', title: model.ref, 'data-setting': model.ref === jump?.model ? 'Model' : undefined }, model.name)),
+    shown.map(model => h('span', { key: model.ref, className: 'bt-tag', title: model.ref, 'data-setting': model.ref === jump?.model ? 'مدل' : undefined }, model.name)),
     provider.models.length > shown.length ? h('span', { className: 'bt-set-hint' }, t('and {count} more', { count: provider.models.length - shown.length })) : null)
 }
 
@@ -104,11 +104,11 @@ function ModelsEditor({ provider, apply, actions, jump }) {
   const [picked, setPicked] = useState([])
   const [typed, setTyped] = useState('')
   const [asking, setAsking] = useState(false)
-  const head = button => h('div', { className: 'bt-provider-models-head' }, h('span', { className: 'bt-secret-edit-label' }, t('Models')), button)
+  const head = button => h('div', { className: 'bt-provider-models-head' }, h('span', { className: 'bt-secret-edit-label' }, t('مدل‌ها')), button)
   if (!editing) {
     const edit = () => { setFound(null); setPicked(current.map(model => model.id)); setTyped(''); setEditing(true) }
     return h('div', { className: 'bt-secret-edit-block' },
-      head(h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: edit }, t('Change models'))),
+      head(h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: edit }, t('تغییر مدل‌ها'))),
       provider.models.length > 0 ? h(ModelTags, { provider, jump }) : null)
   }
   const base = found ?? current
@@ -124,11 +124,11 @@ function ModelsEditor({ provider, apply, actions, jump }) {
   }
   const save = () => apply(actions.setProviderModels({ provider: provider.id, models })).then((ok) => { if (ok) setEditing(false) })
   return h('div', { className: 'bt-secret-edit-block' },
-    head(h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: asking, onClick: fetchModels }, asking ? t('Asking…') : t('Fetch models'))),
+    head(h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: asking, onClick: fetchModels }, asking ? t('Asking…') : t('دریافت مدل‌ها'))),
     h(ModelPicker, { models: listed, picked, onPick: setPicked, typed, onType: setTyped, provider: provider.id, jump }),
     h('div', { className: 'bt-secret-row-actions' },
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => setEditing(false) }, t('Cancel')),
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: models.length === 0, onClick: save }, t('Save models'))))
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: () => setEditing(false) }, t('لغو')),
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: models.length === 0, onClick: save }, t('ذخیرهٔ مدل‌ها'))))
 }
 
 function KeyEditor({ provider, apply, actions }) {
@@ -142,21 +142,21 @@ function KeyEditor({ provider, apply, actions }) {
   const edit = (next) => { setValue(next); setSaved(false) }
   const label = t('{provider} API key', { provider: provider.name })
   return h('div', { className: 'bt-secret-edit-block' },
-    h('div', { className: 'bt-secret-edit-label' }, provider.key.configured ? t('Replace the API key') : t('API key')),
+    h('div', { className: 'bt-secret-edit-label' }, provider.key.configured ? t('جایگزینی کلید API') : t('API key')),
     h('div', { className: 'bt-secret-inline' },
       h('label', { className: 'bt-q-field bt-secret-field' }, h(KeyIcon), h(MaskedInput, { value, onChange: edit, onEnter: save, label })),
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: !filled, onClick: save }, t('Save')),
-      provider.key.configured ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm bt-secret-danger', onClick: () => apply(actions.setProviderKey(provider.id, null)) }, t('Remove key')) : null),
-    saved ? h('div', { className: 'bt-set-hint bt-secret-ok', role: 'status' }, h(CheckIcon), t('Saved.')) : null)
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: !filled, onClick: save }, t('ذخیره')),
+      provider.key.configured ? h('button', { type: 'button', className: 'bt-soft bt-soft-sm bt-secret-danger', onClick: () => apply(actions.setProviderKey(provider.id, null)) }, t('حذف کلید')) : null),
+    saved ? h('div', { className: 'bt-set-hint bt-secret-ok', role: 'status' }, h(CheckIcon), t('ذخیره شد.')) : null)
 }
 
 // A custom API by its endpoint and key comes first: it is how most providers are added.
 function AddProvider({ view, apply, actions, onAdded, onDone, jump }) {
   const [mode, setMode] = useState('custom')
   useEffect(() => { if (jump?.form) setMode('custom') }, [jump])
-  return h('div', { className: 'bt-set-row bt-set-paste bt-provider-add', 'data-setting': 'Add a provider' },
-    h(Segmented, { label: t('Kind of provider'), value: mode },
-      [['custom', t('Endpoint and key')], ['known', t('Known provider')]].map(([id, label]) => h('button', {
+  return h('div', { className: 'bt-set-row bt-set-paste bt-provider-add', 'data-setting': 'افزودن فراهم‌کننده' },
+    h(Segmented, { label: t('نوع فراهم‌کننده'), value: mode },
+      [['custom', t('نقطهٔ اتصال و کلید')], ['known', t('فراهم‌کنندهٔ شناخته‌شده')]].map(([id, label]) => h('button', {
         key: id, type: 'button', 'aria-pressed': mode === id, disabled: id === 'known' && view.addable.length === 0, onClick: () => setMode(id),
       }, label))),
     // Both forms stay mounted, so switching keeps what is typed in the other.
@@ -173,13 +173,13 @@ function KnownForm({ view, apply, actions, onDone }) {
     void apply(actions.addProvider({ provider, key })).then((ok) => { if (ok) onDone() })
   }
   return h('div', { className: 'bt-provider-form' },
-    h('select', { className: 'bt-select', 'aria-label': t('Provider'), value: provider, onChange: event => setProvider(event.target.value) },
-      h('option', { value: '', disabled: true }, t('Choose a provider')),
+    h('select', { className: 'bt-select', 'aria-label': t('فراهم‌کننده'), value: provider, onChange: event => setProvider(event.target.value) },
+      h('option', { value: '', disabled: true }, t('یک فراهم‌کننده انتخاب کنید')),
       options.map(option => h('option', { key: option.id, value: option.id }, option.name))),
     h('label', { className: 'bt-q-field bt-secret-field' }, h(KeyIcon), h(MaskedInput, { value: key, onChange: setKey, onEnter: add, label: t('API key') })),
     h('div', { className: 'bt-secret-row-actions' },
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onDone }, t('Cancel')),
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: provider === '', onClick: add }, t('Add'))))
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', onClick: onDone }, t('لغو')),
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: provider === '', onClick: add }, t('افزودن'))))
 }
 
 export const PROVIDERS_CSS = `

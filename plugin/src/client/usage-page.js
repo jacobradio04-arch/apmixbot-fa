@@ -18,12 +18,12 @@ const TOP_SERIES = 7
 const RING_R = 42
 const RING = 2 * Math.PI * RING_R
 
-const rangeLabel = id => ({ '24h': t('24 hours'), '7d': t('7 days'), '30d': t('30 days'), '12w': t('12 weeks'), '12m': t('12 months') })[id]
-const unitLabel = unit => ({ hour: t('Per hour'), day: t('Per day'), week: t('Per week'), month: t('Per month') })[unit]
+const rangeLabel = id => ({ '24h': t('۲۴ ساعت'), '7d': t('۷ روز'), '30d': t('۳۰ روز'), '12w': t('۱۲ هفته'), '12m': t('۱۲ ماه') })[id]
+const unitLabel = unit => ({ hour: t('در ساعت'), day: t('در روز'), week: t('در هفته'), month: t('در ماه') })[unit]
 const MODEL_INKS = ['red', 'charcoal', 'ember', 'steel', 'rose', 'graphite', 'crimson', 'silver', 'wine']
 // Token kinds, from the solid output to the faint cache hits.
 const PARTS = [['output', 1], ['input', 0.6], ['cacheRead', 0.32]]
-const partLabel = part => ({ output: t('Output'), input: t('Input'), cacheRead: t('Cache hit') })[part]
+const partLabel = part => ({ output: t('خروجی'), input: t('ورودی'), cacheRead: t('موفقیت حافظهٔ نهان') })[part]
 // A color a step softer than the Bot's own, mixed into the card so stacks stay opaque.
 // A gradient softens stop by stop.
 const soften = (paint, strength = 1) => {
@@ -46,11 +46,11 @@ function spanText(from, to) {
   // Not formatRange: in some locales it falls back to numbers like 10/1 – 10/9.
   return from === to ? format.format(start) : `${format.format(start)} – ${format.format(end)}`
 }
-const daysText = count => (count === 1 ? t('1 day') : t('{count} days', { count }))
+const daysText = count => (count === 1 ? t('۱ روز') : t('{count} days', { count }))
 const lastText = range => (range.from ? spanText(range.from, range.to) : t('Last {range}', { range: rangeLabel(range.id) }))
 function compareText(range) {
   if (!range.from) return t('Compared with the {range} before', { range: rangeLabel(range.id) })
-  return range.days === 1 ? t('Compared with the day before') : t('Compared with the {count} days before', { count: range.days })
+  return range.days === 1 ? t('در مقایسه با روز قبل') : t('Compared with the {count} days before', { count: range.days })
 }
 
 function tickOf(range, bucket) {
@@ -107,31 +107,31 @@ function ModelGlyph({ name, paint, size }) {
 function ownerFace(owner, roster) {
   if (owner.kind === 'bot') {
     const bot = roster.byId[owner.id] ?? { id: owner.id, name: owner.name }
-    const name = bot.name || owner.name || t('Deleted Bot')
+    const name = bot.name || owner.name || t('بات حذف شد')
     const role = bot.role?.trim() ?? ''
     return {
-      kind: 'bot', name, sub: owner.deleted ? t('Deleted') : role.toLowerCase() === name.toLowerCase() ? '' : role,
+      kind: 'bot', name, sub: owner.deleted ? t('حذف شد') : role.toLowerCase() === name.toLowerCase() ? '' : role,
       paint: paintCss(colorOf(bot)), stops: GRADIENTS[colorOf(bot)], glyph: size => h(BotAvatar, { bot, size, badge: false, live: false }),
     }
   }
   if (owner.kind === 'room') {
     const room = roster.roomsById[owner.id]
     return {
-      kind: 'room', name: owner.name || t('Deleted group chat'), sub: owner.deleted ? t('Deleted') : t('Group chat'),
+      kind: 'room', name: owner.name || t('گروه‌چت حذف شد'), sub: owner.deleted ? t('حذف شد') : t('گروه‌چت'),
       paint: 'var(--bt-us-rest)', glyph: size => (room ? h(RoomAvatar, { room, roster, size }) : glyphBox(size, ChatsIcon)),
     }
   }
   if (owner.kind === 'agent') {
     return {
-      kind: 'agent', name: owner.name || 'Engine Agent', sub: owner.deleted ? t('Deleted') : '',
+      kind: 'agent', name: owner.name || 'ایجنت موتور', sub: owner.deleted ? t('حذف شد') : '',
       paint: 'var(--bt-us-rest)', glyph: size => glyphBox(size, ChatsIcon),
     }
   }
-  return { kind: 'other', name: t('Other'), sub: '', paint: 'var(--bt-us-rest)', glyph: size => glyphBox(size, ChatsIcon) }
+  return { kind: 'other', name: t('دیگر'), sub: '', paint: 'var(--bt-us-rest)', glyph: size => glyphBox(size, ChatsIcon) }
 }
 
 function kindLabel(kind, botFocus) {
-  const labels = { chat: botFocus ? t('Own chat') : t('Conversations'), group: t('Group chats'), compaction: t('Compaction and handoff'), image: t('Image reading'), memory: t('Memory'), 'session-title': t('Titles'), other: t('Other') }
+  const labels = { chat: botFocus ? t('گفتگوی خود') : t('گفتگوها'), group: t('گروه‌چت‌ها'), compaction: t('فشرده‌سازی و تحویل'), image: t('خواندن تصویر'), memory: t('حافظه'), 'session-title': t('عنوان‌ها'), other: t('دیگر') }
   return labels[kind] ?? kind
 }
 
@@ -154,9 +154,9 @@ function Stats({ range, total, previous }) {
       h('span', { className: 'bt-us-stat-value' }, compact(shown), h('small', null, t('tokens')),
         change === null ? null : h('span', { className: 'bt-us-delta', title: compareText(range) },
           `${change >= 0 ? '↑' : '↓'} ${Math.abs(change)}%`))),
-    cell(t('Cache hit rate'), `${hitRate(total)}%`),
-    cell(t('Output'), compact(total.output)),
-    cell(t('Calls'), full(total.calls)))
+    cell(t('نرخ موفقیت حافظهٔ نهان'), `${hitRate(total)}%`),
+    cell(t('خروجی'), compact(total.output)),
+    cell(t('تماس‌ها'), full(total.calls)))
 }
 
 function niceTop(max) {
@@ -177,10 +177,10 @@ function Chart({ range, columns, series, tipSeries, by, onBy, onPick }) {
   const tipSide = hover !== null && hover >= count / 2
     ? { right: `calc(${((count - hover) / count) * 100}% + 8px)` }
     : { left: `calc(${((hover + 1) / count) * 100}% + 8px)` }
-  return h('section', { className: 'bt-us-card bt-us-chart', 'data-setting': 'Tokens over time', style: { '--i': 1 } },
+  return h('section', { className: 'bt-us-card bt-us-chart', 'data-setting': 'توکن‌ها در طول زمان', style: { '--i': 1 } },
     h('div', { className: 'bt-us-card-head' },
-      h('h3', null, t('Tokens over time'), h('span', null, unitLabel(range.unit))),
-      onBy ? h(Tabs, { label: t('Group usage by'), value: by, onChange: onBy, options: [['bot', t('By Bot')], ['model', t('By model')]] }) : null),
+      h('h3', null, t('توکن‌ها در طول زمان'), h('span', null, unitLabel(range.unit))),
+      onBy ? h(Tabs, { label: t('مصرف گروه بر پایهٔ'), value: by, onChange: onBy, options: [['bot', t('بر پایهٔ بات')], ['model', t('بر پایهٔ مدل')]] }) : null),
     h('div', { className: 'bt-us-chart-body' },
       h('div', { className: 'bt-us-plot', 'data-hover': hover === null ? undefined : '', onMouseLeave: () => setHover(null) },
         [1, 0.5].map(level => h('div', { key: level, className: 'bt-us-grid', style: { bottom: `${level * 100}%` } }, h('span', null, compact(top * level)))),
@@ -299,27 +299,27 @@ function SpanPicker({ span, today, oldest, active, near, onPick, onClose }) {
       }, h('b', null, day)))
     }
     const nav = side === 'left'
-      ? h('button', { type: 'button', className: 'bt-us-month-nav', 'data-side': 'left', 'aria-label': t('Previous month'), disabled: start <= oldest, onClick: () => setRight(addMonths(right, -1)) }, h(ChevronLeftIcon))
-      : h('button', { type: 'button', className: 'bt-us-month-nav', 'data-side': 'right', 'aria-label': t('Next month'), disabled: start >= thisMonth, onClick: () => setRight(addMonths(right, 1)) }, h(ChevronRightIcon))
+      ? h('button', { type: 'button', className: 'bt-us-month-nav', 'data-side': 'left', 'aria-label': t('ماه قبل'), disabled: start <= oldest, onClick: () => setRight(addMonths(right, -1)) }, h(ChevronLeftIcon))
+      : h('button', { type: 'button', className: 'bt-us-month-nav', 'data-side': 'right', 'aria-label': t('ماه بعد'), disabled: start >= thisMonth, onClick: () => setRight(addMonths(right, 1)) }, h(ChevronRightIcon))
     return h('div', { key: start, className: 'bt-us-month' },
       h('div', { className: 'bt-us-month-head' }, nav, h('span', null, dates({ year: 'numeric', month: 'long' }).format(start))),
       h('div', { className: 'bt-us-weekdays', 'aria-hidden': true }, weekdays.map((name, at) => h('span', { key: at }, name))),
       h('div', { className: 'bt-us-days', onMouseLeave: () => setHover(null) }, cells))
   }
   const shortcuts = [
-    ['month', t('This month'), dayKey(thisMonth), today],
-    ['last', t('Last month'), dayKey(addMonths(thisMonth, -1)), dayKey(thisMonth - DAY_MS)],
-    ['year', t('This year'), `${today.slice(0, 4)}-01-01`, today],
+    ['month', t('این ماه'), dayKey(thisMonth), today],
+    ['last', t('ماه گذشته'), dayKey(addMonths(thisMonth, -1)), dayKey(thisMonth - DAY_MS)],
+    ['year', t('امسال'), `${today.slice(0, 4)}-01-01`, today],
   ]
   const count = low === null ? 0 : Math.round((hourMs(high) - hourMs(low)) / DAY_MS) + 1
-  return h('div', { ref: box, className: 'bt-us-pick', role: 'dialog', 'aria-label': t('Custom range') },
+  return h('div', { ref: box, className: 'bt-us-pick', role: 'dialog', 'aria-label': t('بازهٔ سفارشی') },
     h('div', { className: 'bt-us-pick-quick' },
       shortcuts.map(([id, label, from, to]) => h('button', {
         key: id, type: 'button', 'aria-pressed': span?.from === from && span?.to === to, onClick: () => onPick(from, to),
       }, label))),
     h('div', { className: 'bt-us-pick-months' }, month(addMonths(right, -1), 'left'), month(right, 'right')),
     h('div', { className: 'bt-us-pick-foot', role: 'status' },
-      h('span', null, anchor ? t('Pick the last day') : t('Pick the first day')),
+      h('span', null, anchor ? t('روز آخر را انتخاب کنید') : t('روز اول را انتخاب کنید')),
       low === null ? null : h('span', null, h('b', null, spanText(low, high)), ` · ${daysText(count)}`)))
 }
 
@@ -364,9 +364,9 @@ function Heat({ view, keep, paint, index }) {
       : { top: 'auto', bottom: `calc(${((6 - hover.day) / 7) * 100}% - 2px)` }),
   } : null
   const active = [...daily.values()].filter(value => value > 0).length
-  const summary = active === 1 ? t('Active on 1 day in the last year') : t('Active on {count} days in the last year', { count: active })
-  return h('section', { className: 'bt-us-card bt-us-heat', 'data-setting': 'Activity', style: { '--i': index } },
-    h('div', { className: 'bt-us-card-head' }, h('h3', null, t('Activity')), h('span', { className: 'bt-us-head-note' }, summary)),
+  const summary = active === 1 ? t('فعال در ۱ روز در سال گذشته') : t('Active on {count} days in the last year', { count: active })
+  return h('section', { className: 'bt-us-card bt-us-heat', 'data-setting': 'فعالیت', style: { '--i': index } },
+    h('div', { className: 'bt-us-card-head' }, h('h3', null, t('فعالیت')), h('span', { className: 'bt-us-head-note' }, summary)),
     h('div', { className: 'bt-us-heat-months', 'aria-hidden': true }, months),
     h('div', { className: 'bt-us-heat-plot', onMouseLeave: () => setHover(null) },
       h('div', { className: 'bt-us-heat-grid', role: 'img', 'aria-label': summary }, cells),
@@ -438,7 +438,7 @@ export function UsagePage({ roster, actions, focusId, onAvailable }) {
     for (const row of view.rows) lifetime.set(row[MODEL], (lifetime.get(row[MODEL]) ?? 0) + tokensOf(row))
     const modelPaint = new Map([...lifetime].sort((a, b) => b[1] - a[1]).map(([model], rank) => [model, `var(--bt-ink-${MODEL_INKS[rank % MODEL_INKS.length]})`]))
     const models = view.models.map((model, at) => {
-      const name = model.name || model.model || t('Unknown model')
+      const name = model.name || model.model || t('مدل ناشناخته')
       const paint = modelPaint.get(at) ?? 'var(--bt-us-rest)'
       return { kind: 'model', name, sub: model.providerName ?? model.provider, paint, glyph: size => h(ModelGlyph, { name, paint, size }) }
     })
@@ -467,12 +467,12 @@ export function UsagePage({ roster, actions, focusId, onAvailable }) {
       if (by === 'bot') {
         const bots = ranked(all.owners).filter(([at]) => isBot(at))
         series = bots.slice(0, TOP_SERIES).map(([at]) => ({ key: `o${at}`, name: faces[at].name, paint: faces[at].paint, pick: { kind: 'owner', key: view.owners[at].key } }))
-        if (bots.length > TOP_SERIES) series.push({ key: 'more', name: t('More Bots'), paint: 'var(--bt-us-more)' })
-        if (ranked(all.owners).some(([at]) => !isBot(at))) series.push({ key: 'rest', name: t('Other'), paint: 'var(--bt-us-rest)' })
+        if (bots.length > TOP_SERIES) series.push({ key: 'more', name: t('بات‌های بیشتر'), paint: 'var(--bt-us-more)' })
+        if (ranked(all.owners).some(([at]) => !isBot(at))) series.push({ key: 'rest', name: t('دیگر'), paint: 'var(--bt-us-rest)' })
       } else {
         const used = ranked(all.models)
         series = used.slice(0, TOP_SERIES).map(([at]) => ({ key: `m${at}`, name: models[at].name, paint: models[at].paint, pick: { kind: 'model', key: view.models[at].key } }))
-        if (used.length > TOP_SERIES) series.push({ key: 'more', name: t('More models'), paint: 'var(--bt-us-more)' })
+        if (used.length > TOP_SERIES) series.push({ key: 'more', name: t('مدل‌های بیشتر'), paint: 'var(--bt-us-more)' })
       }
       // Bots or models that share a color stay apart: each repeat is lighter.
       const repeats = new Map()
@@ -507,8 +507,8 @@ export function UsagePage({ roster, actions, focusId, onAvailable }) {
     return h('div', { className: 'bt-us' },
       h('div', { className: 'bt-us-empty' },
         h(BotMark, { look: MAIN_LOOK, size: 56, live: true }),
-        h('b', null, view.scanning ? t('Reading your chats…') : t('No usage yet.')),
-        h('span', null, t('Token usage shows up here after a model is called.'))))
+        h('b', null, view.scanning ? t('Reading your chats…') : t('هنوز مصرفی ثبت نشده.')),
+        h('span', null, t('مصرف توکن بعد از فراخوانی مدل اینجا نشان داده می‌شود.'))))
   }
   const { faces, models, ownerAt, face, keep, all, part, series, tipSeries, fillOf, columns, ranked, isBot, activeDays, oldest } = shaped
   const pick = next => actions.openSettings('usage', `${next.kind}:${next.key}`)
@@ -528,7 +528,7 @@ export function UsagePage({ roster, actions, focusId, onAvailable }) {
   }
   const rangeOptions = [
     ...RANGES.map(item => [item.id, rangeLabel(item.id)]),
-    ['custom', rangeId === 'custom' && span ? spanText(span.from, span.to) : t('Custom'), CalendarIcon],
+    ['custom', rangeId === 'custom' && span ? spanText(span.from, span.to) : t('سفارشی'), CalendarIcon],
   ]
   const whole = part.total.total
   const ownerRow = ([at, sum], index, total = whole) => h(Row, {
@@ -541,7 +541,7 @@ export function UsagePage({ roster, actions, focusId, onAvailable }) {
     fill: face ? soften(face.paint, 0.8) : fillOf.get(`m${at}`) ?? soften(models[at].paint),
     onClick: () => pick({ kind: 'model', key: view.models[at].key }),
   })
-  const nothing = h('div', { className: 'bt-us-none' }, t('Nothing in this range.'))
+  const nothing = h('div', { className: 'bt-us-none' }, t('در این بازه چیزی نیست.'))
 
   let body
   if (face) {
@@ -555,9 +555,9 @@ export function UsagePage({ roster, actions, focusId, onAvailable }) {
         h(Chart, { key: 'chart', range, columns, series, tipSeries, onPick: pick }),
         h('div', { key: 'pair', className: 'bt-us-pair' },
           ownerAt >= 0
-            ? h(ListCard, { title: t('Models'), count: usedModels.length, index: 2 }, usedModels.length > 0 ? usedModels.map(modelRow) : nothing)
-            : h(ListCard, { title: t('Who used it'), count: owners.length, index: 2 }, owners.length > 0 ? owners.map((entry, index) => ownerRow(entry, index)) : nothing),
-          h(ListCard, { title: t('What for'), index: 3 },
+            ? h(ListCard, { title: t('مدل‌ها'), count: usedModels.length, index: 2 }, usedModels.length > 0 ? usedModels.map(modelRow) : nothing)
+            : h(ListCard, { title: t('چه کسی استفاده کرد'), count: owners.length, index: 2 }, owners.length > 0 ? owners.map((entry, index) => ownerRow(entry, index)) : nothing),
+          h(ListCard, { title: t('برای چه'), index: 3 },
             kinds.length > 0
               ? kinds.map(([at, sum], index) => h(Row, { key: at, name: kindLabel(view.kinds[at], ownerAt >= 0 && isBot(ownerAt)), sum, whole, index, fill: soften(face.paint, 0.8) }))
               : nothing)),
@@ -573,19 +573,19 @@ export function UsagePage({ roster, actions, focusId, onAvailable }) {
         h(Stats, { key: 'stats', range, total: all.total, previous: all.previous }),
         h(Chart, { key: 'chart', range, columns, series, tipSeries, by, onBy: setBy, onPick: pick }),
         h('div', { key: 'pair', className: 'bt-us-pair' },
-          h(ListCard, { title: t('Bots'), count: bots.length, index: 2 },
+          h(ListCard, { title: t('بات‌ها'), count: bots.length, index: 2 },
             owners.length > 0 ? null : nothing,
             bots.map((entry, index) => ownerRow(entry, index)),
             bots.length > 0 && rest.length > 0 ? h('div', { className: 'bt-us-split', role: 'separator' }) : null,
             rest.map((entry, index) => ownerRow(entry, bots.length + index))),
-          h(ListCard, { title: t('Models'), count: usedModels.length, index: 3 }, usedModels.length > 0 ? usedModels.map(modelRow) : nothing)),
+          h(ListCard, { title: t('مدل‌ها'), count: usedModels.length, index: 3 }, usedModels.length > 0 ? usedModels.map(modelRow) : nothing)),
         h(Heat, { key: 'heat', view, keep, paint: 'var(--bt-accent)', index: 4 })),
     ]
   }
 
   return h('div', { ref: root, className: 'bt-us', key: focusId ?? 'all' },
     h('div', { className: 'bt-us-top' },
-      h(Tabs, { label: t('Time range'), value: rangeId, onChange: chooseRange, options: rangeOptions, boxRef: tabs }),
+      h(Tabs, { label: t('بازهٔ زمانی'), value: rangeId, onChange: chooseRange, options: rangeOptions, boxRef: tabs }),
       view.scanning ? h('span', { className: 'bt-us-note', role: 'status' }, t('Still reading older chats; totals may grow.')) : null,
       picking ? h(SpanPicker, { span, today, oldest, active: activeDays, near: tabs, onPick: pickSpan, onClose: () => setPicking(false) }) : null),
     error ? h('div', { className: 'bt-error', role: 'alert', style: { padding: 0 } }, error) : null,

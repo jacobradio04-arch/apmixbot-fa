@@ -9,7 +9,7 @@ import { hostText, t } from './i18n.js'
 
 // The wire protocols the host takes for a custom API, in the order the form offers them.
 export const PROTOCOLS = ['openai-completions', 'openai-responses', 'anthropic-messages']
-export const PROTOCOL_NAMES = { 'openai-completions': 'OpenAI Chat Completions', 'openai-responses': 'OpenAI Responses', 'anthropic-messages': 'Anthropic Messages' }
+export const PROTOCOL_NAMES = { 'openai-completions': 'OpenAI Chat Completions', 'openai-responses': 'OpenAI Responses', 'anthropic-messages': 'پیام‌های Anthropic' }
 // Anthropic's SDK appends /v1/messages itself; the OpenAI ones take the /v1 root.
 const ENDPOINT_HINTS = { 'anthropic-messages': 'https://gateway.example' }
 const ENDPOINT_HINT = 'https://gateway.example/v1'
@@ -29,24 +29,24 @@ export function ModelPicker({ models, picked, onPick, typed, onType, setting, pr
   const shown = needle === '' ? listed : listed.filter(model => model.id.toLowerCase().includes(needle) || (model.name ?? '').toLowerCase().includes(needle))
   const toggle = id => onPick(picked.includes(id) ? picked.filter(item => item !== id) : [...picked, id])
   return h('div', { className: 'bt-endpoint-models' },
-    models !== null && listed.length === 0 ? h('div', { className: 'bt-set-hint' }, t('The endpoint lists no models. Enter their ids below.')) : null,
+    models !== null && listed.length === 0 ? h('div', { className: 'bt-set-hint' }, t('نقطهٔ اتصال مدلی فهرست نکرده. شناسه‌هایشان را در پایین وارد کنید.')) : null,
     listed.length > SEARCH_FROM ? h('input', {
-      className: 'bt-input', type: 'search', 'aria-label': t('Search models'), placeholder: t('Search models'), value: query, spellCheck: false,
+      className: 'bt-input', type: 'search', 'aria-label': t('جست‌وجوی مدل‌ها'), placeholder: t('جست‌وجوی مدل‌ها'), value: query, spellCheck: false,
       onChange: event => setQuery(event.target.value),
     }) : null,
     listed.length > 0 ? h('div', { className: 'bt-endpoint-picks-head' },
       h('span', { className: 'bt-set-hint' }, t('{count} selected', { count: picked.length })),
       // Select all takes the models the search shows; Clear drops every pick, hidden ones too.
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: shown.every(model => picked.includes(model.id)), onClick: () => onPick([...new Set([...picked, ...shown.map(model => model.id)])]) }, t('Select all')),
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: picked.length === 0, onClick: () => onPick([]) }, t('Clear'))) : null,
-    listed.length > 0 ? h('div', { className: 'bt-secret-bots bt-endpoint-found', role: 'group', 'aria-label': t('Models') },
-      shown.length === 0 ? h('span', { className: 'bt-set-hint' }, t('No model matches.')) : shown.map(model => h('button', {
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: shown.every(model => picked.includes(model.id)), onClick: () => onPick([...new Set([...picked, ...shown.map(model => model.id)])]) }, t('انتخاب همه')),
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: picked.length === 0, onClick: () => onPick([]) }, t('پاک کردن'))) : null,
+    listed.length > 0 ? h('div', { className: 'bt-secret-bots bt-endpoint-found', role: 'group', 'aria-label': t('مدل‌ها') },
+      shown.length === 0 ? h('span', { className: 'bt-set-hint' }, t('مدلی مطابقت ندارد.')) : shown.map(model => h('button', {
         key: model.id, type: 'button', className: 'bt-secret-bot', 'aria-pressed': picked.includes(model.id),
-        'data-setting': jump?.model === `${provider}/${model.id}` ? 'Model' : undefined,
+        'data-setting': jump?.model === `${provider}/${model.id}` ? 'مدل' : undefined,
         title: model.name && model.name !== model.id ? model.name : undefined, onClick: () => toggle(model.id),
       }, h('code', null, model.id), picked.includes(model.id) ? h(CheckIcon) : null))) : null,
     h('input', {
-      className: 'bt-input', 'aria-label': t('Model ids'), 'data-setting': setting, value: typed, spellCheck: false, autoComplete: 'off',
+      className: 'bt-input', 'aria-label': t('شناسه‌های مدل'), 'data-setting': setting, value: typed, spellCheck: false, autoComplete: 'off',
       placeholder: listed.length > 0 ? t('Other model ids, separated by commas') : t('Model ids, separated by commas'),
       onChange: event => onType(event.target.value),
     }))
@@ -110,30 +110,30 @@ export function EndpointForm({ actions, onAdded, onCancel, submitLabel, busyLabe
   return h('div', { className: 'bt-endpoint', 'data-variant': variant },
     h('div', { className: 'bt-endpoint-pair' },
       h('input', {
-        className: 'bt-input', 'aria-label': t('Endpoint'), 'data-setting': card ? undefined : 'Endpoint', placeholder: ENDPOINT_HINTS[draft.api] ?? ENDPOINT_HINT, value: draft.baseURL,
+        className: 'bt-input', 'aria-label': t('نقطهٔ اتصال'), 'data-setting': card ? undefined : 'نقطهٔ اتصال', placeholder: ENDPOINT_HINTS[draft.api] ?? ENDPOINT_HINT, value: draft.baseURL,
         inputMode: 'url', spellCheck: false, autoComplete: 'off', autoFocus, onChange: event => set('baseURL', event.target.value),
       }),
-      h('select', { className: 'bt-select', 'aria-label': t('Protocol'), 'data-setting': card ? undefined : 'Protocol', value: draft.api, onChange: event => set('api', event.target.value) },
+      h('select', { className: 'bt-select', 'aria-label': t('پروتکل'), 'data-setting': card ? undefined : 'پروتکل', value: draft.api, onChange: event => set('api', event.target.value) },
         PROTOCOLS.map(api => h('option', { key: api, value: api }, PROTOCOL_NAMES[api])))),
     h('label', { className: 'bt-q-field bt-secret-field', 'data-setting': card ? undefined : 'API key' }, h(KeyIcon), h(MaskedInput, { value: draft.key, onChange: value => set('key', value), onEnter: fetchModels, label: t('API key') })),
     h('div', { className: 'bt-endpoint-models-head' },
-      h('span', { className: 'bt-secret-edit-label' }, t('Models')),
-      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: asking || !hasEndpoint, onClick: fetchModels }, asking ? t('Asking…') : t('Fetch models'))),
-    h(ModelPicker, { models: found, picked, onPick: setPicked, typed, onType: setTyped, setting: card ? undefined : 'Model ids' }),
+      h('span', { className: 'bt-secret-edit-label' }, t('مدل‌ها')),
+      h('button', { type: 'button', className: 'bt-soft bt-soft-sm', disabled: asking || !hasEndpoint, onClick: fetchModels }, asking ? t('Asking…') : t('دریافت مدل‌ها'))),
+    h(ModelPicker, { models: found, picked, onPick: setPicked, typed, onType: setTyped, setting: card ? undefined : 'شناسه‌های مدل' }),
     h('details', { className: 'bt-endpoint-more' },
-      h('summary', null, t('More options')),
+      h('summary', null, t('گزینه‌های بیشتر')),
       h('div', { className: 'bt-endpoint-pair' },
-        h('input', { className: 'bt-input', 'aria-label': t('Name'), 'data-setting': card ? undefined : 'Provider name', placeholder: t('Name (optional)'), value: draft.name, autoComplete: 'off', onChange: event => set('name', event.target.value) }),
+        h('input', { className: 'bt-input', 'aria-label': t('نام'), 'data-setting': card ? undefined : 'نام فراهم‌کننده', placeholder: t('Name (optional)'), value: draft.name, autoComplete: 'off', onChange: event => set('name', event.target.value) }),
         h('input', {
           className: 'bt-input', 'aria-label': t('Context window (tokens)'), 'data-setting': card ? undefined : 'Context window (tokens)', placeholder: t('Context window (tokens)'), value: draft.contextWindow,
           inputMode: 'numeric', autoComplete: 'off', onChange: event => set('contextWindow', event.target.value.replace(/\D+/g, '')),
         })),
-      h('div', { className: 'bt-set-hint' }, t('The context window goes to the models whose endpoint does not tell it.'))),
+      h('div', { className: 'bt-set-hint' }, t('پنجرهٔ زمینه به مدل‌هایی می‌رود که نقطهٔ اتصالشان آن را اعلام نکند.'))),
     error ? h('div', { className: 'bt-secret-error', role: 'alert' }, error) : null,
     h('div', { className: card ? 'bt-q-foot' : 'bt-secret-row-actions' },
       extra,
-      onCancel ? h('button', { type: 'button', className: quiet, onClick: onCancel }, t('Cancel')) : null,
-      h('button', { type: 'button', className: main, disabled: !ready, onClick: add }, busy ? (busyLabel ?? t('Saving…')) : (submitLabel ?? t('Add')))))
+      onCancel ? h('button', { type: 'button', className: quiet, onClick: onCancel }, t('لغو')) : null,
+      h('button', { type: 'button', className: main, disabled: !ready, onClick: add }, busy ? (busyLabel ?? t('Saving…')) : (submitLabel ?? t('افزودن')))))
 }
 
 export const ENDPOINT_CSS = `

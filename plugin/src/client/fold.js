@@ -1,7 +1,7 @@
 import { createElement as h, useMemo, useState } from 'react'
 import { dateLocale, t } from './i18n.js'
 
-// A message past FOLD_AT shows folded: its first lines, then "Show all". A Bot's reply in
+// A message past FOLD_AT shows folded: its first lines, then "نمایش همه". A Bot's reply in
 // its own chat is what the user reads, so it folds only past FOLD_HUGE, where rendering
 // all of it would slow the chat down.
 export const FOLD_AT = { chars: 1500, lines: 25 }
@@ -44,7 +44,7 @@ export function foldPreview(text, limit = FOLD_AT, markdown = true) {
 }
 
 // The line a long message that went as a file starts with (the host's attachLong) is
-// for the model; the chat shows "Show all" instead.
+// for the model; the chat shows "نمایش همه" instead.
 export const stripLongNote = text => text.replace(/^\[A long message: \d+ characters\.[^\]\n]*\]\n/, '')
 
 // `shown`: the text to show now; `control`: what goes under it (null for a short text).
@@ -71,11 +71,11 @@ export function useFold(text, { limit = FOLD_AT, whole, live = false, markdown =
   const loaded = typeof read?.text === 'string' ? read : undefined
   const note = !cut || read === undefined || read === 'loading' || loaded?.whole ? null
     : loaded !== undefined && loaded.text.length > text.length ? t('Showing the first {count} characters', { count: loaded.text.length.toLocaleString(dateLocale()) })
-      : t('Only the start of this message is kept here')
+      : t('فقط ابتدای این پیام اینجا نگه داشته می‌شود')
   return {
     shown: loaded?.text ?? text,
     control: h('span', { className: 'bt-fold' },
       note ? h('span', { className: 'bt-fold-note' }, note) : null,
-      h('button', { type: 'button', className: 'bt-more', onClick: () => setOpen(false) }, t('Show less'))),
+      h('button', { type: 'button', className: 'bt-more', onClick: () => setOpen(false) }, t('نمایش کمتر'))),
   }
 }

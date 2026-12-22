@@ -88,14 +88,14 @@ export function ComposerPlus({ sessionId, inputActions, useRoster, actions }) {
   const canReference = typeof inputActions?.captureInsertion === 'function' && actions.canReferenceChat()
   return h(Fragment, null,
     h('button', {
-      ref: button, type: 'button', className: 'bt-plus', 'aria-label': t('Add'), title: t('Add'),
+      ref: button, type: 'button', className: 'bt-plus', 'aria-label': t('افزودن'), title: t('افزودن'),
       'aria-haspopup': 'menu', 'aria-expanded': Boolean(open), onMouseDown: keepComposerFocus, onClick: toggle,
     }, h(PlusIcon)),
     shown ? createPortal(h('div', {
-      ref: menu, className: 'bt-menu bt-menu-up bt-plus-menu', role: 'menu', 'aria-label': t('Add'),
+      ref: menu, className: 'bt-menu bt-menu-up bt-plus-menu', role: 'menu', 'aria-label': t('افزودن'),
       style: { left: shown.left, bottom: shown.bottom }, 'data-leaving': leaving || undefined,
     },
-    shown.files ? h('button', { type: 'button', role: 'menuitem', onClick: attach }, h(PaperclipIcon), h('span', { className: 'bt-menu-label' }, t('Add files'))) : null,
-    canReference ? h('button', { type: 'button', role: 'menuitem', onMouseDown: keepComposerFocus, onClick: reference }, h(ChatsIcon), h('span', { className: 'bt-menu-label' }, t('Reference a chat'))) : null,
-    h('button', { type: 'button', role: 'menuitem', onClick: schedule }, h(ClockIcon), h('span', { className: 'bt-menu-label' }, t('Scheduled task')))), document.body) : null)
+    shown.files ? h('button', { type: 'button', role: 'menuitem', onClick: attach }, h(PaperclipIcon), h('span', { className: 'bt-menu-label' }, t('افزودن فایل‌ها'))) : null,
+    canReference ? h('button', { type: 'button', role: 'menuitem', onMouseDown: keepComposerFocus, onClick: reference }, h(ChatsIcon), h('span', { className: 'bt-menu-label' }, t('ارجاع به یک گفتگو'))) : null,
+    h('button', { type: 'button', role: 'menuitem', onClick: schedule }, h(ClockIcon), h('span', { className: 'bt-menu-label' }, t('وظیفهٔ زمان‌بندی‌شده')))), document.body) : null)
 }

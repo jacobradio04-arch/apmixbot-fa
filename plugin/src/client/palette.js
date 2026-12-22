@@ -50,39 +50,39 @@ export function CommandPalette({ start, token, roster, actions, useSessions }) {
   const people = [
     ...roster.bots.filter(bot => matchesName(bot.name, bot.role)).map(bot => ({
       key: bot.id, avatar: h(BotAvatar, { bot, size: 24, badge: false, live: false }), title: bot.name,
-      subtitle: [bot.role, isMainOf(roster, bot.id) ? t('Main Bot') : ''].filter(Boolean).join(' · '), badge: bot.hidden ? t('Hidden') : undefined,
+      subtitle: [bot.role, isMainOf(roster, bot.id) ? t('بات اصلی') : ''].filter(Boolean).join(' · '), badge: bot.hidden ? t('پنهان') : undefined,
       run: async () => { if (bot.hidden) await actions.setFlags(bot.id, { hidden: false }); actions.openSession(bot.id) },
     })),
     ...roster.rooms.filter(room => matchesName(room.name)).map(room => ({
       key: room.id, avatar: h(RoomAvatar, { room, roster, size: 24 }), title: room.name, subtitle: t('{count} members', { count: room.members.length }),
-      badge: room.hidden ? t('Hidden') : undefined,
+      badge: room.hidden ? t('پنهان') : undefined,
       run: async () => { if (room.hidden) await actions.setFlags(room.id, { hidden: false }); actions.openSession(room.id) },
     })),
   ]
-  if (people.length) sections.push([t('Bots'), people])
-  const agents = (roster.agents ?? []).filter(() => matchesName('Engine Agent')).map(agent => ({
-    key: agent.id, avatar: h('span', { className: 'bt-palette-agent' }, h(AgentIcon, { size: 18 })), title: 'Engine Agent',
-    subtitle: t('Plain dsh session'),
+  if (people.length) sections.push([t('بات‌ها'), people])
+  const agents = (roster.agents ?? []).filter(() => matchesName('ایجنت موتور')).map(agent => ({
+    key: agent.id, avatar: h('span', { className: 'bt-palette-agent' }, h(AgentIcon, { size: 18 })), title: 'ایجنت موتور',
+    subtitle: t('جلسهٔ سادهٔ dsh'),
     run: () => actions.openAgent(agent.id),
   }))
-  if (agents.length) sections.push(['Engine Agent', agents])
+  if (agents.length) sections.push(['ایجنت موتور', agents])
   const messages = JSON.parse(found).map(([id, turn, snippet]) => {
     const bot = roster.byId[id]
     const room = roster.roomsById[id]
     return {
-      key: `${id}:${turn}`, title: bot?.name ?? room?.name ?? t('Bot'), subtitle: snippet,
+      key: `${id}:${turn}`, title: bot?.name ?? room?.name ?? t('بات'), subtitle: snippet,
       avatar: bot ? h(BotAvatar, { bot, size: 24, badge: false, live: false }) : h(RoomAvatar, { room, roster, size: 24 }),
       run: () => actions.openSession(id),
     }
   })
-  if (messages.length) sections.push([t('Messages'), messages])
+  if (messages.length) sections.push([t('پیام‌ها'), messages])
   const commands = [
-    { key: 'cmd:new', icon: h(PlusIcon), title: t('New chat'), run: () => actions.openNewChat('new') },
-    { key: 'cmd:bot', icon: h(PlusIcon), title: t('Create Bot'), run: () => actions.openNewChat('create') },
-    { key: 'cmd:group', icon: h(PeopleIcon), title: t('Create group chat'), run: () => actions.openNewChat('group') },
-    { key: 'cmd:settings', icon: h(GearIcon), title: t('Bot settings'), run: () => actions.openSettings('general') },
+    { key: 'cmd:new', icon: h(PlusIcon), title: t('گفتگوی جدید'), run: () => actions.openNewChat('new') },
+    { key: 'cmd:bot', icon: h(PlusIcon), title: t('ایجاد بات'), run: () => actions.openNewChat('create') },
+    { key: 'cmd:group', icon: h(PeopleIcon), title: t('ایجاد گروه‌چت'), run: () => actions.openNewChat('group') },
+    { key: 'cmd:settings', icon: h(GearIcon), title: t('تنظیمات بات'), run: () => actions.openSettings('general') },
   ].filter(command => matchesName(command.title))
-  if (commands.length) sections.push([t('Commands'), commands])
+  if (commands.length) sections.push([t('فرمان‌ها'), commands])
   const rows = sections.flatMap(([, items]) => items)
   const active = Math.min(cursor, Math.max(rows.length - 1, 0))
   const shown = rows.map(row => row.key).join('\n')
@@ -100,11 +100,11 @@ export function CommandPalette({ start, token, roster, actions, useSessions }) {
   let index = -1
   return h('div', { className: 'bt-palette-layer', 'data-leaving': leaving || undefined },
     h('div', { className: 'bt-backdrop', onMouseDown: close }),
-    h('div', { className: 'bt-palette', role: 'dialog', 'aria-label': t('Search'), 'aria-modal': true },
+    h('div', { className: 'bt-palette', role: 'dialog', 'aria-label': t('جست‌وجو'), 'aria-modal': true },
       h('div', { className: 'bt-palette-head' },
         h('span', { className: 'bt-palette-glyph', 'aria-hidden': true }, h(SearchIcon)),
         h('input', {
-          autoFocus: true, value: query, placeholder: t('Search Bots, chats and messages'), 'aria-label': t('Search'),
+          autoFocus: true, value: query, placeholder: t('Search Bots, chats and messages'), 'aria-label': t('جست‌وجو'),
           role: 'combobox', 'aria-expanded': true, 'aria-controls': 'bt-palette-list',
           onChange: (event) => { setQuery(event.target.value); setCursor(0) },
           onKeyDown: (event) => {
@@ -114,14 +114,14 @@ export function CommandPalette({ start, token, roster, actions, useSessions }) {
             else if (event.key === 'Enter') { event.preventDefault(); choose(rows[active]) }
           },
         }),
-        query ? h('button', { type: 'button', className: 'bt-palette-clear', 'aria-label': t('Clear search'), onClick: () => { setQuery(''); setCursor(0) } }, h(CloseIcon)) : null),
-      h('div', { ref: listRef, id: 'bt-palette-list', className: 'bt-palette-list', role: 'listbox', 'aria-label': t('Results') },
+        query ? h('button', { type: 'button', className: 'bt-palette-clear', 'aria-label': t('پاک کردن جست‌وجو'), onClick: () => { setQuery(''); setCursor(0) } }, h(CloseIcon)) : null),
+      h('div', { ref: listRef, id: 'bt-palette-list', className: 'bt-palette-list', role: 'listbox', 'aria-label': t('نتایج') },
         h('span', { ref: glide.thumb, className: 'bt-thumb', 'aria-hidden': true }),
         rows.length === 0
           ? h('div', { className: 'bt-palette-empty' },
               h('span', { className: 'bt-palette-empty-icon', 'aria-hidden': true }, h(SearchIcon)),
-              h('span', { className: 'bt-palette-empty-label' }, t('No results')),
-              h('span', { className: 'bt-palette-empty-hint' }, t('Try a Bot name or words from a message')))
+              h('span', { className: 'bt-palette-empty-label' }, t('بدون نتیجه')),
+              h('span', { className: 'bt-palette-empty-hint' }, t('نام بات یا کلماتی از پیام را امتحان کنید')))
           : sections.map(([title, items]) => h(Fragment, { key: title },
               h('div', { className: 'bt-palette-section', role: 'presentation', 'data-flip': `section:${title}` }, title),
               items.map((row) => {
