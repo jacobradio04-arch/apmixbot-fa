@@ -41,7 +41,7 @@ async function main() {
   const { ctx } = await application
   const [webServer, connection] = [ctx.get('webServer'), ctx.get('connection')]
   // A profile patch can turn these rows off; then the window has nothing to talk to.
-  if (webServer === undefined || connection === undefined) throw new Error(`The profile in ${profile.dir} does not start the engine's web server and connection.`)
+  if (webServer === undefined || connection === undefined) throw new Error(`پروفایل در ${profile.dir} وب‌سرور و اتصال موتور را راه‌اندازی نمی‌کند.`)
   const url = connection.authenticatedUrl(`http://127.0.0.1:${String(webServer.port)}`)
   await send({ type: 'ready', url, injections: webServer.collectIndexInjections() })
 }

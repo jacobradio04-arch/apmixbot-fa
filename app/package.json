@@ -1,9 +1,9 @@
 {
   "name": "apmixbot-desktop",
-  "productName": "ApmixBot",
+  "productName": "اپ‌میکس‌بات",
   "version": "1.0.1",
   "private": true,
-  "description": "ApmixBot desktop app: the ApmixBot team on its own pinned DSH.",
+  "description": "اپ دسکتاپ اپ‌میکس‌بات: تیم ربات‌های اپ‌میکس‌بات روی DSH اختصاصی خودش.",
   "author": "ApmixBot",
   "license": "Apache-2.0",
   "type": "module",

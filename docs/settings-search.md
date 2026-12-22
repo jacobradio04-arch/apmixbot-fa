@@ -1,9 +1,9 @@
-# Settings search
+# جست‌وجوی تنظیمات
 
-With Settings open, press Ctrl+K or Command+K. Search for an option, a Bot, a group, or a model. For example, “Chief instructions” opens Chief's settings at Instructions. Arrow keys move through results, Enter selects one, and Escape clears a search before it closes Settings.
+با باز بودن تنظیمات، Ctrl+K یا Command+K را بزنید. یک گزینه، یک ربات، یک گروه یا یک مدل را جست‌وجو کنید. مثلاً «دستورالعمل Chief» تنظیمات Chief را در بخش Instructions باز می‌کند. کلیدهای جهت‌دار میان نتایج حرکت می‌کنند، Enter یکی را انتخاب می‌کند، و Escape پیش از بسته شدن تنظیمات جست‌وجو را پاک می‌کند.
 
-`plugin/src/client/settings-search.js` builds a local list of destinations from the available pages, option labels, keywords and display names. It never indexes form contents, credentials, file paths or message history. Matching ignores case, punctuation and differences in character width.
+`plugin/src/client/settings-search.js` فهرستی محلی از مقصدها از روی صفحات موجود، برچسب گزینه‌ها، کلیدواژه‌ها و نام‌های نمایشی می‌سازد. هرگز محتوای فرم‌ها، اعتبارنامه‌ها، مسیرهای فایل یا تاریخچهٔ پیام‌ها را نمایه نمی‌کند. تطبیق به بزرگی و کوچکی حروف، نقطه‌گذاری و تفاوت پهنای نویسه‌ها بی‌توجه است.
 
-Each result identifies a page, an optional subject and a `data-setting` anchor on that page. The page opens any required section. Search waits for an asynchronous control to appear in the active page, scrolls it into view and briefly outlines it with the current accent. Navigation does not activate a control or change a setting.
+هر نتیجه یک صفحه، یک موضوع اختیاری و یک لنگر `data-setting` در آن صفحه را مشخص می‌کند. صفحه هر بخش لازم را باز می‌کند. جست‌وجو منتظر می‌ماند کنترل ناهمگام در صفحهٔ فعال پیدا شود، آن را به دید می‌آورد و لحظه‌ای با رنگ تأکیدی فعلی دورش را خط می‌کشد. جابه‌جایی کنترلی را فعال نمی‌کند یا تنظیمی را تغییر نمی‌دهد.
 
-When adding a setting, keep its availability check and anchor in sync. `plugin/test/settings-search.test.js` checks destinations, keyboard behavior and focus. The desktop check also exercises a collapsed control and About in Electron.
+وقتی تنظیمی اضافه می‌کنید، بررسی در دسترس‌بودنش و لنگرش را همگام نگه دارید. `plugin/test/settings-search.test.js` مقصدها، رفتار کیبورد و فوکوس را بررسی می‌کند. بررسی دسکتاپ هم یک کنترل جمع‌شده و بخش درباره را در Electron امتحان می‌کند.

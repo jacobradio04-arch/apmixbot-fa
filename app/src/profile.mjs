@@ -36,6 +36,6 @@ export function loadAppProfile() {
 function loadOwnBundles(dir, bundles) {
   const profile = loadProfileDirectory('dsh', dir, INSTALL_ANCHOR)
   const lost = profile.skippedBundles.filter(({ packageName }) => bundles.includes(packageName))
-  if (lost.length > 0) throw new Error(`The app could not load its own bundles:\n${lost.map(({ packageName, reason }) => `${packageName}: ${reason}`).join('\n')}`)
+  if (lost.length > 0) throw new Error(`برنامه نتوانست بسته‌های خودش را بارگذاری کند:\n${lost.map(({ packageName, reason }) => `${packageName}: ${reason}`).join('\n')}`)
   return profile
 }

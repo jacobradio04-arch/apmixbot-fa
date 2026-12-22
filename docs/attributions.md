@@ -1,21 +1,15 @@
-# ApmixBot attributions
+# سپاسگزاری‌های ApmixBot
 
-## Settings search, delivery and history
+## جست‌وجوی تنظیمات، تحویل و تاریخچه
 
-The behavior of these features was adapted for ApmixBot's own plugin and
-session store from the v0.4.13 changes in Fei-Craft/DS-Bot, under the
-Apache License, Version 2.0 (see [LICENSE](../LICENSE)).
+رفتار این قابلیت‌ها برای افزونه و مخزن نشست خودِ ApmixBot، از تغییرات v0.4.13 در Fei-Craft/DS-Bot، تحت لایسنس Apache، نسخهٔ 2.0، سازگار شده است (به [LICENSE](../LICENSE) ببینید).
 
 DS Bot
 
 Copyright 2026 Fei2411 and the DS Bot contributors
 
-## Connected service logos
+## لوگوی سرویس‌های متصل
 
-The logos in `plugin/src/client/app-logos.js` and the GitHub mark in
-`plugin/src/client/connectors.js` are trademarks of their owners (Google,
-GitHub, Notion, Atlassian, Stripe and the others named there).
+لوگوهای `plugin/src/client/app-logos.js` و نشان GitHub در `plugin/src/client/connectors.js` نشان تجاری صاحبانشان هستند (Google، GitHub، Notion، Atlassian، Stripe و دیگرانی که آنجا نام برده شده‌اند).
 
-They were redrawn as vectors from svgl.app, Simple Icons
-(https://simpleicons.org, CC0 1.0), Wikimedia Commons and the brands' own
-websites and design packages.
+آن‌ها به‌صورت وکتور از svgl.app، Simple Icons (https://simpleicons.org، CC0 1.0)، Wikimedia Commons و وب‌سایت‌ها و بسته‌های طراحی خود برندها بازکشی شده‌اند.

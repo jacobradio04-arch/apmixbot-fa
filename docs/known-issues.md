@@ -1,38 +1,38 @@
-# Known issues
+# مشکل‌های شناخته‌شده
 
-## "@Name" shows as a file in a message that is not sent yet
+## «@Name» در پیامی که هنوز ارسال نشده به شکل فایل دیده می‌شود
 
-**Where:** your own message while it waits: just after you press Send, or while it waits in the queue for a Bot that is busy.
+**کجا:** پیام خودتان وقتی در انتظار است: درست بعد از زدن ارسال، یا وقتی در صف برای رباتی که مشغول است منتظر است.
 
-**What you see:** the engine draws the "@" part of that message as a file reference, with a file icon. In these cases it also cuts the name:
+**چه می‌بینید:** موتور بخش «@» آن پیام را به شکل ارجاع به فایل، با آیکون فایل، می‌کشد. در این موارد نام را هم کوتاه می‌کند:
 
-| You type | Shown while waiting |
+| تایپ می‌کنید | هنگام انتظار نمایش داده می‌شود |
 | --- | --- |
-| `@New Bot please check` (a name with a space) | a file "New", then "Bot please check" |
-| `@Anvil, check this` (punctuation after the name) | a file "Anvil," |
+| `@New Bot please check` (نامی با فاصله) | یک فایل «New»، سپس «Bot please check» |
+| `@Anvil, check this` (نقطه‌گذاری بعد از نام) | یک فایل «Anvil,» |
 
-**What is not affected:** who answers. ApmixBot reads "@Name" by its own rule, so the Bot you named is called. When the message is sent, it shows the Bot's mark and name as usual.
+**چه چیزی تأثیر نمی‌پذیرد:** اینکه چه کسی پاسخ می‌دهد. ApmixBot «@Name» را با قاعدهٔ خودش می‌خواند، پس رباتی که نام برده‌اید صدا زده می‌شود. وقتی پیام ارسال شد، نشان و نام ربات را مثل همیشه نشان می‌دهد.
 
-**Tip:** put a space after the name (`@Anvil check this`). Then a name without a space shows as the Bot while it waits, too.
+**راهنما:** بعد از نام یک فاصله بگذارید (`@Anvil check this`). آنگاه نامی که فاصله ندارد هم هنگام انتظار به شکل ربات دیده می‌شود.
 
-**Why:** the engine draws these waiting rows itself and reads "@" up to the next space.
+**چرا:** موتور این سطرهای در انتظار را خودش می‌کشد و «@» را تا فاصلهٔ بعدی می‌خواند.
 
-## Web search fails everywhere after turning off "web-search-auto"
+## جست‌وجوی وب همه‌جا شکست می‌خورد بعد از خاموش کردن «web-search-auto»
 
-**Where:** every session, Bot chats and normal Agent chats alike, after you turn off the `web-search-auto` row in the sidebar's Plugins page or with `disabled: true` in the profile's `cordis.patch.yml`. Each `web_search` call returns:
+**کجا:** همهٔ نشست‌ها، چه گفت‌وگوهای ربات چه گفت‌وگوهای عادی عامل، بعد از خاموش کردن سطر `web-search-auto` در صفحهٔ افزونه‌های نوار کناری یا با `disabled: true` در `cordis.patch.yml` پروفایل. هر فراخوانی `web_search` این را برمی‌گرداند:
 
 ```text
 Error: configured web provider "auto" is not registered
 ```
 
-The error code is `WEB_PROVIDER_CONFIGURED_MISSING`.
+کد خطا `WEB_PROVIDER_CONFIGURED_MISSING` است.
 
-**Why:** ApmixBot's `cordis.patch.yml` sets the `web` row's `searchProvider` to `auto` whether or not the `web-search-auto` row is on, and the engine does not fall back to another provider when the one it names is missing.
+**چرا:** `cordis.patch.yml` مالِ ApmixBot مقدار `searchProvider` سطر `web` را روشن یا خاموش بودن سطر `web-search-auto` را در نظر نگرفته روی `auto` می‌گذارد، و موتور وقتی ارائه‌دهنده‌ای که نام برده موجود نباشد به ارائه‌دهندهٔ دیگری برنمی‌گردد.
 
-**What to do:** the profile folder is `profiles/apmixbot/` in ApmixBot's data folder (`~/.apmixbot` by default), or `profiles/web/` in the Docker image's `/data`.
+**چه باید کرد:** پوشهٔ پروفایل در پوشهٔ دادهٔ ApmixBot است (`profiles/apmixbot/`؛ به‌طور پیش‌فرض `~/.apmixbot`)، یا `profiles/web/` در `/data` ایمیج داکر.
 
-1. Quit ApmixBot.
-2. Open `cordis.patch.yml` in the profile folder. Next to the row that turns off `web-search-auto`, add a `web` row that names another search provider. This row replaces the whole config of the `web` row, so keep `fetchProvider` in it:
+1. ApmixBot را ببندید.
+2. `cordis.patch.yml` در پوشهٔ پروفایل را باز کنید. کنار سطری که `web-search-auto` را خاموش می‌کند، سطر `web`ای اضافه کنید که ارائه‌دهندهٔ جست‌وجوی دیگری را نام ببرد. این سطر کل تنظیمات سطر `web` را جایگزین می‌کند، پس `fetchProvider` را هم در آن نگه دارید:
 
    ```yaml
    - id: web-search-auto
@@ -45,8 +45,8 @@ The error code is `WEB_PROVIDER_CONFIGURED_MISSING`.
        fetchProvider: http
    ```
 
-3. Start ApmixBot again.
+3. ApmixBot را دوباره اجرا کنید.
 
-To check the result in a checkout, run `node_modules/.bin/dsh --profile web --dump-config` with `DSH_HOME` set to the data folder, and look at the `web` row. Another plugin can also set the search provider while the engine runs, after the profile patch. If you turn such a plugin off later, check this setting again.
+برای بررسی نتیجه در یک نسخهٔ checkout، `node_modules/.bin/dsh --profile web --dump-config` را با `DSH_HOME` روی پوشهٔ داده اجرا کنید و سطر `web` را ببینید. افزونهٔ دیگری هم می‌تواند وقتی موتور در حال اجراست، پس از پچ پروفایل، ارائه‌دهندهٔ جست‌وجو را بگذارد. اگر چنین افزونه‌ای را بعداً خاموش کردید، این تنظیم را دوباره بررسی کنید.
 
-See also [Web search](../plugin/README.md#web-search) in the plugin README.
+همچنین [جست‌وجوی وب](../plugin/README.md#web-search) در README افزونه را ببینید.

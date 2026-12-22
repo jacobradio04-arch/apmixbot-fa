@@ -54,7 +54,7 @@ export class HostProcess {
       this.#exit = new Promise((done) => {
         child.once('close', (code) => {
           const tail = redact(this.#stderr.trim())
-          this.#fail(new Error(`The DSH Host stopped (exit ${String(code)})${tail === '' ? '' : `:\n${tail}`}`), reject)
+          this.#fail(new Error(`میزبان DSH متوقف شد (کد خروج ${String(code)})${tail === '' ? '' : `:\n${tail}`}`), reject)
           done()
         })
       })

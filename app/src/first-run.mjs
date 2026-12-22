@@ -8,26 +8,26 @@ import { within } from './copy-tree.mjs'
 import { installFolder } from './move-data.mjs'
 
 const TEXT = {
-  welcome: 'Welcome to ApmixBot',
-  places: (data, workspace) => `Data: ${data}\nTeam workspace: ${workspace}`,
-  start: 'Start', change: 'Change…', quit: 'Quit',
-  pickData: 'Folder for ApmixBot data', pickWorkspace: 'Folder for the team workspace',
-  dataInWorkspace: 'The data folder cannot be inside the team workspace.',
-  workspaceInData: 'The team workspace cannot be inside the data folder.',
-  inProgram: 'Choose a folder outside the program folder: uninstalling removes it.',
-  pickMove: 'New folder for ApmixBot data',
-  moveDrive: 'Choose a folder, not a whole drive.',
-  moveNested: 'Choose a folder outside the current data folder.',
-  moveWorkspace: 'The data folder and the team workspace cannot hold each other.',
-  moveNotEmpty: 'Choose an empty folder or a new one.',
-  moveConfirm: to => `Move ApmixBot's data to ${to}?`,
-  moveDetail: from => `ApmixBot copies its data there and starts again. ${from} stays as it is; you can delete it once everything works.`,
-  move: 'Move and restart', cancel: 'Cancel',
-  moving: 'Copying ApmixBot\'s data…',
-  starting: 'Starting ApmixBot…',
-  moveInUse: 'Another ApmixBot is using this data, so it was not moved. Close it, then try again.',
-  moveFailed: message => `The data could not be copied: ${message}\n\nApmixBot goes on with its data where it was.`,
-  notStarted: 'ApmixBot could not start.',
+  welcome: 'به ApmixBot خوش آمدید',
+  places: (data, workspace) => `محل داده‌ها: ${data}\nپوشهٔ کاری تیم: ${workspace}`,
+  start: 'شروع', change: 'تغییر…', quit: 'خروج',
+  pickData: 'پوشهٔ داده‌های ApmixBot', pickWorkspace: 'پوشهٔ کاری تیم',
+  dataInWorkspace: 'پوشهٔ داده‌ها نمی‌تواند داخل پوشهٔ کاری تیم باشد.',
+  workspaceInData: 'پوشهٔ کاری تیم نمی‌تواند داخل پوشهٔ داده‌ها باشد.',
+  inProgram: 'پوشه‌ای بیرون از پوشهٔ برنامه انتخاب کنید: حذف برنامه آن را پاک می‌کند.',
+  pickMove: 'پوشهٔ جدید برای داده‌های ApmixBot',
+  moveDrive: 'یک پوشه انتخاب کنید، نه یک درایو کامل.',
+  moveNested: 'پوشه‌ای بیرون از پوشهٔ فعلی داده‌ها انتخاب کنید.',
+  moveWorkspace: 'پوشهٔ داده‌ها و پوشهٔ کاری تیم نمی‌توانند درون یکدیگر باشند.',
+  moveNotEmpty: 'یک پوشهٔ خالی یا پوشه‌ای جدید انتخاب کنید.',
+  moveConfirm: to => `داده‌های ApmixBot به ${to} منتقل شود؟`,
+  moveDetail: from => `ApmixBot داده‌هایش را آنجا کپی می‌کند و دوباره اجرا می‌شود. ${from} دست‌نخورده می‌ماند؛ وقتی همه‌چیز درست کار کرد می‌توانید آن را حذف کنید.`,
+  move: 'انتقال و راه‌اندازی دوباره', cancel: 'انصراف',
+  moving: 'در حال کپی کردن داده‌های ApmixBot…',
+  starting: 'در حال اجرای ApmixBot…',
+  moveInUse: 'ApmixBot دیگری در حال استفاده از این داده‌هاست، پس منتقل نشد. آن را ببندید و دوباره تلاش کنید.',
+  moveFailed: message => `کپی داده‌ها ممکن نشد: ${message}\n\nApmixBot با داده‌هایش در محل قبلی به کار ادامه می‌دهد.`,
+  notStarted: 'ApmixBot نتوانست اجرا شود.',
 }
 export const text = () => TEXT
 
@@ -98,7 +98,7 @@ export async function chooseLocations(signal) {
       }
       const problem = placeProblem(t, dataDir, workspace)
       if (problem === undefined) break
-      await ask({ type: 'warning', message: problem, buttons: ['OK'] }, signal)
+      await ask({ type: 'warning', message: problem, buttons: ['تأیید'] }, signal)
     }
   } catch (error) {
     if (error instanceof Quit) return { quit: true }

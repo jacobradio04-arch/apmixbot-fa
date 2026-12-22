@@ -1,6 +1,7 @@
 {
-  "name": "ApmixBot",
-  "short_name": "ApmixBot",
+  "name": "اپ‌میکسبات",
+  "short_name": "اپ‌میکسبات",
+  "description": "دستیار هوشمند اپ‌میکسبات",
   "start_url": "./",
   "scope": "./",
   "display": "fullscreen",

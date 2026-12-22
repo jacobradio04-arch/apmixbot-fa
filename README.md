@@ -9,110 +9,110 @@
 
 ![version](https://img.shields.io/badge/version-v1.0.1-red) ![license](https://img.shields.io/badge/license-Apache_2.0-black)
 
-ApmixBot is a team of AI bots: you create your own bots, then talk and work with them. It runs as a desktop app for Windows and macOS, or in Docker on a server or NAS. It works with any OpenAI- or Anthropic-compatible model API: you enter the endpoint and the API key in the app.
+ApmixBot یک تیم از ربات‌های هوش مصنوعی است: شما ربات‌های خودتان را می‌سازید و بعد با آن‌ها گفت‌وگو و کار می‌کنید. این برنامه به صورت یک اپ دسکتاپ برای ویندوز و مک‌اواس، یا در داکر روی سرور یا NAS اجرا می‌شود. با هر API مدلی که سازگار با OpenAI یا Anthropic باشد کار می‌کند: آدرس endpoint و کلید API را در برنامه وارد می‌کنید.
 
-## Install
+## نصب
 
-**Desktop app (Windows, macOS)**
+**اپ دسکتاپ (ویندوز، مک‌اواس)**
 
-Download ApmixBot from the [latest release](../../releases/latest):
+ApmixBot را از [آخرین نسخهٔ منتشرشده](../../releases/latest) دانلود کنید:
 
-- Windows (x64): `ApmixBot-<version>-win-x64.exe`. Run it; it installs for your user only, without administrator rights, and puts ApmixBot on the desktop.
-- macOS: `ApmixBot-<version>-mac-arm64.zip` for an Apple chip, `ApmixBot-<version>-mac-x64.zip` for Intel. Unzip it, drag **ApmixBot** into **Applications** and open it.
+- ویندوز (x64): `ApmixBot-<version>-win-x64.exe`. آن را اجرا کنید؛ فقط برای کاربر شما نصب می‌شود، بدون نیاز به دسترسی مدیر، و ApmixBot را روی دسکتاپ قرار می‌دهد.
+- مک‌اواس: `ApmixBot-<version>-mac-arm64.zip` برای تراشهٔ اپل و `ApmixBot-<version>-mac-x64.zip` برای اینتل. فایل را از حالت فشرده خارج کنید، **ApmixBot** را به پوشهٔ **Applications** بکشید و بازش کنید.
 
-The app is not signed with a developer certificate, so the system can warn at the first start:
+برنامه با گواهی توسعه‌دهنده امضا نشده است، پس ممکن است سیستم در نخستین اجرا هشدار بدهد:
 
-- Windows: if Windows shows "Windows protected your PC", select **More info** → **Run anyway**.
-- macOS: when macOS says it cannot check the app, open **System Settings** → **Privacy & Security** and select **Open Anyway**.
+- ویندوز: اگر پیام «Windows protected your PC» را دیدید، **More info** → **Run anyway** را انتخاب کنید.
+- مک‌اواس: اگر مک گفت نمی‌تواند برنامه را بررسی کند، **System Settings** → **Privacy & Security** را باز کنید و **Open Anyway** را بزنید.
 
-At the first start the app asks where to keep its data and the Bots' files (by default `~/.apmixbot` and `~/ApmixBot`). Then Chief, the main bot, asks for your model provider: the endpoint of any OpenAI- or Anthropic-compatible API, and its API key.
+در نخستین اجرا، برنامه می‌پرسد داده‌ها و فایل‌های ربات‌ها کجا نگه داشته شوند (به‌طور پیش‌فرض `~/.apmixbot` و `~/ApmixBot`). سپس Chief، ربات اصلی، از شما ارائه‌دهندهٔ مدل را می‌پرسد: آدرس endpoint هر API سازگار با OpenAI یا Anthropic، و کلید API آن.
 
-The app follows new releases by itself. On Windows it downloads a new version in the background and asks whether to restart now; otherwise the update is installed when you quit. On macOS it tells you about a new version and opens its download page. You can also install a new version by hand the same way as the first one: on Windows, run the new setup over the old one. Your data stays where it is.
+برنامه خودش نسخه‌های جدید را دنبال می‌کند. در ویندوز نسخهٔ جدید را در پس‌زمینه دانلود می‌کند و می‌پرسد همین حالا راه‌اندازی دوباره شود یا نه؛ در غیر این صورت هنگام بستن برنامه نصب می‌شود. در مک‌اواس از نسخهٔ جدید خبر می‌دهد و صفحهٔ دانلود آن را باز می‌کند. می‌توانید نسخهٔ جدید را دستی هم مثل بار اول نصب کنید: در ویندوز، نصب‌کنندهٔ جدید را روی نسخهٔ قبلی اجرا کنید. داده‌های شما سر جایشان می‌مانند.
 
-**Docker (Linux, NAS, server)**
+**داکر (لینوکس، NAS، سرور)**
 
-There is no desktop app for Linux. The [`docker/`](docker/) directory builds an image with ApmixBot's web interface, for a Linux machine, a NAS or any always-on machine. From the repository root, `docker compose up -d --build` builds the image on your machine and starts it. The container is the Bots' sandbox: they get full access to what you mount into it, and nothing else. See [`docker/README.md`](docker/README.md).
+برای لینوکس اپ دسکتاپ وجود ندارد. پوشهٔ [`docker/`](docker/) یک ایمیج با رابط وب ApmixBot می‌سازد، برای یک ماشین لینوکسی، NAS یا هر ماشینی که همیشه روشن است. از ریشهٔ مخزن، دستور `docker compose up -d --build` ایمیج را روی ماشین شما می‌سازد و اجرا می‌کند. کانتینر جعبه‌شنی (sandbox) ربات‌هاست: ربات‌ها فقط به آنچه داخل کانتینر سوار می‌کنید دسترسی کامل دارند و به هیچ چیز دیگری دسترسی ندارند. [`docker/README.md`](docker/README.md) را ببینید.
 
-**From source**
+**از سورس**
 
-With Node.js 24 and npm, install the workspace once from the repository root with `npm ci`, then run `npm run dist` in `app/`. The result is in `app/dist-pack/`. Build each one on the system it is for: the Windows installer on Windows, the arm64 zip on a Mac with an Apple chip, the x64 zip on an Intel Mac. See [`app/README.md`](app/README.md) for details.
+با Node.js 24 و npm، یک بار از ریشهٔ مخزن فضای کاری را با `npm ci` نصب کنید، سپس در `app/` دستور `npm run dist` را اجرا کنید. نتیجه در `app/dist-pack/` است. هر نسخه را روی سیستمی بسازید که برای همان است: نصب‌کنندهٔ ویندوز روی ویندوز، فایل zip معماری arm64 روی مک با تراشهٔ اپل، و فایل zip معماری x64 روی مک اینتل. جزئیات را در [`app/README.md`](app/README.md) ببینید.
 
-## Setup
+## راه‌اندازی
 
-Set up your other bots and group chats by talking to a bot: Chief walks you through it.
+ربات‌های دیگر و گفت‌وگوهای گروهی‌تان را با صحبت کردن با یک ربات تنظیم کنید: Chief شما را قدم‌به‌قدم راهنمایی می‌کند.
 
-## Features
+## امکانات
 
-### Bot
+### ربات
 
-You can do all your talking and work with one bot, in one window, without worrying about the context behind it. The bot's details page shows its info, and there you pick the model it uses. You can switch models at any time; keeping one model per bot for a long time works best.
+می‌توانید همهٔ گفت‌وگوها و کارهایتان را با یک ربات، در یک پنجره، انجام دهید، بدون نگرانی از زمینه‌ای که پشت آن است. صفحهٔ جزئیات ربات اطلاعات آن را نشان می‌دهد و همان‌جا مدلش را انتخاب می‌کنید. هر زمان می‌توانید مدل را عوض کنید؛ اما نگه داشتن یک مدل برای هر ربات در مدت طولانی بهتر جواب می‌دهد.
 
-Bots also have memory. A bot remembers what you like and uses it in later work. You can manage its memory on the bot's details page, or just tell the bot.
+ربات‌ها حافظه هم دارند. ربات یادش می‌ماند شما چه چیزهایی را دوست دارید و در کارهای بعدی از آن‌ها استفاده می‌کند. می‌توانید حافظه‌اش را در صفحهٔ جزئیات ربات مدیریت کنید، یا فقط به خود ربات بگویید.
 
-### Main bot
+### ربات اصلی
 
-The main bot is your chief. It has the highest rights: it manages the other bots and the group chats. The first time you open ApmixBot, there is already a main bot called Chief. Talk to it, and it walks you through the setup.
+ربات اصلی، رئیس شماست. بالاترین اختیارات را دارد: ربات‌های دیگر و گفت‌وگوهای گروهی را مدیریت می‌کند. بار اول که ApmixBot را باز کنید، از قبل یک ربات اصلی به نام Chief وجود دارد. با آن حرف بزنید تا شما را در راه‌اندازی راهنمایی کند.
 
-In short: have a question? Ask the main bot.
+خلاصه: سؤالی دارید؟ از ربات اصلی بپرسید.
 
-### Group chats
+### گفت‌وگوهای گروهی
 
-A group chat gets several bots to work together, at a higher cost. So every group chat has an admin: it answers your messages by default and calls in the other bots for you. You can also @ a bot directly: type @ and pick the bot from the list. To give the bots another chat as context, use + → Reference a chat in the message box.
+گفت‌وگوی گروهی چند ربات را به همکاری می‌گیرد، با هزینهٔ بیشتر. پس هر گروه یک مدیر دارد: به‌طور پیش‌فرض به پیام‌های شما پاسخ می‌دهد و ربات‌های دیگر را برایتان صدا می‌زند. می‌توانید مستقیماً هم با @ یک ربات را صدا بزنید: `@` را تایپ کنید و ربات را از فهرست انتخاب کنید. برای اینکه گفت‌وگوی دیگری به‌عنوان زمینه به ربات‌ها داده شود، در کادر پیام از `+` → «ارجاع به یک گفت‌وگو» استفاده کنید.
 
-Any bot can hand work to another bot with @. That bot does the work on its own, and the group goes on. While it works, it keeps the group posted, and the group, the sidebar and its own chat show what it is doing. When it is done, it posts the result in the group, and the bot that asked for the work answers. To stop the work, open the group's details.
+هر رباتی می‌تواند کار را با @ به ربات دیگری بسپارد. آن ربات کار را خودش انجام می‌دهد و گروه به راهش ادامه می‌دهد. در حین کار، گروه را در جریان می‌گذارد، و گروه، نوار کناری و گفت‌وگوی خودش نشان می‌دهند چه می‌کند. وقتی کار تمام شد، نتیجه را در گروه می‌گذارد و رباتی که کار را خواسته بود پاسخ می‌دهد. برای متوقف کردن کار، جزئیات گروه را باز کنید.
 
-A group chat has its own memory. What you tell the group stays in the group: its members use it there, and your other chats and the bots outside the group do not see it. You can manage it in the group's details.
+هر گفت‌وگوی گروهی حافظهٔ خودش را دارد. هرچه به گروه می‌گویید در همان گروه می‌ماند: اعضایش همان‌جا از آن استفاده می‌کنند و گفت‌وگوهای دیگر شما و ربات‌های بیرون گروه آن را نمی‌بینند. می‌توانید آن را در جزئیات گروه مدیریت کنید.
 
-### Models
+### مدل‌ها
 
-ApmixBot is not tied to one model provider. The first time you open it, Chief's chat asks for a provider: the endpoint of any OpenAI- or Anthropic-compatible API (OpenAI, Anthropic, OpenRouter, a local server, and so on) and its API key. In **Settings** → **Models**, add more providers, fetch the models each one serves and pick the ones you need. Each bot then runs on the model you pick for it, in its details; models whose provider has no key are not offered. The keys stay in a credential store on your machine and are never shown again.
+ApmixBot به یک ارائه‌دهندهٔ مدل خاص وابسته نیست. بار اول که بازش کنید، گفت‌وگوی Chief از شما ارائه‌دهنده را می‌پرسد: آدرس endpoint هر API سازگار با OpenAI یا Anthropic (OpenAI، Anthropic، OpenRouter، یک سرور محلی و غیره) و کلید API آن. در **تنظیمات** → **مدل‌ها**، ارائه‌دهنده‌های بیشتری بیفزایید، مدل‌هایی را که هر کدام عرضه می‌کند بگیرید و مدل‌های موردنیازتان را انتخاب کنید. بعد هر ربات روی مدلی که در جزئیاتش برایش انتخاب کرده‌اید اجرا می‌شود؛ مدل‌هایی که ارائه‌دهنده‌شان کلید ندارد پیشنهاد نمی‌شوند. کلیدها در یک مخزن اعتبارنامه روی ماشین خودتان می‌مانند و دیگر هرگز نمایش داده نمی‌شوند.
 
-### Look
+### ظاهر
 
-The bots are robot mascots in black, white and red. The default theme, ApmixBot, is black and white with a red accent. In **Settings** → **General**, you can pick another theme, an accent color and the bot animation (quiet, normal or lively). In a bot's settings, you can pick its character and color, or use your own photo.
+ربات‌ها شگ‌های رباتی سیاه، سفید و قرمز هستند. پوستهٔ پیش‌فرض، ApmixBot، سیاه و سفید با رنگ تأکیدی قرمز است. در **تنظیمات** → **عمومی** می‌توانید پوستهٔ دیگری، یک رنگ تأکیدی و انیمیشن ربات (آرام، معمولی یا پرجنب‌وجوش) انتخاب کنید. در تنظیمات هر ربات می‌توانید شخصیت و رنگش را انتخاب کنید یا عکس خودتان را بگذارید.
 
-### Capabilities
+### توانمندی‌ها
 
-Settings → **Capabilities** is a shared library of MCP servers, skills and packs. Add a capability to a Bot in its settings; it is available from that Bot's next message in its own chat and group chats. A local MCP command that a Bot adds needs your approval before it can run. While other Bots use a capability, only you or a Main Bot can change or delete it.
+تنظیمات → **توانمندی‌ها** کتابخانه‌ای مشترک از سرورهای MCP، مهارت‌ها و بسته‌هاست. یک توانمندی را در تنظیمات یک ربات به آن اضافه کنید؛ از پیام بعدی همان ربات، در گفت‌وگوی خودش و گفت‌وگوهای گروهی، در دسترس است. دستور MCP محلی که ربات اضافه می‌کند پیش از اجرا به تأیید شما نیاز دارد. تا وقتی ربات‌های دیگر از یک توانمندی استفاده می‌کنند، فقط شما یا یک ربات اصلی می‌توانید آن را تغییر دهید یا حذف کنید.
 
-### Usage
+### مصرف
 
-In **Settings** → **Usage**, you can see token usage by time, by bot and by model.
+در **تنظیمات** → **مصرف** می‌توانید مصرف توکن را بر حسب زمان، ربات و مدل ببینید.
 
-## Data
+## داده‌ها
 
-All data stays on your own computer: the desktop app keeps it in its data folder (`~/.apmixbot` by default), the Docker image in its `/data` volume. Uninstalling the app does not delete this data.
+همهٔ داده‌ها روی کامپیوتر خودتان می‌مانند: اپ دسکتاپ آن‌ها را در پوشهٔ داده‌هایش (به‌طور پیش‌فرض `~/.apmixbot`) و ایمیج داکر در والیوم `/data` نگه می‌دارد. حذف برنامه این داده‌ها را پاک نمی‌کند.
 
-ApmixBot has no account and sends no telemetry or usage data. Your messages go only to the model provider you connect.
+ApmixBot هیچ حسابی ندارد و هیچ تله‌متری یا دادهٔ مصرفی نمی‌فرستد. پیام‌های شما فقط به ارائه‌دهندهٔ مدلی می‌روند که به آن وصل می‌شوید.
 
-## Development
+## توسعه
 
-The repository is one npm workspace:
+مخزن یک فضای کاری npm است:
 
-| Folder | What it is |
+| پوشه | چیست |
 | --- | --- |
-| [`engine/`](engine/) | The agent engine: sessions, tools, model routes and the web interface, as `@apmixbot/*` packages. |
-| [`plugin/`](plugin/) | The Bot team, written as an engine plugin (package `apmixbot`). |
-| [`app/`](app/) | The desktop app for Windows and macOS. |
-| [`docker/`](docker/) | The Docker image. |
+| [`engine/`](engine/) | موتور عامل: نشست‌ها، ابزارها، مسیرهای مدل و رابط وب، به صورت بسته‌های `@apmixbot/*`. |
+| [`plugin/`](plugin/) | تیم ربات‌ها، نوشته‌شده به صورت افزونه‌ای برای موتور (بستهٔ `apmixbot`). |
+| [`app/`](app/) | اپ دسکتاپ برای ویندوز و مک‌اواس. |
+| [`docker/`](docker/) | ایمیج داکر. |
 
-For the plugin's options and internals, see [`plugin/README.md`](plugin/README.md); for the app, see [`app/README.md`](app/README.md). For development, tests and how the team works, see [CONTRIBUTING.md](CONTRIBUTING.md). For changes between versions, see [CHANGELOG.md](CHANGELOG.md).
+برای گزینه‌ها و جزئیات داخلی افزونه، [`plugin/README.md`](plugin/README.md) و برای اپ، [`app/README.md`](app/README.md) را ببینید. برای توسعه، تست‌ها و شیوهٔ کار تیم، [CONTRIBUTING.md](CONTRIBUTING.md) را ببینید. برای تغییرات میان نسخه‌ها، [CHANGELOG.md](CHANGELOG.md) را ببینید.
 
-## Acknowledgments
+## سپاسگزاری‌ها
 
-- [esbuild](https://esbuild.github.io/): bundles the plugin's interface code.
-- Thanks to these projects for the ideas they published. ApmixBot learned from their designs and does not contain their code:
-  - [AgentMemoryRepo](https://github.com/AgentMemoryRepo/agentmemoryrepo): the Markdown format of Bot memory.
-  - [OpenAI Codex](https://github.com/openai/codex): checkpoints that keep the user's messages next to the summary, and message anchors for chat search.
-  - [OpenMausBot](https://github.com/milind-soni/OpenMausBot): group chat rounds and @mention relays.
-  - [Hermes Agent](https://github.com/NousResearch/hermes-agent) and [Hermes Bot Mode](https://github.com/NousResearch/Hermes-Bot-Mode): one session per member per group chat, and handoffs that carry the earlier user messages.
-  - [OpenCode](https://github.com/sst/opencode), [goose](https://github.com/block/goose), [pi](https://github.com/badlogic/pi-mono) and [Gemini CLI](https://github.com/google-gemini/gemini-cli): when to condense a long chat, and what a handoff note holds.
-  - [obelisk](https://github.com/tommy0103/obelisk): chat search with a SQLite full-text index.
+- [esbuild](https://esbuild.github.io/): کد رابط افزونه را بسته‌بندی می‌کند.
+- سپاس از این پروژه‌ها برای ایده‌هایی که منتشر کرده‌اند. ApmixBot از طراحی‌های آن‌ها آموخته و کدی از آن‌ها ندارد:
+  - [AgentMemoryRepo](https://github.com/AgentMemoryRepo/agentmemoryrepo): قالب Markdown حافظهٔ ربات.
+  - [OpenAI Codex](https://github.com/openai/codex): نقطه‌های بازرسی (checkpoint) که پیام‌های کاربر را کنار خلاصه نگه می‌دارند، و لنگرهای پیام برای جست‌وجوی گفت‌وگو.
+  - [OpenMausBot](https://github.com/milind-soni/OpenMausBot): دورهای گفت‌وگوی گروهی و انتقال @mention.
+  - [Hermes Agent](https://github.com/NousResearch/hermes-agent) و [Hermes Bot Mode](https://github.com/NousResearch/Hermes-Bot-Mode): یک نشست برای هر عضو در هر گروه، و تحویل کار همراه با پیام‌های قبلی کاربر.
+  - [OpenCode](https://github.com/sst/opencode)، [goose](https://github.com/block/goose)، [pi](https://github.com/badlogic/pi-mono) و [Gemini CLI](https://github.com/google-gemini/gemini-cli): زمان فشرده‌سازی گفت‌وگوی طولانی، و اینکه یادداشت تحویل چه چیزی دارد.
+  - [obelisk](https://github.com/tommy0103/obelisk): جست‌وجوی گفت‌وگو با نمایهٔ متن کامل SQLite.
 
-## License
+## لایسنس
 
-[Apache License 2.0](LICENSE). Provided "as is", without any warranty. The notices of the work ApmixBot builds on are in [NOTICE](NOTICE), and the licenses of the engine's packages in [engine/LICENSE](engine/LICENSE).
+[Apache License 2.0](LICENSE). «همان‌گونه که هست» ارائه می‌شود، بدون هیچ ضمانتی. اعلان‌های کارهایی که ApmixBot بر آن‌ها بنا شده در [NOTICE](NOTICE) و لایسنس بسته‌های موتور در [engine/LICENSE](engine/LICENSE) است.
 
-## Disclaimer
+## سلب مسئولیت
 
-Bots use your own model quota, and they read and write files and run commands when you ask them to. Check important actions yourself.
+ربات‌ها از سهمیهٔ مدل خودتان استفاده می‌کنند و وقتی از آن‌ها بخواهید فایل می‌خوانند و می‌نویسند و دستور اجرا می‌کنند. کارهای مهم را خودتان بررسی کنید.

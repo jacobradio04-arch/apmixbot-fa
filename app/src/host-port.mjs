@@ -30,7 +30,7 @@ const saved = (file) => {
 export async function hostPort(file) {
   const kept = saved(file)
   const port = (kept === undefined ? undefined : await free(kept)) ?? await free(0)
-  if (port === undefined) throw new Error('ApmixBot: no free port on 127.0.0.1')
+  if (port === undefined) throw new Error('ApmixBot: هیچ پورت آزادی روی 127.0.0.1 پیدا نشد')
   if (port !== kept) {
     mkdirSync(dirname(file), { recursive: true })
     writeFileSync(file, `${JSON.stringify({ port })}\n`)

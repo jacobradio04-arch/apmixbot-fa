@@ -1,40 +1,40 @@
-# Release checklist
+# فهرست بازرسی نسخه
 
-Run this on a real Windows machine before a release, and on macOS when the release changes the app there. Use fake values for every key you type in; the checks need no real model when the mock model is connected.
+این را قبل از هر انتشار روی یک ماشین ویندوزی واقعی اجرا کنید، و روی مک‌اواس وقتی انتشار در آنجا تغییری در اپ می‌دهد. برای هر کلیدی که وارد می‌کنید مقدار جعلی بگذارید؛ وقتی مدل ساختگی وصل است بررسی‌ها به مدل واقعی نیاز ندارند.
 
-You need the installer of the release: the one the Release workflow attaches, or `npm run dist` in `app/` from the release branch.
+به نصب‌کنندهٔ نسخه نیاز دارید: همان که گردش‌کار Release ضمیمه می‌کند، یا `npm run dist` در `app/` از شاخهٔ انتشار.
 
-## Install and first start
+## نصب و نخستین اجرا
 
-| # | Do | Expect |
+| # | کار | انتظار |
 |---|---|---|
-| 1.1 | Install the app on a user account that never had it | It installs without administrator rights, and starts |
-| 1.2 | At the first start, keep the default places | The data is in `~/.apmixbot`, the team workspace in `~/ApmixBot` |
-| 1.3 | Quit during the first-start questions, then start again | The questions come again; nothing was kept |
-| 1.4 | Look at the window title and the icons | They say ApmixBot and show the robot; nothing names another product |
+| 1.1 | اپ را روی حساب کاربری‌ای که هرگز آن را نداشته نصب کنید | بدون دسترسی مدیر نصب می‌شود و اجرا می‌شود |
+| 1.2 | در نخستین اجرا، مکان‌های پیش‌فرض را نگه دارید | داده‌ها در `~/.apmixbot` و فضای کاری تیم در `~/ApmixBot` است |
+| 1.3 | در میان پرسش‌های نخستین اجرا خارج شوید، سپس دوباره اجرا کنید | پرسش‌ها دوباره می‌آیند؛ چیزی ذخیره نشده بود |
+| 1.4 | عنوان پنجره و آیکون‌ها را ببینید | می‌گویند ApmixBot و ربات را نشان می‌دهند؛ هیچ‌چیز محصول دیگری را نام می‌برد |
 
-## Models
+## مدل‌ها
 
-| # | Do | Expect |
+| # | کار | انتظار |
 |---|---|---|
-| 2.1 | In Chief's first chat, connect a provider by its endpoint and a key | The models of that endpoint can be picked; Chief greets you after the pick |
-| 2.2 | Open **Settings** → **Models** | The provider is listed; its key is not shown |
-| 2.3 | Give a second Bot another model | Each Bot answers with its own model |
+| 2.1 | در نخستین گفت‌وگوی Chief، یک ارائه‌دهنده را با endpoint و کلید وصل کنید | مدل‌های آن endpoint قابل انتخاب‌اند؛ Chief پس از انتخاب سلام می‌کند |
+| 2.2 | **تنظیمات** → **مدل‌ها** را باز کنید | ارائه‌دهنده فهرست شده؛ کلیدش نشان داده نمی‌شود |
+| 2.3 | به یک ربات دیگر مدل دیگری بدهید | هر ربات با مدل خودش پاسخ می‌دهد |
 
-## The team
+## تیم
 
-| # | Do | Expect |
+| # | کار | انتظار |
 |---|---|---|
-| 3.1 | Ask Chief to create a Bot | The Bot appears in the sidebar and introduces itself as ApmixBot when asked who it is |
-| 3.2 | Create a group with two Bots and @ one of them | Only the called Bot answers; the admin answers the rest |
-| 3.3 | Ask a Bot to remember a fact, then open its memory | The fact is there |
-| 3.4 | Move the data folder in **Settings** → **General** | The app restarts on the new folder; the old one stays |
+| 3.1 | از Chief بخواهید رباتی بسازد | ربات در نوار کناری پیدا می‌شود و اگر بپرسید کیست خودش را ApmixBot معرفی می‌کند |
+| 3.2 | گروهی با دو ربات بسازید و یکی را @ کنید | فقط ربات صدا‌زده‌شده پاسخ می‌دهد؛ بقیه را مدیر جواب می‌دهد |
+| 3.3 | از ربات بخواهید واقعیتی را به خاطر بسپارد، سپس حافظه‌اش را باز کنید | واقعیت آنجاست |
+| 3.4 | پوشهٔ داده را در **تنظیمات** → **عمومی** جابه‌جا کنید | اپ روی پوشهٔ جدید دوباره اجرا می‌شود؛ پوشهٔ قدیمی می‌ماند |
 
-## Update and uninstall
+## به‌روزرسانی و حذف
 
-| # | Do | Expect |
+| # | کار | انتظار |
 |---|---|---|
-| 4.1 | Install the new version over the previous one | The team, the chats and the models are still there |
-| 4.2 | Uninstall | The program is gone; the data folder stays |
+| 4.1 | نسخهٔ جدید را روی نسخهٔ قبلی نصب کنید | تیم، گفت‌وگوها و مدل‌ها هنوز آنجایند |
+| 4.2 | حذف نصب کنید | برنامه از بین می‌رود؛ پوشهٔ داده می‌ماند |
 
-Post the table with the results in the release pull request.
+جدول نتایج را در درخواست pull نسخه منتشر کنید.

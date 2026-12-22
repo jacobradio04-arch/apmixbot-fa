@@ -162,7 +162,7 @@ async function moveData(workspace) {
     for (const current of new Set([workspace, places.workspace])) {
       const problem = moveProblem({ from: places.dataDir, to, workspace: current, program: app.isPackaged ? programFolder() : undefined })
       if (problem === undefined) continue
-      await dialog.showMessageBox(owner, { type: 'warning', title: 'ApmixBot', message: t[MOVE_PROBLEMS[problem]], buttons: ['OK'] })
+      await dialog.showMessageBox(owner, { type: 'warning', title: 'ApmixBot', message: t[MOVE_PROBLEMS[problem]], buttons: ['تأیید'] })
       return true
     }
     return false
@@ -334,7 +334,7 @@ function focusWindow() {
 function assertWindow(event) {
   const contents = mainWindow?.webContents
   if (contents === undefined || event.sender !== contents || event.senderFrame !== contents.mainFrame
-    || !event.senderFrame.url.startsWith(`${origin}/`)) throw new Error('ApmixBot: rejected IPC from an unknown page')
+    || !event.senderFrame.url.startsWith(`${origin}/`)) throw new Error('ApmixBot: درخواست IPC از صفحه‌ای ناشناس رد شد')
 }
 
 function fromWindow(event) {

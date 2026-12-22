@@ -1,35 +1,35 @@
-# Changelog
+# تغییرات
 
-ApmixBot's changes, newest first.
+تغییرات ApmixBot، از جدیدترین به قدیمی‌ترین.
 
 ## 1.0.0
 
-The first ApmixBot release.
+نخستین نسخهٔ ApmixBot.
 
-### Added
+### افزوده شد
 
-- Apps: in **Settings** → **Apps** you connect the services you use (their own MCP servers), signed in on the service's own page or with a key, and your Bots work in them as you.
-- A Bot asks before it uses a tool of a connected app, an MCP capability or GitHub: a card above the message box with **Decline**, **Always allow** and **Allow once**. **Settings** → **Apps** lists the tools that no longer ask and can make them ask again.
-- A link an app gives you to finish a sign-in waits on a card with an **Open link** button.
-- An app with many tools no longer slows every reply: a Bot looks its tools up when it needs them.
-- The Windows setup puts ApmixBot on the desktop and in the Start menu.
-- The app follows new releases by itself: on Windows it downloads a new version and installs it when you restart or quit; on macOS it tells you and opens the download page. Your data stays.
-- **Settings** → **About ApmixBot** links to the website, the support address and the X and Telegram accounts.
-- Any OpenAI- or Anthropic-compatible model API connects by its endpoint and API key: in Chief's first chat, or in **Settings** → **Models**, which also picks the models each provider serves. Each Bot runs on the model you pick for it.
-- A crew of 12 robot characters with LED eyes, antenna lights and new animations; Apex, the red one, is the Main Bot.
-- The ApmixBot theme: black and white with a red accent and red user bubbles.
-- Asked who they are, Bots answer that they are ApmixBot.
-- The agent engine is part of the repository (`engine/`), so ApmixBot builds and runs from this source tree alone.
+- اپ‌ها: در **تنظیمات** → **اپ‌ها** سرویس‌هایی را که استفاده می‌کنید وصل می‌کنید (سرورهای MCP خودشان)، یا در صفحهٔ خود سرویس وارد می‌شوید یا با کلید، و ربات‌هایتان به‌جای شما در آن‌ها کار می‌کنند.
+- ربات پیش از استفاده از ابزار یک اپ متصل، یک توانمندی MCP یا GitHub می‌پرسد: کارتی بالای کادر پیام با **رد کردن**، **همیشه اجازه بده** و **یک بار اجازه بده**. **تنظیمات** → **اپ‌ها** ابزارهایی را که دیگر نمی‌پرسند فهرست می‌کند و می‌توانید دوباره به پرسیدن وادارشان کنید.
+- لینکی که اپ برای تمام کردن ورود می‌دهد روی کارتی با دکمهٔ **باز کردن لینک** منتظر می‌ماند.
+- اپی که ابزارهای زیادی دارد دیگر هر پاسخ را کند نمی‌کند: ربات ابزارهایش را وقتی لازم شود جویا می‌شود.
+- نصب‌کنندهٔ ویندوز ApmixBot را روی دسکتاپ و در منوی Start قرار می‌دهد.
+- برنامه خودش نسخه‌های جدید را دنبال می‌کند: در ویندوز نسخهٔ جدید را دانلود می‌کند و هنگام راه‌اندازی دوباره یا بستن نصب می‌کند؛ در مک‌اواس خبر می‌دهد و صفحهٔ دانلود را باز می‌کند. داده‌های شما سر جایشان می‌مانند.
+- **تنظیمات** → **دربارهٔ ApmixBot** به وب‌سایت، نشانی پشتیبانی و حساب‌های X و تلگرام لینک می‌دهد.
+- هر API مدل سازگار با OpenAI یا Anthropic با آدرس endpoint و کلید API وصل می‌شود: در نخستین گفت‌وگوی Chief، یا در **تنظیمات** → **مدل‌ها** که مدل‌های هر ارائه‌دهنده را هم انتخاب می‌کند. هر ربات روی مدلی که برایش انتخاب می‌کنید اجرا می‌شود.
+- گروهی از ۱۲ شخصیت رباتی با چشم‌های LED، چراغ‌های آنتن و انیمیشن‌های تازه؛ Apex، ربات قرمز، ربات اصلی است.
+- پوستهٔ ApmixBot: سیاه و سفید با رنگ تأکیدی قرمز و حباب‌های قرمز پیام کاربر.
+- ربات‌ها اگر بپرسید کی هستند، می‌گویند ApmixBot هستند.
+- موتور عامل بخشی از مخزن است (`engine/`)، پس ApmixBot فقط از همین درخت سورس ساخته و اجرا می‌شود.
 
-### Changed
+### تغییر کرد
 
-- The name is ApmixBot everywhere: the interface, the window title and icon, the desktop app (its installer, the data folder `~/.apmixbot` and the team folder `~/ApmixBot`) and the Docker image.
-- The repository is one npm workspace: `engine/`, `plugin/` and `app/`.
-- The interface, the docs and the tests are English only.
+- نام در همه‌جا ApmixBot است: رابط، عنوان و آیکون پنجره، اپ دسکتاپ (نصب‌کننده‌اش، پوشهٔ دادهٔ `~/.apmixbot` و پوشهٔ تیم `~/ApmixBot`) و ایمیج داکر.
+- مخزن یک فضای کاری npm است: `engine/`، `plugin/` و `app/`.
+- رابط، مستندات و تست‌ها فقط انگلیسی هستند.
 
-### Removed
+### حذف شد
 
-- Accounts on the ApmixBot admin site, and the Feedback page in Settings.
-- Every vendor account, built-in model route, telemetry and product analytics in the engine: ApmixBot sends nothing anywhere but to the model providers you connect.
-- The engine's Office conversion, spreadsheet preview, voice input and its other experimental vendor parts.
-- The import of a team from another installation, and the engine and plugin updaters that followed outside releases.
+- حساب‌ها در سایت مدیریت ApmixBot، و صفحهٔ بازخورد در تنظیمات.
+- هر حساب فروشنده، مسیر مدل داخلی، تله‌متری و تحلیل محصول در موتور: ApmixBot هیچ‌جا چیزی نمی‌فرستد، جز به ارائه‌دهنده‌های مدلی که به آن‌ها وصل می‌شوید.
+- تبدیل Office موتور، پیش‌نمایش صفحه‌گسترده، ورودی صوتی و دیگر بخش‌های آزمایشی فروشنده‌اش.
+- ورود یک تیم از نصب دیگر، و به‌روزرسان‌های موتور و افزونه که بیرون از نسخه‌های انتشار می‌آمدند.

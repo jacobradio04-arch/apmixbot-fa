@@ -1,40 +1,40 @@
-# The vision of ApmixBot
+# چشم‌انداز ApmixBot
 
-This file says what ApmixBot is meant to be and why. For how to use it, see the [README](../README.md); for how to take part, see [CONTRIBUTING](../CONTRIBUTING.md).
+این فایل می‌گوید ApmixBot قرار است چه باشد و چرا. برای نحوهٔ استفاده، [README](../README.md) را ببینید؛ برای مشارکت، [CONTRIBUTING](../CONTRIBUTING.md) را.
 
-## What ApmixBot is
+## ApmixBot چیست
 
-ApmixBot is a persistent team of Bots. It is open source under the Apache 2.0 license. The user can chat with one Bot, or work with a team with clear roles: one or more Main Bots organize the work, every Bot does its own part and talks to the others, and the user can see at any time who is doing what. Bots keep working over time and have a long-term memory.
+ApmixBot یک تیم پایدار از ربات‌هاست. متن‌باز است و تحت لایسنس Apache 2.0. کاربر می‌تواند با یک ربات گفت‌وگو کند، یا با تیمی با نقش‌های روشن کار کند: یک یا چند ربات اصلی کارها را سامان می‌دهند، هر ربات بخش خودش را انجام می‌دهد و با بقیه حرف می‌زند، و کاربر هر لحظه می‌بیند چه کسی چه می‌کند. ربات‌ها در گذر زمان به کار ادامه می‌دهند و حافظهٔ بلندمدت دارند.
 
-## How it is built
+## چطور ساخته شده
 
-| Part | What it is |
+| بخش | چیست |
 |---|---|
-| The engine (`engine/`) | Sessions, the agent loop, tools, model routes, settings and the web interface. It is part of ApmixBot and changes with it |
-| The `apmixbot` plugin (`plugin/`) | All the Bot features, written as a plugin of the engine |
-| The desktop app (`app/`) and the Docker image (`docker/`) | Run the engine with the plugin in their own profile and data folder |
+| موتور (`engine/`) | نشست‌ها، حلقهٔ عامل، ابزارها، مسیرهای مدل، تنظیمات و رابط وب. بخشی از ApmixBot است و با آن تغییر می‌کند |
+| افزونهٔ `apmixbot` (`plugin/`) | همهٔ قابلیت‌های ربات، نوشته‌شده به‌شکل افزونه‌ای برای موتور |
+| اپ دسکتاپ (`app/`) و ایمیج داکر (`docker/`) | موتور را با افزونه در پروفایل و پوشهٔ دادهٔ خودشان اجرا می‌کنند |
 
-ApmixBot controls its whole stack: the engine, the profile and the interface. Nothing in it depends on another product's account, servers or release schedule.
+ApmixBot کل پشتهٔ خودش را کنترل می‌کند: موتور، پروفایل و رابط. هیچ‌جزئش به حساب، سرور یا برنامهٔ انتشار محصول دیگری وابسته نیست.
 
-## Ten core requirements
+## ده الزام اصلی
 
-1. **Independent Bots.** Every Bot runs in its own engine Sessions, and the Bots are independent of each other.
-2. **Reliable.** Bots work reliably: they stay aligned with the goal, act on evidence, stay inside their task, and their results can be checked. Bots will also be able to improve themselves (planned).
-3. **Memory and persistence.** Bots keep working over time, that is, they have a long-term memory. A Bot can read the other Bots' memories but not change them (only a Main Bot can change another Bot's memory). A Bot manages its own memory, and the user can manage each Bot's memory too. A group chat shares one memory.
-4. **Levels of rights.** A Main Bot has the highest rights: it creates and changes other Bots. Other Bots do not have these rights, and only the user deletes a Bot. There can be more than one Main Bot. Every Bot can call on every other Bot.
-5. **Group chats.** Group chats are the core form of Bots working together in ApmixBot. Bots in a group call on each other, and a group can have an admin Bot. The admin manages the group, adds and removes members, and by default answers the user's messages.
-6. **Working folders.** Each Bot can have its own working folder, and a group chat can set one folder for all its members. A Bot can set its own working folder, so one sentence from the user is enough.
-7. **Browser.** Each Bot has its own browser, and the browsers do not affect each other. Importing cookies is planned.
-8. **Interface and motion.** ApmixBot has a polished interface with smooth motion.
-9. **Any model.** ApmixBot works with any OpenAI- or Anthropic-compatible model API the user connects, and each Bot picks its own model.
-10. **Local agents.** ApmixBot can bring local agent CLIs in as Bots that call on each other (planned).
+1. **ربات‌های مستقل.** هر ربات در نشست‌های موتور خودش اجرا می‌شود و ربات‌ها از یکدیگر مستقل‌اند.
+2. **قابل اعتماد.** ربات‌ها مطمئن کار می‌کنند: با هدف هم‌راستا می‌مانند، بر پایهٔ شواهد عمل می‌کنند، در محدودهٔ کارشان می‌مانند و نتایجشان قابل بررسی است. ربات‌ها در آینده می‌توانند خودشان را بهتر هم کنند (برنامه‌ریزی شده).
+3. **حافظه و پایداری.** ربات‌ها در گذر زمان به کار ادامه می‌دهند، یعنی حافظهٔ بلندمدت دارند. یک ربات می‌تواند حافظهٔ ربات‌های دیگر را بخواند اما تغییرشان ندهد (فقط ربات اصلی می‌تواند حافظهٔ ربات دیگر را تغییر دهد). ربات حافظهٔ خودش را مدیریت می‌کند و کاربر هم می‌تواند حافظهٔ هر ربات را مدیریت کند. یک گروه یک حافظهٔ مشترک دارد.
+4. **سطوح اختیار.** ربات اصلی بالاترین اختیار را دارد: ربات‌های دیگر را می‌سازد و تغییر می‌دهد. ربات‌های دیگر این اختیارات را ندارند و فقط کاربر رباتی را حذف می‌کند. می‌تواند بیش از یک ربات اصلی باشد. هر ربات می‌تواند هر ربات دیگر را صدا بزند.
+5. **گفت‌وگوهای گروهی.** گروه‌ها هستهٔ همکاری ربات‌ها در ApmixBot هستند. ربات‌های گروه همدیگر را صدا می‌زنند و گروه می‌تواند ربات مدیر داشته باشد. مدیر گروه را می‌گرداند، عضو اضافه و کم می‌کند و به‌طور پیش‌فرض به پیام‌های کاربر پاسخ می‌دهد.
+6. **پوشه‌های کاری.** هر ربات می‌تواند پوشهٔ کاری خودش را داشته باشد و یک گروه می‌تواند یک پوشه برای همهٔ اعضایش بگذارد. ربات می‌تواند پوشهٔ کاری خودش را تنظیم کند، تا یک جملهٔ کاربر کافی باشد.
+7. **مرورگر.** هر ربات مرورگر خودش را دارد و مرورگرها روی هم اثر نمی‌گذارند. ورود کوکی‌ها برنامه‌ریزی شده است.
+8. **رابط و حرکت.** ApmixBot رابطی صیقلی با حرکت روان دارد.
+9. **هر مدلی.** ApmixBot با هر API مدل سازگار با OpenAI یا Anthropic که کاربر وصل کند کار می‌کند و هر ربات مدل خودش را برمی‌گزیند.
+10. **عامل‌های محلی.** ApmixBot می‌تواند CLIهای عامل محلی را به‌شکل ربات‌هایی که همدیگر را صدا می‌زنند بیاورد (برنامه‌ریزی شده).
 
-## Principles for trade-offs
+## اصول چانه‌زنی
 
-- **Correct Bot behavior comes first.** Where an engine mode or limit does not fit Bots, ApmixBot changes it instead of piling up complexity around it.
-- **Data stays on the user's computer.** Teams, chats and memory live in ApmixBot's data folder on the user's computer. ApmixBot has no account and sends no telemetry.
-- **Done means checked.** Behavior is covered by tests; interface changes are looked at for real.
+- **رفتار درست ربات اول است.** جایی که حالت یا محدودیتی از موتور با ربات‌ها نمی‌خواند، ApmixBot آن را عوض می‌کند، نه اینکه دورش پیچیدگی انباشته کند.
+- **داده‌ها روی کامپیوتر کاربر می‌مانند.** تیم‌ها، گفت‌وگوها و حافظه در پوشهٔ دادهٔ ApmixBot روی کامپیوتر کاربر زندگی می‌کنند. ApmixBot حسابی ندارد و تله‌متری نمی‌فرستد.
+- **تمام یعنی بررسی‌شده.** رفتار با تست پوشش داده می‌شود؛ تغییرهای رابط به‌صورت واقعی نگاه می‌شوند.
 
-## Who sets the direction
+## چه کسی مسیر را تعیین می‌کند
 
-The maintainer decides the direction of the product, the rules for working together, releases and the architecture. Anyone can do the rest of the work; see [CONTRIBUTING](../CONTRIBUTING.md#how-we-work).
+نگه‌دارنده جهت محصول، قواعد همکاری، انتشارها و معماری را تعیین می‌کند. هرکس می‌تواند بقیهٔ کارها را انجام دهد؛ به [CONTRIBUTING](../CONTRIBUTING.md#how-we-work) ببینید.

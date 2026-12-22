@@ -1,14 +1,14 @@
 // Windows downloads and installs updates; macOS asks before opening the release page.
 
 export const UPDATE_TEXT = {
-  ready: version => `ApmixBot ${version} is ready to install.`,
-  readyDetail: 'Restart now to update, or it is installed the next time you quit.',
-  restart: 'Restart now', later: 'Later',
-  onFailure: version => `ApmixBot ${version} is installed when its download is done, and then ApmixBot opens again.`,
-  available: version => `ApmixBot ${version} is available.`,
-  availableDetail: 'This version cannot update itself. Download the new version from its release page, then replace ApmixBot in Applications.',
-  download: 'Download',
-  onFailurePage: version => `ApmixBot ${version} is available. After this box, its download page opens.`,
+  ready: version => `ApmixBot ${version} آمادهٔ نصب است.`,
+  readyDetail: 'برای به‌روزرسانی همین حالا راه‌اندازی دوباره کنید، وگرنه هنگام بستن برنامه نصب می‌شود.',
+  restart: 'راه‌اندازی دوباره', later: 'بعداً',
+  onFailure: version => `ApmixBot ${version} پس از پایان دانلود نصب می‌شود و سپس ApmixBot دوباره باز می‌شود.`,
+  available: version => `ApmixBot ${version} در دسترس است.`,
+  availableDetail: 'این نسخه نمی‌تواند خودش را به‌روزرسانی کند. نسخهٔ جدید را از صفحهٔ انتشار آن دانلود کنید و سپس ApmixBot را در پوشهٔ Applications جایگزین کنید.',
+  download: 'دانلود',
+  onFailurePage: version => `ApmixBot ${version} در دسترس است. پس از این پنجره، صفحهٔ دانلود آن باز می‌شود.`,
 }
 
 const CHECK_EVERY_MS = 4 * 60 * 60_000
