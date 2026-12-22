@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Task scheduling",
-    "description": "Stores automation tasks, runs each in its original session when it is due, and gives the agent tools to manage them."
+    "title": "زمان‌بندی وظیفه",
+    "description": "وظایف خودکار را ذخیره می‌کند، هر یک را سر موعد در جلسهٔ اصلی‌اش اجرا می‌کند و ابزار مدیریت‌شان را به عامل می‌دهد."
   }
 }

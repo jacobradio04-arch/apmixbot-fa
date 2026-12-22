@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Demo MCP Connection",
-    "description": "Connects a remote MCP server to make its tools available to the agent."
+    "title": "اتصال آزمایشی MCP",
+    "description": "یک سرور MCP دوردست را وصل می‌کند تا ابزارهایش در دسترس عامل قرار گیرد."
   }
 }

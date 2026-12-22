@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Persistent terminals",
-    "description": "Keep shell processes alive across tool calls."
+    "title": "پایانه‌های پایدار",
+    "description": "فرایندهای پوسته را میان فراخوانی‌های ابزار زنده نگه می‌دارد."
   }
 }
