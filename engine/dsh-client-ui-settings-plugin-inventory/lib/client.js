@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
@@ -638,43 +638,43 @@ window.__ModuleLoader__.load({
 		/** Copy dictionaries for the plugin inventory Settings section. */
 		
 		const en = {
-			tab: "Plugin list",
-			loading: "Reading plugins…",
-			clientSyncing: "Syncing plugins on this page…",
-			clientSyncFailed: "Some plugins could not sync on this page. Host enablement is unchanged.",
-			clientSyncRetry: "Retry this page",
-			error: "Plugins are temporarily unavailable.",
-			metadataError: "Package metadata error: {error}",
-			retry: "Retry",
-			search: "Search plugins",
-			empty: "No plugins are available.",
-			emptySearch: "No matching plugins.",
-			presetTitle: "Session plugins",
-			presetSubtitle: "Composed per session by agent presets",
-			switcherLabel: "Choose the agent preset to inspect",
-			presetOptionDefault: "{name} (default)",
-			presetOptionBroken: "{name} (failed to load)",
-			globalTitle: "Global plugins",
-			globalSubtitle: "Shared by the system and every session",
-			presetProvidedDetail: "Disabled globally; agent presets provide it per session",
-			enabledIn: "Enabled in",
-			matchesInOtherPresets: "{count} more matches in other presets: ",
-			enabledTag: "Enabled",
-			disabledTag: "Disabled",
-			conditionalTag: "Conditional",
-			presetEnabledTag: "Via presets",
-			failedTag: "Failed",
-			moduleLabel: "Module",
-			fromPreset: "From",
-			condition: "Disabled when",
-			configuration: "Configuration",
-			runtime: "Status",
-			unobserved: "Not running",
-			pending: "Waiting for dependencies",
-			loadingPhase: "Loading",
-			active: "Running",
-			failed: "Failed to start",
-			unloading: "Unloading"
+			tab: "فهرست افزونه‌ها",
+			loading: "در حال خواندن افزونه‌ها…",
+			clientSyncing: "در حال همگام‌سازی افزونه‌ها در این صفحه…",
+			clientSyncFailed: "برخی افزونه‌ها در این صفحه همگام نشدند. وضعیت فعال‌سازی میزبان تغییری نکرده است.",
+			clientSyncRetry: "تلاش دوباره این صفحه",
+			error: "افزونه‌ها موقتاً در دسترس نیستند.",
+			metadataError: "خطای فرادادهٔ بسته: {error}",
+			retry: "تلاش دوباره",
+			search: "جست‌وجوی افزونه‌ها",
+			empty: "افزونه‌ای موجود نیست.",
+			emptySearch: "افزونه‌ای مطابقت ندارد.",
+			presetTitle: "افزونه‌های جلسه",
+			presetSubtitle: "برای هر جلسه توسط پیش‌تنظیم‌های عامل ساخته می‌شود",
+			switcherLabel: "انتخاب پیش‌تنظیم عامل برای بررسی",
+			presetOptionDefault: "{name} (پیش‌فرض)",
+			presetOptionBroken: "{name} (بارگذاری نشد)",
+			globalTitle: "افزونه‌های سراسری",
+			globalSubtitle: "مشترک بین سیستم و همهٔ جلسات",
+			presetProvidedDetail: "به‌صورت سراسری غیرفعال است؛ پیش‌تنظیم‌های عامل آن را برای هر جلسه فراهم می‌کنند",
+			enabledIn: "فعال در",
+			matchesInOtherPresets: "{count} تطابق بیشتر در پیش‌تنظیم‌های دیگر: ",
+			enabledTag: "فعال",
+			disabledTag: "غیرفعال",
+			conditionalTag: "شرطی",
+			presetEnabledTag: "از طریق پیش‌تنظیم‌ها",
+			failedTag: "ناموفق",
+			moduleLabel: "ماژول",
+			fromPreset: "از",
+			condition: "غیرفعال وقتی",
+			configuration: "پیکربندی",
+			runtime: "وضعیت",
+			unobserved: "در حال اجرا نیست",
+			pending: "در انتظار وابستگی‌ها",
+			loadingPhase: "در حال بارگذاری",
+			active: "در حال اجرا",
+			failed: "شروع ناموفق بود",
+			unloading: "در حال تخلیه"
 		};
 		//#endregion
 		//#region lib/types/client/index.js

@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
 		require("@apmixbot/cordis");
 		let react_jsx_runtime = require("react/jsx-runtime");
@@ -734,23 +734,23 @@ window.__ModuleLoader__.load({
 		//#region lib/types/client/locales.js
 		
 		const en = {
-			"shortcut.noSession": "Select a session first",
-			"type.label": "Files",
-			"guide.title": "Workspace files",
-			"guide.description": "Browse files in this session's workspace",
+			"shortcut.noSession": "ابتدا یک جلسه انتخاب کنید",
+			"type.label": "فایل‌ها",
+			"guide.title": "فایل‌های فضای‌کاری",
+			"guide.description": "مرور فایل‌های فضای‌کاری این جلسه",
 			loading: "Reading…",
-			empty: "Empty directory",
-			truncated: "Too many entries, showing only some of them.",
-			noWorkspace: "This session has no workspace directory.",
-			reload: "Reload",
-			autoRefresh: "Auto refresh",
-			"autoRefresh.enable": "Enable auto refresh",
-			"autoRefresh.disable": "Disable auto refresh",
-			"entry.other": "Not a file or a directory, so it cannot be opened.",
-			"error.notFound": "That directory is gone. It may have been moved or deleted.",
-			"error.outsideWorkspace": "That directory is outside the workspace, so the sidebar will not read it.",
-			"error.notDirectory": "That is not a directory.",
-			"error.unavailable": "Read failed: {message}"
+			empty: "پوشهٔ خالی",
+			truncated: "ورودی‌ها خیلی زیادند؛ فقط برخی نمایش داده می‌شوند.",
+			noWorkspace: "این جلسه پوشهٔ فضای‌کاری ندارد.",
+			reload: "بارگذاری دوباره",
+			autoRefresh: "به‌روزرسانی خودکار",
+			"autoRefresh.enable": "فعال‌کردن به‌روزرسانی خودکار",
+			"autoRefresh.disable": "غیرفعال‌کردن به‌روزرسانی خودکار",
+			"entry.other": "نه فایل است و نه پوشه، پس نمی‌توان بازش کرد.",
+			"error.notFound": "این پوشه دیگر نیست. ممکن است جابه‌جا یا حذف شده باشد.",
+			"error.outsideWorkspace": "این پوشه بیرون از فضای‌کاری است، پس نوار کناری آن را نمی‌خواند.",
+			"error.notDirectory": "این یک پوشه نیست.",
+			"error.unavailable": "خواندن ناموفق بود: {message}"
 		};
 		//#endregion
 		//#region lib/types/client/store.js

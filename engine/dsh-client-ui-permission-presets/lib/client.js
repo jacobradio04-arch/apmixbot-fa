@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let _apmixbot_dsh_client_store = require("@apmixbot/dsh-client-store");
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
@@ -158,39 +158,39 @@ window.__ModuleLoader__.load({
 		
 		/** English dictionary. */
 		const en = {
-			"title": "Permission",
-			"description": "Choose the default permission mode for new sessions",
-			"loading": "Loading",
-			"unavailable": "Unavailable",
-			"preset.readOnly": "Read Only",
-			"preset.workspaceWrite": "Workspace Write",
-			"preset.fullAccess": "Full access",
-			"confirm.title": "Enable Full access?",
-			"confirm.description": "Full access lets new sessions reduce confirmation steps and perform more actions directly, including sensitive operations, file changes, or external commands. Only use it when you trust subsequent tasks.",
-			"confirm.acknowledge": "I understand the risks and want to continue",
-			"confirm.cancel": "Cancel",
-			"confirm.enable": "Enable Full access"
+			"title": "مجوز",
+			"description": "انتخاب حالت پیش‌فرض مجوز برای جلسات جدید",
+			"loading": "در حال بارگذاری",
+			"unavailable": "در دسترس نیست",
+			"preset.readOnly": "فقط‌خواندنی",
+			"preset.workspaceWrite": "نوشتن در فضای‌کاری",
+			"preset.fullAccess": "دسترسی کامل",
+			"confirm.title": "دسترسی کامل فعال شود؟",
+			"confirm.description": "دسترسی کامل به جلسات جدید اجازه می‌دهد گام‌های تأیید را کم کنند و اقدامات بیشتری را مستقیم انجام دهند، از جمله عملیات حساس، تغییر فایل‌ها یا دستورهای بیرونی. فقط وقتی به وظایف بعدی اعتماد دارید استفاده کنید.",
+			"confirm.acknowledge": "خطرات را می‌فهمم و می‌خواهم ادامه دهم",
+			"confirm.cancel": "لغو",
+			"confirm.enable": "فعال‌کردن دسترسی کامل"
 		};
 		const accessZh = {};
 		/** English dictionary for the current-session popup gate. */
 		const accessEn = {
-			"mode": "Access mode, current: {name}",
-			"close": "Close",
-			"preset.readOnly": "Read Only",
-			"preset.workspaceWrite": "Workspace Write",
-			"preset.fullAccess": "Full access",
-			"confirm.title": "Enable Full access?",
-			"confirm.description": "Full access reduces confirmation steps and lets the agent perform more actions directly, including sensitive operations, file changes, or external commands. Only use it when you trust the current task.",
-			"confirm.acknowledge": "I understand the risks and want to continue",
-			"confirm.cancel": "Cancel",
-			"confirm.enable": "Enable Full access",
-			"auto.label": "Auto review",
+			"mode": "حالت دسترسی، فعلی: {name}",
+			"close": "بستن",
+			"preset.readOnly": "فقط‌خواندنی",
+			"preset.workspaceWrite": "نوشتن در فضای‌کاری",
+			"preset.fullAccess": "دسترسی کامل",
+			"confirm.title": "دسترسی کامل فعال شود؟",
+			"confirm.description": "دسترسی کامل گام‌های تأیید را کم می‌کند و به عامل اجازه می‌دهد اقدامات بیشتری را مستقیم انجام دهد، از جمله عملیات حساس، تغییر فایل‌ها یا دستورهای بیرونی. فقط وقتی به وظیفهٔ فعلی اعتماد دارید استفاده کنید.",
+			"confirm.acknowledge": "خطرات را می‌فهمم و می‌خواهم ادامه دهم",
+			"confirm.cancel": "لغو",
+			"confirm.enable": "فعال‌کردن دسترسی کامل",
+			"auto.label": "بازبینی خودکار",
 			"auto.badge": "EXP",
-			"auto.description": "Run without a sandbox after an experimental same-model review of every native tool call and PTC inner call.",
-			"auto.confirm.title": "Enable Auto review (experimental)?",
-			"auto.confirm.description": "Auto review runs without a sandbox. Before every native tool call and PTC inner call, the same model as the current agent reviews whether to allow it; you approve or reject each call it denies. This feature is experimental, can falsely allow or deny actions, and uses additional tokens.",
-			"auto.confirm.acknowledge": "I understand these risks and want to continue",
-			"auto.confirm.enable": "Enable Auto review"
+			"auto.description": "بدون سندباکس اجرا شود، پس از یک بازبینی آزمایشی با همان مدل روی هر فراخوانی ابزار بومی و هر فراخوانی درونی PTC.",
+			"auto.confirm.title": "بازبینی خودکار (آزمایشی) فعال شود؟",
+			"auto.confirm.description": "بازبینی خودکار بدون سندباکس اجرا می‌شود. پیش از هر فراخوانی ابزار بومی و هر فراخوانی درونی PTC، همان مدلِ عامل فعلی بررسی می‌کند که آیا اجازه داده شود؛ هر فراخوانی که رد کند باید شما تأیید یا رد کنید. این قابلیت آزمایشی است، ممکن است اشتباهاً اجازه یا رد بدهد و توکن اضافی مصرف می‌کند.",
+			"auto.confirm.acknowledge": "این خطرات را می‌فهمم و می‌خواهم ادامه دهم",
+			"auto.confirm.enable": "فعال‌کردن بازبینی خودکار"
 		};
 		//#endregion
 		//#region lib/types/client/presentation.js
@@ -731,10 +731,10 @@ window.__ModuleLoader__.load({
 			const sessionFor = (session) => sessions.binding(session.sessionId)?.session;
 			const submit = async (sessionId, preset) => {
 				const live = sessions.binding(sessionId)?.session;
-				if (live === void 0) throw new Error("this session is not materialized yet");
+				if (live === void 0) throw new Error("این جلسه هنوز ساخته نشده است");
 				const result = await live.command(`/permission ${preset}`);
 				if (!result.ok) throw new Error(`permission switch failed: ${result.error.code}: ${result.error.message}`);
-				if (!result.value.matched) throw new Error("the host offers no /permission command");
+				if (!result.value.matched) throw new Error("میزبان دستور /permission ندارد");
 				return true;
 			};
 			const catalog = new PermissionCatalogDirectory(ctx);

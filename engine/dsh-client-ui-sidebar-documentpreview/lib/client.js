@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
@@ -1448,28 +1448,28 @@ window.__ModuleLoader__.load({
 		*/
 		
 		const en$7 = {
-			loading: "Rendering document...",
-			loadMore: "Load more",
-			changed: "The file has changed, showing the previous content.",
-			reloadNow: "Reload",
-			reload: "Read the file again",
-			autoRefresh: "Auto refresh",
-			"autoRefresh.enable": "Enable auto refresh",
-			"autoRefresh.disable": "Disable auto refresh",
-			"wrap.enable": "Turn on line wrap",
-			"wrap.disable": "Turn off line wrap",
-			"wrap.aria": "Line wrap",
-			openWith: "Open with",
-			"viewer.text": "Plain text",
-			resourceUnavailable: "The file resource service is unavailable.",
-			rendererUnavailable: "The {name} preview is unavailable.",
-			unsupportedFile: "Preview is not available for this file type yet.",
-			"error.notFound": "File not found. It may have been moved or deleted.",
-			"error.tooLarge": "This page exceeds the {limit} limit and cannot be read.",
-			"error.notText": "Preview is not available for this file type yet.",
-			"error.notRegularFile": "Not a regular file, nothing to display.",
-			"error.unavailable": "Read failed: {message}",
-			retry: "Retry"
+			loading: "در حال رندر سند...",
+			loadMore: "بارگذاری بیشتر",
+			changed: "فایل تغییر کرده و محتوای قبلی نمایش داده می‌شود.",
+			reloadNow: "بارگذاری دوباره",
+			reload: "خواندن دوبارهٔ فایل",
+			autoRefresh: "به‌روزرسانی خودکار",
+			"autoRefresh.enable": "فعال‌کردن به‌روزرسانی خودکار",
+			"autoRefresh.disable": "غیرفعال‌کردن به‌روزرسانی خودکار",
+			"wrap.enable": "روشن‌کردن شکستن خط",
+			"wrap.disable": "خاموش‌کردن شکستن خط",
+			"wrap.aria": "شکستن خط",
+			openWith: "باز کردن با",
+			"viewer.text": "متن ساده",
+			resourceUnavailable: "سرویس منابع فایل در دسترس نیست.",
+			rendererUnavailable: "پیش‌نمایش {name} در دسترس نیست.",
+			unsupportedFile: "پیش‌نمایش برای این نوع فایل هنوز موجود نیست.",
+			"error.notFound": "فایل پیدا نشد. ممکن است جابه‌جا یا حذف شده باشد.",
+			"error.tooLarge": "این صفحه از حد {limit} عبور می‌کند و قابل خواندن نیست.",
+			"error.notText": "پیش‌نمایش برای این نوع فایل هنوز موجود نیست.",
+			"error.notRegularFile": "فایل عادی نیست و چیزی برای نمایش ندارد.",
+			"error.unavailable": "خواندن ناموفق بود: {message}",
+			retry: "تلاش دوباره"
 		};
 		//#endregion
 		//#region lib/types/client/document/contract.js
@@ -1624,9 +1624,9 @@ window.__ModuleLoader__.load({
 		
 		const en$6 = {
 			"viewer.label": "Markdown",
-			"code.copy": "Copy",
-			"code.copied": "Copied",
-			"footnotes": "Footnotes"
+			"code.copy": "کپی",
+			"code.copied": "کپی شد",
+			"footnotes": "پانویس‌ها"
 		};
 		//#endregion
 		//#region lib/types/client/markdown/index.js
@@ -2723,7 +2723,7 @@ document.open();document.write(html);document.close();
 					}
 				});
 			} catch (_) {
-				console.warn("TrustedTypes policy " + policyName + " could not be created.");
+				console.warn("سیاست TrustedTypes " + policyName + " could not be created.");
 				return null;
 			}
 		};
@@ -2815,7 +2815,7 @@ document.open();document.write(html);document.close();
 			let defaultTrustedTypesPolicyResolved = false;
 			let IN_TRUSTED_TYPES_POLICY = 0;
 			const _assertNotInTrustedTypesPolicy = function _assertNotInTrustedTypesPolicy() {
-				if (IN_TRUSTED_TYPES_POLICY > 0) throw typeErrorCreate("A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the \"DOMPurify and Trusted Types\" section of the README.");
+				if (IN_TRUSTED_TYPES_POLICY > 0) throw typeErrorCreate("A configured TRUSTED_TYPES_POLICY callback (createHTML or createScriptURL) must not call DOMPurify.sanitize, as that causes infinite recursion. Do not pass a policy whose callbacks wrap DOMPurify as TRUSTED_TYPES_POLICY; see the \"بخش «DOMPurify و Trusted Types» در README.");
 			};
 			const _createTrustedHTML = function _createTrustedHTML(html) {
 				_assertNotInTrustedTypesPolicy();
@@ -4234,7 +4234,7 @@ document.open();document.write(html);document.close();
 		async function packHtml(data, readRelative, signal) {
 			signal.throwIfAborted();
 			let total = data.byteLength;
-			if (total > MAX_TOTAL_BYTES) throw new Error("HTML package exceeds its total byte limit");
+			if (total > MAX_TOTAL_BYTES) throw new Error("بستهٔ HTML از حد بایتی کل عبور کرده است");
 			const template = document.createElement("template");
 			template.innerHTML = decodeText(data);
 			const assets = [];
@@ -4259,14 +4259,14 @@ document.open();document.write(html);document.close();
 				const kind = script ? "script" : "stylesheet";
 				const key = `${kind}:${reference}`;
 				if (seen.has(key)) continue;
-				if (assets.length >= MAX_ASSETS) throw new Error("HTML package exceeds its asset count limit");
+				if (assets.length >= MAX_ASSETS) throw new Error("بستهٔ HTML از حد تعداد منابع عبور کرده است");
 				signal.throwIfAborted();
 				const asset = await readRelative(reference, signal);
 				signal.throwIfAborted();
 				const size = asset.data.byteLength;
-				if (size > MAX_ASSET_BYTES) throw new Error("HTML asset exceeds its byte limit");
+				if (size > MAX_ASSET_BYTES) throw new Error("منبع HTML از حد بایتی خود عبور کرده است");
 				total += size;
-				if (total > MAX_TOTAL_BYTES) throw new Error("HTML package exceeds its total byte limit");
+				if (total > MAX_TOTAL_BYTES) throw new Error("بستهٔ HTML از حد بایتی کل عبور کرده است");
 				decodeText(asset.data);
 				assets.push({
 					kind,
@@ -4443,9 +4443,9 @@ document.open();document.write(html);document.close();
 		
 		const en$5 = {
 			title: "HTML",
-			frame: "HTML document preview",
-			loading: "Rendering document...",
-			failed: "This HTML document could not be previewed."
+			frame: "پیش‌نمایش سند HTML",
+			loading: "در حال رندر سند...",
+			failed: "نمی‌توان پیش‌نمایش این سند HTML را دید."
 		};
 		//#endregion
 		//#region lib/types/client/html/index.js
@@ -5138,11 +5138,11 @@ document.open();document.write(html);document.close();
 		const zoomZh = {};
 		/** Shared English zoom copy. */
 		const zoomEn = {
-			zoomControls: "Zoom controls",
-			zoomMenu: "Choose zoom",
-			zoomOut: "Zoom out",
-			zoomIn: "Zoom in",
-			zoomFitWidth: "Fit width",
+			zoomControls: "کنترل‌های بزرگ‌نمایی",
+			zoomMenu: "انتخاب بزرگ‌نمایی",
+			zoomOut: "کوچک‌نمایی",
+			zoomIn: "بزرگ‌نمایی",
+			zoomFitWidth: "اندازه به عرض",
 			zoomValue: "{percent}%"
 		};
 		//#endregion
@@ -5151,11 +5151,11 @@ document.open();document.write(html);document.close();
 		
 		const en$4 = {
 			...zoomEn,
-			title: "Image",
-			preview: "Image preview: {name}",
-			loading: "Rendering document...",
-			failed: "This image could not be displayed.",
-			unsupported: "Image preview requires the complete file contents."
+			title: "تصویر",
+			preview: "پیش‌نمایش تصویر: {name}",
+			loading: "در حال رندر سند...",
+			failed: "این تصویر قابل نمایش نبود.",
+			unsupported: "پیش‌نمایش تصویر به محتوای کامل فایل نیاز دارد."
 		};
 		//#endregion
 		//#region lib/types/client/image/index.js
@@ -5281,14 +5281,14 @@ document.open();document.write(html);document.close();
 		const en$3 = {
 			...zoomEn,
 			title: "PDF",
-			pageImage: "PDF page {page}",
-			loading: "Rendering document...",
-			rendering: "Rendering page…",
-			failed: "Cannot display PDF: {message}",
-			password: "This PDF requires a password; password-protected previews are not supported.",
-			workerFailed: "The PDF rendering process could not continue. Please retry.",
-			unsupported: "PDF preview requires the complete file contents.",
-			retry: "Retry"
+			pageImage: "صفحهٔ {page} از PDF",
+			loading: "در حال رندر سند...",
+			rendering: "در حال رندر صفحه…",
+			failed: "نمایش PDF ممکن نیست: {message}",
+			password: "این PDF رمز دارد؛ پیش‌نمایش فایل‌های محافظت‌شده با رمز پشتیبانی نمی‌شود.",
+			workerFailed: "فرایند رندر PDF نتوانست ادامه دهد. لطفاً دوباره تلاش کنید.",
+			unsupported: "پیش‌نمایش PDF به محتوای کامل فایل نیاز دارد.",
+			retry: "تلاش دوباره"
 		};
 		//#endregion
 		//#region lib/types/client/pdf/index.js
@@ -5394,9 +5394,9 @@ document.open();document.write(html);document.close();
 		
 		/** English dictionary with the same keys. */
 		const en$2 = {
-			title: "Code",
-			copy: "Copy",
-			copied: "Copied"
+			title: "کد",
+			copy: "کپی",
+			copied: "کپی شد"
 		};
 		//#endregion
 		//#region lib/types/client/code/index.js
@@ -5427,21 +5427,21 @@ document.open();document.write(html);document.close();
 		/** Office preview copy and Host render configuration guidance. */
 		
 		const en$1 = {
-			title: "Office document",
-			loading: "Rendering document...",
-			retry: "Retry",
-			viewMissingFonts: "Missing fonts: {count}. Click to view.",
-			missingFontsTitle: "Missing fonts",
-			missingFontsDescription: "These fonts are unavailable for this preview. Text and layout may differ from the original document.",
-			missingFontsCount: "Fonts: {count}",
-			closeDetails: "Close font details",
-			unavailable: "Office previews are unavailable. Enable the document preview service on the computer running ApmixBot.",
-			invalid: "This Office file cannot be previewed. It may be damaged, password protected, or have the wrong extension.",
-			tooLarge: "The Office file or converted PDF exceeds the preview size limit. Reduce the file size or adjust the preview configuration.",
-			failed: "Office conversion did not produce a usable PDF. Check the file and try again.",
-			timeout: "Office conversion timed out. Try again.",
-			busy: "Office preview is busy. Try again shortly.",
-			changed: "The file changed while being read. Reopen the preview."
+			title: "سند Office",
+			loading: "در حال رندر سند...",
+			retry: "تلاش دوباره",
+			viewMissingFonts: "قلم‌های غایب: {count}. برای مشاهده کلیک کنید.",
+			missingFontsTitle: "قلم‌های غایب",
+			missingFontsDescription: "این قلم‌ها برای این پیش‌نمایش در دسترس نیستند. متن و چیدمان ممکن است با سند اصلی فرق داشته باشد.",
+			missingFontsCount: "قلم‌ها: {count}",
+			closeDetails: "بستن جزئیات قلم",
+			unavailable: "پیش‌نمایش‌های Office در دسترس نیستند. سرویس پیش‌نمایش سند را روی کامپیوتری که ApmixBot اجرا می‌شود فعال کنید.",
+			invalid: "نمی‌توان پیش‌نمایش این فایل Office را دید. ممکن است آسیب‌دیده، محافظت‌شده با رمز، یا با پسوند نادرست باشد.",
+			tooLarge: "فایل Office یا PDF تبدیل‌شده از حد اندازهٔ پیش‌نمایش عبور می‌کند. اندازهٔ فایل را کم کنید یا پیکربندی پیش‌نمایش را تنظیم کنید.",
+			failed: "تبدیل Office یک PDF قابل استفاده تولید نکرد. فایل را بررسی و دوباره تلاش کنید.",
+			timeout: "تبدیل Office زمان‌کشید. دوباره تلاش کنید.",
+			busy: "پیش‌نمایش Office مشغول است. کمی بعد دوباره تلاش کنید.",
+			changed: "فایل حین خواندن تغییر کرد. پیش‌نمایش را دوباره باز کنید."
 		};
 		//#endregion
 		//#region lib/types/client/office/cache.js
@@ -5592,13 +5592,13 @@ document.open();document.write(html);document.close();
 					const abort = () => {
 						const reason = signal.reason;
 						finish();
-						reject(reason instanceof Error ? reason : new Error("Office preview cancelled", { cause: reason }));
+						reject(reason instanceof Error ? reason : new Error("پیش‌نمایش Office لغو شد", { cause: reason }));
 					};
 					signal.addEventListener("abort", abort, { once: true });
 					shared.promise.then((result) => {
 						if (finish()) resolve(result);
 					}, (error) => {
-						if (finish()) reject(error instanceof Error ? error : new Error("Office preview failed", { cause: error }));
+						if (finish()) reject(error instanceof Error ? error : new Error("پیش‌نمایش Office ناموفق بود", { cause: error }));
 					});
 				});
 			}
@@ -6118,21 +6118,21 @@ document.open();document.write(html);document.close();
 		
 		/** English Excel preview copy. */
 		const en = {
-			title: "Spreadsheet",
+			title: "صفحه‌گسترده",
 			language: "en",
-			loading: "Rendering document...",
-			invalid: "This spreadsheet could not be opened. Check its format, contents, or password protection.",
-			tooLarge: "This workbook exceeds the preview size limit.",
-			timeout: "Opening this workbook timed out. Try a smaller file.",
-			encoding: "This text encoding could not be read. Save the file as UTF-8 or UTF-16 with a BOM and retry.",
-			formulaWarning: "This workbook contains formulas. Displayed results may be missing or inaccurate.",
-			unsupportedNotice: "This preview does not support {features} in this workbook. Open it in a system application for the full experience.",
+			loading: "در حال رندر سند...",
+			invalid: "این صفحه‌گسترده باز نشد. قالب، محتوا یا محافظت رمزی آن را بررسی کنید.",
+			tooLarge: "این کتاب‌کار از حد اندازهٔ پیش‌نمایش عبور می‌کند.",
+			timeout: "باز کردن این کتاب‌کار زمان‌کشید. فایل کوچک‌تری امتحان کنید.",
+			encoding: "این کدگذاری متن قابل خواندن نبود. فایل را با کدگذاری UTF-8 یا UTF-16 همراه BOM ذخیره و دوباره تلاش کنید.",
+			formulaWarning: "این کتاب‌کار فرمول دارد. نتایج نمایش‌داده‌شده ممکن است ناقص یا نادرست باشند.",
+			unsupportedNotice: "این پیش‌نمایش {features} را در این کتاب‌کار پشتیبانی نمی‌کند. برای تجربهٔ کامل آن را در یک برنامهٔ سیستمی باز کنید.",
 			charts: "charts",
 			images: "images",
 			shapes: "shapes",
 			conditionalFormatting: "conditional formatting",
 			featureSeparator: ", ",
-			retry: "Retry"
+			retry: "تلاش دوباره"
 		};
 		//#endregion
 		//#region lib/types/client/excel/index.js

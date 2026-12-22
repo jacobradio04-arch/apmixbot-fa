@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
@@ -255,11 +255,11 @@ window.__ModuleLoader__.load({
 		/** `approval` namespace dictionaries. */
 		
 		const en = {
-			waiting: "Waiting for approval",
-			"detail.aria": "Approval details",
-			escalation: "Tool {toolName} requests privileged execution",
-			reject: "Reject",
-			allowOnce: "Allow once"
+			waiting: "در انتظار تأیید",
+			"detail.aria": "جزئیات تأیید",
+			escalation: "ابزار {toolName} اجرای ممتاز درخواست می‌کند",
+			reject: "رد کردن",
+			allowOnce: "اجازهٔ یک‌بار"
 		};
 		//#endregion
 		//#region lib/types/client/index.js

@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		let react_dom = require("react-dom");
@@ -846,46 +846,46 @@ window.__ModuleLoader__.load({
 		/** English dictionary. */
 		const en = {
 			"duration.seconds": "{seconds}s",
-			"duration.minutes": "{minutes}m {seconds}s",
-			"duration.hours": "{hours}h {minutes}m {seconds}s",
+			"duration.minutes": "{minutes} دقیقه {seconds} ثانیه",
+			"duration.hours": "{hours} ساعت {minutes} دقیقه {seconds} ثانیه",
 			"duration.days": "{days}d",
-			"duration.daysHours": "{days}d {hours}h",
+			"duration.daysHours": "{days} روز {hours} ساعت",
 			"duration.months": "~{months}mo",
-			"duration.monthsDays": "~{months}mo {days}d",
+			"duration.monthsDays": "~{months} ماه {days} روز",
 			"duration.years": "~{years}y",
-			"duration.yearsMonths": "~{years}y {months}mo",
-			"duration.exactDays": "{days}d {hours}h {minutes}m {seconds}s",
-			"duration.exactTitle": "Total active duration: {duration}",
+			"duration.yearsMonths": "~{years} سال {months} ماه",
+			"duration.exactDays": "{days} روز {hours} ساعت {minutes} دقیقه {seconds} ثانیه",
+			"duration.exactTitle": "مجموع مدت فعال: {duration}",
 			"tokens.thousand": "{value}K",
 			"tokens.million": "{value}M",
-			"tokens.total": "{value} tok",
-			"loading.label": "Loading subagents…",
-			"load.error": "Unable to load subagents",
-			"catalog.migrationRequired": "Migration required",
-			"retry": "Retry",
-			"mode.external": "External task",
+			"tokens.total": "{value} توکن",
+			"loading.label": "در حال بارگذاری زیرعامل‌ها…",
+			"load.error": "بارگذاری زیرعامل‌ها ممکن نشد",
+			"catalog.migrationRequired": "مهاجرت لازم است",
+			"retry": "تلاش دوباره",
+			"mode.external": "وظیفهٔ بیرونی",
 			"mode.oneShot": "one-shot",
 			"mode.continuable": "continuable",
-			"mode.unknown": "unknown mode",
-			"readonly.unknown.body": "Read the child session to determine whether it can be continued.",
-			"activity.running": "running",
-			"activity.completed": "completed",
-			"activity.inactive": "not running",
-			"branch.collapse": "Collapse {label} descendants",
-			"branch.expand": "Expand {label} descendants",
-			"count.total.one": "{count} subagent",
-			"count.total.other": "{count} subagents",
-			"count.running.one": "{count} subagent running",
-			"count.running.other": "{count} subagents running",
-			"switcher.aria": "Switch subagent: {title}",
-			"tree.aria": "Subagent sessions",
-			"open.sidebar": "Open in sidebar",
-			"open.sidebar.aria": "Open {label} in sidebar",
-			"sidebar.chat": "Chat",
-			"readonly.oneShot.title": "One-shot subagent record",
-			"readonly.title": "This subagent is read-only for now",
-			"readonly.oneShot.body": "One-shot tasks do not accept follow-ups; review the full execution record here.",
-			"readonly.body": "The parent session is offline; reopen it to continue sending messages."
+			"mode.unknown": "حالت ناشناخته",
+			"readonly.unknown.body": "جلسهٔ فرزند را بخوانید تا مشخص شود می‌توان ادامه‌اش داد.",
+			"activity.running": "در حال اجرا",
+			"activity.completed": "کامل شد",
+			"activity.inactive": "در حال اجرا نیست",
+			"branch.collapse": "جمع‌کردن زیرمجموعه‌های {label}",
+			"branch.expand": "بازکردن زیرمجموعه‌های {label}",
+			"count.total.one": "{count} زیرعامل",
+			"count.total.other": "{count} زیرعامل",
+			"count.running.one": "{count} زیرعامل در حال اجرا",
+			"count.running.other": "{count} زیرعامل در حال اجرا",
+			"switcher.aria": "تغییر زیرعامل: {title}",
+			"tree.aria": "جلسات زیرعامل",
+			"open.sidebar": "بازکردن در نوار کناری",
+			"open.sidebar.aria": "بازکردن {label} در نوار کناری",
+			"sidebar.chat": "گفت‌وگو",
+			"readonly.oneShot.title": "رکورد زیرعامل یک‌باره",
+			"readonly.title": "این زیرعامل فعلاً فقط‌خواندنی است",
+			"readonly.oneShot.body": "وظایف یک‌باره پیگیری نمی‌پذیرند؛ رکورد کامل اجرا را اینجا بررسی کنید.",
+			"readonly.body": "جلسهٔ والد آفلاین است؛ برای ادامهٔ ارسال پیام، دوباره بازش کنید."
 		};
 		//#endregion
 		//#region lib/types/client/index.js

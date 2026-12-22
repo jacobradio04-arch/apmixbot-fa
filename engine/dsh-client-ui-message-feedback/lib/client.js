@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
@@ -283,11 +283,11 @@ window.__ModuleLoader__.load({
 		*/
 		function describe(code) {
 			switch (code) {
-				case "session-not-found": return "this session is no longer persisted";
-				case "target-not-found": return "this message is not a persisted assistant message";
-				case "version-conflict": return "feedback changed elsewhere";
-				case "note-blank": return "a note must contain a non-whitespace character";
-				case "note-too-large": return "the note is too long";
+				case "session-not-found": return "این جلسه دیگر ذخیره نمی‌شود";
+				case "target-not-found": return "این پیام یک پیام دستیار ذخیره‌شده نیست";
+				case "version-conflict": return "بازخورد جای دیگر تغییر کرده است";
+				case "note-blank": return "یادداشت باید نویسهٔ غیرخالی داشته باشد";
+				case "note-too-large": return "یادداشت بیش از حد طولانی است";
 				default: return code;
 			}
 		}
@@ -717,26 +717,26 @@ window.__ModuleLoader__.load({
 		
 		/** English dictionary. */
 		const en = {
-			"action.like": "Good response",
-			"action.likeActive": "Remove rating",
-			"action.dislike": "Bad response",
-			"action.dislikeActive": "Remove rating",
-			"dialog.title": "Submit feedback",
-			"dialog.categories": "Feedback category",
-			"dialog.detail": "Feedback details",
-			"dialog.hint": "Add details to help us improve. Your submission will include the current conversation log.",
-			"category.task-result": "Task result",
-			"category.instruction-following": "Instruction understanding and following",
-			"category.product-interaction": "Product features and interaction",
-			"category.service-stability": "Stability and speed",
-			"category.resource-cost": "Resource usage and cost",
-			"category.security-privacy-permission": "Security, privacy, and permissions",
-			"category.other": "Other",
-			"toast.recorded": "Thanks for your feedback",
-			"error.conflict": "This feedback changed elsewhere; the latest state is shown",
-			"error.load": "Could not load feedback",
-			"error.generic": "Could not save feedback",
-			"error.noteTooLarge": "The description is too long; shorten it and submit again"
+			"action.like": "پاسخ خوب",
+			"action.likeActive": "حذف امتیاز",
+			"action.dislike": "پاسخ نامعتبر",
+			"action.dislikeActive": "حذف امتیاز",
+			"dialog.title": "ارسال بازخورد",
+			"dialog.categories": "دستهٔ بازخورد",
+			"dialog.detail": "جزئیات بازخورد",
+			"dialog.hint": "برای کمک به بهبود، توضیحاتی اضافه کنید. گزارش شما شامل گزارش گفت‌وگوی فعلی خواهد بود.",
+			"category.task-result": "نتیجهٔ وظیفه",
+			"category.instruction-following": "درک و پیروی از دستورالعمل",
+			"category.product-interaction": "قابلیت‌های محصول و تعامل",
+			"category.service-stability": "پایداری و سرعت",
+			"category.resource-cost": "مصرف منابع و هزینه",
+			"category.security-privacy-permission": "امنیت، حریم خصوصی و مجوزها",
+			"category.other": "دیگر",
+			"toast.recorded": "از بازخورد شما سپاسگزاریم",
+			"error.conflict": "این بازخورد جای دیگر تغییر کرده است؛ آخرین وضعیت نمایش داده می‌شود",
+			"error.load": "بارگذاری بازخورد ممکن نشد",
+			"error.generic": "ذخیرهٔ بازخورد ممکن نشد",
+			"error.noteTooLarge": "توضیح بیش از حد طولانی است؛ کوتاهش کنید و دوباره ارسال کنید"
 		};
 		//#endregion
 		//#region lib/types/client/index.js

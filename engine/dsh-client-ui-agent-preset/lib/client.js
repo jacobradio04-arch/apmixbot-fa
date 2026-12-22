@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
@@ -98,7 +98,7 @@ window.__ModuleLoader__.load({
 			* @param fragment - the text following every fragment appended before.
 			*/
 			append(fragment) {
-				if (this.sealed) throw new Error("PartialArguments: cannot append to a sealed view");
+				if (this.sealed) throw new Error("PartialArguments: نمی‌توان به نمای مهرشده افزود");
 				if (fragment.length === 0) return;
 				this.chunks.push(fragment);
 				this.#size += fragment.length;
@@ -708,76 +708,76 @@ window.__ModuleLoader__.load({
 		//#region lib/types/client/guide-locales.js
 		/** Curated help for shipped presets, kept separate from their short picker copy. */
 		const guideEn = {
-			modeExplanation: "Mode details",
-			howToUse: "How to use",
-			guideSections: "Guide sections",
-			guideExampleTask: "Example task",
-			guideCopy: "Copy",
-			guideCopied: "Copied",
-			guideFootnotes: "Footnotes",
-			guideStandardIntro: "Choose Standard mode when starting a new task. Describe what you want to accomplish, point to the relevant files, and explain how to check the result.",
+			modeExplanation: "جزئیات حالت",
+			howToUse: "روش استفاده",
+			guideSections: "بخش‌های راهنما",
+			guideExampleTask: "وظیفهٔ نمونه",
+			guideCopy: "کپی",
+			guideCopied: "کپی شد",
+			guideFootnotes: "پانویس‌ها",
+			guideStandardIntro: "هنگام شروع یک وظیفهٔ جدید حالت استاندارد را انتخاب کنید. بگویید چه می‌خواهید انجام شود، فایل‌های مرتبط را نشان دهید و روش بررسی نتیجه را توضیح دهید.",
 			guideStandardExplanation: [
-				"### How it works",
-				"The agent calls tools directly to read and edit files, search, and run terminal commands. It includes Skills, planning, goals, subagents, workflows, and context compaction.",
-				"### When to choose it",
-				"Start here for everyday coding, file work, and research. Standard mode can also write scripts and process files in batches. PTC changes how tool calls are organized; it is not required for batch tasks."
+				"### چگونه کار می‌کند",
+				"عامل برای خواندن و ویرایش فایل‌ها، جست‌وجو و اجرای دستورهای ترمینال مستقیماً ابزار فراخوانی می‌کند. شامل مهارت‌ها، برنامه‌ریزی، اهداف، زیرعامل‌ها، جریان‌کارها و فشرده‌سازی زمینه است.",
+				"### چه وقت انتخابش کنید",
+				"نقطهٔ شروع کدنویسی روزمره، کار با فایل و پژوهش. حالت استاندارد می‌تواند اسکریپت بنویسد و فایل‌ها را دسته‌ای پردازش کند. PTC شیوهٔ سازمان‌دهی فراخوانی ابزارها را عوض می‌کند؛ برای وظایف دسته‌ای الزامی نیست."
 			].join("\n\n"),
 			guideStandardUsage: [
-				"### Fix a bug",
-				"> Find out why submitting the search form twice makes the results disappear. Fix it and run the relevant tests. Explain the cause and what changed.",
-				"Expected output: a code change, the relevant test results, and an explanation of the cause.",
-				"### Organize project notes",
-				"> Read the Markdown notes in this project. Summarize the agreed decisions and open questions, with links to the source files.",
-				"Expected output: a summary with references that you can check against the original notes."
+				"### رفع یک باگ",
+				"> بفهمید چرا دوبار ارسال فرم جست‌وجو نتایج را محو می‌کند. رفعش کنید و آزمون‌های مرتبط را اجرا کنید. علت و تغییرات را توضیح دهید.",
+				"خروجی مورد انتظار: یک تغییر در کد، نتایج آزمون‌های مرتبط و توضیح علت.",
+				"### سامان‌دهی یادداشت‌های پروژه",
+				"> یادداشت‌های Markdown این پروژه را بخوانید. تصمیم‌های توافق‌شده و سؤال‌های باز را با پیوند به فایل‌های منبع خلاصه کنید.",
+				"خروجی مورد انتظار: خلاصه‌ای با ارجاع‌هایی که می‌توانید با یادداشت‌های اصلی مطابقت دهید."
 			].join("\n\n"),
-			guidePtcIntro: "Choose PTC mode when starting a new task. Specify the input files, processing rules, and output format. The agent writes the code.",
+			guidePtcIntro: "هنگام شروع یک وظیفهٔ جدید حالت PTC را انتخاب کنید. فایل‌های ورودی، قواعد پردازش و قالب خروجی را مشخص کنید. کد را عامل می‌نویسد.",
 			guidePtcExplanation: [
-				"### How tools are called",
-				"PTC means Programmatic Tool Calling. In this built-in preset, the agent uses run_code to write a TypeScript program that calls tools through a generated SDK. The program can use loops, conditions, error handling, and concurrent calls where appropriate.",
-				"### What reaches the model",
-				"Tool results first reach the program, which can filter and combine them. The model receives what the program prints or returns; image results are attached separately. Nested tool calls are still recorded and remain subject to tool permissions.",
-				"### Compared with Standard mode",
-				"Both modes can handle coding and batch tasks. Standard mode exposes individual tools directly; PTC organizes tool calls in code. The current PTC preset leaves the workflow tool disabled. Speed and token use depend on the task and how the program handles its results."
+				"### ابزارها چگونه فراخوانی می‌شوند",
+				"PTC یعنی فراخوانی برنامه‌نویسی‌شدهٔ ابزارها. در این پیش‌تنظیم داخلی، عامل با run_code یک برنامهٔ TypeScript می‌نویسد که از طریق یک SDK تولیدشده ابزارها را فراخوانی می‌کند. برنامه می‌تواند در جای مناسب از حلقه، شرط، مدیریت خطا و فراخوانی‌های هم‌زمان استفاده کند.",
+				"### چه چیزی به مدل می‌رسد",
+				"نتایج ابزارها اول به برنامه می‌رسند و برنامه می‌تواند آن‌ها را پالایش و ترکیب کند. مدل چیزی را دریافت می‌کند که برنامه چاپ یا برمی‌گرداند؛ نتایج تصویری جداگانه پیوست می‌شوند. فراخوانی‌های تودرتو ابزار همچنان ثبت می‌شوند و تابع مجوزهای ابزارند.",
+				"### در مقایسه با حالت استاندارد",
+				"هر دو حالت از پس کارهای کدنویسی و دسته‌ای برمی‌آیند. حالت استاندارد ابزارهای تکی را مستقیم در اختیار می‌گذارد؛ PTC فراخوانی ابزارها را در کد سازمان می‌دهد. پیش‌تنظیم فعلی PTC ابزار جریان‌کار را غیرفعال می‌گذارد. سرعت و مصرف توکن به وظیفه و شیوهٔ مدیریت نتایج توسط برنامه بستگی دارد."
 			].join("\n\n"),
 			guidePtcUsage: [
-				"### Check a set of configuration files",
-				"> Check all JSON files in configs/. List missing required fields and invalid values against schema.json. Save a CSV with one row per issue. Include unreadable files in the report and keep checking the rest. Leave the original files unchanged.",
-				"Expected output: an issue summary and a CSV report. The program can repeat the same checks, handle individual failures, and collect the results.",
-				"### Summarize error logs",
-				"> Analyze the log files in logs/. Group errors by service and error type. Show the ten most frequent groups and one example from each. Save the full counts to a CSV.",
-				"Expected output: the top error groups and a complete count table. Intermediate data can be aggregated in the program before the summary reaches the model."
+				"### بررسی مجموعه‌ای از فایل‌های پیکربندی",
+				"> همهٔ فایل‌های JSON در configs/ را بررسی کنید. فیلدهای الزامی غایب و مقادیر نامعتبر را نسبت به schema.json فهرست کنید. یک CSV با یک سطر برای هر مشکل ذخیره کنید. فایل‌های ناخوانا را هم در گزارش بیاورید و بررسی بقیه را ادامه دهید. فایل‌های اصلی دست‌نخورده بمانند.",
+				"خروجی مورد انتظار: خلاصهٔ مشکل و یک گزارش CSV. برنامه می‌تواند همان بررسی‌ها را تکرار کند، شکست‌های تکی را مدیریت و نتایج را گردآوری کند.",
+				"### خلاصه‌کردن گزارش‌های خطا",
+				"> فایل‌های گزارش در logs/ را تحلیل کنید. خطاها را بر اساس سرویس و نوع خطا گروه‌بندی کنید. ده گروه پرتکرار و یک نمونه از هر کدام را نشان دهید. شمارش کامل را در یک CSV ذخیره کنید.",
+				"خروجی مورد انتظار: گروه‌های اصلی خطا و جدول شمارش کامل. داده‌های میانی می‌توانند پیش از رسیدن خلاصه به مدل در برنامه تجمیع شوند."
 			].join("\n\n"),
-			guideMinimalIntro: "Choose Minimal mode for a new task. For a comparison, hold the model, permissions, input, and starting workspace state constant across runs.",
+			guideMinimalIntro: "برای یک وظیفهٔ جدید حالت کمینه را انتخاب کنید. برای مقایسه، مدل، مجوزها، ورودی و وضعیت اولیهٔ فضای‌کاری را در همهٔ اجراها ثابت نگه دارید.",
 			guideMinimalExplanation: [
-				"### What is included",
+				"### چه چیزهایی شامل می‌شود",
 				"One persistent shell tool, read_image, and a fixed system prompt. Image reading requires an image-capable model. Older history is compacted automatically under context pressure; use /compact while the agent is idle to compact it manually. The built-in preset does not load Skills, planning, or the standard runtime context.",
-				"### When to choose it",
-				"Use it as a baseline for experiments and comparisons. It can still read files and execute scripts through shell commands, but offers fewer built-in ways to manage a long task. Fewer tools does not necessarily make it easier for a beginner."
+				"### چه وقت انتخابش کنید",
+				"به‌عنوان مبنای آزمایش و مقایسه از آن استفاده کنید. همچنان می‌تواند فایل‌ها را بخواند و با دستورهای پوسته اسکریپت اجرا کند، اما راه‌های داخلی کمتری برای مدیریت یک وظیفهٔ طولانی دارد. کمتر بودن ابزارها لزوماً کار را برای تازه‌کار آسان‌تر نمی‌کند."
 			].join("\n\n"),
 			guideMinimalUsage: [
-				"### Compare performance on a small bug fix",
-				"> Run the tests for this project, find the cause of the failure, and make the smallest fix. Run the relevant tests again and report the result.",
-				"Run the same task separately in Standard and Minimal modes from the same starting state. Compare task completion, tool calls, and the resulting changes. Minimal mode performs the work through terminal commands."
+				"### مقایسهٔ عملکرد در رفع یک باگ کوچک",
+				"> آزمون‌های این پروژه را اجرا کنید، علت شکست را بیابید و کوچک‌ترین اصلاح را انجام دهید. آزمون‌های مرتبط را دوباره اجرا و نتیجه را گزارش کنید.",
+				"همان وظیفه را جداگانه در حالت استاندارد و حالت کمینه از یک وضعیت شروع یکسان اجرا کنید. تکمیل وظیفه، فراخوانی‌های ابزار و تغییرات حاصل را مقایسه کنید. حالت کمینه کار را با دستورهای ترمینال انجام می‌دهد."
 			].join("\n\n"),
-			guideCordisIntro: "Choose Creator mode for a new task. Describe the capability you want, where it should appear, and how you will verify it.",
+			guideCordisIntro: "برای یک وظیفهٔ جدید حالت خالق را انتخاب کنید. قابلیت موردنظر، محل نمایش آن و روش تأیید آن را توصیف کنید.",
 			guideCordisExplanation: [
-				"### What you can create",
-				"Creator mode includes the standard task tools plus runtime inspection, persistent plugin management, and guidance for authoring Cordis plugins and agent presets. It can create a plugin that adds a capability or UI, or a preset that combines tools and prompts for a particular job.",
-				"### Plugins and modes",
-				"A plugin adds capabilities to ApmixBot, such as a tool, a service connection, or a UI entry. A mode is an agent preset that selects tools and defines how the agent works in a task. A plugin can be included in a custom preset.",
-				"### How the result takes effect",
-				"Ask the agent to install and verify the result, not just generate source code. A plugin may load immediately or require a restart, depending on what it changes. A newly created preset is selected when starting a new task."
+				"### چه می‌توانید بسازید",
+				"حالت خالق علاوه بر ابزارهای استاندارد وظیفه، بازرسی زمان اجرا، مدیریت پایدار افزونه‌ها و راهنمای نگارش افزونه‌های Cordis و پیش‌تنظیم‌های عامل را هم دارد. می‌تواند افزونه‌ای بسازد که قابلیت یا رابط اضافه کند، یا پیش‌تنظیمی که ابزارها و پرامپت‌ها را برای یک کار مشخص ترکیب کند.",
+				"### افزونه‌ها و حالت‌ها",
+				"افزونه قابلیت‌هایی به ApmixBot اضافه می‌کند، مثل یک ابزار، یک اتصال به سرویس، یا یک مدخل رابط کاربری. حالت یک پیش‌تنظیم عامل است که ابزارها را انتخاب می‌کند و شیوهٔ کار عامل در یک وظیفه را تعریف می‌کند. می‌توان یک افزونه را در یک پیش‌تنظیم سفارشی گنجاند.",
+				"### چگونه نتیجه اعمال می‌شود",
+				"از عامل بخواهید نتیجه را نصب و تأیید کند، نه فقط کد منبع تولید کند. بسته به چیزی که تغییر می‌دهد، افزونه ممکن است بلافاصله بارگذاری شود یا راه‌اندازی دوباره بخواهد. پیش‌تنظیم تازه‌ساخته‌شده هنگام شروع وظیفهٔ جدید انتخاب می‌شود."
 			].join("\n\n"),
 			guideCordisUsage: [
-				"### Add a UI",
-				"> Create an ApmixBot plugin that adds a project notes entry to the sidebar. Let me browse the Markdown files in this workspace and preview a selected note. Install it and verify that the page opens.",
-				"Expected output: an installed plugin with a working entry and preview page, plus any remaining activation steps.",
-				"### Add a tool",
-				"> Create a plugin with a tool that reads this project’s test report and summarizes the failed tests. Register it and verify it with a sample report.",
-				"Expected output: a plugin with a callable tool and a verified sample call.",
-				"### Create my own mode",
-				"> Create a “Code review” mode based on Standard mode. Have it prioritize potential bugs and test gaps, cite file paths and lines, and ask before modifying files. Save it as a selectable preset.",
-				"Expected output: a custom preset for new tasks. These review instructions guide the agent; permission settings determine which actions it can execute."
+				"### افزودن یک رابط کاربری",
+				"> یک افزونهٔ ApmixBot بسازید که مدخل «یادداشت‌های پروژه» را به نوار کناری اضافه کند. طوری باشد که بتوانم فایل‌های Markdown این فضای‌کاری را مرور و یادداشت انتخابی را پیش‌نمایش کنم. آن را نصب کنید و تأیید کنید که صفحه باز می‌شود.",
+				"خروجی مورد انتظار: افزونه‌ای نصب‌شده با مدخل کارا و صفحهٔ پیش‌نمایش، به‌علاوهٔ هر گام فعال‌سازی باقی‌مانده.",
+				"### افزودن یک ابزار",
+				"> افزونه‌ای با ابزاری بسازید که گزارش آزمون این پروژه را می‌خواند و آزمون‌های ناموفق را خلاصه می‌کند. آن را ثبت و با یک گزارش نمونه تأیید کنید.",
+				"خروجی مورد انتظار: افزونه‌ای با یک ابزار قابل‌فراخوانی و یک نمونه فراخوانی تأییدشده.",
+				"### ساخت حالت خودم",
+				"> بر پایهٔ حالت استاندارد، یک حالت «بازبینی کد» بسازید. آن را طوری تنظیم کنید که باگ‌های احتمالی و شکاف‌های آزمون را در اولویت بگذارد، مسیر و شمارهٔ خط فایل‌ها را ذکر کند و پیش از تغییر فایل‌ها بپرسد. آن را به‌عنوان پیش‌تنظیم قابل انتخاب ذخیره کنید.",
+				"خروجی مورد انتظار: یک پیش‌تنظیم سفارشی برای وظایف جدید. این دستورالعمل‌های بازبینی عامل را هدایت می‌کنند؛ تنظیمات مجوز مشخص می‌کند چه اقداماتی را می‌تواند اجرا کند."
 			].join("\n\n")
 		};
 		const guideZh = {
@@ -905,34 +905,34 @@ window.__ModuleLoader__.load({
 		/** English copy. */
 		const en = {
 			...guideEn,
-			builtInGroup: "Built-in",
-			customGroup: "Custom",
-			sectionIntro: "Choose the agent’s tools and how it works. Use Standard mode for everyday tasks, or Creator mode to add capabilities to ApmixBot.",
-			seatHint: "Choose the agent preset for your new task",
-			headerHint: "The agent preset chosen when this task started",
-			nav: "Agent presets",
-			setDefault: "Set as new task default",
-			view: "View configuration",
-			presetStandardName: "Standard mode",
-			presetStandardDescription: "Work with code, files, and information. Suitable for most tasks, with search, editing, terminal commands, and other tools available as needed.",
-			presetPtcName: "PTC mode",
-			presetPtcDescription: "Includes all Standard mode capabilities. Better suited to tasks that call tools in batches and then filter, organize, deduplicate, count, or summarize the results.",
-			presetMinimalName: "Minimal mode",
-			presetMinimalDescription: "The agent uses a terminal and image reading, with context compaction. Useful for testing and comparing its basic performance.",
-			presetCordisName: "Creator mode",
-			presetCordisDescription: "Customize ApmixBot through conversation. Let the agent write plugins that add features or UI, or combine tools and prompts to create your own mode.",
-			inUse: "New task default",
-			noDescription: "No description.",
-			brokenBadge: "Failed to load",
-			switchRefused: "Could not switch to {name}: {reason}",
-			standardUnavailable: "Standard mode is unavailable. Restore it or choose another available mode.",
-			close: "Close",
-			creatorDraft: "Let the agent help me create a preset",
-			createPlugin: "Let the agent create a plugin",
-			createPluginDescription: "Enter Creator mode and make your own ApmixBot plugin",
-			createPluginChecking: "Checking whether Creator mode is available",
-			createPluginUnavailable: "Temporarily unavailable. Reopen this menu to retry",
-			createPluginMissing: "Creator mode is not included in this configuration"
+			builtInGroup: "داخلی",
+			customGroup: "سفارشی",
+			sectionIntro: "ابزارهای عامل و شیوهٔ کار آن را انتخاب کنید. برای کارهای روزمره از حالت استاندارد و برای افزودن قابلیت به ApmixBot از حالت خالق استفاده کنید.",
+			seatHint: "انتخاب پیش‌تنظیم عامل برای وظیفهٔ جدید شما",
+			headerHint: "پیش‌تنظیم عاملی که هنگام شروع این وظیفه انتخاب شد",
+			nav: "پیش‌تنظیم‌های عامل",
+			setDefault: "تنظیم به‌عنوان پیش‌فرض وظیفهٔ جدید",
+			view: "مشاهدهٔ پیکربندی",
+			presetStandardName: "حالت استاندارد",
+			presetStandardDescription: "کار با کد، فایل و اطلاعات. برای بیشتر وظایف مناسب است، با جست‌وجو، ویرایش، دستورهای ترمینال و ابزارهای دیگر در صورت نیاز.",
+			presetPtcName: "حالت PTC",
+			presetPtcDescription: "همهٔ قابلیت‌های حالت استاندارد را در بر دارد. برای وظایفی مناسب‌تر است که ابزارها را دسته‌ای فراخوانی و سپس نتایج را پالایش، سازمان‌دهی، حذف تکرار، شمارش یا خلاصه می‌کنند.",
+			presetMinimalName: "حالت کمینه",
+			presetMinimalDescription: "عامل از ترمینال و خواندن تصویر استفاده می‌کند، با فشرده‌سازی زمینه. برای آزمودن و مقایسهٔ عملکرد پایه‌اش مفید است.",
+			presetCordisName: "حالت خالق",
+			presetCordisDescription: "ApmixBot را از طریق گفت‌وگو سفارشی کنید. بگذارید عامل افزونه‌هایی برای افزودن قابلیت یا رابط بنویسد، یا ابزارها و پرامپت‌ها را ترکیب کنید تا حالت خودتان را بسازید.",
+			inUse: "پیش‌فرض وظیفهٔ جدید",
+			noDescription: "بدون توضیح.",
+			brokenBadge: "بارگذاری ناموفق بود",
+			switchRefused: "تغییر به {name} ممکن نشد: {reason}",
+			standardUnavailable: "حالت استاندارد در دسترس نیست. آن را بازیابی کنید یا حالت دیگری انتخاب کنید.",
+			close: "بستن",
+			creatorDraft: "بگذارید عامل در ساخت پیش‌تنظیم کمکم کند",
+			createPlugin: "بگذارید عامل افزونه بسازد",
+			createPluginDescription: "وارد حالت خالق شوید و افزونهٔ خودتان برای ApmixBot بسازید",
+			createPluginChecking: "در حال بررسی در دسترس بودن حالت خالق",
+			createPluginUnavailable: "موقتاً در دسترس نیست. برای تلاش دوباره این منو را دوباره باز کنید",
+			createPluginMissing: "حالت خالق در این پیکربندی گنجانده نشده است"
 		};
 		
 		//#endregion

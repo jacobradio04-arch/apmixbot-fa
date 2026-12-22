@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
@@ -12,41 +12,41 @@ window.__ModuleLoader__.load({
 		/** Locale bundles for the Subagent settings page. */
 		/** English copy. */
 		const en = {
-			overridden: "Overridden",
-			reset: "Reset to default",
-			readOnly: "This deployment stores settings read-only.",
-			unavailable: "This plugin is not loaded, so it cannot be configured right now.",
-			save: "Save",
+			overridden: "بازنویسی‌شده",
+			reset: "بازنشانی به پیش‌فرض",
+			readOnly: "این استقرار تنظیمات را فقط‌خواندنی ذخیره می‌کند.",
+			unavailable: "این افزونه بارگذاری نشده، پس اکنون قابل پیکربندی نیست.",
+			save: "ذخیره",
 			saving: "Saving…",
-			saveFailed: "The deployment did not accept these values; they were left for you to correct.",
-			subagentTitle: "Subagent",
-			subagentDescription: "Set Subagent recursion depth, count, and models.",
-			subagentLimitsTitle: "Limits",
-			subagentMaxDepth: "Maximum recursion depth",
-			subagentDepthHelpLabel: "About maximum recursion depth",
-			subagentDepthHelp: "Limits how many levels of Subagents an Agent can create.",
-			subagentDepthZero: "Disable Subagents",
-			subagentDepthOne: "Only the main Agent can create Subagents",
-			subagentDepthOverride: "If a tool defines its own maximum recursion depth, that setting takes precedence.",
-			subagentMaxActive: "Subagent parallelism limit",
-			subagentCapacityHelpLabel: "About the Subagent parallelism limit",
-			subagentCapacityHelp: "Total live Subagents under the same main Agent, across all recursion levels. The main Agent is excluded. New start requests are rejected when the limit is reached.",
-			subagentDepthInvalid: "Enter a whole number of 0 or more.",
-			subagentCapacityInvalid: "Enter a whole number of 1 or more.",
-			subagentModelSelectionTitle: "Model selection",
-			subagentModelSelectionToggle: "Allow agents to choose models for Subagents",
-			subagentModelSelectionChoose: "When enabled, agents can choose a provider, model, and reasoning effort for each Subagent from the authorized models below. Applies only to new sessions.",
-			subagentModelSelectionAllowed: "Models agents may choose",
-			subagentModelSelectionLoading: "Loading models…",
-			subagentModelSelectionLoadFailed: "Models could not be loaded.",
-			subagentModelSelectionRetry: "Retry",
-			subagentModelSelectionPartial: "Some model providers could not be loaded; saved choices remain removable.",
-			subagentModelSelectionUnavailable: "Currently unavailable",
-			subagentModelSelectionUnavailableGroup: "Saved but currently unavailable",
-			subagentModelSelectionEmpty: "No model provider currently advertises a model.",
-			subagentModelSelectionRequired: "Select at least one model before saving.",
-			subagentModelSelectionConflict: "Settings changed elsewhere. Discard your draft and try again.",
-			subagentModelSelectionOff: "Subagents use configured defaults or inherit the parent agent's model. Saved model choices are retained."
+			saveFailed: "استقرار این مقادیر را نپذیرفت؛ آن‌ها برای اصلاح نزد شما باقی مانده‌اند.",
+			subagentTitle: "زیرعامل",
+			subagentDescription: "تنظیم عمق بازگشتی، تعداد و مدل‌های زیرعامل.",
+			subagentLimitsTitle: "محدودیت‌ها",
+			subagentMaxDepth: "حداکثر عمق بازگشتی",
+			subagentDepthHelpLabel: "دربارهٔ حداکثر عمق بازگشتی",
+			subagentDepthHelp: "محدودکردن تعداد سطح‌های زیرعاملی که یک عامل می‌تواند بسازد.",
+			subagentDepthZero: "غیرفعال‌کردن زیرعامل‌ها",
+			subagentDepthOne: "فقط عامل اصلی می‌تواند زیرعامل بسازد",
+			subagentDepthOverride: "اگر ابزاری حداکثر عمق بازگشتی خودش را تعریف کرده باشد، آن تنظیم مقدم است.",
+			subagentMaxActive: "محدودیت اجرای موازی زیرعامل‌ها",
+			subagentCapacityHelpLabel: "دربارهٔ محدودیت اجرای موازی زیرعامل‌ها",
+			subagentCapacityHelp: "مجموع زیرعامل‌های زندهٔ زیر همان عامل اصلی، در همهٔ سطح‌های بازگشتی. عامل اصلی محسوب نمی‌شود. با رسیدن به حد، درخواست‌های شروع جدید رد می‌شوند.",
+			subagentDepthInvalid: "یک عدد صحیح بزرگ‌تر یا مساوی ۰ وارد کنید.",
+			subagentCapacityInvalid: "یک عدد صحیح بزرگ‌تر یا مساوی ۱ وارد کنید.",
+			subagentModelSelectionTitle: "انتخاب مدل",
+			subagentModelSelectionToggle: "به عامل‌ها اجازه بده مدل زیرعامل‌ها را انتخاب کنند",
+			subagentModelSelectionChoose: "با فعال‌شدن، عامل‌ها می‌توانند برای هر زیرعامل از مدل‌های مجاز زیر، ارائه‌دهنده و مدل و میزان تلاش استدلال را انتخاب کنند. فقط برای جلسات جدید اعمال می‌شود.",
+			subagentModelSelectionAllowed: "مدل‌هایی که عامل‌ها می‌توانند انتخاب کنند",
+			subagentModelSelectionLoading: "در حال بارگذاری مدل‌ها…",
+			subagentModelSelectionLoadFailed: "بارگذاری مدل‌ها ممکن نشد.",
+			subagentModelSelectionRetry: "تلاش دوباره",
+			subagentModelSelectionPartial: "برخی ارائه‌دهنده‌های مدل بارگذاری نشدند؛ انتخاب‌های ذخیره‌شده همچنان قابل حذف‌اند.",
+			subagentModelSelectionUnavailable: "در حال حاضر در دسترس نیست",
+			subagentModelSelectionUnavailableGroup: "ذخیره شده اما در حال حاضر در دسترس نیست",
+			subagentModelSelectionEmpty: "در حال حاضر هیچ ارائه‌دهندهٔ مدلی، مدلی را اعلام نمی‌کند.",
+			subagentModelSelectionRequired: "پیش از ذخیره حداقل یک مدل انتخاب کنید.",
+			subagentModelSelectionConflict: "تنظیمات جای دیگر تغییر کرده‌اند. پیش‌نویس را کنار بگذارید و دوباره تلاش کنید.",
+			subagentModelSelectionOff: "زیرعامل‌ها از پیش‌فرض‌های پیکربندی‌شده استفاده می‌کنند یا مدل عامل والد را به ارث می‌برند. انتخاب‌های ذخیره‌شدهٔ مدل حفظ می‌شوند."
 		};
 		
 		/**

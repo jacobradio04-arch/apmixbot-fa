@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let _apmixbot_cordis = require("@apmixbot/cordis");
 		let _apmixbot_dsh_client_store = require("@apmixbot/dsh-client-store");
 		let react_jsx_runtime = require("react/jsx-runtime");
@@ -99,7 +99,7 @@ window.__ModuleLoader__.load({
 			* @param fragment - the text following every fragment appended before.
 			*/
 			append(fragment) {
-				if (this.sealed) throw new Error("PartialArguments: cannot append to a sealed view");
+				if (this.sealed) throw new Error("PartialArguments: نمی‌توان به نمای مهرشده افزود");
 				if (fragment.length === 0) return;
 				this.chunks.push(fragment);
 				this.#size += fragment.length;
@@ -1865,15 +1865,15 @@ window.__ModuleLoader__.load({
 		
 		/** English dictionary. */
 		const en = {
-			"command": "Commands",
-			"skill": "Skills",
-			"subagent": "Subagents",
+			"command": "دستورها",
+			"skill": "مهارت‌ها",
+			"subagent": "زیرعامل‌ها",
 			"loading": "Loading…",
-			"drill.aria": "Browse folder",
-			"drill.hint": "Browse folder",
+			"drill.aria": "مرور پوشه",
+			"drill.hint": "مرور پوشه",
 			"drill.key": "Tab",
-			"crumbs.aria": "Folder navigation",
-			"suggestions.aria": "Trigger suggestions"
+			"crumbs.aria": "ناوبری پوشه‌ها",
+			"suggestions.aria": "پیشنهادهای محرک"
 		};
 		//#endregion
 		//#region lib/types/client/index.js

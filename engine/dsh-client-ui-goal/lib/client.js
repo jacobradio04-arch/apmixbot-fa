@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
@@ -523,18 +523,18 @@ window.__ModuleLoader__.load({
 		
 		/** English dictionary. */
 		const en = {
-			"phase.active": "Ongoing Goal",
-			"phase.active.disarmed": "Inactive Goal",
-			"phase.paused": "Paused Goal",
-			"phase.blocked": "Blocked Goal",
-			"objective.aria": "Goal objective",
-			"commandInput.aria": "Command input",
-			"action.save": "Save goal",
-			"action.cancel": "Cancel edit",
-			"action.pause": "Pause goal",
-			"action.resume": "Resume goal",
-			"action.edit": "Edit goal",
-			"action.clear": "Clear goal"
+			"phase.active": "هدف در جریان",
+			"phase.active.disarmed": "هدف غیرفعال",
+			"phase.paused": "هدف موقتاً متوقف‌شده",
+			"phase.blocked": "هدف مسدودشده",
+			"objective.aria": "هدف‌گذاری هدف",
+			"commandInput.aria": "ورودی دستور",
+			"action.save": "ذخیرهٔ هدف",
+			"action.cancel": "لغو ویرایش",
+			"action.pause": "توقف موقت هدف",
+			"action.resume": "ازسرگیری هدف",
+			"action.edit": "ویرایش هدف",
+			"action.clear": "پاک کردن هدف"
 		};
 		//#endregion
 		//#region lib/types/client/index.js

@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
@@ -404,7 +404,7 @@ window.__ModuleLoader__.load({
 					if (target === void 0) {
 						yield {
 							ok: false,
-							error: new RemoteError("plan/invalid-address", "Invalid plan resource address.", {})
+							error: new RemoteError("plan/invalid-address", "نشانی منبع برنامه نامعتبر است.", {})
 						};
 						return;
 					}
@@ -416,7 +416,7 @@ window.__ModuleLoader__.load({
 							break;
 						}
 						if (aborted()) return;
-						if (snapshot === void 0) throw new RemoteError("plan/unavailable", "Session history ended before the plan could be read.", {});
+						if (snapshot === void 0) throw new RemoteError("plan/unavailable", "تاریخچهٔ جلسه پیش از خواندن برنامه به پایان رسید.", {});
 						let page = {
 							records: snapshot.records,
 							hasMore: snapshot.hasMore
@@ -448,7 +448,7 @@ window.__ModuleLoader__.load({
 						}
 						yield {
 							ok: false,
-							error: new RemoteError("plan/not-found", "The submitted plan was not found in this Session.", {})
+							error: new RemoteError("plan/not-found", "برنامهٔ ارسال‌شده در این جلسه پیدا نشد.", {})
 						};
 					} catch (error) {
 						if (!aborted()) yield {
@@ -560,23 +560,23 @@ window.__ModuleLoader__.load({
 		
 		/** English dictionary. */
 		const en = {
-			"chip.label": "Plan",
-			"preview.title": "Plan",
-			"preview.document": "Plan · Markdown",
-			"preview.action": "Open",
-			"preview.open": "Open plan in sidebar",
-			"preview.full": "View full plan",
-			"preview.openNamed": "Open plan: {title}",
-			"preview.loading": "Loading plan…",
-			"preview.failed": "Could not load plan",
-			"preview.invalidAddress": "Invalid plan address",
-			"preview.historyUnavailable": "Session history is unavailable",
-			"preview.notFound": "This plan was not found",
-			"preview.unavailable": "Plan preview is unavailable",
-			"preview.expired": "This temporary plan preview has expired. Reopen it from the pending review card.",
-			"chip.on.aria": "Plan mode on, press to turn off",
-			"chip.on.title": "Plan mode on — click to turn off (/plan off)",
-			"chip.exitFailed": "Failed to exit plan mode"
+			"chip.label": "برنامه",
+			"preview.title": "برنامه",
+			"preview.document": "برنامه · Markdown",
+			"preview.action": "بازکردن",
+			"preview.open": "بازکردن برنامه در نوار کناری",
+			"preview.full": "مشاهدهٔ برنامهٔ کامل",
+			"preview.openNamed": "بازکردن برنامه: {title}",
+			"preview.loading": "در حال بارگذاری برنامه…",
+			"preview.failed": "بارگذاری برنامه ممکن نشد",
+			"preview.invalidAddress": "نشانی برنامه نامعتبر است",
+			"preview.historyUnavailable": "تاریخچهٔ جلسه در دسترس نیست",
+			"preview.notFound": "این برنامه پیدا نشد",
+			"preview.unavailable": "پیش‌نمایش برنامه در دسترس نیست",
+			"preview.expired": "این پیش‌نمایش موقت برنامه منقضی شده است. آن را از کارت بازبینی در انتظار دوباره باز کنید.",
+			"chip.on.aria": "حالت برنامه روشن است، برای خاموش‌کردن فشار دهید",
+			"chip.on.title": "حالت برنامه روشن است — برای خاموش‌کردن کلیک کنید (/plan off)",
+			"chip.exitFailed": "خروج از حالت برنامه ناموفق بود"
 		};
 		//#endregion
 		//#region lib/types/client/index.js
@@ -683,7 +683,7 @@ window.__ModuleLoader__.load({
 				inject: (sessionId) => ({ exitPlanMode: async () => {
 					const result = await ctx.remote.commands.execute(sessionId, "/plan off", []);
 					if (!result.ok) return `${result.error.message} (${result.error.code})`;
-					if (result.value === void 0) return "unknown command: /plan off";
+					if (result.value === void 0) return "دستور ناشناخته: /plan off";
 					return null;
 				} })
 			}, PlanChip));

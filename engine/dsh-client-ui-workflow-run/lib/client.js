@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
@@ -154,7 +154,7 @@ window.__ModuleLoader__.load({
 		function preventPendingHeaderFocus(event) {
 			const header = event.currentTarget.querySelector("[data-disclosure-row]");
 			/* v8 ignore next -- DisclosureRow always renders its header before the content. */
-			if (header === null) throw new Error("Missing disclosure header");
+			if (header === null) throw new Error("سربرگ افشاگریافتته است");
 			if (header.contains(event.target)) event.preventDefault();
 		}
 		function phaseStatusSummary(members, t) {
@@ -457,23 +457,23 @@ window.__ModuleLoader__.load({
 		/** English dictionary (same key set). */
 		const en = {
 			"run.title": "{name}",
-			"run.members.one": "{count} member",
-			"run.members.other": "{count} members",
-			"run.empty": "No members started",
-			"phase.unassigned": "Unphased",
-			"phase.empty": "Empty phase name",
-			"statusCount.running": "Running {count}",
-			"statusCount.completed": "Completed {count}",
-			"statusCount.failed": "Failed {count}",
-			"statusCount.cancelled": "Cancelled {count}",
-			"statusCount.interrupted": "Interrupted {count}",
-			"member.empty": "Empty member name",
-			"member.open": "Open {name}",
-			"status.running": "Running",
-			"status.completed": "Completed",
-			"status.failed": "Failed",
-			"status.cancelled": "Cancelled",
-			"status.interrupted": "Interrupted"
+			"run.members.one": "{count} عضو",
+			"run.members.other": "{count} عضو",
+			"run.empty": "هیچ عضوی آغاز نشده است",
+			"phase.unassigned": "بی‌فاز",
+			"phase.empty": "نام مرحله خالی است",
+			"statusCount.running": "{count} مورد در حال اجرا",
+			"statusCount.completed": "{count} مورد کامل شد",
+			"statusCount.failed": "{count} مورد ناموفق",
+			"statusCount.cancelled": "{count} مورد لغو شد",
+			"statusCount.interrupted": "{count} مورد قطع شد",
+			"member.empty": "نام عضو خالی است",
+			"member.open": "بازکردن {name}",
+			"status.running": "در حال اجرا",
+			"status.completed": "کامل شد",
+			"status.failed": "ناموفق",
+			"status.cancelled": "لغو شد",
+			"status.interrupted": "قطع شد"
 		};
 		//#endregion
 		//#region lib/types/client/workflow-definition.js

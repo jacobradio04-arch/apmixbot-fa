@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
 		let react = require("react");
@@ -1462,31 +1462,31 @@ window.__ModuleLoader__.load({
 		
 		/** English dictionary. */
 		const en = {
-			"appearance.title": "Appearance",
-			"appearance.light": "Light",
-			"appearance.dark": "Dark",
-			"appearance.system": "System",
-			"fontSize.text.title": "Font size",
-			"fontSize.text.description": "Only affects conversation content",
-			"fontSize.text.increase": "Increase font size",
-			"fontSize.text.decrease": "Decrease font size",
-			"fontSize.code.title": "Code font size",
-			"fontSize.code.description": "Used for code blocks, inline code, and tool output",
-			"fontSize.code.increase": "Increase code font size",
-			"fontSize.code.decrease": "Decrease code font size",
-			"fontSize.terminal.title": "Terminal font size",
-			"fontSize.terminal.description": "Used for the sidebar terminal",
-			"fontSize.terminal.increase": "Increase terminal font size",
-			"fontSize.terminal.decrease": "Decrease terminal font size",
+			"appearance.title": "ظاهر",
+			"appearance.light": "روشن",
+			"appearance.dark": "تیره",
+			"appearance.system": "سیستم",
+			"fontSize.text.title": "اندازهٔ قلم",
+			"fontSize.text.description": "فقط روی محتوای گفت‌وگو اثر می‌گذارد",
+			"fontSize.text.increase": "بزرگ‌کردن اندازهٔ قلم",
+			"fontSize.text.decrease": "کوچک‌کردن اندازهٔ قلم",
+			"fontSize.code.title": "اندازهٔ قلم کد",
+			"fontSize.code.description": "برای بلوک‌های کد، کد درون‌خطی و خروجی ابزار",
+			"fontSize.code.increase": "بزرگ‌کردن قلم کد",
+			"fontSize.code.decrease": "کوچک‌کردن قلم کد",
+			"fontSize.terminal.title": "اندازهٔ قلم ترمینال",
+			"fontSize.terminal.description": "برای ترمینال نوار کناری",
+			"fontSize.terminal.increase": "بزرگ‌کردن قلم ترمینال",
+			"fontSize.terminal.decrease": "کوچک‌کردن قلم ترمینال",
 			"fontSize.unit": "px",
-			"fontFamily.text.title": "Text font",
-			"fontFamily.text.description": "Used for the interface and conversation text. Separate fonts with commas; leave empty for the default",
-			"fontFamily.code.title": "Code font",
-			"fontFamily.code.description": "Used for code blocks, inline code, and tool output. Separate fonts with commas; leave empty for the default",
-			"fontFamily.terminal.title": "Terminal font",
-			"fontFamily.terminal.description": "Used for the sidebar terminal. Separate fonts with commas; leave empty for the default",
-			"fontFamily.placeholder": "Default",
-			"fontSize.more": "More font settings"
+			"fontFamily.text.title": "قلم متن",
+			"fontFamily.text.description": "برای متن رابط و گفت‌وگو. قلم‌ها را با ویرگول جدا کنید؛ برای پیش‌فرض خالی بگذارید",
+			"fontFamily.code.title": "قلم کد",
+			"fontFamily.code.description": "برای بلوک‌های کد، کد درون‌خطی و خروجی ابزار. قلم‌ها را با ویرگول جدا کنید؛ برای پیش‌فرض خالی بگذارید",
+			"fontFamily.terminal.title": "قلم ترمینال",
+			"fontFamily.terminal.description": "برای ترمینال نوار کناری. قلم‌ها را با ویرگول جدا کنید؛ برای پیش‌فرض خالی بگذارید",
+			"fontFamily.placeholder": "پیش‌فرض",
+			"fontSize.more": "تنظیمات قلم بیشتر"
 		};
 		//#endregion
 		//#region lib/types/client/index.js
@@ -1504,99 +1504,99 @@ window.__ModuleLoader__.load({
 		const BUILTIN_INSPECT_TOKENS = Object.freeze([
 			{
 				name: "--dsw-alias-bg-base",
-				description: "Application base background.",
-				valueType: "CSS color",
+				description: "پس‌زمینهٔ پایهٔ برنامه.",
+				valueType: "رنگ CSS",
 				requiresLightAndDark: true,
 				cssVariable: "--dsw-alias-bg-base"
 			},
 			{
 				name: "--dsw-alias-bg-layer-1",
-				description: "Primary raised surface background.",
-				valueType: "CSS color",
+				description: "پس‌زمینهٔ سطح برجستهٔ اصلی.",
+				valueType: "رنگ CSS",
 				requiresLightAndDark: true,
 				cssVariable: "--dsw-alias-bg-layer-1"
 			},
 			{
 				name: "--dsw-alias-bg-layer-2",
-				description: "Secondary nested surface background.",
-				valueType: "CSS color",
+				description: "پس‌زمینهٔ سطح تو‌در‌تو ثانویه.",
+				valueType: "رنگ CSS",
 				requiresLightAndDark: true,
 				cssVariable: "--dsw-alias-bg-layer-2"
 			},
 			{
 				name: "--dsw-alias-bg-overlay",
-				description: "Overlay and popover background.",
-				valueType: "CSS color",
+				description: "پس‌زمینهٔ پوشش و پاپ‌آور.",
+				valueType: "رنگ CSS",
 				requiresLightAndDark: true,
 				cssVariable: "--dsw-alias-bg-overlay"
 			},
 			{
 				name: "--dsw-alias-border-l1",
-				description: "Primary subtle border.",
-				valueType: "CSS color",
+				description: "حاشیهٔ ملایم اصلی.",
+				valueType: "رنگ CSS",
 				requiresLightAndDark: true,
 				cssVariable: "--dsw-alias-border-l1"
 			},
 			{
 				name: "--dsw-alias-border-l2",
-				description: "Secondary stronger border.",
-				valueType: "CSS color",
+				description: "حاشیهٔ پررنگ‌تر ثانویه.",
+				valueType: "رنگ CSS",
 				requiresLightAndDark: true,
 				cssVariable: "--dsw-alias-border-l2"
 			},
 			{
 				name: "--dsw-alias-brand-primary",
-				description: "Primary brand accent.",
-				valueType: "CSS color",
+				description: "رنگ تأکیدی اصلی برند.",
+				valueType: "رنگ CSS",
 				requiresLightAndDark: true,
 				cssVariable: "--dsw-alias-brand-primary"
 			},
 			{
 				name: "--dsw-alias-label-primary",
-				description: "Primary text color.",
-				valueType: "CSS color",
+				description: "رنگ اصلی متن.",
+				valueType: "رنگ CSS",
 				requiresLightAndDark: true,
 				cssVariable: "--dsw-alias-label-primary"
 			},
 			{
 				name: "--dsw-alias-label-secondary",
-				description: "Secondary text color.",
-				valueType: "CSS color",
+				description: "رنگ متن ثانویه.",
+				valueType: "رنگ CSS",
 				requiresLightAndDark: true,
 				cssVariable: "--dsw-alias-label-secondary"
 			},
 			{
 				name: "--dsw-alias-state-error-primary",
-				description: "Primary error state color.",
-				valueType: "CSS color",
+				description: "رنگ اصلی حالت خطا.",
+				valueType: "رنگ CSS",
 				requiresLightAndDark: true,
 				cssVariable: "--dsw-alias-state-error-primary"
 			},
 			{
 				name: "--dsw-alias-state-idle-primary",
-				description: "Primary inactive state color.",
-				valueType: "CSS color",
+				description: "رنگ اصلی حالت غیرفعال.",
+				valueType: "رنگ CSS",
 				requiresLightAndDark: true,
 				cssVariable: "--dsw-alias-state-idle-primary"
 			},
 			{
 				name: "--dsw-alias-state-success-primary",
-				description: "Primary success state color.",
-				valueType: "CSS color",
+				description: "رنگ اصلی حالت موفقیت.",
+				valueType: "رنگ CSS",
 				requiresLightAndDark: true,
 				cssVariable: "--dsw-alias-state-success-primary"
 			},
 			{
 				name: "--dsw-alias-state-warn-primary",
-				description: "Primary warning state color.",
-				valueType: "CSS color",
+				description: "رنگ اصلی حالت هشدار.",
+				valueType: "رنگ CSS",
 				requiresLightAndDark: true,
 				cssVariable: "--dsw-alias-state-warn-primary"
 			},
 			{
 				name: "--dsw-specific-sidebar-fill",
-				description: "Sidebar column and title-row background.",
-				valueType: "CSS color",
+				description: "پس‌زمینهٔ ستون نوار کناری و ردیف عنوان.",
+				valueType: "رنگ CSS",
 				requiresLightAndDark: true,
 				cssVariable: "--dsw-specific-sidebar-fill"
 			}
@@ -1917,8 +1917,8 @@ window.__ModuleLoader__.load({
 		function dynamicToken(name) {
 			return {
 				name,
-				description: "Theme token registered by the current Client composition.",
-				valueType: "CSS value",
+				description: "توکن تم ثبت‌شده توسط ترکیب فعلی کلاینت.",
+				valueType: "مقدار CSS",
 				requiresLightAndDark: true,
 				...name.startsWith("--") ? { cssVariable: name } : {}
 			};

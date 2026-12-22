@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		const prefixed = (literal, shape, run, min, max = 0) => ({
@@ -657,8 +657,8 @@ window.__ModuleLoader__.load({
 		
 		/** English dictionary. */
 		const en = {
-			"secret.reveal": "Show secret",
-			"secret.hide": "Hide secret"
+			"secret.reveal": "نمایش رمز",
+			"secret.hide": "پنهان‌کردن رمز"
 		};
 		//#endregion
 		//#region lib/types/client/index.js

@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let _apmixbot_cordis = require("@apmixbot/cordis");
 		let _apmixbot_dsh_client_store = require("@apmixbot/dsh-client-store");
 		//#region ../../../vendor/cosmokit/lib/index.js
@@ -1057,7 +1057,7 @@ window.__ModuleLoader__.load({
 			* @returns settlement after Host acceptance; rejects after a refused write recovers.
 			*/
 			async setEnabled(enabled) {
-				if (!await this.scope.set("enabled", enabled)) throw new Error("Developer tools preference was not saved");
+				if (!await this.scope.set("enabled", enabled)) throw new Error("تنظیم ابزارهای توسعه‌دهنده ذخیره نشد");
 			}
 		};
 		//#endregion

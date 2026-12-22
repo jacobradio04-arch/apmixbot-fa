@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let _apmixbot_dsh_client_store = require("@apmixbot/dsh-client-store");
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
@@ -400,7 +400,7 @@ window.__ModuleLoader__.load({
 				}, "pending question settlement failed");
 				const rpc = this.#rpc;
 				if (this.#state === "continued" && rpc !== void 0) return rpc.answer(answer).then((accepted) => {
-					if (!accepted) throw new Error("this question is no longer answerable");
+					if (!accepted) throw new Error("دیگر نمی‌توان به این سؤال پاسخ داد");
 				});
 				return Promise.reject(/* @__PURE__ */ new Error("no channel accepts an answer yet"));
 			}
@@ -1562,37 +1562,37 @@ window.__ModuleLoader__.load({
 		
 		/** English dictionary. */
 		const en = {
-			"error.incomplete": "Please complete this question first.",
-			"error.unanswered": "Please select an option or enter a custom answer.",
-			"error.unavailable": "Cannot submit right now; try again in a moment.",
-			"error.resubmit": "The answer did not arrive before work continued; submit it again.",
-			"status.sent": "Reply sent; the panel could not close.",
-			"wait.takeTime": "Take time",
-			"wait.countdown": "Continuing in {seconds}s",
-			"wait.paused": "Paused · {seconds}s remaining",
-			"wait.held": "Waiting until you answer",
-			"wait.continued": "Work continued — you can still answer",
-			"review.status": "Answered",
-			"review.skipped": "This question was skipped.",
-			"reply.label": "Reply to earlier pending questions",
-			"reply.open": "Open question details",
-			"reply.close": "Close question details",
-			"reply.answerLabel": "Answer: ",
-			"reply.skipped": "Skipped",
-			"nav.prev": "Previous question",
-			"nav.next": "Next question",
-			"nav.minimize": "Collapse the question card",
-			"nav.maximize": "Expand the question card",
-			"nav.cancel": "Dismiss all questions",
-			"nav.close": "Close the panel — reopen it from the tool call",
-			"option.recommended": "Recommended",
-			"custom.placeholder": "Type your answer",
-			"action.skip": "Skip",
-			"action.next": "Next",
-			"plan.header": "Plan review",
-			"plan.approve": "Approve",
-			"plan.decline": "Refuse",
-			"plan.discuss": "Request changes"
+			"error.incomplete": "لطفاً ابتدا این سؤال را کامل کنید.",
+			"error.unanswered": "لطفاً یک گزینه انتخاب کنید یا پاسخ دلخواه وارد کنید.",
+			"error.unavailable": "اکنون نمی‌توان ارسال کرد؛ لحظه‌ای دیگر دوباره تلاش کنید.",
+			"error.resubmit": "پاسخ پیش از ادامهٔ کار نرسید؛ دوباره ارسالش کنید.",
+			"status.sent": "پاسخ ارسال شد؛ پنل نتوانست بسته شود.",
+			"wait.takeTime": "زمان بگذار",
+			"wait.countdown": "ادامه در {seconds} ثانیه",
+			"wait.paused": "موقتاً متوقف · {seconds} ثانیه باقی‌مانده",
+			"wait.held": "منتظر پاسخ شما",
+			"wait.continued": "کار ادامه یافت — همچنان می‌توانید پاسخ دهید",
+			"review.status": "پاسخ داده شد",
+			"review.skipped": "این سؤال رد شد.",
+			"reply.label": "پاسخ به سؤال‌های در انتظار قبلی",
+			"reply.open": "بازکردن جزئیات سؤال",
+			"reply.close": "بستن جزئیات سؤال",
+			"reply.answerLabel": "پاسخ: ",
+			"reply.skipped": "ردشده",
+			"nav.prev": "سؤال قبلی",
+			"nav.next": "سؤال بعدی",
+			"nav.minimize": "جمع‌کردن کارت سؤال",
+			"nav.maximize": "بازکردن کارت سؤال",
+			"nav.cancel": "رد کردن همهٔ سؤال‌ها",
+			"nav.close": "بستن پنل — از طریق فراخوانی ابزار دوباره بازش کنید",
+			"option.recommended": "پیشنهادی",
+			"custom.placeholder": "پاسخ خود را بنویسید",
+			"action.skip": "رد کردن",
+			"action.next": "بعدی",
+			"plan.header": "بازبینی برنامه",
+			"plan.approve": "تأیید",
+			"plan.decline": "امتناع",
+			"plan.discuss": "درخواست تغییرات"
 		};
 		//#endregion
 		//#region lib/types/client/index.js
@@ -1761,7 +1761,7 @@ window.__ModuleLoader__.load({
 				card.pending.attachWaterfall(waterfall.channel);
 				if (iterator !== void 0) claimEnded = (async () => {
 					await iterator.next();
-					throw new Error("the foreground question wait ended");
+					throw new Error("انتظار سؤال پیش‌زمینه پایان یافت");
 				})();
 				try {
 					return await (claimEnded === void 0 ? waterfall.result : Promise.race([waterfall.result, claimEnded]));

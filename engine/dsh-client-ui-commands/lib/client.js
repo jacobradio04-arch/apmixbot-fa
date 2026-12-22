@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let _apmixbot_cordis = require("@apmixbot/cordis");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
 		let _apmixbot_dsh_client_store = require("@apmixbot/dsh-client-store");
@@ -99,7 +99,7 @@ window.__ModuleLoader__.load({
 			* @param fragment - the text following every fragment appended before.
 			*/
 			append(fragment) {
-				if (this.sealed) throw new Error("PartialArguments: cannot append to a sealed view");
+				if (this.sealed) throw new Error("PartialArguments: نمی‌توان به نمای مهرشده افزود");
 				if (fragment.length === 0) return;
 				this.chunks.push(fragment);
 				this.#size += fragment.length;
@@ -715,34 +715,34 @@ window.__ModuleLoader__.load({
 		*/
 		/** English dictionary. */
 		const en = {
-			"section.add": "Add",
-			"section.commands": "Commands",
-			"label.goal": "Goal",
-			"label.plan": "Plan",
-			"label.feedback": "Feedback",
-			"label.compact": "Compact",
-			"label.permission": "Permission",
-			"label.export": "Export",
-			"description.goal": "Set or view the goal for a long-running task",
-			"description.plan": "Enter or leave plan mode",
-			"description.feedback": "Record feedback about this session",
-			"description.compact": "Compact older conversation history",
-			"description.permission": "Switch the permission preset (sandbox mode + approval policy)",
-			"description.export": "Download this Session log as a ZIP archive",
-			"token.goal": "goal",
-			"token.plan": "plan",
-			"token.feedback": "feedback",
-			"token.compact": "compact",
-			"token.permission": "permission",
-			"token.export": "export",
+			"section.add": "افزودن",
+			"section.commands": "دستورها",
+			"label.goal": "هدف",
+			"label.plan": "برنامه",
+			"label.feedback": "بازخورد",
+			"label.compact": "فشرده‌سازی",
+			"label.permission": "مجوز",
+			"label.export": "برون‌بری",
+			"description.goal": "تنظیم یا مشاهدهٔ هدف برای یک وظیفهٔ طولانی",
+			"description.plan": "ورود یا خروج از حالت برنامه",
+			"description.feedback": "ثبت بازخورد دربارهٔ این جلسه",
+			"description.compact": "فشرده‌سازی تاریخچهٔ قدیمی‌تر گفت‌وگو",
+			"description.permission": "تغییر پیش‌تنظیم مجوز (حالت سندباکس + سیاست تأیید)",
+			"description.export": "دانلود گزارش این جلسه به‌صورت بایگانی ZIP",
+			"token.goal": "هدف",
+			"token.plan": "برنامه",
+			"token.feedback": "بازخورد",
+			"token.compact": "فشرده",
+			"token.permission": "مجوز",
+			"token.export": "برون‌بری",
 			"search.placeholder": "Search…",
-			"search.aria": "Filter options",
-			"status.loading": "Loading options…",
+			"search.aria": "پالایش گزینه‌ها",
+			"status.loading": "در حال بارگذاری گزینه‌ها…",
 			"status.applying": "Applying…",
-			"status.empty": "No options",
-			"overlay.aria": "/{command} options",
-			"listbox.aria": "/{command} matches",
-			"notice.attachmentsUnsupported": "/{command} does not accept attachments; remove them first"
+			"status.empty": "گزینه‌ای نیست",
+			"overlay.aria": "/{command} گزینه‌ها",
+			"listbox.aria": "/{command} مطابقت دارد",
+			"notice.attachmentsUnsupported": "/{command} پیوست نمی‌پذیرد؛ ابتدا آن‌ها را حذف کنید"
 		};
 		//#endregion
 		//#region lib/types/client/resolution.js

@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		//#region \0rolldown/runtime.js
 		var __create = Object.create;
 		var __defProp = Object.defineProperty;
@@ -690,7 +690,7 @@ window.__ModuleLoader__.load({
 		function validateReferences(value) {
 			const { layout, minted } = value;
 			const reject = () => {
-				throw new Error("Invalid saved sidebar layout references");
+				throw new Error("ارجاع‌های چیدمان ذخیره‌شدهٔ نوار کناری نامعتبر است");
 			};
 			const visited = /* @__PURE__ */ new Set();
 			const usedTabs = /* @__PURE__ */ new Set();
@@ -766,7 +766,7 @@ window.__ModuleLoader__.load({
 			try {
 				localStorage.setItem(`${sidebarPersistence}.${sessionId}`, JSON.stringify(saved));
 			} catch (error) {
-				console.error("Sidebar layout persistence failed:", error);
+				console.error("ذخیرهٔ چیدمان نوار کناری ناموفق بود:", error);
 			}
 		}
 		/**
@@ -1637,7 +1637,7 @@ window.__ModuleLoader__.load({
 				this.onTabRelease = onTabRelease;
 				this.reference = sessions.retain(sessionId, { source: "sidebarView" });
 				this.reference.ready.catch((error) => {
-					console.error("Sidebar Session opening failed:", error);
+					console.error("باز شدن جلسهٔ نوار کناری ناموفق بود:", error);
 				});
 			}
 			/** Whether an initialized retained body still needs this view. */
@@ -1733,7 +1733,7 @@ window.__ModuleLoader__.load({
 				const view = this.viewsByReference.get(reference);
 				if (view === void 0) {
 					if (this.closed) return () => {};
-					throw new Error("Sidebar Session view reference is no longer owned");
+					throw new Error("ارجاع نمای جلسهٔ نوار کناری دیگر مالکیت ندارد");
 				}
 				return view.mount();
 			}
@@ -3224,7 +3224,7 @@ window.__ModuleLoader__.load({
 			* @return {Object}
 			*/
 			const parse = (input, options) => {
-				if (typeof input !== "string") throw new TypeError("Expected a string");
+				if (typeof input !== "string") throw new TypeError("رشته انتظار می‌رفت");
 				input = REPLACEMENTS[input] || input;
 				const opts = { ...options };
 				const max = typeof opts.maxLength === "number" ? Math.min(MAX_LENGTH, opts.maxLength) : MAX_LENGTH;
@@ -4191,7 +4191,7 @@ window.__ModuleLoader__.load({
 			* @api public
 			*/
 			picomatch.test = (input, regex, options, { glob, posix } = {}) => {
-				if (typeof input !== "string") throw new TypeError("Expected input to be a string");
+				if (typeof input !== "string") throw new TypeError("ورودی باید رشته باشد");
 				if (input === "") return {
 					isMatch: false,
 					output: ""
@@ -4341,7 +4341,7 @@ window.__ModuleLoader__.load({
 			* @api public
 			*/
 			picomatch.makeRe = (input, options = {}, returnOutput = false, returnState = false) => {
-				if (!input || typeof input !== "string") throw new TypeError("Expected a non-empty string");
+				if (!input || typeof input !== "string") throw new TypeError("رشتهٔ غیرخالی انتظار می‌رفت");
 				let parsed = {
 					negated: false,
 					fastpaths: true
@@ -4635,40 +4635,40 @@ window.__ModuleLoader__.load({
 		*/
 		
 		const en = {
-			"command.close": "Close current page or window",
-			"command.refresh": "Refresh current page",
-			"command.noRefresh": "This page cannot be refreshed",
-			"command.toggle": "Toggle right sidebar",
-			"command.fullscreen": "Toggle panel fullscreen",
-			"command.noSession": "Select a session first",
-			"command.noFocus": "Focus a right sidebar pane first",
-			"command.stale": "The page changed; focus it again",
-			"command.collapsed": "Expand the right sidebar first",
-			"command.float": "This action is unavailable in a floating panel",
-			"command.empty": "Open a page first",
-			"command.budget": "Two panes is the limit",
-			"command.width": "Not enough width to split, widen the sidebar",
-			"chrome.expand": "Open sidebar",
-			"chrome.expandAria": "Open right sidebar",
-			"chrome.collapse": "Collapse sidebar",
-			"chrome.collapseAria": "Collapse right sidebar",
-			"chrome.toFullscreen": "Fullscreen",
-			"chrome.exitFullscreen": "Exit fullscreen",
-			"dock.emptyPane": "Empty pane",
-			"dock.splitPane": "Split",
-			"dock.splitPaneDisabled": "Two panes is the limit",
-			"dock.splitPaneNarrow": "Not enough width to split, widen the sidebar",
-			"dock.closeTab": "Close",
-			"dock.addTab": "New tab",
-			"dock.dockFloat": "Send back to the sidebar",
-			"dock.closeFloat": "Close",
-			"dock.drop.center": "Move here",
-			"dock.drop.left": "Add left split",
-			"dock.drop.right": "Add right split",
-			"dock.drop.top": "Add top split",
-			"dock.drop.bottom": "Add bottom split",
-			"tab.guide.title": "Start",
-			"tab.unavailable": "Nothing here can view this kind of content yet."
+			"command.close": "بستن صفحه یا پنجرهٔ فعلی",
+			"command.refresh": "به‌روزرسانی صفحهٔ فعلی",
+			"command.noRefresh": "این صفحه قابل به‌روزرسانی نیست",
+			"command.toggle": "باز و بسته‌کردن نوار کناری راست",
+			"command.fullscreen": "تمام‌صفحه‌کردن پنل",
+			"command.noSession": "ابتدا یک جلسه انتخاب کنید",
+			"command.noFocus": "ابتدا یکی از پنجره‌های نوار کناری راست را متمرکز کنید",
+			"command.stale": "صفحه تغییر کرد؛ دوباره متمرکزش کنید",
+			"command.collapsed": "ابتدا نوار کناری راست را باز کنید",
+			"command.float": "این اقدام در پنل شناور در دسترس نیست",
+			"command.empty": "ابتدا یک صفحه باز کنید",
+			"command.budget": "حد، دو پنجره است",
+			"command.width": "عرض برای تقسیم کافی نیست؛ نوار کناری را پهن‌تر کنید",
+			"chrome.expand": "بازکردن نوار کناری",
+			"chrome.expandAria": "بازکردن نوار کناری راست",
+			"chrome.collapse": "جمع‌کردن نوار کناری",
+			"chrome.collapseAria": "جمع‌کردن نوار کناری راست",
+			"chrome.toFullscreen": "تمام‌صفحه",
+			"chrome.exitFullscreen": "خروج از تمام‌صفحه",
+			"dock.emptyPane": "پنجرهٔ خالی",
+			"dock.splitPane": "تقسیم",
+			"dock.splitPaneDisabled": "حد، دو پنجره است",
+			"dock.splitPaneNarrow": "عرض برای تقسیم کافی نیست؛ نوار کناری را پهن‌تر کنید",
+			"dock.closeTab": "بستن",
+			"dock.addTab": "زبانهٔ جدید",
+			"dock.dockFloat": "بازگرداندن به نوار کناری",
+			"dock.closeFloat": "بستن",
+			"dock.drop.center": "اینجا منتقل کن",
+			"dock.drop.left": "افزودن تقسیم چپ",
+			"dock.drop.right": "افزودن تقسیم راست",
+			"dock.drop.top": "افزودن تقسیم بالایی",
+			"dock.drop.bottom": "افزودن تقسیم پایینی",
+			"tab.guide.title": "شروع",
+			"tab.unavailable": "فعلاً هیچ بخشی از اینجا نمی‌تواند این نوع محتوا را نمایش دهد."
 		};
 		//#endregion
 		//#region lib/types/client/tabs/guide/definition.js
@@ -4820,7 +4820,7 @@ window.__ModuleLoader__.load({
 			}), "ui-sidebar-right: dictionaries");
 			ctx.effect(() => registerSidebarShortcuts(ctx.shortcuts, controller, t, () => {
 				ctx.shortcuts.closeWindow().catch((error) => {
-					console.error("Window close failed", error);
+					console.error("بستن پنجره ناموفق بود", error);
 				});
 			}), "ui-sidebar-right: shortcuts");
 			if (typeof document !== "undefined") ctx.effect(() => observeSidebarFocus(document), "ui-sidebar-right: focus");
@@ -4913,7 +4913,7 @@ window.__ModuleLoader__.load({
 								try {
 									controller.closeIn(sessionId, tabId);
 								} catch (error) {
-									console.error("Sidebar tab close failed:", error);
+									console.error("بستن زبانهٔ نوار کناری ناموفق بود:", error);
 								}
 							},
 							keyedHooks: { tabNavigation: (key) => controller.tabDomain.occurrence(sessionId, { id: key }).navigation },

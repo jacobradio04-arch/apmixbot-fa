@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let _apmixbot_dsh_client_store = require("@apmixbot/dsh-client-store");
 		let _apmixbot_dsh_client_ui_slots = require("@apmixbot/dsh-client-ui-slots");
 		let react_jsx_runtime = require("react/jsx-runtime");
@@ -415,11 +415,11 @@ window.__ModuleLoader__.load({
 		
 		/** English dictionary. */
 		const en = {
-			"session.new": "New Session",
-			"session.new.label": "New session",
-			"toggle.open": "Open sidebar",
-			"toggle.collapse": "Collapse sidebar",
-			"panels.label": "Global panels"
+			"session.new": "جلسهٔ جدید",
+			"session.new.label": "جلسهٔ جدید",
+			"toggle.open": "بازکردن نوار کناری",
+			"toggle.collapse": "جمع‌کردن نوار کناری",
+			"panels.label": "پنل‌های سراسری"
 		};
 		//#endregion
 		//#region lib/types/client/index.js

@@ -24,7 +24,7 @@ window.__ModuleLoader__.load({
 			Space: "Space",
 			Tab: "Tab",
 			Backspace: "Backspace",
-			Delete: "Delete",
+			Delete: "حذف",
 			ArrowUp: "↑",
 			ArrowDown: "↓",
 			ArrowLeft: "←",
@@ -46,7 +46,7 @@ window.__ModuleLoader__.load({
 			const codes = [binding.code, ...binding.secondCode === void 0 ? [] : [binding.secondCode]];
 			codes.sort();
 			for (const code of codes) if (!/^(Key[A-Z]|Digit[0-9]|F([1-9]|1[0-9]|2[0-4]))$/u.test(code) && !Object.hasOwn(keyNames, code)) throw new Error(`Unsupported shortcut code: ${code}`);
-			if (codes.length === 2 && codes[0] === codes[1]) throw new Error("Shortcut keys must be distinct");
+			if (codes.length === 2 && codes[0] === codes[1]) throw new Error("کلیدهای میان‌بر باید متمایز باشند");
 			const modifiers = new Set(binding.modifiers.map((value) => value === "primary" ? platform === "macos" ? "meta" : "control" : value));
 			return {
 				code: codes[0],
@@ -220,7 +220,7 @@ window.__ModuleLoader__.load({
 			* @param fragment - the text following every fragment appended before.
 			*/
 			append(fragment) {
-				if (this.sealed) throw new Error("PartialArguments: cannot append to a sealed view");
+				if (this.sealed) throw new Error("PartialArguments: نمی‌توان به نمای مهرشده افزود");
 				if (fragment.length === 0) return;
 				this.chunks.push(fragment);
 				this.#size += fragment.length;
@@ -782,7 +782,7 @@ window.__ModuleLoader__.load({
 				"alt",
 				"shift",
 				"meta"
-			].includes(modifier))) throw new Error("Invalid shortcut binding");
+			].includes(modifier))) throw new Error("اتصال میان‌بر نامعتبر است");
 			const binding = {
 				code: value.code,
 				modifiers: value.modifiers,
@@ -846,7 +846,7 @@ window.__ModuleLoader__.load({
 				"Tab",
 				"Space",
 				"Backspace",
-				"Delete",
+				"حذف",
 				"ArrowUp",
 				"ArrowDown",
 				"ArrowLeft",
@@ -1084,7 +1084,7 @@ window.__ModuleLoader__.load({
 				try {
 					this.publish(this.snapshot);
 				} catch (error) {
-					console.error("Shortcut configuration subscriber failed:", error);
+					console.error("مشترک پیکربندی میان‌برها ناموفق بود:", error);
 				}
 			}
 			async read() {
@@ -2479,7 +2479,7 @@ window.__ModuleLoader__.load({
 			constructor(ctx) {
 				const environment = detectEnvironment(document, navigator);
 				const keyboard = environment.runtime === "desktop" ? window.dshDesktop?.keyboard : void 0;
-				if (environment.runtime === "desktop" && keyboard === void 0) throw new Error("Desktop keyboard bridge unavailable");
+				if (environment.runtime === "desktop" && keyboard === void 0) throw new Error("پل صفحه‌کلید دسکتاپ در دسترس نیست");
 				super(ctx, "shortcuts");
 				this.keyboard = keyboard;
 				this.runtime = environment.runtime;
@@ -2559,7 +2559,7 @@ window.__ModuleLoader__.load({
 							}
 						});
 					} catch (error) {
-						console.error("Fixed shortcut handler failed", error);
+						console.error("کنترل‌گر میان‌بر ثابت ناموفق بود", error);
 					}
 				}
 			}
@@ -2606,7 +2606,7 @@ window.__ModuleLoader__.load({
 				try {
 					result = await this.adapter.edit(...args);
 				} catch (error) {
-					if (this.active) console.error("Shortcut preference save failed", error);
+					if (this.active) console.error("ذخیرهٔ تنظیم میان‌بر ناموفق بود", error);
 					return {
 						status: "write-failed",
 						snapshot: this.config.getSnapshot()
@@ -2616,11 +2616,11 @@ window.__ModuleLoader__.load({
 				return result;
 			}
 			async recording(active) {
-				if (this.adapter === void 0) throw new Error("Desktop shortcuts bridge unavailable");
+				if (this.adapter === void 0) throw new Error("پل میان‌برهای دسکتاپ در دسترس نیست");
 				await this.adapter.recording(active);
 			}
 			async closeWindow() {
-				if (this.keyboard === void 0) throw new Error("Desktop keyboard bridge unavailable");
+				if (this.keyboard === void 0) throw new Error("پل صفحه‌کلید دسکتاپ در دسترس نیست");
 				await this.keyboard.closeWindow(this.config.getSnapshot().revision);
 			}
 		};

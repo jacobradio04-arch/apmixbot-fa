@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		let _apmixbot_dsh_client_store = require("@apmixbot/dsh-client-store");
@@ -498,7 +498,7 @@ window.__ModuleLoader__.load({
 		/** Layout command labels. */
 		
 		/** English labels for the same layout commands. */
-		const en = { toggle: "Toggle left sidebar" };
+		const en = { toggle: "باز و بسته‌کردن نوار کناری چپ" };
 		//#endregion
 		//#region lib/types/client/theme-presenter.js
 		/** Body attribute selecting the dark base palette in the token stylesheets. */

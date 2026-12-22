@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react = require("react");
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
@@ -86,13 +86,13 @@ window.__ModuleLoader__.load({
 		* parent leg falls back to landing the target alone and upgrading in
 		* place), so stepping back keeps two panes away from the display root and
 		* navigation never flashes an intermediate frame. Selecting in the
-		* right column shifts the view one level deeper. "New folder" opens a nested
+		* right column shifts the view one level deeper. "پوشهٔ جدید" opens a nested
 		* create dialog targeting the selected folder (or the level itself) and
 		* selects the created folder. Open adopts the selected folder, falling back
 		* to the listed level. Pure consumer of the injected browse calls — the
-		* owning flow decides what "Open" means and owns the workspace-creation
+		* owning flow decides what "بازکردن" means and owns the workspace-creation
 		* error surface. Hidden entries are host-flagged and hidden by default; the
-		* footer's fixed-label "Show hidden files" toggle (aria-pressed, check when
+		* footer's fixed-label "نمایش فایل‌های پنهان" toggle (aria-pressed, check when
 		* on) reveals them (client-side only). The path editor announces itself with
 		* a pencil glyph and a bar-wide hover-lit outline, opens seeded with a
 		* trailing separator, and keeps the panes under the draft: the final segment
@@ -981,19 +981,19 @@ window.__ModuleLoader__.load({
 			ctx.effect(() => {
 				const disposers = [];
 				const dictionaries = [["en", {
-					"browser.title": "Select Workspace Directory",
-					"browser.home": "Home",
-					"browser.newFolder": "New folder",
-					"browser.folderName": "Folder name",
-					"browser.createIn": "New folder in \"{name}\"",
-					"browser.untitledFolder": "Untitled folder",
-					"browser.create": "Create",
-					"browser.cancel": "Cancel",
-					"browser.open": "Open",
-					"browser.editPath": "Edit path",
+					"browser.title": "انتخاب پوشهٔ فضای‌کاری",
+					"browser.home": "خانه",
+					"browser.newFolder": "پوشهٔ جدید",
+					"browser.folderName": "نام پوشه",
+					"browser.createIn": "پوشهٔ جدید در «{name}»",
+					"browser.untitledFolder": "پوشهٔ بی‌نام",
+					"browser.create": "ایجاد",
+					"browser.cancel": "لغو",
+					"browser.open": "بازکردن",
+					"browser.editPath": "ویرایش مسیر",
 					"browser.loading": "Loading…",
-					"browser.truncated": "Too many folders to list; only the beginning is shown.",
-					"browser.showHidden": "Show hidden files"
+					"browser.truncated": "پوشه‌ها برای فهرست‌کردن خیلی زیادند؛ فقط ابتدا نمایش داده می‌شود.",
+					"browser.showHidden": "نمایش فایل‌های پنهان"
 				}]];
 				try {
 					for (const [locale, dict] of dictionaries) disposers.push(ctx.locale.register(LOCALE_NS, locale, dict));

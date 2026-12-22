@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
@@ -1280,7 +1280,7 @@ window.__ModuleLoader__.load({
 				});
 			}
 			commandFailed(error) {
-				console.error("Desktop browser operation failed", error);
+				console.error("عملیات مرورگر دسکتاپ ناموفق بود", error);
 				this.failed();
 			}
 			dropGuest() {
@@ -1296,7 +1296,7 @@ window.__ModuleLoader__.load({
 			}
 			release(lease) {
 				const released = this.bridge.release(lease).catch((error) => {
-					console.error("Desktop browser guest release failed", error);
+					console.error("آزادسازی مهمان مرورگر دسکتاپ ناموفق بود", error);
 				}).finally(() => {
 					this.releases.delete(released);
 				});
@@ -1317,7 +1317,7 @@ window.__ModuleLoader__.load({
 			/** @param viewportId - committed content container. @returns ends attachment and releases its guest. */
 			mount(viewportId) {
 				const host = document.getElementById(viewportId);
-				if (host === null) throw new Error("Electron presentation: content container is not mounted");
+				if (host === null) throw new Error("نمایش Electron: محتوای دربرگیرنده نصب نشده است");
 				if (this.host !== void 0) this.events.unmounted();
 				this.host = host;
 				this.events.mounted();
@@ -1348,7 +1348,7 @@ window.__ModuleLoader__.load({
 			* @throws when no content container is mounted.
 			*/
 			present(element) {
-				if (this.host === void 0) throw new Error("Electron presentation: cannot attach without a content container");
+				if (this.host === void 0) throw new Error("نمایش Electron: بدون محتوای دربرگیرنده نمی‌توان پیوست کرد");
 				this.clear();
 				this.element = element;
 				this.host.append(element);
@@ -1454,32 +1454,32 @@ window.__ModuleLoader__.load({
 		
 		/** English dictionary with the same keys. */
 		const en = {
-			"type.label": "Browser",
-			"guide.title": "Browser",
-			"guide.description": "Browse web pages",
-			"shortcut.noSession": "Open a session first",
-			"address.placeholder": "Enter an HTTP(S) address",
-			"address.changed": "URL changed",
-			back: "Back",
-			forward: "Forward",
-			reload: "Reload",
-			go: "Go",
-			external: "Open in system browser",
-			"sandbox.disable": "Disable sandbox restrictions",
-			"sandbox.enable": "Restore sandbox restrictions",
-			"sandbox.warning": "Sandbox restrictions are disabled; the page can navigate the top-level app and use downloads, modal dialogs, and input locks.",
-			start: "Enter an HTTP(S) address to start browsing",
+			"type.label": "مرورگر",
+			"guide.title": "مرورگر",
+			"guide.description": "مرور صفحه‌های وب",
+			"shortcut.noSession": "ابتدا یک جلسه باز کنید",
+			"address.placeholder": "یک نشانی HTTP(S) وارد کنید",
+			"address.changed": "URL تغییر کرد",
+			back: "بازگشت",
+			forward: "جلو",
+			reload: "بارگذاری دوباره",
+			go: "برو",
+			external: "بازکردن در مرورگر سیستم",
+			"sandbox.disable": "غیرفعال‌کردن محدودیت‌های سندباکس",
+			"sandbox.enable": "بازیابی محدودیت‌های سندباکس",
+			"sandbox.warning": "محدودیت‌های سندباکس غیرفعال‌اند؛ صفحه می‌تواند برنامهٔ سطح بالا را هدایت کند و از دانلودها، گفت‌وگوهای مودال و قفل‌های ورودی استفاده کند.",
+			start: "برای شروع مرور، یک نشانی HTTP(S) وارد کنید",
 			loading: "Opening…",
-			"restore.previous": "Previously opened",
-			"restore.action": "Restore page",
-			"error.empty": "Enter an address.",
-			"error.invalid": "That address is invalid or too long.",
-			"error.protocol": "Only HTTP and HTTPS addresses are supported; use Document Preview for local files.",
-			"error.credentials": "Addresses cannot contain a username or password.",
-			"error.application-origin": "The embedded browser cannot open the ApmixBot application itself.",
-			"load.failed": "The page could not load; reload or open it in the system browser.",
-			"load.failed.detail": "Page load failed ({code}): {description}",
-			"address.unknown": "The page navigated; this carrier cannot read its new URL."
+			"restore.previous": "قبلاً باز شده",
+			"restore.action": "بازیابی صفحه",
+			"error.empty": "یک نشانی وارد کنید.",
+			"error.invalid": "این نشانی نامعتبر یا بیش از حد طولانی است.",
+			"error.protocol": "فقط نشانی‌های HTTP و HTTPS پشتیبانی می‌شوند؛ برای فایل‌های محلی از پیش‌نمایش سند استفاده کنید.",
+			"error.credentials": "نشانی‌ها نمی‌توانند شامل نام کاربری یا رمز عبور باشند.",
+			"error.application-origin": "مرورگر تعبیه‌شده نمی‌تواند خودِ برنامهٔ ApmixBot را باز کند.",
+			"load.failed": "صفحه بارگذاری نشد؛ دوباره بارگذاری کنید یا در مرورگر سیستم بازش کنید.",
+			"load.failed.detail": "بارگذاری صفحه ناموفق بود ({code}): {description}",
+			"address.unknown": "صفحه جابه‌جا شد؛ این حامل نمی‌تواند URL جدیدش را بخواند."
 		};
 		//#endregion
 		//#region lib/types/client/browser/store.js

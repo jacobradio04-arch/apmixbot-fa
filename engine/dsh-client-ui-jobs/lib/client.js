@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		let react_dom = require("react-dom");
@@ -524,46 +524,46 @@ window.__ModuleLoader__.load({
 		
 		/** English dictionary. */
 		const en = {
-			"count.live.one": "{count} background job running",
-			"count.live.other": "{count} background jobs running",
-			"count.idle.one": "{count} background job",
-			"count.idle.other": "{count} background jobs",
-			"list.aria": "Background jobs",
-			"section.live": "Running",
-			"section.settledCount": "Finished {count}",
-			"section.clear": "Clear",
-			"row.expandAria": "Show live output of {label}",
-			"row.collapseAria": "Hide live output of {label}",
-			"kill.stop": "Stop task {label}",
-			"kill.confirm": "Click again to confirm",
-			"kill.confirmAction": "Confirm stop",
-			"kill.failed": "Stop failed",
-			"status.running": "running",
-			"status.stopping": "stopping",
-			"status.completed": "completed",
+			"count.live.one": "{count} کار پس‌زمینه در حال اجرا",
+			"count.live.other": "{count} کار پس‌زمینه در حال اجرا",
+			"count.idle.one": "{count} کار پس‌زمینه",
+			"count.idle.other": "{count} کار پس‌زمینه",
+			"list.aria": "کارهای پس‌زمینه",
+			"section.live": "در حال اجرا",
+			"section.settledCount": "{count} مورد پایان یافت",
+			"section.clear": "پاک‌کردن",
+			"row.expandAria": "نمایش خروجی زندهٔ {label}",
+			"row.collapseAria": "پنهان‌کردن خروجی زندهٔ {label}",
+			"kill.stop": "توقف وظیفهٔ {label}",
+			"kill.confirm": "برای تأیید دوباره کلیک کنید",
+			"kill.confirmAction": "تأیید توقف",
+			"kill.failed": "توقف ناموفق بود",
+			"status.running": "در حال اجرا",
+			"status.stopping": "در حال توقف",
+			"status.completed": "کامل شد",
 			"status.killed": "cancelled",
-			"status.failed": "failed",
+			"status.failed": "ناموفق",
 			"duration.seconds": "{seconds}s",
-			"duration.minutes": "{minutes}m {seconds}s",
-			"duration.hours": "{hours}h {minutes}m",
-			"duration.title.live": "Running for {duration}",
-			"duration.title.done": "Took {duration}",
-			"output.gap": "… earlier output dropped …",
-			"output.error": "live output stream interrupted: {error}",
-			"terminal.signal": "signal {signal}",
-			"terminal.exitCode": "exit {code}",
-			"terminal.noExitCode": "no exit code",
-			"terminal.commandLine": "Command line {n}",
-			"terminal.running": "running",
-			"terminal.failed": "failed",
-			"terminal.done": "done",
-			"terminal.copy": "Copy",
-			"terminal.copied": "Copied",
-			"terminal.noOutput": "(no output)",
-			"terminal.collapse": "Collapse",
-			"terminal.collapseAria": "Collapse output",
-			"terminal.expand": "Show {n} more lines",
-			"terminal.expandAria": "Expand {n} collapsed output lines"
+			"duration.minutes": "{minutes} دقیقه {seconds} ثانیه",
+			"duration.hours": "{hours} ساعت {minutes} دقیقه",
+			"duration.title.live": "در حال اجرا به مدت {duration}",
+			"duration.title.done": "{duration} طول کشید",
+			"output.gap": "… خروجی قبلی حذف شد …",
+			"output.error": "جریان خروجی زنده قطع شد: {error}",
+			"terminal.signal": "سیگنال {signal}",
+			"terminal.exitCode": "خروج {code}",
+			"terminal.noExitCode": "بدون کد خروج",
+			"terminal.commandLine": "خط دستور {n}",
+			"terminal.running": "در حال اجرا",
+			"terminal.failed": "ناموفق",
+			"terminal.done": "پایان یافت",
+			"terminal.copy": "کپی",
+			"terminal.copied": "کپی شد",
+			"terminal.noOutput": "(بدون خروجی)",
+			"terminal.collapse": "جمع‌کردن",
+			"terminal.collapseAria": "جمع‌کردن خروجی",
+			"terminal.expand": "نمایش {n} خط بیشتر",
+			"terminal.expandAria": "بازکردن {n} خط خروجی جمع‌شده"
 		};
 		//#endregion
 		//#region lib/types/client/index.js

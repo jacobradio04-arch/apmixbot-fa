@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react = require("react");
 		let _apmixbot_dsh_client_store = require("@apmixbot/dsh-client-store");
 		let react_jsx_runtime = require("react/jsx-runtime");
@@ -598,7 +598,7 @@ window.__ModuleLoader__.load({
 		* @throws Error for malformed entries or unsupported icon URLs.
 		*/
 		function parseNativeFileApplications(value) {
-			if (!Array.isArray(value)) throw new Error("Invalid native application list");
+			if (!Array.isArray(value)) throw new Error("فهرست برنامه‌های بومی نامعتبر است");
 			const applications = [];
 			const entries = value;
 			for (const entry of entries) {
@@ -665,7 +665,7 @@ window.__ModuleLoader__.load({
 		const NS = "open-in-app";
 		/** Application labels shared verbatim by both dictionaries (product names). */
 		const PRODUCT_NAMES = {
-			"app.cursor": "Cursor",
+			"app.cursor": "نشانگر",
 			"app.vscode": "VS Code",
 			"app.vscodeinsiders": "VS Code Insiders",
 			"app.windsurf": "Windsurf",
@@ -680,7 +680,7 @@ window.__ModuleLoader__.load({
 			"app.goland": "GoLand",
 			"app.rider": "Rider",
 			"app.rustrover": "RustRover",
-			"app.fork": "Fork",
+			"app.fork": "شاخه",
 			"app.sourcetree": "Sourcetree",
 			"app.github": "GitHub Desktop",
 			"app.tower": "Tower",
@@ -693,28 +693,28 @@ window.__ModuleLoader__.load({
 			"app.kitty": "kitty",
 			"app.windowsterminal": "Windows Terminal",
 			"app.gitbash": "Git Bash",
-			"app.gnometerminal": "GNOME Terminal",
+			"app.gnometerminal": "ترمینال GNOME",
 			"app.konsole": "Konsole"
 		};
 		
 		/** English dictionary. */
 		const en = {
-			"open.title": "Open in {app}",
-			"path.appDefault": "{app} (default)",
-			"path.appsError": "Could not load applications",
-			"shortcut.busy": "Opening workspace",
-			"shortcut.unavailable": "Current workspace or local application unavailable",
-			"open.tooltip": "Open locally",
-			"path.open": "Open",
-			"path.more": "More ways to open",
-			"path.reveal": "Show file location",
-			"path.openError": "Could not open. Try again.",
-			"path.revealError": "Could not show the file location. Try again.",
+			"open.title": "بازکردن در {app}",
+			"path.appDefault": "{app} (پیش‌فرض)",
+			"path.appsError": "بارگذاری برنامه‌ها ممکن نشد",
+			"shortcut.busy": "در حال باز کردن فضای‌کاری",
+			"shortcut.unavailable": "فضای‌کاری فعلی یا برنامهٔ محلی در دسترس نیست",
+			"open.tooltip": "بازکردن محلی",
+			"path.open": "بازکردن",
+			"path.more": "روش‌های باز کردن بیشتر",
+			"path.reveal": "نمایش محل فایل",
+			"path.openError": "باز نشد. دوباره تلاش کنید.",
+			"path.revealError": "نمایش محل فایل ممکن نشد. دوباره تلاش کنید.",
 			...PRODUCT_NAMES,
 			"app.finder": "Finder",
-			"app.explorer": "File Explorer",
-			"app.filemanager": "Files",
-			"app.terminal": "Terminal"
+			"app.explorer": "مدیر فایل",
+			"app.filemanager": "فایل‌ها",
+			"app.terminal": "ترمینال"
 		};
 		//#endregion
 		//#region lib/types/client/index.js

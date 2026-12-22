@@ -3,25 +3,25 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
 		//#region lib/types/client/locales.js
 		/** Locale bundles for the agent loop's settings page. */
 		/** English copy. */
 		const en = {
-			title: "Agent loop",
-			description: "Control how the Agent dispatches tool calls.",
-			maxParallel: "Parallel tool calls",
-			maxParallelHint: "Upper bound on parallel-safe calls running at once within one step.",
-			overridden: "Overridden",
-			reset: "Reset to default",
-			readOnly: "This deployment stores settings read-only.",
-			unavailable: "This plugin is not loaded, so it cannot be configured right now.",
-			save: "Save",
+			title: "حلقهٔ عامل",
+			description: "کنترل شیوهٔ ارسال فراخوانی‌های ابزار توسط عامل.",
+			maxParallel: "فراخوانی‌های موازی ابزار",
+			maxParallelHint: "حد بالای فراخوانی‌های امن موازی که هم‌زمان در یک گام اجرا می‌شوند.",
+			overridden: "بازنویسی‌شده",
+			reset: "بازنشانی به پیش‌فرض",
+			readOnly: "این استقرار تنظیمات را فقط‌خواندنی ذخیره می‌کند.",
+			unavailable: "این افزونه بارگذاری نشده، پس اکنون قابل پیکربندی نیست.",
+			save: "ذخیره",
 			saving: "Saving…",
-			saveFailed: "The deployment did not accept these values; they were left for you to correct.",
-			invalidNumber: "Enter a number, or leave blank to use the default."
+			saveFailed: "استقرار این مقادیر را نپذیرفت؛ آن‌ها برای اصلاح نزد شما باقی مانده‌اند.",
+			invalidNumber: "یک عدد وارد کنید، یا برای استفاده از پیش‌فرض خالی بگذارید."
 		};
 		
 		/**

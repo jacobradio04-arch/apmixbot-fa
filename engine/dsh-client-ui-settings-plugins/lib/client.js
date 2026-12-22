@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let _apmixbot_dsh_client_ui_slots = require("@apmixbot/dsh-client-ui-slots");
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
@@ -132,11 +132,11 @@ window.__ModuleLoader__.load({
 		/** Locale bundles for the built-in plugins settings section. */
 		/** English copy. */
 		const en = {
-			nav: "Built-in plugins",
-			title: "Built-in plugins",
-			intro: "Inspect the plugins this deployment ships.",
-			tabs: "Plugin views",
-			empty: "This deployment exposes no plugin views."
+			nav: "افزونه‌های داخلی",
+			title: "افزونه‌های داخلی",
+			intro: "افزونه‌هایی را که این استقرار همراه خود دارد بازرسی کنید.",
+			tabs: "نماهای افزونه",
+			empty: "این استقرار هیچ نمای افزونه‌ای ارائه نمی‌دهد."
 		};
 		
 		//#endregion

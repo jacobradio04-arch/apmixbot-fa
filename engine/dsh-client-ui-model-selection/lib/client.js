@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
 		let _apmixbot_cordis = require("@apmixbot/cordis");
 		let _apmixbot_dsh_client_store = require("@apmixbot/dsh-client-store");
@@ -100,7 +100,7 @@ window.__ModuleLoader__.load({
 			* @param fragment - the text following every fragment appended before.
 			*/
 			append(fragment) {
-				if (this.sealed) throw new Error("PartialArguments: cannot append to a sealed view");
+				if (this.sealed) throw new Error("PartialArguments: نمی‌توان به نمای مهرشده افزود");
 				if (fragment.length === 0) return;
 				this.chunks.push(fragment);
 				this.#size += fragment.length;
@@ -941,7 +941,7 @@ window.__ModuleLoader__.load({
 				this.unsubscribeCatalog();
 			}
 			assertAvailable() {
-				if (!this.available()) throw new Error("model selection is unavailable for addressed subagent sessions");
+				if (!this.available()) throw new Error("انتخاب مدل برای جلسات زیرعامل نشانی‌پذیر در دسترس نیست");
 			}
 			syncInputs() {
 				if (this.disposed) return;
@@ -1742,29 +1742,29 @@ window.__ModuleLoader__.load({
 		
 		/** English dictionary. */
 		const en = {
-			"provider.account": "Account",
-			"command.label": "Model",
-			"command.description": "Select the model for this conversation",
-			"option.loadError": "Catalog failed to load: {message}",
-			"trigger.fallback": "Select model",
-			"trigger.loading": "Loading models…",
-			"trigger.selectAria": "Select model",
-			"trigger.aria": "Select model, current {model}",
-			"trigger.ariaEffort": "Select model, current {model}, reasoning effort {effort}",
-			"menu.aria": "Model and reasoning effort",
-			"menu.model": "Model",
-			"menu.effort": "Effort",
-			"effort.providerDefault": "Default",
-			"status.loading": "Refreshing model list…",
-			"error.action": "Model operation failed: {message}",
-			"error.sessionInUse": "This session is already in use, possibly by another running ApmixBot instance (such as another browser tab or the desktop app). Quit other running ApmixBot instances and try again.",
-			"action.reload": "Reload",
-			"warning.groupLoad": "{name} failed to load: {message}",
-			"search.placeholder": "Search models…",
-			"search.clear": "Clear search",
-			"search.empty": "No matching models.",
-			"empty.models": "No models available.",
-			"empty.efforts": "This model provides no reasoning effort levels."
+			"provider.account": "حساب",
+			"command.label": "مدل",
+			"command.description": "انتخاب مدل برای این گفت‌وگو",
+			"option.loadError": "بارگذاری کاتالوگ ناموفق بود: {message}",
+			"trigger.fallback": "انتخاب مدل",
+			"trigger.loading": "در حال بارگذاری مدل‌ها…",
+			"trigger.selectAria": "انتخاب مدل",
+			"trigger.aria": "انتخاب مدل، فعلی {model}",
+			"trigger.ariaEffort": "انتخاب مدل، فعلی {model}، میزان تلاش استدلال {effort}",
+			"menu.aria": "مدل و میزان تلاش استدلال",
+			"menu.model": "مدل",
+			"menu.effort": "میزان تلاش",
+			"effort.providerDefault": "پیش‌فرض",
+			"status.loading": "در حال به‌روزرسانی فهرست مدل‌ها…",
+			"error.action": "عملیات مدل ناموفق بود: {message}",
+			"error.sessionInUse": "این جلسه از قبل در حال استفاده است، احتمالاً توسط نمونهٔ دیگری از ApmixBot (مثل زبانهٔ دیگری از مرورگر یا برنامهٔ دسکتاپ). نمونه‌های در حال اجرای دیگر ApmixBot را ببندید و دوباره تلاش کنید.",
+			"action.reload": "بارگذاری دوباره",
+			"warning.groupLoad": "{name} بارگذاری نشد: {message}",
+			"search.placeholder": "جست‌وجوی مدل‌ها…",
+			"search.clear": "پاک کردن جست‌وجو",
+			"search.empty": "مدلی مطابقت ندارد.",
+			"empty.models": "مدلی موجود نیست.",
+			"empty.efforts": "این مدل هیچ سطحی برای میزان تلاش استدلال ندارد."
 		};
 		//#endregion
 		//#region lib/types/client/index.js
@@ -1854,14 +1854,14 @@ window.__ModuleLoader__.load({
 							noResults: t("search.empty")
 						}),
 						options: async (session) => {
-							if (sessions.subagentAddress(session.sessionId) !== void 0) throw new Error("model selection is unavailable for addressed subagent sessions");
+							if (sessions.subagentAddress(session.sessionId) !== void 0) throw new Error("انتخاب مدل برای جلسات زیرعامل نشانی‌پذیر در دسترس نیست");
 							return optionsOf(await models.directoryFor(session.sessionId).load(), t);
 						},
 						onSelect: async (option, session) => {
-							if (sessions.subagentAddress(session.sessionId) !== void 0) throw new Error("model selection is unavailable for addressed subagent sessions");
+							if (sessions.subagentAddress(session.sessionId) !== void 0) throw new Error("انتخاب مدل برای جلسات زیرعامل نشانی‌پذیر در دسترس نیست");
 							const directory = models.directoryFor(session.sessionId);
 							const selection = selectionOf(directory.store.getSnapshot(), option.id);
-							if (selection === void 0) throw new Error("this provider's catalog failed to load — pick a model from a loaded group");
+							if (selection === void 0) throw new Error("کاتالوگ این ارائه‌دهنده بارگذاری نشد — مدلی از یک گروه بارگذاری‌شده انتخاب کنید");
 							const result = await directory.select(selection);
 							if (!result.ok) {
 								if (result.error.code === "session/writer-held") throw new Error(t("error.sessionInUse"));

@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
@@ -315,13 +315,13 @@ window.__ModuleLoader__.load({
 		
 		/** English dictionary. */
 		const en = {
-			"row.title": "Skill",
-			"row.running": "Loading skill",
-			"row.preparing": "Preparing to load a skill",
-			"row.failed": "Skill load failed",
-			"row.stopped": "Skill load stopped",
-			"row.instructions": "Instructions",
-			"row.inspect": "Inspect",
+			"row.title": "مهارت",
+			"row.running": "در حال بارگذاری مهارت",
+			"row.preparing": "در حال آماده‌سازی بارگذاری مهارت",
+			"row.failed": "بارگذاری مهارت ناموفق بود",
+			"row.stopped": "بارگذاری مهارت متوقف شد",
+			"row.instructions": "دستورالعمل‌ها",
+			"row.inspect": "بازرسی",
 			"menu.userOnly": "user-only"
 		};
 		//#endregion

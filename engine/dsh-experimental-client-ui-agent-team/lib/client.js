@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		let react_dom = require("react-dom");
@@ -396,31 +396,31 @@ window.__ModuleLoader__.load({
 		const NS = "agent-team";
 		
 		const en = {
-			trigger: "Agent Team",
-			loading: "Loading Team…",
-			unavailable: "Team is unavailable",
-			failure: "Invalid persisted Team record: {message}",
-			empty: "No shared tasks yet. Create them through the conversation.",
-			roster: "Members",
-			tasks: "Shared tasks",
-			model: "Model",
-			open: "Open member conversation",
-			current: "Current chat",
-			owner: "Owner",
-			unowned: "Unowned",
-			blockedBy: "Blocked by",
-			writeScopes: "Write scopes",
-			ready: "Ready",
-			blocked: "Blocked by dependencies",
-			"task.expand": "Show more",
-			"task.collapse": "Show less",
-			"memberStatus.running": "Running",
-			"memberStatus.inactive": "Inactive",
-			"memberStatus.provisioning": "Provisioning",
-			"memberStatus.failed": "Failed",
-			"status.pending": "Pending",
-			"status.in_progress": "In progress",
-			"status.completed": "Completed"
+			trigger: "تیم عامل",
+			loading: "در حال بارگذاری تیم…",
+			unavailable: "تیم در دسترس نیست",
+			failure: "رکورد ذخیره‌شدهٔ تیم نامعتبر است: {message}",
+			empty: "هنوز وظیفهٔ مشترکی نیست. آن‌ها را از طریق گفت‌وگو بسازید.",
+			roster: "اعضا",
+			tasks: "وظایف مشترک",
+			model: "مدل",
+			open: "بازکردن گفت‌وگوی عضو",
+			current: "گفت‌وگوی فعلی",
+			owner: "مالک",
+			unowned: "بی‌مالک",
+			blockedBy: "مسدودشده توسط",
+			writeScopes: "دامنه‌های نوشتن",
+			ready: "آماده",
+			blocked: "مسدودشده توسط وابستگی‌ها",
+			"task.expand": "نمایش بیشتر",
+			"task.collapse": "نمایش کمتر",
+			"memberStatus.running": "در حال اجرا",
+			"memberStatus.inactive": "غیرفعال",
+			"memberStatus.provisioning": "در حال فراهم‌سازی",
+			"memberStatus.failed": "ناموفق",
+			"status.pending": "در انتظار",
+			"status.in_progress": "در حال انجام",
+			"status.completed": "کامل شد"
 		};
 		//#endregion
 		//#region lib/types/client/mount.js

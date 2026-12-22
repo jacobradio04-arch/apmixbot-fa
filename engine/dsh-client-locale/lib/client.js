@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
@@ -928,44 +928,44 @@ window.__ModuleLoader__.load({
 		/** en base dictionary for the common namespace. */
 		const en$1 = {
 			"ok": "OK",
-			"cancel": "Cancel",
-			"close": "Close",
-			"copy": "Copy",
-			"copied": "Copied",
-			"codeBlock.title": "Code block",
-			"codeBlock.wrap": "Wrap lines",
-			"codeBlock.unwrap": "Do not wrap lines",
-			"copy.failed": "Copy failed",
-			"copy.value": "Copy value",
-			"copy.json": "Copy JSON",
-			"copy.path": "Copy property path",
-			"copy.prettyJson": "Copy pretty JSON",
-			"copy.compactJson": "Copy compact JSON",
-			"copy.optionsHint": "{action}; right-click for copy options",
-			"retry": "Retry",
+			"cancel": "لغو",
+			"close": "بستن",
+			"copy": "کپی",
+			"copied": "کپی شد",
+			"codeBlock.title": "بلوک کد",
+			"codeBlock.wrap": "شکستن خط‌ها",
+			"codeBlock.unwrap": "خط‌ها شکسته نشوند",
+			"copy.failed": "کپی ناموفق بود",
+			"copy.value": "کپی مقدار",
+			"copy.json": "کپی JSON",
+			"copy.path": "کپی مسیر ویژگی",
+			"copy.prettyJson": "کپی JSON مرتب",
+			"copy.compactJson": "کپی JSON فشرده",
+			"copy.optionsHint": "{action}؛ برای گزینه‌های کپی راست‌کلیک کنید",
+			"retry": "تلاش دوباره",
 			"loading": "Loading…",
-			"load.failed": "Failed to load",
-			"submit": "Submit",
+			"load.failed": "بارگذاری ناموفق بود",
+			"submit": "ارسال",
 			"submitting": "Submitting…",
-			"next": "Next",
-			"previous": "Previous",
-			"skip": "Skip",
-			"delete": "Delete",
-			"edit": "Edit",
-			"save": "Save",
-			"search": "Search",
-			"more": "More",
-			"collapse": "Collapse",
-			"expand": "Expand",
-			"back": "Back",
+			"next": "بعدی",
+			"previous": "قبلی",
+			"skip": "رد کردن",
+			"delete": "حذف",
+			"edit": "ویرایش",
+			"save": "ذخیره",
+			"search": "جست‌وجو",
+			"more": "بیشتر",
+			"collapse": "جمع‌کردن",
+			"expand": "بازکردن",
+			"back": "بازگشت",
 			"brand.localBuild": "ApmixBot",
-			"workspace.defaultName": "Default workspace",
-			"unknown": "Unknown",
-			"none": "None",
-			"truncated": "Truncated",
+			"workspace.defaultName": "فضای‌کاری پیش‌فرض",
+			"unknown": "ناشناخته",
+			"none": "هیچ‌کدام",
+			"truncated": "بریده‌شده",
 			"json.label": "JSON",
-			"markdown.footnotes": "Footnotes",
-			"markdown.truncatedCharacters": "… truncated at {total} characters",
+			"markdown.footnotes": "پانویس‌ها",
+			"markdown.truncatedCharacters": "… بریده شد؛ {total} نویسه",
 			"number.thousand": "{value}K",
 			"number.million": "{value}M"
 		};
@@ -974,7 +974,7 @@ window.__ModuleLoader__.load({
 		/** `settings.locale` namespace dictionaries (the Language row's copy). */
 		
 		/** English dictionary. */
-		const en = { "language.title": "Language" };
+		const en = { "language.title": "زبان" };
 		//#endregion
 		//#region \0dsh-css:/engine/packages/client/locale/src/client/LanguageRow.module.css.mjs
 		const css = ".hVGvvW_row{border-bottom:.5px solid var(--dsw-alias-border-l2);align-items:center;gap:8px;padding:16px 0;display:flex}.hVGvvW_rowText{flex-direction:column;flex:1;gap:4px;min-width:0;padding-right:48px;display:flex}.hVGvvW_title{color:var(--dsw-alias-label-primary);font-size:14px;font-weight:400;line-height:22px}.hVGvvW_selector{border-radius:var(--dsw-radius-md);background:var(--dsw-alias-bg-module-platform);height:36px;font:inherit;color:var(--dsw-alias-label-primary);cursor:pointer;border:none;align-items:center;gap:12px;padding:0 14px;font-size:14px;line-height:22px;display:inline-flex}.hVGvvW_selector:hover{background:var(--dsw-alias-interactive-bg-hover)}.hVGvvW_chevron{flex:none}";
@@ -1087,7 +1087,7 @@ window.__ModuleLoader__.load({
 		const SETTINGS_NS = "settings.locale";
 		/** The two locales and dictionaries shipped by this package. */
 		const BUILT_IN_LOCALE_METADATA = {
-			en: { label: "English" }
+			en: { label: "انگلیسی" }
 		};
 		const BUILT_IN_LOCALES = Object.freeze(LOCALE_IDS.map((id) => Object.freeze({
 			id,

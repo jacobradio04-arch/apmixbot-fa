@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
@@ -285,34 +285,34 @@ window.__ModuleLoader__.load({
 		
 		/** English terminal copy. */
 		const en = {
-			"shortcut.noSession": "Select a session first",
-			recoveryFailed: "Terminal recovery failed: {message}",
-			retryRecovery: "Retry terminal recovery",
-			shell: "Choose shell",
-			shellLoading: "Loading shells…",
-			shellEmpty: "No shells available",
-			description: "Run commands in the Session workspace",
-			title: "Terminal",
-			new: "New terminal",
-			loading: "Reading terminal environment…",
+			"shortcut.noSession": "ابتدا یک جلسه انتخاب کنید",
+			recoveryFailed: "بازیابی ترمینال ناموفق بود: {message}",
+			retryRecovery: "تلاش دوباره برای بازیابی ترمینال",
+			shell: "انتخاب پوسته",
+			shellLoading: "در حال بارگذاری پوسته‌ها…",
+			shellEmpty: "پوسته‌ای موجود نیست",
+			description: "اجرای دستورها در فضای‌کاری جلسه",
+			title: "ترمینال",
+			new: "ترمینال جدید",
+			loading: "در حال خواندن محیط ترمینال…",
 			creating: "Starting…",
 			connecting: "Connecting…",
 			disconnected: "Disconnected.",
-			reconnect: "Reconnect",
-			readonly: "This view is read-only.",
-			control: "Take control",
-			closed: "Terminal closed.",
-			exited: "Process exited ({code})",
-			failed: "Terminal error: {message}",
-			rename: "Terminal name",
-			unavailable: "Unavailable",
-			retry: "Retry",
-			cleanupFailed: "Terminal “{title}” could not be ended: {message}",
-			missingTerminal: "This terminal no longer exists. Open a new terminal.",
-			inputFull: "The input buffer is full. Reconnect and try again.",
-			attachmentEnded: "The terminal connection ended. Reconnect to continue.",
-			invalidOutput: "The terminal screen could not be received. Reconnect to recover it.",
-			terminalLimit: "The terminal limit has been reached. Close unused terminals and try again. Exited terminals also count toward the limit."
+			reconnect: "اتصال دوباره",
+			readonly: "این نما فقط‌خواندنی است.",
+			control: "کنترل را بگیر",
+			closed: "ترمینال بسته شد.",
+			exited: "فرایند خارج شد ({code})",
+			failed: "خطای ترمینال: {message}",
+			rename: "نام ترمینال",
+			unavailable: "در دسترس نیست",
+			retry: "تلاش دوباره",
+			cleanupFailed: "ترمینال «{title}» قابل خاتمه نبود: {message}",
+			missingTerminal: "این ترمینال دیگر وجود ندارد. یک ترمینال جدید باز کنید.",
+			inputFull: "بافر ورودی پر است. دوباره وصل شوید و تلاش کنید.",
+			attachmentEnded: "اتصال ترمینال پایان یافت. برای ادامه دوباره وصل شوید.",
+			invalidOutput: "صفحهٔ ترمینال دریافت نشد. برای بازیابی دوباره وصل شوید.",
+			terminalLimit: "به حد ترمینال‌ها رسیدید. ترمینال‌های بلااستفاده را ببندید و دوباره تلاش کنید. ترمینال‌های خارج‌شده هم در حد شمرده می‌شوند."
 		};
 		//#endregion
 		//#region lib/types/client/index.js

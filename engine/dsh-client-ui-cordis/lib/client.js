@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
 		let react = require("react");
@@ -809,7 +809,7 @@ window.__ModuleLoader__.load({
 				});
 				try {
 					const result = await action();
-					if (result !== void 0 && !result.ok) setActionErrors((currentErrors) => new Map(currentErrors).set(pluginId, result.message ?? "operation failed"));
+					if (result !== void 0 && !result.ok) setActionErrors((currentErrors) => new Map(currentErrors).set(pluginId, result.message ?? "عملیات ناموفق بود"));
 				} catch (error) {
 					setActionErrors((currentErrors) => new Map(currentErrors).set(pluginId, error instanceof Error ? error.message : String(error)));
 				} finally {
@@ -1227,57 +1227,57 @@ window.__ModuleLoader__.load({
 		
 		/** English Cordis UI messages. */
 		const en = {
-			"row.defineTitle": "Register Cordis Plugin",
-			"a11y.preparing": "Preparing a Cordis tool call",
-			"row.runTitle": "Run Cordis Plugin",
-			"row.updateTitle": "Update Cordis Plugin",
-			"row.stopTitle": "Stop Cordis Plugin",
-			"row.removeTitle": "Remove Cordis Plugin",
-			"purpose.missing": "(no purpose given)",
-			"status.idle": "Ready",
-			"status.awaitingApproval": "Awaiting approval",
-			"status.failed": "Run failed",
-			"status.clientPending": "Client ready to activate",
-			"status.running": "Running",
-			"status.removed": "Removed",
-			"status.superseded": "Newer run available",
-			"run.removed": "This package no longer exists",
-			"run.superseded": "A newer run card is available below",
-			"panel.hint": "Run controls live in the Cordis panel above Settings",
-			"panel.plugins.aria": "Cordis plugins",
-			"panel.approvals.aria": "Cordis approvals",
-			"panel.trigger": "Cordis Plugin",
-			"panel.runningCount": "{count} running",
-			"panel.title": "Cordis plugins",
-			"panel.empty": "No plugins defined yet",
+			"row.defineTitle": "ثبت افزونهٔ Cordis",
+			"a11y.preparing": "در حال آماده‌سازی فراخوانی ابزار Cordis",
+			"row.runTitle": "اجرای افزونهٔ Cordis",
+			"row.updateTitle": "به‌روزرسانی افزونهٔ Cordis",
+			"row.stopTitle": "توقف افزونهٔ Cordis",
+			"row.removeTitle": "حذف افزونهٔ Cordis",
+			"purpose.missing": "(هدفی داده نشده)",
+			"status.idle": "آماده",
+			"status.awaitingApproval": "در انتظار تأیید",
+			"status.failed": "اجرا ناموفق بود",
+			"status.clientPending": "کلاینت آمادهٔ فعال‌سازی است",
+			"status.running": "در حال اجرا",
+			"status.removed": "حذف شد",
+			"status.superseded": "اجرای جدیدتر موجود است",
+			"run.removed": "این بسته دیگر وجود ندارد",
+			"run.superseded": "کارت اجرای جدیدتر در پایین موجود است",
+			"panel.hint": "کنترل‌های اجرا در پنل Cordis بالای تنظیمات قرار دارند",
+			"panel.plugins.aria": "افزونه‌های Cordis",
+			"panel.approvals.aria": "تأییدهای Cordis",
+			"panel.trigger": "افزونهٔ Cordis",
+			"panel.runningCount": "{count} در حال اجرا",
+			"panel.title": "افزونه‌های Cordis",
+			"panel.empty": "هنوز افزونه‌ای تعریف نشده است",
 			"panel.loading": "Reading…",
-			"panel.readFailed": "Reading the plugin inventory failed: {message}",
-			"panel.group.current": "This session",
-			"panel.group.others": "Other sessions",
-			"panel.version": "Version",
-			"panel.current": "Current: {packageId}",
-			"panel.next": "Next: {packageId}",
-			"action.approve": "Allow",
-			"action.approveOnce": "Allow this version only",
-			"action.approvePlugin": "Allow future versions of this plugin",
-			"action.decline": "Decline",
-			"action.run": "Run",
-			"action.stop": "Stop",
-			"action.remove": "Remove",
-			"action.retry": "Retry",
-			"action.rollback": "Roll back",
-			"action.inspect": "Inspect",
-			"render.failedAbdicated": "Rendering failed in {slot}; the default UI was restored:",
-			"render.failedHeld": "Rendering failed in {slot}:",
-			"a11y.defining": "Defining the plugin",
-			"a11y.failed": "Definition failed",
-			"a11y.stopped": "Definition interrupted",
-			"body.source": "Plugin source",
-			"body.hostCode": "Host",
-			"body.clientCode": "Client",
-			"body.output": "Result",
-			"body.copy": "Copy",
-			"body.copied": "Copied"
+			"panel.readFailed": "خواندن فهرست افزونه‌ها ناموفق بود: {message}",
+			"panel.group.current": "این جلسه",
+			"panel.group.others": "جلسات دیگر",
+			"panel.version": "نسخه",
+			"panel.current": "فعلی: {packageId}",
+			"panel.next": "بعدی: {packageId}",
+			"action.approve": "اجازه دادن",
+			"action.approveOnce": "اجازه فقط برای این نسخه",
+			"action.approvePlugin": "اجازه به نسخه‌های آیندهٔ این افزونه",
+			"action.decline": "رد کردن",
+			"action.run": "اجرا",
+			"action.stop": "توقف",
+			"action.remove": "حذف",
+			"action.retry": "تلاش دوباره",
+			"action.rollback": "بازگرداندن به عقب",
+			"action.inspect": "بازرسی",
+			"render.failedAbdicated": "رندر در {slot} ناموفق بود؛ رابط پیش‌فرض بازیابی شد:",
+			"render.failedHeld": "رندر در {slot} ناموفق بود:",
+			"a11y.defining": "در حال تعریف افزونه",
+			"a11y.failed": "تعریف ناموفق بود",
+			"a11y.stopped": "تعریف قطع شد",
+			"body.source": "منبع افزونه",
+			"body.hostCode": "میزبان",
+			"body.clientCode": "کلاینت",
+			"body.output": "نتیجه",
+			"body.copy": "کپی",
+			"body.copied": "کپی شد"
 		};
 		//#endregion
 		//#region lib/types/client/index.js

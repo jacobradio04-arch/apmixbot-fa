@@ -3,7 +3,7 @@ window.__ModuleLoader__.load({
 	factory: (require) => {
 		var module = { exports: {} };
 		var exports = module.exports;
-		Object.defineProperty(exports, Symbol.toStringTag, { value: "Module" });
+		Object.defineProperty(exports, Symbol.toStringTag, { value: "ماژول" });
 		let _apmixbot_dsh_client_ui_primitives = require("@apmixbot/dsh-client-ui-primitives");
 		let react_jsx_runtime = require("react/jsx-runtime");
 		let react = require("react");
@@ -206,15 +206,15 @@ window.__ModuleLoader__.load({
 		const NS = "reference";
 		/** English dictionary. */
 		const en = {
-			"section.files": "Files & folders",
-			"section.subagents": "Subagents",
-			"section.sessions": "Sessions",
-			"candidate.noCwd": "(no cwd)",
-			"crumb.root": "Workspace",
-			"fileOpen.title": "Couldn’t open file",
-			"fileOpen.failed": "Couldn’t open “{path}”. Try again or close this message.",
-			"fileOpen.close": "Close",
-			"fileOpen.retry": "Retry",
+			"section.files": "فایل‌ها و پوشه‌ها",
+			"section.subagents": "زیرعامل‌ها",
+			"section.sessions": "جلسات",
+			"candidate.noCwd": "(بدون مسیر کاری)",
+			"crumb.root": "فضای‌کاری",
+			"fileOpen.title": "باز کردن فایل ممکن نشد",
+			"fileOpen.failed": "باز کردن «{path}» ممکن نشد. دوباره تلاش کنید یا این پیام را ببندید.",
+			"fileOpen.close": "بستن",
+			"fileOpen.retry": "تلاش دوباره",
 			"time.now": "now",
 			"time.minutes": "{n}min",
 			"time.hours": "{n}h",
