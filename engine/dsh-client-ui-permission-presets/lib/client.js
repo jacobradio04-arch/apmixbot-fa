@@ -228,7 +228,7 @@ window.__ModuleLoader__.load({
 		*/
 		function displayPermissionPreset(value, name, t) {
 			const key = PRESET_LABEL_KEYS.get(value);
-			if (key !== void 0 && (name === value || name === DEFAULT_PRESET_LABELS[key])) return t?.(key) ?? DEFAULT_PRESET_LABELS[key];
+			if (key !== void 0) return t?.(key) ?? DEFAULT_PRESET_LABELS[key];
 			return displayPresetName(name);
 		}
 		//#endregion
