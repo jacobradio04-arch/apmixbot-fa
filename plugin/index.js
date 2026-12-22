@@ -37,6 +37,25 @@ import * as thinking from './src/host/thinking.js'
 import * as formerAccount from './src/host/former-account.js'
 import * as channel from './src/host/channel.js'
 import * as feed from './src/host/feed.js'
+import * as connectorTelegram from './plugin-telegram.js'
+import * as connectorDeepseek from './plugin-deepseek.js'
+import * as connectorBale from './plugin-bale.js'
+import * as connectorEitaa from './plugin-eitaa.js'
+import * as connectorX from './plugin-x.js'
+import * as connectorInstagram from './plugin-instagram.js'
+import * as connectorDiscord from './plugin-discord.js'
+
+// پلاگین‌های اتصالی (پیام‌رسان‌ها و سرویس‌های بیرونی): ابزارهایشان از همان ctx.tools.register
+// اضافه می‌شوند؛ توکن‌ها و کلیدها را از متغیرهای محیطی یا همین config می‌خوانند.
+export const CONNECTOR_PLUGINS = [
+  connectorTelegram,
+  connectorDeepseek,
+  connectorBale,
+  connectorEitaa,
+  connectorX,
+  connectorInstagram,
+  connectorDiscord,
+]
 
 export { COLORS } from './src/host/constants.js'
 
@@ -68,5 +87,7 @@ export function createRuntime(ctx, config = {}) {
     },
   }
   for (const module of MODULES) module.install(rt)
+  // پلاگین‌های اتصالی: بعد از میزبان ثبت می‌شوند تا ابزارهایشان در همه‌ی بات‌ها در دسترس باشد.
+  for (const connector of CONNECTOR_PLUGINS) connector.apply(ctx, config)
   return rt
 }
